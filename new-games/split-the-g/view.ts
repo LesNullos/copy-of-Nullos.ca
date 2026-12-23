@@ -15,8 +15,12 @@ export interface RealView {
   angle: number
   /** From 0, held in front of you, to 1, at your lips. */
   raise: number
+  /** From 0, relaxed around the glass, to 1, tight. */
+  grip: number
   /** From 0 to 1: how much is running out. */
   flow: number
+  /** From 0 to 1: how much runs over your lips. */
+  spill: number
   /** Ml you drank: the head drifts to you with it. */
   drank: number
   /** From 0 to 1: how much foam clings to the glass. */
@@ -41,10 +45,11 @@ uniform vec4 lens; // zoom, spread, cm per pixel, y of the middle
 uniform vec4 beer; // middle, lean, foam, cos
 uniform vec4 mood; // flow, lace, stir, dizzy
 uniform vec3 world; // sin, cos, seconds
-uniform float spin, hand, drift, near;
+uniform float spin, hand, drift, near, spill;
 /* Seen from outside, thick glass bends the light so the beer seems to fill it to its edge. From inside, it's where it is. */
 float swell;
-uniform vec4 bones[19];
+uniform vec4 bones[22]; // four fingers of 4 (knuckle to tip), thumb of 4, wrist, elbow
+uniform vec4 ball; // everything but the sleeve fits in it
 uniform sampler2D pub, label;
 
 float hash(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }
@@ -66,41 +71,98 @@ float above(vec3 p){ return p.y-(beer.x+p.z*beer.y); }
 float drink(vec3 p){ return max(max((length(p.xz)-inside(p.y)-swell)*.94,(above(p)-beer.z)*beer.w),-p.y); }
 
 float bone(vec3 p,vec4 a,vec4 b){ vec3 ab=b.xyz-a.xyz; float t=clamp(dot(p-a.xyz,ab)/dot(ab,ab),0.,1.); return length(p-a.xyz-ab*t)-mix(a.w,b.w,t); }
-float melt(float a,float b,float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
-float finger(vec3 p,vec4 a,vec4 b,vec4 c){ return melt(bone(p,a,b),bone(p,b,c),.18); }
-vec2 four(vec3 p){ // the closest finger, and the next one
-  float a=finger(p,bones[0],bones[1],bones[2]),b=finger(p,bones[3],bones[4],bones[5]),c=finger(p,bones[6],bones[7],bones[8]),d=finger(p,bones[9],bones[10],bones[11]);
-  float lo=min(a,b),hi=max(a,b),lo2=min(c,d),hi2=max(c,d);
-  return vec2(min(lo,lo2),min(max(lo,lo2),min(hi,hi2))); }
-float fingers(vec3 p){
-  float palm=melt(bone(p,bones[15],bones[16]),bone(p,bones[17],bones[18]),1.1);
-  float thumb=melt(bone(p,bones[12],bones[13]),bone(p,bones[13],bones[14]),.25);
-  return melt(melt(four(p).x,palm,.45),thumb,.5); }
-vec3 slopeOf(vec3 p){ vec2 e=vec2(.03,0.); float d=fingers(p);
-  return normalize(vec3(fingers(p+e.xyy)-d,fingers(p+e.yxy)-d,fingers(p+e.yyx)-d)); }
+float melt(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+/* Slimmer between the joints, fuller at the tip */
+float finger(vec3 p,vec4 a,vec4 b,vec4 c,vec4 d){ return melt(melt(bone(p,a,b),bone(p,b,c),.22),bone(p,c,d),.16); }
+vec4 four(vec3 p){ return vec4(finger(p,bones[0],bones[1],bones[2],bones[3]),finger(p,bones[4],bones[5],bones[6],bones[7]),finger(p,bones[8],bones[9],bones[10],bones[11]),finger(p,bones[12],bones[13],bones[14],bones[15])); }
+float thumb(vec3 p){ return melt(melt(bone(p,bones[16],bones[17]),bone(p,bones[17],bones[18]),.5),bone(p,bones[18],bones[19]),.2); }
+float glass(vec3 p){ return max(length(p.xz)-inside(p.y)-.2,-1.1-p.y); }
+float hands(vec3 p){
+  vec4 f=four(p);
+  // Side by side, with a fold between them
+  float d=melt(melt(f.x,f.y,.12),melt(f.z,f.w,.12),.12);
+  // The back of the hand, from the wrist to each knuckle
+  vec4 w=vec4(bones[20].xyz,bones[20].w*.86);
+  float palm=melt(melt(bone(p,w,bones[0]),bone(p,w,bones[4]),.5),melt(bone(p,w,bones[8]),bone(p,w,bones[12]),.5),.5);
+  palm=melt(palm,bone(p,bones[20],bones[21]),.5);
+  d=melt(d,palm,.35);
+  // The ball of the thumb, and the web of skin up to the index finger
+  vec4 web=vec4(mix(bones[0].xyz,bones[17].xyz,.35),.5);
+  d=melt(d,melt(thumb(p),bone(p,web,vec4(bones[17].xyz,.72)),1.),1.);
+  // Soft where it presses on the glass
+  return d<.4?max(d,-glass(p)):d; }
+float sleeve(vec3 p){ vec3 ab=bones[21].xyz-bones[20].xyz; float l=length(ab); vec3 u=ab/l; float t=dot(p-bones[20].xyz,u);
+  float r=length(p-bones[20].xyz-u*t);
+  float cuff=smoothstep(3.6,3.3,t);
+  float wide=mix(1.95+.05*t+(.1*sin(t*1.15+p.x*.7+1.)+.05*sin(t*2.3-p.z*1.1+p.x*.5))*smoothstep(3.6,5.,t),2.02+.05*sin((t-1.7)*1.9),cuff);
+  return max((r-wide)*.85,1.7-t); }
+float arm(vec3 p){ float b=length(p-ball.xyz)-ball.w; return min(b<-ball.w*.35&&dot(p-bones[20].xyz,bones[21].xyz-bones[20].xyz)<0.?9.:sleeve(p),b>.25?b:hands(p)); }
+vec3 slopeOf(vec3 p){ vec2 e=vec2(.025,-.025);
+  return normalize(e.xyy*arm(p+e.xyy)+e.yyx*arm(p+e.yyx)+e.yxy*arm(p+e.yxy)+e.xxx*arm(p+e.xxx)); }
 
 const vec3 LAMP=vec3(-.45,.75,.5);
 
+/* A nail on the last joint: x is how much of it is nail, y is its edge */
+vec2 nailOn(vec3 p,vec4 a,vec4 b,vec3 out2){ vec3 along=normalize(b.xyz-a.xyz); out2=normalize(out2-along*dot(out2,along)); vec3 side=cross(along,out2);
+  vec3 q=p-b.xyz; float x=dot(q,side)/(b.w*.6),y=(dot(q,along)-b.w*.16)/(b.w*.74); float k=pow(pow(abs(x),2.6)+pow(abs(y),2.6),1./2.6);
+  float faces=smoothstep(.25,.45,dot(q,out2)/b.w); return vec2(smoothstep(1.,.93,k),smoothstep(1.16,1.02,k)*smoothstep(.86,.98,k))*faces; }
+
+vec3 cloth(vec3 p,vec3 n,vec3 d,vec3 l){
+  vec3 u=normalize(bones[21].xyz-bones[20].xyz); vec3 q=p-bones[20].xyz; float t=dot(q,u);
+  vec3 across=normalize(cross(u,vec3(0.,0.,1.))); float a=atan(dot(q,across),dot(q,cross(u,across)));
+  float cuff=smoothstep(3.6,3.45,t);
+  // Ribs on the cuff, knitted rows above it
+  float ribs=.5+.5*cos(a*34.); float knit=.5+.5*cos(a*46.+sin(t*15.)*1.1); knit=mix(knit,noise(vec2(a*20.,t*9.)),.4);
+  float lit=max(0.,dot(n,l)*.62+.38); lit*=lit;
+  vec3 c=vec3(.016,.058,.044)*mix(.6+.6*knit,.45+.8*ribs,cuff);
+  c*=1.-.6*smoothstep(.3,.0,abs(t-3.55));
+  return c*(lit*2.5+.3)+vec3(.05,.08,.065)*pow(1.-max(0.,dot(n,-d)),3.)*.7; }
+
 vec3 skin(vec3 p,vec3 d){
   vec3 n=slopeOf(p); vec3 l=normalize(LAMP);
-  float lit=max(0.,dot(n,l)*.6+.4); lit*=lit;
-  float along=dot(p-bones[17].xyz,normalize(bones[18].xyz-bones[17].xyz));
-  float weave=.75+.25*noise(vec2(along*7.,p.y*2.+p.z*7.));
-  float shade=.55+.45*smoothstep(.0,1.4,length(p.xz)-inside(p.y)-.3);
-  if(along>3.2) return vec3(.018,.05,.04)*(.55+.6*weave)*(lit*2.2+.25)*smoothstep(3.2,3.5,along);
-  vec2 two=four(p); shade*=mix(.32,1.,smoothstep(.0,.42,two.y-two.x+max(0.,two.x)*2.));
-  vec3 c=vec3(.62,.33,.21)*(.9+.2*cloud(p.xy*2.+p.z));
-  // Knuckles are redder, with small creases
-  for(int i=0;i<4;i++){ float k=length(p-(i==0?bones[1]:i==1?bones[4]:i==2?bones[7]:bones[10]).xyz); c=mix(c,vec3(.66,.25,.17),.3*smoothstep(1.3,.6,k)); }
-  c=mix(c,vec3(.62,.24,.17),.35*smoothstep(.8,.0,min(length(p-bones[14].xyz),length(p-bones[13].xyz))-.6));
-  // Thumb nail
-  vec3 q=p-bones[14].xyz; vec3 along2=normalize(bones[14].xyz-bones[13].xyz); vec3 out2=normalize(vec3(bones[14].x,0.,bones[14].z));
-  vec3 side=cross(along2,out2); float nail=length(vec2(dot(q,along2)-.18,dot(q,side)*1.25))-.42;
-  float isNail=smoothstep(.04,-.02,nail)*step(.2,dot(q,out2));
-  c=mix(c,vec3(.78,.5,.4),isNail);
-  vec3 h=normalize(l-d);
-  vec3 col=c*(lit*1.55+.16)*shade+vec3(.35,.08,.03)*pow(1.-max(0.,dot(n,-d)),3.)*.35;
-  return col+vec3(1.,.85,.7)*pow(max(0.,dot(n,h)),mix(22.,90.,isNail))*mix(.07,.35,isNail);
+  float bodyD=hands(p);
+  float cover=sleeve(p);
+  if(cover<bodyD) return cloth(p,n,d,l);
+  vec4 f=four(p); float th=thumb(p);
+  // Pores and fine lines
+  vec2 grain=vec2(p.x+p.z*.7,p.y+p.z*.4);
+  n=normalize(n+(vec3(noise(grain*11.),noise(grain*11.+40.),noise(grain*11.+80.))-.5)*.09);
+  // Folds across the joints
+  float folds=0.,red=0.;
+  for(int i=0;i<5;i++){
+    vec4 a=i==0?bones[1]:i==1?bones[5]:i==2?bones[9]:i==3?bones[13]:bones[18];
+    vec4 b=i==0?bones[2]:i==1?bones[6]:i==2?bones[10]:i==3?bones[14]:bones[19];
+    vec4 z=i==0?bones[0]:i==1?bones[4]:i==2?bones[8]:i==3?bones[12]:bones[17];
+    vec3 u=normalize(b.xyz-z.xyz); vec3 q=p-a.xyz; float t=dot(q,u)/a.w; float close=smoothstep(1.7,1.,length(q)/a.w); if(close<=0.) continue;
+    vec3 away=normalize(vec3(a.x,i==4?3.:0.,a.z)); float back=smoothstep(-.1,.5,dot(q,away)/a.w);
+    float wob=(noise(grain*4.+float(i)*9.)-.5)*.16;
+    float line1=smoothstep(.055,.0,abs(t+wob))+.7*smoothstep(.045,.0,abs(t-.24+wob*1.3))+.7*smoothstep(.045,.0,abs(t+.24+wob*.7));
+    folds+=line1*close*back; red+=smoothstep(1.5,.4,length(q)/a.w)*back; }
+  float lit=dot(n,l); float soft=max(0.,lit*.62+.38); soft*=soft;
+  // Light goes a little way into skin: shadows start out red
+  vec3 light=vec3(soft)+vec3(.2,.045,.02)*smoothstep(-.35,.1,lit)*smoothstep(.6,.1,lit);
+  float tone=cloud(grain*.9),spots=noise(grain*3.1+5.);
+  vec3 c=mix(vec3(.56,.29,.185),vec3(.68,.39,.265),tone);
+  c=mix(c,vec3(.64,.25,.175),.3*spots+.32*min(1.,red));
+  // Tips have more blood in them
+  float tips=min(min(length(p-bones[3].xyz)-bones[3].w,length(p-bones[7].xyz)-bones[7].w),min(length(p-bones[11].xyz)-bones[11].w,length(p-bones[19].xyz)-bones[19].w));
+  c=mix(c,vec3(.7,.27,.2),.38*smoothstep(.55,0.,tips));
+  c*=1.-.3*min(1.,folds);
+  // Dark between the fingers, under the thumb, by the glass and in the cuff
+  float a1=min(min(f.x,f.y),min(f.z,f.w)); vec4 g=f-a1; float next=min(min(max(g.x,g.y),max(g.y,g.z)),max(g.z,g.w));
+  float shade=mix(.34,1.,smoothstep(0.,.34,next+max(0.,a1)*1.6));
+  shade*=mix(.5,1.,smoothstep(.0,.5,abs(th-a1)+max(0.,min(th,a1))*2.));
+  shade*=.5+.5*smoothstep(0.,.75,glass(p));
+  shade*=.45+.55*smoothstep(0.,.55,cover);
+  // The nail of the thumb. Those of the fingers are behind the glass, facing away
+  vec2 nail=nailOn(p,bones[18],bones[19],normalize(vec3(bones[19].x,0.,bones[19].z))+vec3(0.,.75,.1));
+  c=mix(c,vec3(.74,.42,.335),nail.x); c=mix(c,vec3(.5,.2,.15),.5*nail.y);
+  vec3 h=normalize(l-d); float nh=max(0.,dot(n,h));
+  vec3 col=c*(light*1.7+vec3(.15,.12,.12))*shade;
+  col+=vec3(.4,.13,.06)*pow(1.-max(0.,dot(n,-d)),3.)*.3*shade;
+  // Skin shines a little, twice: wide and narrow
+  col+=vec3(1.,.87,.74)*(pow(nh,9.)*.045+pow(nh,42.)*.06)*shade*(.6+.8*spots);
+  return col+vec3(1.,.94,.86)*(pow(nh,70.)*.4+pow(1.-max(0.,dot(n,-d)),4.)*.12)*nail.x;
 }
 
 /** Small round bubbles: how far to the middle of the closest one. */
@@ -154,6 +216,28 @@ vec3 wood(vec3 p){
   return c*(1.-.7*exp(-abs(p.y+1.1)*1.5)*smoothstep(4.6,2.,abs(p.x)));
 }
 
+/** Where you look through the rim: x and z there, and y is how far. */
+vec3 onRim(vec3 o,vec3 d){ float t=(15.-o.y)/d.y; return vec3(o.x+d.x*t,t,o.z+d.z*t); }
+/** What you can't swallow runs over the rim at the corners of your mouth. out0 is how far past the rim, in cm. */
+vec3 over(vec3 col,vec3 p,float a,float out0){
+  float s=world.z,at=abs(a)-1.12;
+  float wob=(noise(vec2(out0*1.3-s*7.,a*3.))-.5)*.16+(noise(vec2(out0*3.1-s*11.,a*7.))-.5)*.07;
+  float wide=(.1+.3*spill)*(1.+.12*max(0.,out0))*smoothstep(-.5-1.6*spill,.1,out0);
+  float reach0=.5+7.*spill;
+  float m=(wide-.05-abs(at+wob))*line[2].w; m=min(m,(reach0-out0)*.6);
+  if(m<=-.12) return col;
+  // Thin at its edges, where the light comes through
+  float deep=smoothstep(0.,.45,m);
+  vec3 c=mix(vec3(.3,.115,.03),vec3(.02,.008,.004),deep);
+  // Foam that comes along, torn into streaks
+  float streak=noise(vec2(a*26.,out0*1.4-s*9.))*.6+noise(vec2(a*60.,out0*3.-s*14.))*.4;
+  float foam=smoothstep(.6,.8,streak+.55*(1.-smoothstep(-.9,.5,out0))-.1*deep);
+  c=mix(c,vec3(.72,.56,.36),foam*.62);
+  // Wet: it shines where it bends
+  float bend=noise(vec2(a*14.+wob*8.,out0*2.2-s*8.));
+  c+=vec3(1.,.8,.55)*(smoothstep(.72,.86,bend)*.4*deep+(1.-smoothstep(.05,.16,abs(m-.14)))*.12);
+  return mix(col,c,smoothstep(-.12,.1,m)*mix(.8,.97,deep)); }
+
 void main(){
   vec2 s=gl_FragCoord.xy-size*.5;
   if(mood.w>0.){ float k=sin(world.z*2.4)*.035*mood.w; s=mat2(cos(k),-sin(k),sin(k),cos(k))*s*(1.-.06*mood.w); }
@@ -163,16 +247,30 @@ void main(){
   if(side){ ro+=right*s.x*lens.z+up*(s.y*lens.z+lens.w); look=ahead*30.+right*s.x*lens.z+up*(s.y*lens.z*.8+3.); }
   rd=normalize(rd); look=normalize(look);
 
-  // The hand is in front of the glass, or behind it
   float tHand=1e3;
-  if(hand>.5){ float t=.5; for(int i=0;i<56;i++){ float d=fingers(ro+rd*t); if(d<.012){tHand=t;break;} t+=d*.92; if(t>75.) break; } }
-
   float tGlass=1e3;
   { float b=dot(ro.xz,rd.xz),a=dot(rd.xz,rd.xz)+1e-6,c=dot(ro.xz,ro.xz)-widest; float k=b*b-a*c;
     if(k>0.){ float t=max(0.,(-b-sqrt(k))/a),end=(-b+sqrt(k))/a;
-      for(int i=0;i<60;i++){ float d=shell(ro+rd*t); if(d<.006){tGlass=t;break;} t+=max(d,.004); if(t>end+.5) break; } } }
+      for(int i=0;i<90;i++){ float d=shell(ro+rd*t); if(d<.006||(i==89&&d<.05)){tGlass=t;break;} t+=max(d,.004); if(t>end+.5) break; } } }
 
-  swell=.13;
+  // Through the glass, to the beer
+  vec3 p=ro+rd*tGlass,q=p; float t=tGlass+.03; bool wet=false,opening=p.y>14.97;
+  swell=opening?0.:.13;
+  if(tGlass<999.){ for(int i=0;i<64;i++){ q=ro+rd*t; float d=drink(q); if(d<.008){wet=true;break;}
+    float e=opening?(inside(q.y)-length(q.xz))*.94:-shell(q); if(e<.004&&i>2) break; t+=max(.02,min(d,max(e,.02)+.02)); } q=ro+rd*t; }
+
+  // The hand, in front of the glass or behind it. Nobody sees it behind beer
+  if(hand>.5){
+    // Most of the picture can't touch it: skip that
+    vec3 m=ro-ball.xyz; float b=dot(m,rd),k=b*b-dot(m,m)+(ball.w+.05)*(ball.w+.05);
+    vec3 u=normalize(bones[21].xyz-bones[20].xyz),o=ro-bones[20].xyz; float du=dot(rd,u),ou=dot(o,u);
+    float A=1.-du*du+1e-5,B=dot(o,rd)-ou*du,C=dot(o,o)-ou*ou-9.; float K=B*B-A*C;
+    float from=1e3,to=0.;
+    if(k>0.){ from=-b-sqrt(k); to=-b+sqrt(k); }
+    if(K>0.){ float t0=(-B-sqrt(K))/A,t1=(-B+sqrt(K))/A; from=min(from,t0); to=max(to,t1); }
+    float k0=max(.5,from); to=min(to,wet?tGlass:75.);
+    for(int i=0;i<72;i++){ if(k0>to) break; float d=arm(ro+rd*k0); if(d<.01||(i==71&&d<.12)){tHand=k0;break;} k0+=d*.95; } }
+
   vec3 back=room(look);
   if(side&&ro.y+rd.y*20.<-1.1) back=wood(ro);
   vec3 col;
@@ -180,21 +278,14 @@ void main(){
   else if(tGlass>999.) { col=back;
     if(tHand<999.) col=skin(ro+rd*tHand,rd); }
   else {
-    vec3 p=ro+rd*tGlass; float r=length(p.xz);
-    bool opening=p.y>14.97;
+    float r=length(p.xz);
     float bend=(inside(p.y+.05)-inside(p.y-.05))*10.;
     vec3 n=normalize(vec3(p.x/r,-bend,p.z/r));
     bool rim=opening&&r>inside(15.)-.03;
     float facing=opening?1.:abs(dot(n,rd));
-    swell=opening?0.:.13;
     vec4 ink=vec4(0.); float cling=0.;
     if(!opening){ ink=print(p); cling=lace(p); }
 
-    // Through the glass
-    float t=tGlass+.03; bool wet=false; float left=0.;
-    for(int i=0;i<64;i++){ vec3 q=ro+rd*t; float d=drink(q); if(d<.008){wet=true;break;}
-      float e=opening?(inside(q.y)-length(q.xz))*.94:-shell(q); if(e<.004&&i>2) break; t+=max(.02,min(d,max(e,.02)+.02)); }
-    vec3 q=ro+rd*t;
     if(wet){
       float h=above(q); bool brim=opening&&t<tGlass+.05; bool top=brim||((h-beer.z)*beer.w>(length(q.xz)-inside(q.y))*.94-.004&&dot(rd,vec3(0.,beer.w,-beer.w*beer.y))<0.);
       vec3 m=top?normalize(vec3(0.,1.,-beer.y)):normalize(vec3(q.x,0.,q.z));
@@ -227,7 +318,7 @@ void main(){
     }
 
     if(opening&&!rim){ }
-    else if(rim){ float shine=pow(noise(p.xz*.9+4.),2.); float e=abs(r-inside(15.)-.09)/.1; col=col*mix(.75,.4,e)+vec3(.75,.78,.76)*(1.-e)*(.12+shine*.9)+room(reflect(rd,vec3(0.,1.,0.)))*.35; }
+    else if(rim){ float shine=pow(noise(p.xz*.9+4.),2.); float e=min(1.,abs(r-inside(15.)-.09)/.1); col=col*mix(.75,.4,e)+vec3(.75,.78,.76)*(1.-e)*(.12+shine*.9)+room(reflect(rd,vec3(0.,1.,0.)))*.35; }
     else {
       col=mix(col,vec3(.86,.7,.46)*.75,cling);
       float light=.45+.6*max(0.,dot(n,normalize(LAMP)));
@@ -242,6 +333,19 @@ void main(){
       col+=vec3(1.,.93,.82)*(strip*.2+thin*.16);
       if(p.y<0.) col=mix(col,vec3(.05,.03,.02)+mirror*.9,.55)+vec3(.25)*smoothstep(.12,.0,abs(p.y+.55))*(1.-facing);
       col*=1.-.5*smoothstep(.32,.05,facing);
+    }
+  }
+  if(!side){
+    // The rim again, as a line that never gets thinner than a pixel: from far, it would fall apart into dashes
+    float lip=line[2].w+.09; vec3 h0=onRim(ro,rd),h1=onRim(ro,rd+right/lens.x),h2=onRim(ro,rd+up/lens.x);
+    float r0=length(h0.xz); float per=length(vec2(length(h1.xz)-r0,length(h2.xz)-r0))+1e-5;
+    if(h0.y>0.&&h1.y>0.&&h2.y>0.&&r0<20.){
+      float wide=max(.7,.1/per),off=abs(r0-lip)/per; float a0=atan(h0.x,h0.z);
+      float line0=(1.-smoothstep(wide-.5,wide+.6,off))*(1.-smoothstep(1.2,2.6,wide))
+        // Not past the sides, where a coarse picture would smear it
+        *step(abs(h0.x),lip+.1+h0.y/lens.x);
+      col=mix(col,vec3(.3,.29,.27)+vec3(.5,.47,.42)*pow(noise(h0.xz*.9+4.),2.),line0*.8);
+      if(spill>0.) col=over(col,h0,a0,r0-line[2].w);
     }
   }
   // Your own face keeps the light off what's right under it
@@ -434,21 +538,36 @@ export function createRealView(canvas: HTMLCanvasElement) {
     else gl.uniform4f(at, v[0]!, v[1]!, v[2]!, v[3]!)
   }
 
-  /** Your hand around that glass: degrees from your side to the right, height, distance from the glass, thickness. */
-  const gripOn = (shape: Shape) => {
+  /**
+   * Your hand around that glass: the middle of each joint and how thick it is there. Fingers go around the back, the thumb around the
+   * front. Relaxed, they rest on the glass. With `grip`, they press on it.
+   */
+  const gripOn = (shape: Shape, grip: number) => {
+    /** Degrees from your side to the right, height, distance from the glass, thickness. */
     const around = (degrees: number, y: number, out: number, thick: number) => {
       const a = (degrees * Math.PI) / 180
-      const r = shape.radiusAt(y) + 0.24 + out
+      const r = shape.radiusAt(y) + 0.2 + out
       return [Math.sin(a) * r, y, Math.cos(a) * r, thick]
     }
+    const loose = 1 - grip
     return [
-      ...[9.1, 7.3, 5.5, 3.8].flatMap((y, i) => [around(108, y - 0.3, 1, 0.84 - i * 0.04), around(150, y + 0.25, 0.8, 0.77 - i * 0.05), around(202 - i * 8, y + 0.1, 0.62, 0.64 - i * 0.05)]),
-      around(86, 5, 1.15, 1.15), around(58, 6.6, 0.85, 0.92), around(27, 7.2, 0.72, 0.76),
-      around(100, 7.4, 1.35, 1.25), around(96, 3.6, 1.5, 1.4),
-    ].flat()
+      // From the index finger down
+      ...[8.7, 7.15, 5.6, 4.15].flatMap((y, i) => {
+        const thick = [0.82, 0.84, 0.8, 0.7][i]!
+        const far = [0, 5, 1, -9][i]!
+        return [
+          around(113, y - 0.25, 1.5 + loose * 0.1, thick * 1.08),
+          around(153 + far * 0.4, y + 0.2 + loose * 0.05, 1.02 + loose * 0.14, thick * 0.98),
+          around(182 + far * 0.8, y + 0.15, 0.7 + loose * 0.12, thick * 0.86),
+          around(203 + far + grip * 3, y, thick * 0.66 + loose * 0.05, thick * 0.78),
+        ]
+      }),
+      // The thumb: from the wrist, over its joint, to the tip
+      around(88, 4.6, 1.7, 1.3), around(62, 6.1 + loose * 0.05, 1.12 + loose * 0.1, 0.94), around(37 - grip * 1.5, 7.35, 0.84 + loose * 0.16, 0.76), around(14 - grip * 2, 7.9 + grip * 0.1, 0.5 + loose * 0.1, 0.7),
+      around(97, 2.3, 2.5, 1.55),
+    ]
   }
   let held: Shape | undefined
-  let grip: number[] = []
 
   // Slower phones get a coarser picture instead of a slower one
   let quality = 1.7
@@ -462,7 +581,6 @@ export function createRealView(canvas: HTMLCanvasElement) {
       const LIP = v.shape.lip
       if (held !== v.shape) {
         held = v.shape
-        grip = gripOn(held)
         gl.uniform4fv(gl.getUniformLocation(program, 'line'), held.numbers)
         set('widest', (held.widest + 0.3) ** 2)
       }
@@ -510,17 +628,28 @@ export function createRealView(canvas: HTMLCanvasElement) {
         set('lens', 310 * pixels, 1, 0, 0)
         // The elbow stays low on your right while the glass tips
         const elbow = turn([13, -22, 4])
-        const arm = [v.shape.radiusAt(4.4) + 2.9, 4.4, -0.6, 1.75, elbow[0] + 2, elbow[1] + (v.raise > 0.5 ? 6 : 4), elbow[2] + LIP, 3.6]
-        gl.uniform4fv(gl.getUniformLocation(program, 'bones'), [...grip, ...arm])
+        const joints = gripOn(v.shape, v.calm ? 1 : v.grip)
+        const wrist = joints[20]!
+        joints.push([elbow[0] + 2, elbow[1] + mix(4, 6, v.raise), elbow[2] + LIP, 2.2])
+        gl.uniform4fv(gl.getUniformLocation(program, 'bones'), joints.flat())
+        // A ball around the hand, so the rest of the picture can skip it
+        const hand = joints.slice(0, 21)
+        const centre = [0, 1, 2].map((axis) => (Math.min(...hand.map((j) => j[axis]!)) + Math.max(...hand.map((j) => j[axis]!))) / 2)
+        const forearm = [0, 1, 2].map((axis) => joints[21]![axis]! - wrist[axis]!)
+        const long = Math.hypot(...forearm)
+        const inCuff = [...forearm.map((x, axis) => wrist[axis]! + (x / long) * 2.2), 2]
+        set('ball', centre[0]!, centre[1]!, centre[2]!, Math.max(...[...hand, inCuff].map((j) => Math.hypot(j[0]! - centre[0]!, j[1]! - centre[1]!, j[2]! - centre[2]!) + j[3]!)) + 0.1)
       }
       set('beer', v.middle, lean, v.foam, cos)
       set('mood', v.flow, v.lace, v.stir, v.calm ? 0 : v.dizzy ** 2)
-      set('world', sin, cos, (v.time / 1000) % 1000)
-      // The word faces you. On the bar, the G does.
-      set('spin', v.side ? 0 : -0.42)
+      // Without motion, the bubbles stand still
+      set('world', sin, cos, v.calm ? 5 : (v.time / 1000) % 1000)
+      // Turned so the whole word shows: next to your hand, and on the bar
+      set('spin', v.side ? -0.42 : -0.75)
       set('hand', v.side ? 0 : 1)
       set('near', v.side ? 0 : v.raise)
       set('drift', v.drank * 0.012)
+      set('spill', v.side ? 0 : v.spill)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
     lost: () => gl.isContextLost(),

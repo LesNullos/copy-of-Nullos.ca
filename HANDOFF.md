@@ -113,7 +113,8 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 - **Routes,** for the games you take: `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/plinko`, with `meta: { fullscreen: true }`, like the
   site's own games.
 - **Tiles on the games page,** after the original four and in the same style. The texts and colours are in `newGames` in
-  `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`. [See all the tiles](screenshots/games-page.webp).
+  `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`.
+  Split the G also has a moving one, `split-the-g-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
 
 The edits to the site's own code are only these, rewritten from the compiled code:
 
@@ -157,7 +158,7 @@ the G. You can't see the G while you drink. There's another glass shape every da
 
 1. Copy `games/shared/`, unless it's already there from another game, and put `new-games/split-the-g/` next to it. Don't copy `games/split-the-g/`.
 2. In `SplitTheGPage.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
-3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (26 alone, 50 with the other four games).
+3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (30 alone, 54 with the other four games).
 
 **What's different from `games/split-the-g/README.md`** (the rest of it still applies)
 
@@ -172,7 +173,13 @@ the G. You can't see the G while you drink. There's another glass shape every da
 - After changing a number in `sim.ts` that affects scores, raise `RULES`. Older scores then stop counting.
 - Only add glasses at the end of `LINES`: saved pints point to their place in that list.
 
-**The files:** `sim.ts` has all the rules and numbers. `view.ts` draws the realistic picture with WebGL, and gets less sharp on slow phones.
+**When you tip too far,** the game ends the gulp after 25 ml on your shirt, only about 0.3 seconds after the first spill. That's on purpose, but it has to
+be explained, or it feels like a bug. So `spill.ts` looks ahead and warns first, and the page says why a gulp ended.
+
+**The bubbles** in the beer always sink, equally strongly before and after you grab the pint, so the beer never changes colour. With
+`prefers-reduced-motion` they stand still. This is for the real site too.
+
+**The files:** `sim.ts` has all the rules and numbers. `spill.ts` has the warning, for the page only. `view.ts` draws the realistic picture with WebGL, and gets less sharp on slow phones.
 `pov.ts` and `scene.ts` draw a cartoon where WebGL doesn't work. `server.ts` is for the server only.
 
 **Done when**
@@ -181,6 +188,7 @@ the G. You can't see the G while you drink. There's another glass shape every da
 - [ ] Two accounts get the same glass today, and another one tomorrow.
 - [ ] Sending the same gulp twice changes nothing.
 - [ ] The jackpot goes to the 3 closest after midnight, once.
+- [ ] Tipping all the way shows "Too fast! Ease off" before the gulp ends, and then says why it ended.
 - [ ] The realistic picture runs smoothly on a real iPhone, from the home screen. **This was never tested on a real phone.**
 
 ## Decide first

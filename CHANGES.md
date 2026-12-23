@@ -11,6 +11,29 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: Split the G always has its bubbles, also on the games page
+
+- The bubbles in the beer always sink, just as strongly before and after you grab the pint, so the beer never changes colour. They stand
+  still for people who asked their device for less motion. The glass is turned a bit, so your hand doesn't hide the word (`view.ts`,
+  `SplitTheGPage.vue`). Rebuilt `new-games/app.js`.
+- On the games page, the picture of the game moves: added `new-games/split-the-g-moving.webp`, a loop of 3 seconds (145 KB), made from the game's own
+  picture. People who asked their device for less motion see the still one, `new-games/split-the-g.webp`.
+- Edited `new-games/tiles.js` and `site-options.js` (`moving`). To undo only that, remove `moving: true` from `site-options.js`.
+
+### December 23, 2026: Split the G has a better hand, and warns before you spill
+
+Only in `new-games/split-the-g/`. The rules (`sim.ts`) and the server didn't change, so older scores still count.
+
+- **The hand** is new (`view.ts`): a thumb with a joint and a nail, four separate fingers, skin, and a knitted sleeve with a cuff. It holds the
+  glass a little tighter as you lift. It fits all eight glasses.
+- **Tipping too far** ended the gulp without a word, which felt like a bug. Now beer runs over the rim, and a sound, a buzz and "Too fast! Ease off"
+  warn you, about half a second before the end. The new `spill.ts` looks 0.3 seconds ahead for that, with the rules of `sim.ts`.
+- When the game ends the gulp, it says why: too much on your shirt, out of breath, or it stopped running.
+- The rim doesn't fall apart into black dashes anymore. On the result, the whole word shows, and the lines don't cross the names (`scene.ts`).
+- New picture `new-games/split-the-g.webp`, and new `screenshots/`. Rebuilt `new-games/app.js`.
+- The design and the plan are in `docs/superpowers/`.
+- To undo it: put `new-games/split-the-g/`, `public/new-games/` and `screenshots/` back from Git, and delete `spill.ts` and `spill.test.ts`.
+
 ### December 23, 2026: only Games is marked in the menu on the games page
 
 - Edited `assets/index-BoLM1i0I.js`: `games` is out of My Binder's pattern. Before, `/games` marked both My Binder and Games as the current page.

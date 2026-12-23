@@ -10,6 +10,7 @@ import { game, type DayView, type SplitTheGApi } from './game'
 import { drawPov } from './pov'
 import { drawMarks, drawScene, drawTarget, HEIGHT, TARGET_Y, WIDTH } from './scene'
 import { BREATH_MS, createGlass, DEPTH, MAX_TICKS, MOUTH, newGulp, shapeAt, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type Glass } from './sim'
+import { dangerOf, endOf, type End } from './spill'
 import { createRealView, type RealPicture } from './view'
 
 const HOW_TO = [
@@ -82,7 +83,7 @@ let tilts: number[] = []
 let playedTo = 0
 /** When the glass started to go down. */
 let downAt = 0
-let holding = false
+const holding = ref(false)
 /** From 0 to TILT_STEPS, and where the thumb was when it was 0. */
 let tilt = 0
 let thumbZero = 0
@@ -93,11 +94,16 @@ let raise = 0
 let swallows = 0
 let level = 0
 const breath = ref(1)
-/** It's running down your chin. */
-const spilling = ref(false)
+/** From 0 to 1: how close it is to being all over your shirt. */
+const danger = ref(0)
+/** Why the glass went down. */
+const end = ref<End>('you')
+let nextAlarm = 0
+/** The words stay long enough to read, also after a quick flick. */
+const warning = ref(false)
+let warnedAt = -Infinity
+const ENDS: Record<End, string> = { you: 'Ahhh…', shirt: "Too fast! It's all down your shirt", breath: 'Out of breath!', dry: 'It stopped running: one gulp only' }
 let middle = 0
-/** The beer swirls for a moment from here. */
-let stirredAt = -Infinity
 
 /** The realistic picture, when the device can draw it. */
 let real: RealPicture | undefined
@@ -177,10 +183,12 @@ function fresh() {
   tilts = []
   level = START
   tilt = swallows = 0
-  holding = false
+  holding.value = false
   keys.clear()
   breath.value = 1
-  spilling.value = false
+  danger.value = 0
+  warning.value = false
+  end.value = 'you'
 }
 
 async function takePint() {
@@ -194,7 +202,6 @@ async function takePint() {
     shape.value = run.glass.shape
     fresh()
     settled.value = false
-    stirredAt = performance.now()
     state.value = 'waiting'
   } catch (e) {
     error.value = (e as Error).message
@@ -206,19 +213,19 @@ async function takePint() {
 const reach = () => Math.max(240, Math.min(340, (stage.value?.clientHeight ?? 0) * 0.75))
 
 function hold(e?: PointerEvent) {
-  if (holding || !['waiting', 'drinking'].includes(state.value) || gulp.letGo !== undefined) return
+  if (holding.value || !['waiting', 'drinking'].includes(state.value) || gulp.letGo !== undefined) return
   if (e) {
     stage.value?.setPointerCapture(e.pointerId)
     thumbZero = e.clientY
   }
-  holding = true
+  holding.value = true
   tilt = 0
   if (state.value === 'waiting') playedTo = performance.now()
   state.value = 'drinking'
   emit('feel', 'light')
 }
 function slide(e: PointerEvent) {
-  if (!holding || keys.has('Space')) return
+  if (!holding.value || keys.has('Space')) return
   const range = reach()
   // Going back past the start moves the start, so the glass always answers right away
   thumbZero = Math.max(thumbZero, e.clientY)
@@ -226,8 +233,8 @@ function slide(e: PointerEvent) {
   tilt = ((thumbZero - e.clientY) / range) * TILT_STEPS
 }
 function letGo() {
-  if (!holding) return
-  holding = false
+  if (!holding.value) return
+  holding.value = false
   // Not a drop yet: it doesn't count, and the glass is still full
   if (!gulp.drank) {
     fresh()
@@ -240,7 +247,7 @@ function letGo() {
 const KEYS = ['Space', 'ArrowUp', 'ArrowDown']
 function onKey(e: KeyboardEvent) {
   if (!KEYS.includes(e.code) || !['waiting', 'drinking'].includes(state.value)) return
-  if (e.type === 'keydown' && (e.target as Element).closest?.('button, a, [role=dialog]') && !holding) return
+  if (e.type === 'keydown' && (e.target as Element).closest?.('button, a, [role=dialog]') && !holding.value) return
   e.preventDefault()
   if (e.type === 'keyup') {
     keys.delete(e.code)
@@ -259,19 +266,30 @@ function drink(now: number) {
     playedTo += TICK_MS
     if (keys.has('Space')) tilt = Math.max(0, Math.min(TILT_STEPS, tilt + (Number(keys.has('ArrowUp')) - Number(keys.has('ArrowDown'))) * 8))
     // Never 0 while you hold it: that means letting go
-    const tipped = holding && tilts.length < MAX_TICKS ? Math.max(1, Math.min(TILT_STEPS, Math.round(tilt))) : 0
+    const tipped = holding.value && tilts.length < MAX_TICKS ? Math.max(1, Math.min(TILT_STEPS, Math.round(tilt))) : 0
     if (tilts.length < MAX_TICKS) tilts.push(tipped)
+    const drinking = gulp.letGo === undefined
     step(run!.glass, gulp, tipped)
+    if (drinking && gulp.letGo !== undefined) end.value = endOf(gulp, tipped > 0)
   }
   level = gulp.level
   breath.value = Math.max(0, 1 - gulp.breath / BREATH_MS)
-  if (gulp.letGo !== undefined) holding = false
-  const over = gulp.flow > MOUTH
-  if (over && !spilling.value) {
-    sound.tone(700, 180, 0.25, 0.12)
+  if (gulp.letGo !== undefined && holding.value) {
+    // The game put it down, not you: that has to be felt
+    holding.value = false
+    emit('feel', 'error')
+    if (end.value === 'shirt') sound.tone(420, 70, 0.4, 0.2, 'sawtooth')
+    else sound.tone(300, 120, 0.3, 0.15)
+  }
+  danger.value = dangerOf(run!.glass, gulp, tilts)
+  if (danger.value > 0) warnedAt = now
+  warning.value = holding.value && now - warnedAt < 400
+  // Faster and higher as it gets worse
+  if (danger.value > 0 && holding.value && now > nextAlarm) {
+    nextAlarm = now + 170 - danger.value * 100
+    sound.tone(620 + danger.value * 500, 380 + danger.value * 300, 0.09, 0.14, 'square')
     emit('feel', 'error')
   }
-  spilling.value = over
   if (!gulp.drank && tilts.length > MAX_TICKS / 2) {
     fresh()
     state.value = 'waiting'
@@ -286,7 +304,7 @@ function drink(now: number) {
     sound.heartbeat()
   }
   if (gulp.over) {
-    downAt = stirredAt = now
+    downAt = now
     sound.tone(150, 60, 0.12, 0.25, 'square', 0.75)
     void save()
   }
@@ -376,7 +394,7 @@ function draw(now: number) {
   // Once everyone lands, get as close as the furthest one allows. Hopeless gulps don't count.
   const spread = Math.max(6, ...board.filter((e) => e.score > 0).map((e) => Math.abs(e.offBy)))
   const photo = state.value === 'done' && settled.value && now > settledAt + 400
-  const goal = photo ? Math.min(2.4, Math.max(1, 50 / spread)) : state.value === 'done' && !calm ? 2 : 1
+  const goal = photo ? Math.min(2, Math.max(1, 50 / spread)) : state.value === 'done' && !calm ? 2 : 1
   const passed = Math.min(100, now - last)
   last = now
   zoom += (goal - zoom) * (1 - Math.exp(-passed / 160))
@@ -404,7 +422,8 @@ function draw(now: number) {
   }
   const shown = state.value === 'loading' ? START : level
   middle = shape.value.surfaceOf(shape.value.volumeOf(shown), shownAngle, middle || DEPTH / 2)
-  const spill = Math.min(1, Math.max(0, gulp.flow - MOUTH) / MOUTH)
+  // What runs over your lips now: it wells up with the warning, and stops with the beer
+  const spill = state.value === 'drinking' && gulp.flow > 0 ? danger.value : 0
   // Until the picture is ready, the pub's still dark
   const picture = real?.check()
   if (picture === 'failed') {
@@ -420,10 +439,13 @@ function draw(now: number) {
     foam: state.value === 'done' ? 1.1 : gulp.foam,
     angle: shownAngle,
     raise,
+    grip: raise,
+    spill,
     flow: Math.min(1, gulp.flow / MOUTH),
     drank: gulp.drank,
     lace: state.value === 'done' ? 1 : Math.min(1, gulp.drank / 50),
-    stir: Math.exp(-(now - stirredAt) / 2200),
+    // Always the same, so the beer never changes colour
+    stir: 0.5,
     dizzy: state.value === 'drinking' ? 1 - breath.value : 0,
     time: now,
     calm,
@@ -590,8 +612,10 @@ onBeforeUnmount(() => {
         </template>
         <p v-else-if="state === 'loading' && !error" class="font-bold">Loading…</p>
         <p v-else-if="state === 'waiting'" class="font-bold">Your glass: {{ shape.name }}. Ready when you are.</p>
-        <p v-else-if="state === 'drinking'" class="font-tusker-7600 text-4xl uppercase">{{ spilling ? 'Down your shirt!' : breath < 0.3 ? 'Out of air…' : 'Let go to stop' }}</p>
-        <p v-else-if="state === 'saving'" class="font-bold">Ahhh…</p>
+        <p v-else-if="state === 'drinking' && (holding || end === 'you')" class="font-tusker-7600 uppercase" :class="warning ? 'text-3xl text-red-600' : 'text-4xl'">
+          {{ warning ? 'Too fast! Ease off' : breath < 0.3 ? 'Out of air…' : 'Let go to stop' }}
+        </p>
+        <p v-else-if="state === 'drinking' || state === 'saving'" :class="end === 'you' ? 'font-bold' : 'font-tusker-7600 text-3xl uppercase'">{{ ENDS[end] }}</p>
 
         <p v-if="error" role="alert" class="font-bold text-red-700">{{ error }}</p>
 

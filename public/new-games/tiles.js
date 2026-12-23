@@ -3,9 +3,18 @@ import { Co as createVNode, Io as resolveComponent, Uo as withCtx, go as createE
 import { newGames } from '../site-options.js'
 
 const span = (className, children) => createElementVNode('span', { class: className }, children)
+const picture = (id, moving) => {
+  const still = `/new-games/${id}.webp`
+  const image = (src) => createElementVNode('img', { src, alt: '', class: 'h-full w-full object-cover' })
+  if (!moving) return image(still)
+  return createElementVNode('picture', { class: 'contents' }, [
+    createElementVNode('source', { srcset: still, media: '(prefers-reduced-motion: reduce)' }),
+    image(`/new-games/${id}-moving.webp`),
+  ])
+}
 
 export const newGameTiles = () =>
-  newGames.map(({ id, title, cost, note, play, color }) =>
+  newGames.map(({ id, title, cost, note, play, color, moving }) =>
     createElementVNode('div', { key: id, class: 'flex flex-col gap-2' }, [
       createVNode(
         resolveComponent('RouterLink'),
@@ -13,7 +22,7 @@ export const newGameTiles = () =>
         {
           default: withCtx(() => [
             span('screen bg-[#5ec8ff]', [
-              createElementVNode('img', { src: `/new-games/${id}.webp`, alt: '', class: 'h-full w-full object-cover' }),
+              picture(id, moving),
               span('bird-logo two-lines', title),
             ]),
             span('info', [span('line', cost), span('line text-black/60', note), span(`play ${color}`, play)]),

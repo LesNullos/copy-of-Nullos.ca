@@ -36,7 +36,7 @@ export interface Mark {
  * scene without its zoom, so the names keep their size.
  */
 export function drawMarks(c: CanvasRenderingContext2D, marks: Mark[], zoom: number) {
-  const GAP = 25
+  const GAP = 29
   const [HIGHEST, LOWEST] = [22, BOTTOM - 8]
   const heightOf = (m: Mark) => TARGET_Y + (yOf(m.level) - TARGET_Y) * zoom
   const inside = (y: number) => Math.max(HIGHEST, Math.min(LOWEST, y))
@@ -51,7 +51,8 @@ export function drawMarks(c: CanvasRenderingContext2D, marks: Mark[], zoom: numb
     for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i]!, ys[i - 1]! + GAP)
     const shift = group.reduce((sum, m, i) => sum + ys[i]! - inside(heightOf(m)), 0) / (group.length || 1)
     const lift = Math.min(Math.max(shift, (ys.at(-1) ?? 0) - LOWEST), (ys[0] ?? 0) - HIGHEST)
-    group.forEach((mark, i) => {
+    c.font = '900 14px -apple-system, system-ui, sans-serif'
+    const tags = group.map((mark, i) => {
       const y = ys[i]! - lift
       const real = heightOf(mark)
       const at = inside(real)
@@ -59,22 +60,29 @@ export function drawMarks(c: CanvasRenderingContext2D, marks: Mark[], zoom: numb
       const name = mark.name.length > 9 ? `${mark.name.slice(0, 8)}…` : mark.name
       // An arrow for who is too far off to fit
       const text = `${['🥇 ', '🥈 ', '🥉 '][mark.place - 1] ?? ''}${name}${real < at ? ' ↑' : real > at ? ' ↓' : ''}`
-      c.globalAlpha = mark.dim ? 0.3 : 1
-      c.font = '900 14px -apple-system, system-ui, sans-serif'
       const width = c.measureText(text).width + 14
       const x = side < 0 ? 5 : WIDTH - 5 - width
-      const edge = side < 0 ? x + width : x
-      if (real === at) {
+      return { mark, y, at, fits: real === at, color, text, width, x, edge: side < 0 ? x + width : x }
+    })
+    // Lines first, and past the longest name, so they never cross one
+    const clear = side < 0 ? Math.max(...tags.map((t) => t.edge)) + 4 : Math.min(...tags.map((t) => t.edge)) - 4
+    for (const { mark, y, at, fits, color, edge } of tags) {
+      c.globalAlpha = mark.dim ? 0.3 : 1
+      if (fits) {
         for (const [size, paint] of [[6, '#000'], [2.5, color]] as const) {
           c.strokeStyle = paint
           c.lineWidth = size
           c.beginPath()
           c.moveTo(edge, y)
-          c.lineTo(edge - side * 12, at)
-          c.lineTo(MIDDLE + side * 34 * zoom, at)
+          c.lineTo(clear, y)
+          c.lineTo(clear - side * 9, at)
+          c.lineTo(clear - side * 30, at)
           c.stroke()
         }
       }
+    }
+    for (const { mark, y, color, text, width, x } of tags) {
+      c.globalAlpha = mark.dim ? 0.3 : 1
       c.fillStyle = color
       c.strokeStyle = '#000'
       c.lineWidth = 3
@@ -84,7 +92,7 @@ export function drawMarks(c: CanvasRenderingContext2D, marks: Mark[], zoom: numb
       c.stroke()
       c.fillStyle = '#000'
       c.fillText(text, x + width / 2, y + 1)
-    })
+    }
   }
   c.globalAlpha = 1
 }
