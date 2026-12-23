@@ -1,0 +1,72 @@
+// Shows one of the games inside the site. The site only exists as compiled code, so the games run as their own small Vue app.
+import { createApp, h, type Component } from 'vue'
+import BlowTheShackPage from '../games/blow-the-shack/BlowTheShackPage.vue'
+import NulloCrashPage from '../games/nullo-crash/NulloCrashPage.vue'
+import PlinkoPage from '../games/plinko/PlinkoPage.vue'
+import ShackStreetPage from '../games/shack-street/ShackStreetPage.vue'
+import { CLUB, createClub, type ClubApi } from '../games/shared/club'
+import SplitTheGPage from './split-the-g/SplitTheGPage.vue'
+import GameRoot from './GameRoot.vue'
+import css from './style.css?inline'
+
+const pages: Record<string, Component> = {
+  'split-the-g': SplitTheGPage,
+  'nullo-crash': NulloCrashPage,
+  'blow-the-shack': BlowTheShackPage,
+  'shack-street': ShackStreetPage,
+  plinko: PlinkoPage,
+}
+const PEEP = 'https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/profiles/Peep/Peep-avatar.webp'
+
+/** Sends every call of a game's `api` to the server. */
+function connect<Api extends object>(game: string): Api {
+  return new Proxy({} as Api, {
+    get: (_, call) =>
+      typeof call === 'string' && !call.startsWith('__')
+        ? async (...args: unknown[]) => {
+            const answer = await fetch('/api/new-games', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ game, call, args }),
+            }).catch(() => {
+              throw new Error('No connection to the server.')
+            })
+            // An older server.mjs doesn't know the games, and answers with a page
+            if (!answer.headers.get('Content-Type')?.includes('json')) throw new Error('The server is an older version. Restart it with "npm start".')
+            const body = await answer.json()
+            if (!answer.ok) throw new Error(body.message ?? 'Something went wrong. Try again.')
+            return body
+          }
+        : undefined,
+  })
+}
+
+interface Options {
+  title: string
+  feel: (kind: 'light' | 'success' | 'error') => void
+  quit: () => void
+  /** The site's own sound setting: the games start with it, and give back what the player changed. */
+  sound: { on: boolean }
+}
+/** Where games/shared/sound.ts keeps its setting. */
+const MUTED = 'nullos.games.muted'
+
+/** Gives back what removes the game again. */
+export function mount(el: Element, id: string, { title, feel, quit, sound }: Options) {
+  // Only on the page while a game is: these styles share names with the site's own.
+  const style = document.createElement('style')
+  style.textContent = css
+  document.head.append(style)
+  localStorage.setItem(MUTED, sound.on ? '0' : '1')
+
+  const club = connect<ClubApi>('club')
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { peep: PEEP }) }
+  const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
+  app.provide(CLUB, createClub(club))
+  app.mount(el)
+  return () => {
+    app.unmount()
+    style.remove()
+    sound.on = localStorage.getItem(MUTED) !== '1'
+  }
+}

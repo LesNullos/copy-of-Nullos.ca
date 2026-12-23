@@ -1,0 +1,177 @@
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { expect, test } from 'vitest'
+import type { Spin } from '../games/blow-the-shack/game'
+import type { CrashState } from '../games/nullo-crash/game'
+import type { Drop } from '../games/plinko/game'
+import type { MarketState } from '../games/shack-street/game'
+import type { ClubState } from '../games/shared/club'
+import type { DayView } from './split-the-g/game'
+import { createGames } from './server'
+
+const NOON = Date.parse('2026-12-23T17:00:00Z')
+const HOUR = 3_600_000
+
+/** Left and right in turn: every Plinko ball lands in the middle, where it loses. */
+const losing = () => {
+  let left = false
+  return () => ((left = !left) ? 0 : 0.9)
+}
+
+function setup(random = () => 0.5, file?: string, redo = false) {
+  const time = { now: NOON }
+  const games = createGames({ clock: () => time.now, random, file, redo })
+  const as = (id: string) => <Answer>(game: string, call: string, ...args: unknown[]) => games.handle(id, game, call, args) as Answer
+  const club = (id: string) => as(id)<ClubState>('club', 'state')
+  return { time, games, as, club, ann: as('ann'), bob: as('bob') }
+}
+
+test('a drop or spin sent twice moves the coins once', () => {
+  const { ann, club } = setup(Math.random)
+  const drop = ann<Drop>('plinko', 'drop', 'a', 10)
+  expect(ann('plinko', 'drop', 'a', 10)).toEqual(drop)
+  expect(club('ann').coins).toBe(1000 - 10 + drop.won)
+  const spin = ann<Spin>('blow-the-shack', 'spin', 'a', 20)
+  expect(ann('blow-the-shack', 'spin', 'a', 20)).toEqual(spin)
+  expect(club('ann').coins).toBe(1000 - 10 + drop.won - 20 + spin.won)
+})
+
+test("the same id from someone else is their own play, and coins don't mix", () => {
+  const { ann, bob, club } = setup()
+  ann('plinko', 'drop', 'a', 10)
+  expect(club('bob').coins).toBe(1000)
+  bob('plinko', 'drop', 'a', 100)
+  expect(club('bob').coins).not.toBe(1000)
+})
+
+test('refuses a bet above the balance, and made-up bets', () => {
+  const { ann, club } = setup(losing())
+  for (let i = 0; i < 100 && club('ann').coins >= 100; i++) ann('plinko', 'drop', `${i}`, 100)
+  const { coins } = club('ann')
+  expect(() => ann('plinko', 'drop', 'x', 100)).toThrow('more coins')
+  expect(() => ann('plinko', 'drop', 'y', -10)).toThrow('Pick one')
+  expect(() => ann('plinko', 'drop', 'y', 5)).toThrow('Pick one')
+  expect(() => ann('nullo-crash', 'bet', 1, 100)).toThrow('more coins')
+  expect(() => ann('shack-street', 'open', 'up', 100)).toThrow('more coins')
+  expect(club('ann').coins).toBe(coins)
+})
+
+test('refuses calls that do not exist', () => {
+  const { ann } = setup()
+  expect(() => ann('plinko', 'constructor')).toThrow('Unknown call')
+  expect(() => ann('toString', 'call')).toThrow('Unknown call')
+})
+
+test('crash: everyone is on the same flight, and a cash-out is paid once', () => {
+  const { time, ann, bob, club } = setup(() => 0.9)
+  const { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+  expect(bob<CrashState>('nullo-crash', 'state')).toMatchObject({ round, startAt })
+  ann('nullo-crash', 'bet', round, 100)
+  ann('nullo-crash', 'bet', round, 100)
+  bob('nullo-crash', 'bet', round, 50)
+  expect(club('ann').coins).toBe(900)
+  time.now = startAt + 3000
+  const seen = ann<CrashState>('nullo-crash', 'cashOut', round)
+  ann('nullo-crash', 'cashOut', round)
+  const won = seen.players.find((p) => p.mine)!.won!
+  expect(won).toBeGreaterThan(100)
+  expect(seen.crashedAt).toBeUndefined()
+  expect(JSON.stringify(seen)).not.toContain('crashAt')
+  expect(club('ann').coins).toBe(900 + won)
+  time.now += 10 * 60_000
+  ann('nullo-crash', 'state')
+  expect(club('ann').coins).toBe(900 + won)
+  expect(club('bob').coins).toBe(950)
+  expect(club('bob').records['Nullo Crash']).toMatchObject({ streak: 0 })
+})
+
+test('crash: an automatic cash-out is paid even if nobody was looking', () => {
+  const { time, ann, club } = setup(() => 0.9)
+  const { round } = ann<CrashState>('nullo-crash', 'state')
+  ann('nullo-crash', 'bet', round, 100, 2)
+  time.now += HOUR
+  ann('nullo-crash', 'state')
+  expect(club('ann').coins).toBe(1100)
+})
+
+test('shack street: same prices for everyone, never the future, and the bell pays once', () => {
+  const { time, ann, bob, club } = setup(Math.random)
+  time.now = Math.ceil(NOON / 60_000) * 60_000 + 5000
+  ann('shack-street', 'open', 'up', 100)
+  expect(club('ann').coins).toBe(900)
+  const a = ann<MarketState>('shack-street', 'state')
+  expect(bob<MarketState>('shack-street', 'state').prices).toEqual(a.prices)
+  time.now += 1000
+  expect(ann<MarketState>('shack-street', 'state').prices.length).toBeGreaterThan(a.prices.length)
+  time.now += 60_000
+  const { yesterday } = ann<MarketState>('shack-street', 'state')
+  expect(yesterday).toHaveLength(1)
+  expect(club('ann').coins).toBe(900 + yesterday[0]!.won!)
+  ann('shack-street', 'state')
+  expect(club('ann').coins).toBe(900 + yesterday[0]!.won!)
+})
+
+test('split the G: one pint a day, and the jackpot is paid once after midnight', () => {
+  const { time, ann, bob, club } = setup()
+  const { id } = ann<{ id: string }>('split-the-g', 'start')
+  expect(() => ann('split-the-g', 'finish', id, 'x')).toThrow()
+  expect(() => bob('split-the-g', 'finish', id, [10])).toThrow('gone')
+  const gulp = (ticks: number) => Array.from({ length: ticks }, (_, i) => Math.min(1000, 250 + i * 2))
+  let stop = 60
+  let score = 0
+  // Finds a stop that scores, on throwaway servers with the same seed
+  while (!score && (stop += 5) < 1000) {
+    const trial = setup()
+    const pour = trial.ann<{ id: string }>('split-the-g', 'start')
+    trial.time.now += 60_000
+    score = trial.ann<DayView>('split-the-g', 'finish', pour.id, gulp(stop)).board[0]!.score
+  }
+  time.now += 60_000
+  expect(ann<DayView>('split-the-g', 'finish', id, gulp(stop)).board).toHaveLength(1)
+  expect(() => ann('split-the-g', 'start')).toThrow('tomorrow')
+  expect(bob<DayView>('split-the-g', 'state').board).toHaveLength(0)
+  const { coins, pot } = club('ann')
+  time.now += 24 * HOUR
+  expect(club('bob').jackpot?.shares).toHaveLength(1)
+  expect(club('ann').coins).toBe(coins + pot / 2)
+  expect(club('ann').coins).toBe(coins + pot / 2)
+  expect(bob<DayView>('split-the-g', 'state').champion?.name).toBe('Guest 1')
+})
+
+test('split the G: while testing, you can drink again and the last one counts', () => {
+  const { time, ann } = setup(undefined, undefined, true)
+  const gulp = (ticks: number) => Array.from({ length: ticks }, (_, i) => Math.min(1000, 350 + i * 2))
+  const offs = [120, 160].map((ticks) => {
+    const { id } = ann<{ id: string }>('split-the-g', 'start')
+    time.now += 60_000
+    const day = ann<DayView>('split-the-g', 'finish', id, gulp(ticks))
+    expect(day.redo).toBe(true)
+    expect(day.board).toHaveLength(1)
+    return day.board[0]!.offBy
+  })
+  expect(offs[1]).toBeLessThan(offs[0]!)
+})
+
+test('whoever is short gets back to 1000 the next day, not before', () => {
+  const { time, ann, club } = setup(losing())
+  ann('plinko', 'drop', 'a', 100)
+  const { coins } = club('ann')
+  expect(coins).toBeLessThan(1000)
+  time.now += HOUR
+  expect(club('ann').coins).toBe(coins)
+  time.now += 24 * HOUR
+  expect(club('ann').coins).toBe(1000)
+})
+
+test('everything is still there after a restart', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'games-')), 'saved.json')
+  const first = setup(Math.random, file)
+  const drop = first.ann<Drop>('plinko', 'drop', 'a', 50)
+  const { coins, pot } = first.club('ann')
+  first.games.save()
+  expect(readFileSync(file, 'utf8')).toContain('ann')
+  const second = setup(Math.random, file)
+  expect(second.ann('plinko', 'drop', 'a', 50)).toEqual(drop)
+  expect(second.club('ann')).toMatchObject({ coins, pot })
+})

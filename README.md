@@ -1,0 +1,43 @@
+# Copy of nullos.ca
+
+A copy of what nullos.ca sends to the browser, taken on December 23, 2026, with changes on top.
+
+**Are you the developer of the real site?** Give [HANDOFF.md](HANDOFF.md) to your Claude: it lists what to bring over, and what not to.
+
+```sh
+npm start     # then open http://localhost:3000 (nothing to install, needs Node 22 or newer)
+```
+
+**On a phone:** connect it to the same Wi-Fi as the computer, and open the phone address that `npm start` shows. To get it as an app on
+an iPhone, use Safari's Share button, then Add to Home Screen. The computer has to stay on, with `npm start` running.
+
+- `public/`: the site's own built files. This is compiled code, not the original source. **Every edit is listed in
+  [CHANGES.md](CHANGES.md)**, and `npm run changes` checks that list.
+- `public/site-options.js`: which pages the menu hides, and the list of new games.
+- `data/`: the site's public data (seasons, awards, players, cards), saved from its server.
+- `server.mjs`: serves all of it. It never contacts nullos.ca. `npm start` restarts it by itself when its code changes.
+
+## The new games
+
+The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are on the games page.
+
+- `games/`: an exact copy of that repository's folder. Copy a newer version over it, then run `npm run build`.
+- `new-games/split-the-g/`: this site's own Split the G, where you drink a realistic pint yourself. It replaces the one in `games/`, which
+  stays untouched. `sim.ts` has every number that makes it harder or easier, and `view.ts` draws what you see.
+- `new-games/`: what connects them to this site. `server.ts` decides every result and moves the coins, `main.ts` shows the game.
+- After changing either, run `npm install` once, then `npm test`, `npm run check` and `npm run build`. The built files are kept
+  in the repository, so `npm start` needs none of that.
+- Coins, the jackpot and results are saved in `.new-games.json`. Delete it to start over.
+- There are no accounts here, so each browser is its own guest with 1000 coins. These are not Goon Coins. Whoever has less than
+  1000 gets back to 1000 the next day.
+
+## What is different from the real site
+
+- The data is a snapshot, so it doesn't follow the real site. The e-transfer email and password in the voting texts were taken out.
+- Only the new games save anything. Votes, bets, trades, packs and Goon Coins are refused with a message.
+- `/admin` opens without a password. Its bets, users and game stats are
+  empty, because that data isn't public.
+- Pages that need an account only show their signed-out screen, for the same reason.
+- The sign-in form still talks to the real Firebase project, `nullos-ca`: creating an account here creates a real one, and
+  after signing in, your cards and coins still will not load.
+- Many pictures and sounds still load from the real site's Cloudinary account, as they do on nullos.ca.

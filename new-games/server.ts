@@ -1,0 +1,298 @@
+// The server side of the new games: loads, decides, moves the coins, saves. Used by server.mjs.
+import { randomInt, randomUUID } from 'node:crypto'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { costOf, type Bought } from '../games/blow-the-shack/rules'
+import type { ShackApi, Spin } from '../games/blow-the-shack/game'
+import { spin } from '../games/blow-the-shack/server'
+import type { CrashApi } from '../games/nullo-crash/game'
+import * as crash from '../games/nullo-crash/server'
+import type { Drop, PlinkoApi } from '../games/plinko/game'
+import { drop } from '../games/plinko/server'
+import type { MarketApi } from '../games/shack-street/game'
+import * as market from '../games/shack-street/server'
+import type { ClubApi } from '../games/shared/club'
+import * as club from '../games/shared/clubServer'
+import type { SplitTheGApi } from './split-the-g/game'
+import * as split from './split-the-g/server'
+
+/** New players get this, and whoever has less gets back to it once a day, so nobody is stuck at 0. */
+const START_COINS = 1000
+/** Results kept to answer a phone that asks again. */
+const KEPT_RESULTS = 500
+const SAVE_MS = 1000
+/** Split the G: drink as often as you like, while it's being tested. Set to false for one pint a day. */
+export const REDO = true
+
+type Synced<Api> = { [Call in keyof Api]: Api[Call] extends (...args: infer Args) => Promise<infer Answer> ? (...args: Args) => Answer : never }
+
+interface Saved {
+  club: club.Club
+  /** The last day each player was topped up. */
+  topUps: Record<string, string>
+  /** Split the G: today first. (`days`, in older files, has the scores of the version where you poured.) */
+  pints: split.Day[]
+  round?: crash.Round
+  /** The bets of `round` that are paid or counted already. */
+  paidBets: string[]
+  market?: market.Day
+  marketBefore?: market.Day
+  /** Drops and spins by player and id, oldest first. */
+  drops: [string, Drop][]
+  spins: [string, Spin][]
+}
+
+interface Options {
+  /** Where everything is kept. Without it, only in memory. */
+  file?: string
+  clock?: () => number
+  /** From 0 up to, but not including, 1. */
+  random?: () => number
+  redo?: boolean
+}
+
+function load(file: string | undefined, now: number): Saved {
+  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], drops: [], spins: [] }
+  if (!file) return fresh
+  try {
+    return { ...fresh, ...JSON.parse(readFileSync(file, 'utf8')) }
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return fresh
+    throw new Error(`Can't read ${file}. Fix it, or delete it to start over.`, { cause: e })
+  }
+}
+
+export function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = REDO }: Options = {}) {
+  const saved = load(file, clock())
+  const bank = saved.club
+
+  let written = JSON.stringify(saved)
+  /** Everything goes in one file at once, so coins and results always match. */
+  function save() {
+    const text = JSON.stringify(saved)
+    if (!file || text === written) return
+    try {
+      writeFileSync(`${file}.new`, text)
+      renameSync(`${file}.new`, file)
+      written = text
+    } catch (e) {
+      // Such as a backup program holding the file: the next save tries again
+      console.error(`Couldn't save the games: ${(e as Error).message}`)
+    }
+  }
+  if (file) setInterval(save, SAVE_MS).unref()
+
+  function join(id: string) {
+    const now = clock()
+    club.roll(bank, now)
+    const today = split.dayOf(now)
+    let account = bank.accounts.find((a) => a.id === id)
+    if (!account) {
+      account = { id, name: `Guest ${bank.accounts.length + 1}`, coins: START_COINS, week: 0, played: false }
+      bank.accounts.push(account)
+    } else if (saved.topUps[id] !== today) account.coins = Math.max(account.coins, START_COINS)
+    saved.topUps[id] = today
+    return account
+  }
+
+  /** Tells everyone when a win is at least `min` times the bet. */
+  function brag(id: string, game: string, bet: number, won: number, min: number, text = `${Number((won / bet).toFixed(1))}x`) {
+    if (won >= bet * min) club.announce(bank, id, game, text, won, clock())
+  }
+
+  /** The same id again gives the same result, without running `play`. */
+  function once<Result>(results: [string, Result][], playerId: string, id: string, play: () => Result): Result {
+    if (typeof id !== 'string' || !id || id.length > 100) throw new Error('That play has no id.')
+    const key = `${playerId} ${id}`
+    const before = results.find(([k]) => k === key)
+    if (before) return before[1]
+    const result = play()
+    results.push([key, result])
+    if (results.length > KEPT_RESULTS) results.shift()
+    return result
+  }
+
+  function daysNow() {
+    const now = clock()
+    const key = split.dayOf(now)
+    if (saved.pints[0]?.key !== key) saved.pints.unshift({ key, pours: [] })
+    for (const day of saved.pints) {
+      const players = split.closeDay(day, now)
+      if (players) club.sharePot(bank, day.key, players, now)
+    }
+    // Never drop a day that isn't shared out yet
+    saved.pints = saved.pints.filter((day, i) => i < 2 || !day.closed)
+    const noon = Date.parse(`${key}T12:00:00Z`)
+    const yesterday = new Date(noon - 86_400_000).toISOString().slice(0, 10)
+    return { now, today: saved.pints[0]!, yesterday: saved.pints.find((d) => d.key === yesterday) }
+  }
+
+  function payBets(round: crash.Round | undefined, now: number) {
+    for (const bet of round ? crash.finished(round, now) : []) {
+      if (saved.paidBets.includes(bet.playerId)) continue
+      saved.paidBets.push(bet.playerId)
+      club.recordBet(bank, bet.playerId, 'Nullo Crash', bet.amount, bet.won ?? 0)
+      if (bet.won === undefined) continue
+      club.pay(bank, bet.playerId, bet.won)
+      brag(bet.playerId, 'Nullo Crash', bet.amount, bet.won, 5)
+    }
+  }
+  function roundNow() {
+    const now = clock()
+    const last = saved.round
+    const round = crash.advance(last, now, random)
+    payBets(last, now)
+    if (round.id !== last?.id) saved.paidBets = []
+    saved.round = round
+    return { round, now }
+  }
+
+  function payTrades(trades: market.SavedTrade[]) {
+    for (const { playerId, amount, won = 0 } of trades) {
+      club.pay(bank, playerId, won)
+      const text = `+${Math.round((won / amount - 1) * 100)}%`
+      club.recordBet(bank, playerId, 'Shack Street', amount, won, text)
+      brag(playerId, 'Shack Street', amount, won, 1.5, text)
+    }
+  }
+  function marketNow() {
+    const now = clock()
+    const today = market.dayOf(now)
+    if (saved.market && saved.market.day !== today) {
+      payTrades(market.settle(saved.market, now))
+      saved.marketBefore = saved.market
+      saved.market = undefined
+    }
+    const day = (saved.market ??= { day: today, prices: market.drawPrices(random), trades: [] })
+    payTrades(market.settle(day, now))
+    return { day, now }
+  }
+
+  type Me = { id: string; name: string }
+  const games = {
+    club: (me: Me): Synced<ClubApi> => {
+      const state = () => {
+        // Pays yesterday's jackpot, whichever game people are in
+        daysNow()
+        return club.view(bank, me.id, clock())
+      }
+      return {
+        state,
+        react(winId, reaction) {
+          club.react(bank, me.id, winId, reaction)
+          return state()
+        },
+      }
+    },
+
+    'split-the-g': (me: Me): Synced<SplitTheGApi> => {
+      const state = () => {
+        const { now, today, yesterday } = daysNow()
+        return split.view(today, yesterday, me.id, now, redo)
+      }
+      return {
+        state,
+        start(shape) {
+          const { now, today } = daysNow()
+          return split.start(today, me.id, me.name, randomUUID(), Math.floor(random() * 2 ** 32), now, redo, shape)
+        },
+        finish(id, tilts) {
+          const { now } = daysNow()
+          split.finish(saved.pints, me.id, id, tilts, now)
+          const day = state()
+          const mine = day.board.find((entry) => entry.mine)
+          if (mine) club.recordScore(bank, me.id, 'Split the G', mine.score, `${mine.score.toFixed(2)}%`)
+          return day
+        },
+      }
+    },
+
+    'nullo-crash': (me: Me): Synced<CrashApi> => {
+      const state = () => {
+        const { round, now } = roundNow()
+        return crash.view(round, me.id, now)
+      }
+      return {
+        state,
+        bet(roundId, amount, auto) {
+          const { round, now } = roundNow()
+          if (!round.bets.some((b) => b.playerId === me.id)) {
+            club.check(bank, me.id, amount)
+            crash.placeBet(round, me.id, me.name, roundId, amount, now, auto)
+            club.take(bank, me.id, amount)
+          }
+          return state()
+        },
+        cashOut(roundId) {
+          const { round, now } = roundNow()
+          crash.cashOut(round, me.id, roundId, now)
+          payBets(round, now)
+          return state()
+        },
+        cheer(emoji) {
+          const { round, now } = roundNow()
+          crash.cheer(round, me.id, me.name, emoji, now)
+        },
+      }
+    },
+
+    plinko: (me: Me): Synced<PlinkoApi> => ({
+      drop: (id, bet) =>
+        once(saved.drops, me.id, id, () => {
+          const result = drop(bet, random)
+          club.take(bank, me.id, bet)
+          club.pay(bank, me.id, result.won)
+          club.recordBet(bank, me.id, 'Plinko', bet, result.won)
+          brag(me.id, 'Plinko', bet, result.won, 6)
+          club.feedPot(bank, bet)
+          return result
+        }),
+    }),
+
+    'blow-the-shack': (me: Me): Synced<ShackApi> => ({
+      spin: (id: string, bet: number, buy?: Bought) =>
+        once(saved.spins, me.id, id, () => {
+          const result = spin(bet, random, buy)
+          const cost = costOf(bet, buy)
+          club.take(bank, me.id, cost)
+          club.pay(bank, me.id, result.won)
+          club.recordBet(bank, me.id, 'Blow the Shack', cost, result.won)
+          brag(me.id, 'Blow the Shack', bet, result.won, buy ? 40 : 10)
+          club.feedPot(bank, cost)
+          return result
+        }),
+    }),
+
+    'shack-street': (me: Me): Synced<MarketApi> => {
+      const state = () => {
+        const { day, now } = marketNow()
+        return market.view(day, saved.marketBefore, me.id, now)
+      }
+      return {
+        state,
+        open(side, amount, target) {
+          const { day, now } = marketNow()
+          club.check(bank, me.id, amount)
+          market.open(day, me.id, me.name, side, amount, now, target)
+          club.take(bank, me.id, amount)
+          return state()
+        },
+        close(id) {
+          const { day, now } = marketNow()
+          payTrades([market.close(day, me.id, id, now)])
+          return state()
+        },
+      }
+    },
+  }
+
+  return {
+    save,
+    /** Runs from start to end without waiting for anything, so two calls can never mix. */
+    handle(playerId: string, game: string, call: string, args: unknown[]): unknown {
+      const me = join(playerId)
+      const api = (Object.hasOwn(games, game) ? games[game as keyof typeof games](me) : {}) as Record<string, (...args: unknown[]) => unknown>
+      if (!Object.hasOwn(api, call) || !Array.isArray(args)) throw new Error('Unknown call')
+      return api[call]!(...args) ?? null
+    },
+  }
+}
