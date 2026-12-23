@@ -8,12 +8,16 @@ import { networkInterfaces } from 'node:os'
 import { extname, join, normalize, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createGames } from './new-games/built/server.mjs'
+import { testAnswer, testFiles, testPage } from './testing.mjs'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const publicDir = join(root, 'public')
 const port = Number(process.env.PORT ?? 3000)
+/** `npm run dev`: already signed in, and Split the G as often as you like, with the glass you choose. */
+const testing = process.argv.includes('--testing')
 
-const games = createGames({ file: process.env.GAMES_FILE ?? join(root, '.new-games.json') })
+// Testing has its own file, so its pints and coins never count in the normal one
+const games = createGames({ file: process.env.GAMES_FILE ?? join(root, testing ? '.new-games.testing.json' : '.new-games.json'), redo: testing })
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
     games.save()
@@ -99,6 +103,8 @@ async function answerApi(req, res, url) {
   const name = url.pathname.split('/').pop()
   const admin = await adminAnswer(req.method, name, url.searchParams)
   if (admin) return json(200, JSON.stringify(admin))
+  const test = testing && (await testAnswer(req.method, name, url.searchParams))
+  if (test) return json(200, JSON.stringify(test))
   if (req.method !== 'GET') return json(503, JSON.stringify({ message: 'This is a copy of nullos.ca: nothing can be saved here' }))
   const file = savedFile(name, url.searchParams)
   if (!file) return json(401, JSON.stringify({ message: 'Sign in first' }))
@@ -108,6 +114,7 @@ async function answerApi(req, res, url) {
 }
 
 async function answerFile(req, res, url) {
+  if (testing && testFiles[url.pathname]) return res.writeHead(200, { ...headers, 'Content-Type': types['.js'], 'Cache-Control': 'no-store' }).end(testFiles[url.pathname])
   let file = normalize(join(publicDir, decodeURIComponent(url.pathname)))
   if (!file.startsWith(publicDir + sep)) file = join(publicDir, 'index.html')
   let info = await stat(file).catch(() => undefined)
@@ -117,6 +124,7 @@ async function answerFile(req, res, url) {
   const head = { ...headers, 'Content-Type': types[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public,max-age=0,must-revalidate' }
   // Before the first game call, so that calls sent together are all from the same player
   if (extname(file) === '.html' && !playerOf(req)) head['Set-Cookie'] = playerCookie(randomUUID())
+  if (testing && extname(file) === '.html') return res.writeHead(200, { ...head, 'Cache-Control': 'no-store' }).end(testPage(await readFile(file, 'utf8')))
   // iPhones only play sounds and videos from servers that can send part of a file.
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
   const start = range ? Number(range[1]) : 0
@@ -137,6 +145,7 @@ createServer((req, res) => {
     })
     .catch(() => (res.headersSent ? res.destroy() : res.writeHead(400).end()))
 }).listen(port, () => {
+  if (testing) console.log('Testing: signed in as Tester, and Split the G has no daily limit.')
   console.log(`On this computer:             http://localhost:${port}`)
   for (const { address } of Object.values(networkInterfaces()).flat().filter((a) => a.family === 'IPv4' && /^(192\.168|10|172\.(1[6-9]|2\d|3[01]))\./.test(a.address)))
     console.log(`On a phone on the same Wi-Fi: http://${address}:${port}`)

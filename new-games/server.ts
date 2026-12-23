@@ -20,8 +20,6 @@ const START_COINS = 1000
 /** Results kept to answer a phone that asks again. */
 const KEPT_RESULTS = 500
 const SAVE_MS = 1000
-/** Split the G: drink as often as you like, while it's being tested. Set to false for one pint a day. */
-export const REDO = true
 
 type Synced<Api> = { [Call in keyof Api]: Api[Call] extends (...args: infer Args) => Promise<infer Answer> ? (...args: Args) => Answer : never }
 
@@ -47,6 +45,7 @@ interface Options {
   clock?: () => number
   /** From 0 up to, but not including, 1. */
   random?: () => number
+  /** For testing only: Split the G as often as you like, with the glass you choose. */
   redo?: boolean
 }
 
@@ -61,7 +60,7 @@ function load(file: string | undefined, now: number): Saved {
   }
 }
 
-export function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = REDO }: Options = {}) {
+export function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = false }: Options = {}) {
   const saved = load(file, clock())
   const bank = saved.club
 

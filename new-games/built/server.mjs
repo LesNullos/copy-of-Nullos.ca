@@ -1305,8 +1305,6 @@ var START_COINS = 1e3;
 /** Results kept to answer a phone that asks again. */
 var KEPT_RESULTS = 500;
 var SAVE_MS = 1e3;
-/** Split the G: drink as often as you like, while it's being tested. Set to false for one pint a day. */
-var REDO = true;
 function load(file, now) {
 	const fresh = {
 		club: newClub(now),
@@ -1327,7 +1325,7 @@ function load(file, now) {
 		throw new Error(`Can't read ${file}. Fix it, or delete it to start over.`, { cause: e });
 	}
 }
-function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = true } = {}) {
+function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = false } = {}) {
 	const saved = load(file, clock());
 	const bank = saved.club;
 	let written = JSON.stringify(saved);
@@ -1561,4 +1559,4 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		}
 	};
 }
-export { REDO, createGames };
+export { createGames };
