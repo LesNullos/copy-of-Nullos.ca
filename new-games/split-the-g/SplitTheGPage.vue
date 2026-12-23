@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { backdrop } from './backdrop'
 import { shareOf, useClub } from '../../games/shared/club'
 import ConfettiLayer from '../../games/shared/ConfettiLayer.vue'
 import { isCalm, shake, vPop } from '../../games/shared/fx'
@@ -544,7 +545,9 @@ function draw(now: number) {
   )
 }
 
+let undress: (() => void) | undefined
 onMounted(() => {
+  undress = backdrop('#22120a')
   makeReal()
   void load()
   frame = requestAnimationFrame(draw)
@@ -553,6 +556,7 @@ onMounted(() => {
   document.addEventListener('keyup', onKey)
 })
 onBeforeUnmount(() => {
+  undress?.()
   cancelAnimationFrame(frame)
   document.removeEventListener('visibilitychange', onHide)
   document.removeEventListener('keydown', onKey)
@@ -620,7 +624,7 @@ onBeforeUnmount(() => {
           <p class="font-tusker-7600 text-6xl tabular-nums">{{ counted.toFixed(2) }}%</p>
         </template>
         <template v-else-if="state === 'done' && result">
-          <h2 v-pop="headline" class="pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]">{{ headline }} {{ result.score.toFixed(2) }}%</h2>
+          <h2 v-pop="headline" class="-mt-[0.2em] pt-[0.32em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]">{{ headline }} {{ result.score.toFixed(2) }}%</h2>
           <p class="text-sm font-bold">
             {{ detail }}{{ detail.endsWith('.') ? '' : '.' }}
             {{ result.shirt > 4 ? `${result.shirt} ml on your shirt.` : '' }}

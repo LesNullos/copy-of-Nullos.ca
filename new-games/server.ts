@@ -6,6 +6,7 @@ import type { ShackApi, Spin } from '../games/blow-the-shack/game'
 import { spin } from '../games/blow-the-shack/server'
 import type { CrashApi } from './nullo-crash/game'
 import * as air from './nullo-crash/air'
+import { reached } from './nullo-crash/goals'
 import * as crash from './nullo-crash/server'
 import type { Drop, PlinkoApi } from '../games/plinko/game'
 import { drop } from '../games/plinko/server'
@@ -71,6 +72,9 @@ const TITLES = {
   'shack-street': 'Shack Street',
   plinko: 'Plinko',
 }
+
+/** Coins the house adds to the jackpot for every finished pint, since a pint is free. The other games add a share of each bet. */
+const PINT_ADDS = 10
 
 export function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = false }: Options = {}) {
   const saved = load(file, clock())
@@ -143,6 +147,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       if (saved.paidBets.includes(bet.playerId)) continue
       saved.paidBets.push(bet.playerId)
       club.recordBet(bank, bet.playerId, 'Nullo Crash', bet.amount, bet.won ?? 0)
+      club.feedPot(bank, bet.amount)
       if (bet.won === undefined) continue
       club.pay(bank, bet.playerId, bet.won)
       air.out(saved.air, round!.id, bet.playerId, bet.cashedAt!, now)
@@ -154,7 +159,10 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     const last = saved.round
     const round = (redo ? crash.advanceHeld : crash.advance)(last, now, random)
     payBets(last, now)
-    if (round.id !== last?.id) saved.paidBets = []
+    if (round.id !== last?.id) {
+      saved.paidBets = []
+      if (last) air.over(saved.air, last)
+    }
     saved.round = round
     air.open(saved.air, round, club.weekOf(now))
     return { round, now }
@@ -165,6 +173,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       club.pay(bank, playerId, won)
       const text = `+${Math.round((won / amount - 1) * 100)}%`
       club.recordBet(bank, playerId, 'Shack Street', amount, won, text)
+      club.feedPot(bank, amount)
       brag(playerId, 'Shack Street', amount, won, 1.5, text)
     }
   }
@@ -227,7 +236,9 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         },
         finish(id, tilts) {
           const { now } = daysNow()
+          const again = saved.pints.some((day) => day.pours.some((pour) => pour.id === id && pour.verdict))
           const { score } = split.finish(saved.pints, me.id, id, tilts, now)
+          if (!again) club.feedPot(bank, PINT_ADDS / club.POT_SHARE)
           club.recordScore(bank, me.id, 'Split the G', score, `${score.toFixed(2)}%`)
           return state()
         },
@@ -257,10 +268,10 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
           payBets(round, now)
           return state()
         },
-        launch() {
+        launch(height, real) {
           if (!redo) throw new Error('Only while testing.')
           const { round, now } = roundNow()
-          crash.launch(round, now)
+          crash.launch(round, now, height, real === true)
           return state()
         },
         cheer(emoji) {
@@ -339,6 +350,14 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
 
   return {
     save,
+    /** What a player did in Nullo Crash, and the milestones they reached: for the player's collection, and to check a claim. */
+    crashProgress(playerId: string) {
+      roundNow()
+      const { met, secret } = air.crew(saved.air, playerId)
+      const best = bank.accounts.find((a) => a.id === playerId)?.records?.[TITLES['nullo-crash']]?.best ?? 0
+      const progress = { best, met: Object.keys(met).length, secret }
+      return { ...progress, reached: reached(progress) }
+    },
     /** Runs from start to end without waiting for anything, so two calls can never mix. */
     handle(playerId: string, game: string, call: string, args: unknown[]): unknown {
       const me = join(playerId)

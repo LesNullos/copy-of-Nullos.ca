@@ -4,12 +4,15 @@ import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import type { Spin } from '../games/blow-the-shack/game'
 import type { CrashState, CrewState } from './nullo-crash/game'
-import { timeTo } from './nullo-crash/rules'
+import { GOALS, LAST, SECRET } from './nullo-crash/goals'
+import { BET_MS, comes, FRIENDS, PARTY_MS, timeTo } from './nullo-crash/rules'
 import type { Drop } from '../games/plinko/game'
 import type { MarketState } from '../games/shack-street/game'
 import type { ClubState } from '../games/shared/club'
 import type { DayView } from './split-the-g/game'
 import { createGames } from './server'
+// @ts-expect-error Plain JavaScript, for testing mode only
+import { testAnswer } from '../testing.mjs'
 import { judge } from './split-the-g/sim'
 
 const NOON = Date.parse('2026-12-23T17:00:00Z')
@@ -114,10 +117,28 @@ test('crash: while testing, he waits for the launch', () => {
   expect(ann<CrashState>('nullo-crash', 'state').startAt).toBeGreaterThan(time.now)
 })
 
+test('crash: while testing, you choose how high it goes', () => {
+  const { time, ann } = setup(() => 0.9, undefined, true)
+  for (const [height, crashedAt] of [[1, 1], [3.456, 3.45], [50, 50], [undefined, 9.7]] as const) {
+    const { round } = ann<CrashState>('nullo-crash', 'state')
+    const { startAt } = ann<CrashState>('nullo-crash', 'launch', height)
+    time.now = startAt + timeTo(crashedAt) + 1000
+    expect(ann<CrashState>('nullo-crash', 'state')).toMatchObject({ round, crashedAt })
+    time.now += PARTY_MS
+  }
+  // As on the real site: the usual time to bet
+  const real = ann<CrashState>('nullo-crash', 'launch', null, true)
+  expect(real.startAt).toBe(time.now + BET_MS)
+  time.now = real.startAt + HOUR
+  for (const height of [0.5, 51, NaN, '5', [5], {}]) expect(() => ann('nullo-crash', 'launch', height)).toThrow('height')
+  expect(ann<CrashState>('nullo-crash', 'state').held).toBe(true)
+})
+
 test('crash: nobody can launch it on the real site', () => {
   const { ann } = setup()
   expect(ann<CrashState>('nullo-crash', 'state').held).toBeUndefined()
   expect(() => ann('nullo-crash', 'launch')).toThrow('testing')
+  expect(() => ann('nullo-crash', 'launch', 50)).toThrow('testing')
 })
 
 test('crash: a landing counts once, also when the next flight is already open, and pays no coins', () => {
@@ -143,9 +164,14 @@ test('crash: a landing counts once, also when the next flight is already open, a
   expect(ann<CrewState>('nullo-crash', 'crew').week).toEqual([])
 })
 
-test('crash: you only meet a friend while you are up there', () => {
+test('crash: you only meet a friend who came, and while you are up there', () => {
   const { time, ann, bob } = setup(() => 0.9)
-  const { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+  // Each flight blows up at 9.7x, before Karl. One where BK comes, and Thomas doesn't
+  let { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+  while (!comes(round, 'bk') || comes(round, 'thomas')) {
+    time.now = startAt + HOUR
+    ;({ round, startAt } = ann<CrashState>('nullo-crash', 'state'))
+  }
   ann('nullo-crash', 'bet', round, 10)
   const met = (friend: string) => ann<CrewState>('nullo-crash', 'meet', round, friend).met
   time.now = startAt + timeTo(1.2)
@@ -155,11 +181,19 @@ test('crash: you only meet a friend while you are up there', () => {
   expect(met('bk')).toEqual({ bk: 1 })
   expect(bob<CrewState>('nullo-crash', 'meet', round, 'bk').met).toEqual({})
   expect(() => met('sim')).toThrow('Unknown')
-  time.now = startAt + timeTo(7.1)
-  expect(met('bk')).toEqual({ bk: 1 })
-  // It blew up at 9.7x, before Karl
+  time.now = startAt + timeTo(5.1)
+  expect(met('thomas')).toEqual({ bk: 1 })
   time.now = startAt + timeTo(10)
   expect(met('karl')).toEqual({ bk: 1 })
+})
+
+test('crash: every friend comes as often as their odds say, whatever the others do', () => {
+  const flights = Array.from({ length: 20_000 }, (_, i) => i + 1)
+  const share = (test: (round: number) => boolean) => flights.filter(test).length / flights.length
+  for (const a of FRIENDS) {
+    expect(share((n) => comes(n, a.id))).toBeCloseTo(a.chance, 1.5)
+    for (const b of FRIENDS) if (a !== b) expect(share((n) => comes(n, a.id) && comes(n, b.id))).toBeCloseTo(a.chance * b.chance, 1.5)
+  }
 })
 
 test('crash: whoever reaches the Moon meets Sim', () => {
@@ -169,6 +203,79 @@ test('crash: whoever reaches the Moon meets Sim', () => {
   time.now += HOUR
   ann('nullo-crash', 'state')
   expect(ann<CrewState>('nullo-crash', 'crew').met).toEqual({ sim: 1 })
+})
+
+/** One flight that blows up at `crashAt`. Ann gets out at `out`, or stays in. */
+function flight(game: ReturnType<typeof setup>, out?: number) {
+  const { time, ann } = game
+  let state = ann<CrashState>('nullo-crash', 'state')
+  while (time.now >= state.startAt || state.players.length) {
+    time.now += 1000
+    state = ann<CrashState>('nullo-crash', 'state')
+  }
+  ann('nullo-crash', 'bet', state.round, 10)
+  if (out) {
+    time.now = state.startAt + timeTo(out) + 1
+    ann('nullo-crash', 'cashOut', state.round)
+  }
+  time.now = state.startAt + timeTo(50) + 20_000
+  ann('nullo-crash', 'state')
+}
+/** What `random` has to give for a flight to blow up at this height. */
+const upTo = (height: number) => () => 1 - 0.97 / (height + 0.001)
+
+test('crash: milestones count what you got out at, for good', () => {
+  const game = setup(upTo(30.5))
+  const done = () => game.games.crashProgress('ann').reached
+  flight(game)
+  expect(done()).toEqual([])
+  flight(game, 5)
+  expect(done()).toEqual(['crash-2', 'crash-5'])
+  flight(game, 2.5)
+  game.time.now += 8 * 24 * HOUR
+  game.ann('nullo-crash', 'state')
+  expect(done()).toEqual(['crash-2', 'crash-5'])
+  expect(game.games.crashProgress('bob')).toEqual({ best: 0, met: 0, secret: false, reached: [] })
+})
+
+test('crash: the Moon counts for every height', () => {
+  const game = setup(() => 0.99)
+  flight(game)
+  expect(game.games.crashProgress('ann')).toMatchObject({ best: 50, met: 1, reached: GOALS.filter((g) => g.of === 'best').map((g) => g.id) })
+})
+
+test('crash: the secret mission needs 2x, a close call, and the end of the flight', () => {
+  const found = (crashAt: number, out: number) => {
+    const game = setup(upTo(crashAt))
+    flight(game, out)
+    return game.games.crashProgress('ann').secret
+  }
+  expect(found(4, 3.96)).toBe(true)
+  expect(found(4, 3.8)).toBe(false)
+  expect(found(1.5, 1.49)).toBe(false)
+  const { time, ann, games } = setup(upTo(4))
+  const { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+  ann('nullo-crash', 'bet', round, 10)
+  time.now = startAt + timeTo(3.96) + 1
+  ann('nullo-crash', 'cashOut', round)
+  expect(games.crashProgress('ann').secret).toBe(false)
+})
+
+test("crash: the site's own list has the same milestones", () => {
+  const site = readFileSync('public/assets/index-BoLM1i0I.js', 'utf8')
+  for (const { id, tier, title, detail } of [...GOALS, LAST]) expect(site).toContain(`{id:\`${id}\`,tier:\`${tier}\`,group:\`crash\`,title:\`${title}\`,detail:\`${detail}\``)
+  expect(site).toContain(`{id:\`${SECRET.id}\`,game:\`crash\`,title:\`${SECRET.title}\`,detail:\`${SECRET.detail}\``)
+  expect(site).toContain(`{id:\`${LAST.card}\``)
+  expect(GOALS.at(-1)!.need).toBe(FRIENDS.length)
+})
+
+test('while testing, a milestone is only collected once it is reached, and once', async () => {
+  const claim = (milestone: unknown, reached: string[]) =>
+    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ best: 0, met: 0, secret: false, reached }), async () => ({ action: 'claim', milestone }))
+  expect(await claim('crash-5', ['crash-2'])).toHaveProperty('refused')
+  expect((await claim('crash-2', ['crash-2'])).collection).toMatchObject({ packs: 4, claimed: expect.arrayContaining(['crash-2']) })
+  expect(await claim('crash-2', ['crash-2'])).toHaveProperty('refused')
+  expect(await claim({}, [])).toBeUndefined()
 })
 
 test('crash: pumping fills the tank for everyone, and changes nothing else', () => {
@@ -322,4 +429,46 @@ test('the ranking of a game has the best score of each player, best first, and n
   expect(scores).toEqual([...scores].sort((a, b) => b - a))
   expect(all.plinko!.filter(({ mine }) => mine)).toHaveLength(1)
   expect(Object.keys(all.plinko![0]!)).toEqual(['name', 'mine', 'text'])
+})
+
+test('every game adds to the jackpot, once per play', () => {
+  const { time, ann, bob, club } = setup()
+  let before = club('ann').pot
+  const added = () => {
+    const { pot } = club('ann')
+    const more = pot - before
+    before = pot
+    return more
+  }
+  ann('plinko', 'drop', 'a', 100)
+  ann('plinko', 'drop', 'a', 100)
+  expect(added()).toBe(1)
+  ann('blow-the-shack', 'spin', 'a', 100)
+  expect(added()).toBe(1)
+
+  // A bet counts once the flight is over, or once you bailed out
+  const { round } = ann<CrashState>('nullo-crash', 'state')
+  ann('nullo-crash', 'bet', round, 100)
+  expect(added()).toBe(0)
+  time.now += 10 * 60_000
+  ann('nullo-crash', 'state')
+  bob('nullo-crash', 'state')
+  expect(added()).toBe(1)
+
+  // A trade counts when it closes
+  time.now = Math.ceil(time.now / 60_000) * 60_000 + 5000
+  ann('shack-street', 'open', 'up', 100)
+  expect(added()).toBe(0)
+  time.now += 2 * 60_000
+  ann('shack-street', 'state')
+  bob('shack-street', 'state')
+  expect(added()).toBe(1)
+
+  const { id } = ann<{ id: string }>('split-the-g', 'start')
+  const gulp = Array.from({ length: 300 }, (_, i) => Math.min(1000, 250 + i * 2))
+  expect(added()).toBe(0)
+  time.now += 60_000
+  ann('split-the-g', 'finish', id, gulp)
+  ann('split-the-g', 'finish', id, gulp)
+  expect(added()).toBe(10)
 })

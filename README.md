@@ -11,7 +11,8 @@ npm run dev   # the same, for testing
 ```
 
 **For testing**, `npm run dev` signs you in as a test player with every card and some coins, and lets you play Split the G as often as you
-like, with the glass you choose. Nullo Crash only takes off when you press **Launch (testing)**. Both commands use the same address, so stop one before starting the other.
+like, with the glass you choose. Nullo Crash only takes off when you press **Launch**, to the height you type next to it, and
+**See the real game** hides those buttons until you reload. Both commands use the same address, so stop one before starting the other.
 
 **On a phone:** connect it to the same Wi-Fi as the computer, and open the phone address that `npm start` shows. To get it as an app on
 an iPhone, use Safari's Share button, then Add to Home Screen. The computer has to stay on, with `npm start` running.
@@ -34,6 +35,7 @@ The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are
   `session.ts` plays the music.
 - `new-games/nullo-crash/`: this site's own Nullo Crash, about Brand instead of Peep, and without the auto bail-out. It has three minigames: pump the rocket, meet
   friends in the sky, and land your parachute. `rules.ts` has their numbers, and `art.ts`, `friends.ts` and `scene.ts` draw it.
+- `new-games/shack-street/`: this site's own screen for Shack Street, with Peep. The rules, the news and the server still come from `games/`. `peep.ts` has what he yells and how often.
 - `new-games/`: what connects them to this site. `server.ts` decides every result and moves the coins, `main.ts` shows the game.
 - After changing either, run `npm install` once, then `npm test`, `npm run check` and `npm run build`. The built files are kept
   in the repository, so `npm start` needs none of that.

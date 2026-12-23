@@ -1,6 +1,6 @@
 // Server only: it knows when the rocket blows up. The page must never import this file.
 import type { CrashState } from './game'
-import { BET_MS, BETS, CHEER_MS, CHEERS, MAX, multiplierAt, SHOW_MS, timeTo } from './rules'
+import { BET_MS, BETS, CHEER_MS, CHEERS, MAX, multiplierAt, PARTY_MS, SHOW_MS, timeTo } from './rules'
 
 /** Share of the bets that comes back to players over time. */
 export const RETURN = 0.97
@@ -25,6 +25,8 @@ export function newRound(id: number, opensAt: number, random: number, history: n
 
 const top = (round: Round) => Math.min(MAX, round.crashAt)
 const endAt = (round: Round) => round.startAt + timeTo(top(round))
+/** When the next round opens. */
+const nextAt = (round: Round) => endAt(round) + (round.crashAt >= MAX ? PARTY_MS : SHOW_MS)
 
 function pay(bet: Round['bets'][number], multiplier: number) {
   bet.cashedAt = multiplier
@@ -45,9 +47,9 @@ export function advance(round: Round | undefined, now: number, random: () => num
   // After a very long break, just start again.
   if (now - round.startAt > DAY) return newRound(round.id + 1, now, random(), round.history)
   let current = round
-  while (now >= endAt(current) + SHOW_MS) {
+  while (now >= nextAt(current)) {
     const history = [top(current), ...current.history].slice(0, 6)
-    current = newRound(current.id + 1, endAt(current) + SHOW_MS, random(), history)
+    current = newRound(current.id + 1, nextAt(current), random(), history)
   }
   return current
 }
@@ -65,11 +67,13 @@ export function advanceHeld(before: Round | undefined, now: number, random: () =
   return round
 }
 
-/** Takes off after a count of 3. */
-export function launch(round: Round, now: number) {
+/** Takes off after a count of 3, or with the usual time to bet if it's `real`. `height` is where it blows up, or the Moon at `MAX`. Without it, nobody knows, as always. */
+export function launch(round: Round, now: number, height?: number | null, real = false) {
+  if (height != null && !(typeof height === 'number' && height >= 1 && height <= MAX)) throw new Error(`Pick a height from 1 to ${MAX}.`)
   if (!round.held) return
+  if (height != null) round.crashAt = Math.floor(height * 100 + 1e-9) / 100
   round.held = false
-  round.startAt = now + 3000
+  round.startAt = now + (real ? BET_MS : 3000)
 }
 
 export function placeBet(round: Round, playerId: string, name: string, roundId: number, amount: number, now: number) {
@@ -114,7 +118,7 @@ export function view(round: Round, playerId: string, now: number): CrashState {
       won: b.won,
     })),
     crashedAt: over ? top(round) : undefined,
-    nextAt: over ? endAt(round) + SHOW_MS : undefined,
+    nextAt: over ? nextAt(round) : undefined,
     history: round.history,
     cheers: round.cheers.filter((c) => now - c.at < 4000).map((c) => ({ id: c.id, name: c.name, emoji: c.emoji, mine: c.playerId === playerId })),
   }

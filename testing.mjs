@@ -60,12 +60,39 @@ const sampleLeaders = {
   baccarat: [sample(1, { net: 150, spins: 30 }), sample(2, { net: -60, spins: 15 })],
 }
 
-/** What the server says to a signed-in player. Undefined for anything else: that's answered as usual. */
-export async function testAnswer(method, name, query) {
+/** Two made-up binders to look at: every 3rd card, and every 5th. */
+const sampleCards = async (i) => Object.fromEntries(Object.entries(await allCards()).filter((_, at) => at % (i * 2 + 1) === 0))
+
+/** What the tester collected in their binder, until the server restarts. */
+const claimed = ['first-pack', 'lore']
+let packs = 3
+/** The tester's own cards, coins and progress. `crash` is what they did in Nullo Crash. */
+const collectionOf = async (crash) => ({
+  name: TESTER.displayName, cards: await allCards(), coins: 1000, packs, special: {}, opened: 20, claimed, created: '2026-01-01T12:00:00Z',
+  crashAll: { best: crash.best, met: crash.met },
+  secrets: crash.secret ? ['secret-crash'] : [],
+})
+
+/**
+ * What the server says to a signed-in player. Undefined for anything else: that's answered as usual. `crash` gives what they did in Nullo
+ * Crash, and `body` what was sent.
+ */
+export async function testAnswer(method, name, query, crash, body) {
+  if (method === 'POST' && name === 'collection' && !query.size) {
+    const { action, milestone } = await body()
+    if (action !== 'claim' || typeof milestone !== 'string') return
+    // The page never decides: what counts is what the server knows
+    if (claimed.includes(milestone) || (milestone.startsWith('crash-') && !crash().reached.includes(milestone))) return { refused: 'Nothing to collect there' }
+    claimed.push(milestone)
+    packs++
+    return { collection: await collectionOf(crash()) }
+  }
   if (method !== 'GET') return
   if (name === 'trades') return []
   if (name !== 'collection') return
   if (query.has('leaders')) return sampleLeaders
-  if (query.has('all')) return []
-  if (!query.size) return { name: TESTER.displayName, cards: await allCards(), coins: 1000, packs: 3, special: {}, opened: 20, claimed: ['first-pack', 'lore'], secrets: [], created: '2026-01-01T12:00:00Z' }
+  if (query.has('all')) return Promise.all([1, 2].map(async (i) => ({ id: `sample-${i}`, name: `Player ${i}`, cards: Object.keys(await sampleCards(i)).length })))
+  const other = /^sample-([12])$/.exec(query.get('id') ?? '')
+  if (other) return { name: `Player ${other[1]}`, cards: await sampleCards(Number(other[1])) }
+  if (!query.size) return collectionOf(crash())
 }

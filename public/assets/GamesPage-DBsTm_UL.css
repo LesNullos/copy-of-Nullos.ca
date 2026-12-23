@@ -12,3 +12,43 @@
 .leader-score{flex-shrink:0;font-family:var(--font-tusker-7600,tusker-7600,Impact,sans-serif);font-size:1.125rem;line-height:1.2;padding-top:.12em}
 .leader:focus-visible,.tile-link:focus-visible{outline:3px solid #000;outline-offset:-6px;border-radius:19px}
 @media (max-width:359px){.leader{gap:.25rem;padding:0 .5rem;font-size:.75rem}.leader-crown{width:.875rem}.leader-score{font-size:1rem}}
+
+/* Chad Slots: what moves on its cover. It has the cover as its own background, so the two can never shift apart. */
+.slots-demo{background:url(/images/games/slots-cover.webp) 0 0/100% 100%;position:absolute;top:0;left:50%;height:100%;aspect-ratio:672/850;transform:translateX(-50%);pointer-events:none}
+.slots-off,.slots-on{position:absolute;inset:0}
+.slots-off i,.slots-on i{position:absolute;width:2.7%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:#4a3200;box-shadow:0 0 5px 2px #26050a}
+.slots-on i{background:#ffe9a0;box-shadow:0 0 6px #ffd54a}
+.slots-on{animation:slots-on 1.2s step-end infinite}
+.slots-on-1{animation-delay:-.6s}
+@keyframes slots-on{50%{opacity:0}}
+.slots-reel{position:absolute;top:58.59%;height:37.65%;width:27.1%;overflow:hidden;border-radius:4%/2.5%;isolation:isolate}
+.slots-reel-1{left:7.7%;--loops:3;--from:-68.333%}
+.slots-reel-2{left:36.6%;width:26.8%;--loops:4;--from:-76.25%}
+.slots-reel-3{left:65.2%;--loops:5;--from:-81%}
+.slots-reel i{position:absolute;top:0;left:0;width:100%;height:calc(var(--loops)*500%);--to:calc(-5%/var(--loops));background:url(/images/games/slots-reel.webp) 0 0/100% calc(100%/var(--loops));transform:translateY(var(--to));animation:slots-reel-1 7s infinite}
+.slots-reel-2 i{animation-name:slots-reel-2}
+.slots-reel-3 i{animation-name:slots-reel-3}
+.slots-reel:after{content:"";position:absolute;inset:0;background:linear-gradient(#000000b3,#00000026 22%,#0000 40% 60%,#00000026 78%,#000000b3)}
+@keyframes slots-reel-1{0%,30%{transform:translateY(var(--from));animation-timing-function:cubic-bezier(.45,0,.7,1)}58%{transform:translateY(calc(var(--to) + .6%));animation-timing-function:ease-out}61%,to{transform:translateY(var(--to))}}
+@keyframes slots-reel-2{0%,30%{transform:translateY(var(--from));animation-timing-function:cubic-bezier(.45,0,.7,1)}67%{transform:translateY(calc(var(--to) + .45%));animation-timing-function:ease-out}70%,to{transform:translateY(var(--to))}}
+@keyframes slots-reel-3{0%,30%{transform:translateY(var(--from));animation-timing-function:cubic-bezier(.45,0,.7,1)}77%{transform:translateY(calc(var(--to) + .35%));animation-timing-function:ease-out}80%,to{transform:translateY(var(--to))}}
+.slots-line{position:absolute;left:7%;right:7%;top:77.41%;height:.5%;translate:0 -50%;background:linear-gradient(90deg,#0000,#ff3b3b 8% 92%,#0000);box-shadow:0 0 6px #ff3b3b}
+/* Three of a kind: the window lights up */
+.slots-win{position:absolute;left:4.2%;right:4.2%;top:55.8%;height:43.2%;border-radius:7%/6%;box-shadow:0 0 0 2px #ffd54a,0 0 14px 3px #ffd54a;opacity:0;animation:slots-win 7s infinite}
+@keyframes slots-win{0%,16%{opacity:0}80%{opacity:0}83%,89%,95%{opacity:1}86%,92%,to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.slots-demo{display:none}}
+
+/* Sleepy Karl: he breathes slowly */
+.baccarat-karl{transform-origin:50% 100%;animation:karl-breath 2.4s ease-in-out infinite alternate}
+@keyframes karl-breath{to{transform:scale(1.012,1.03)}}
+@media (prefers-reduced-motion:reduce){.baccarat-karl{animation:none}}
+
+/* The title above each group of games */
+.game-kind{grid-column:1/-1;margin-bottom:-.25rem;padding-top:.12em;font-family:var(--font-tusker-7600,tusker-7600,Impact,sans-serif);font-size:1.75rem;line-height:1.15;text-transform:uppercase}
+.game-kind:not(:first-child){margin-top:.75rem}
+
+/* Split the G: you didn't drink today's pint yet */
+.pint-reminder{position:absolute;bottom:.5rem;left:50%;translate:-50% 0;padding:.2rem .6rem;border:3px solid #000;border-radius:999px;background:#ffe927;color:#000;font-size:.8125rem;font-weight:900;line-height:1.35;white-space:nowrap;animation:pint-reminder 1.8s ease-in-out infinite}
+@keyframes pint-reminder{0%,60%,to{transform:none}70%{transform:scale(1.05) rotate(-2.5deg)}80%{transform:scale(1.05) rotate(2.5deg)}90%{transform:scale(1.02)}}
+@media (max-width:359px){.pint-reminder{padding:.15rem .45rem;font-size:.6875rem}}
+@media (prefers-reduced-motion:reduce){.pint-reminder{animation:none}}

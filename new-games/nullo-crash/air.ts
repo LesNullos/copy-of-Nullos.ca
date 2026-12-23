@@ -1,6 +1,7 @@
 // Server only: what you can do around a flight. Points and an album, never coins, and nothing here changes how high a flight goes.
 import type { CrewState } from './game'
-import { bonusOf, FRIENDS, LAND_MS, MAX, MEET_MS, PUMPS, spotAt, tankOf, timeTo } from './rules'
+import { SECRET } from './goals'
+import { bonusOf, comes, FRIENDS, LAND_MS, MAX, MEET_MS, PUMPS, spotAt, tankOf, timeTo } from './rules'
 import type { Round } from './server'
 
 export interface Air {
@@ -14,6 +15,8 @@ export interface Air {
   /** Friends met on the flight of `round`, so that a second tap doesn't count. */
   taps: { round: number; met: string[]; pumps: Record<string, number> }
   landings: { id: number; playerId: string; name: string; x: number; points: number; at: number }[]
+  /** Who found the secret mission. Older files don't have it. */
+  secret?: string[]
 }
 export const newAir = (): Air => ({ week: '', points: [], met: {}, jumps: {}, taps: { round: 0, met: [], pumps: {} }, landings: [] })
 
@@ -41,6 +44,17 @@ export function out(air: Air, roundId: number, playerId: string, height: number,
   else air.jumps[playerId] = { round: roundId, at: now, height }
 }
 
+/** Call once a flight is over, never before: this looks at when it blew up. */
+export function over(air: Air, round: Round) {
+  // The Moon is no bang
+  if (round.crashAt >= MAX) return
+  for (const { playerId, cashedAt } of round.bets) {
+    if (cashedAt === undefined || cashedAt < SECRET.from || timeTo(round.crashAt) - timeTo(cashedAt) >= SECRET.ms) continue
+    const found = (air.secret ??= [])
+    if (!found.includes(playerId)) found.push(playerId)
+  }
+}
+
 /** Where they came down, measured from the Shack. Once for every jump. */
 export function land(air: Air, playerId: string, name: string, roundId: number, x: number, now: number) {
   if (!Number.isFinite(x)) throw new Error('That is no place to land.')
@@ -60,7 +74,7 @@ export function meet(air: Air, round: Round, playerId: string, roundId: number, 
   const who = FRIENDS.find((f) => f.id === friend)
   if (!who || who.at >= MAX) throw new Error('Unknown friend.')
   const bet = round.bets.find((b) => b.playerId === playerId)
-  if (!bet || roundId !== round.id || (bet.cashedAt !== undefined && bet.cashedAt < who.at)) return
+  if (!bet || roundId !== round.id || !comes(round.id, friend) || (bet.cashedAt !== undefined && bet.cashedAt < who.at)) return
   const since = now - round.startAt - timeTo(who.at)
   const end = round.startAt + timeTo(Math.min(MAX, round.crashAt))
   if (round.crashAt <= who.at || since < -400 || since > MEET_MS + 1500 || now > end + 600) return
@@ -77,5 +91,6 @@ export const view = (air: Air, playerId: string, now: number) => ({
 })
 export const crew = (air: Air, playerId: string): CrewState => ({
   met: air.met[playerId] ?? {},
+  secret: !!air.secret?.includes(playerId),
   week: [...air.points].sort((a, b) => b.points - a.points).map(({ name, points, playerId: who }) => ({ name, points, mine: who === playerId })),
 })

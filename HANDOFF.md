@@ -17,21 +17,25 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 2a | [Plinko](#the-games-one-by-one): drop balls down the pegs | Small: 1 server call | The shared part |
 | 2b | [Blow the Shack](#the-games-one-by-one): a slot machine with bonuses | Small: 1 server call | The shared part |
 | 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone. The [minigames](#the-minigames-around-the-flight) are 4 small calls more, and optional | The shared part |
-| 2d | [Shack Street](#the-games-one-by-one): one stock everyone trades | Large: 3 server calls, one live market for everyone | The shared part |
+| 2d | [Shack Street](#shack-street-with-peep): one stock everyone trades, with Peep | Large: 3 server calls, one live market for everyone | The shared part |
 | 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint in a living Irish pub, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
-| 4 | [Karl's face on the Games tab](#4-karls-face-on-the-games-tab): his photo is lower and centered | Tiny: one line of CSS | Nothing |
+| 4 | [Karl's face on the Games tab](#4-karls-face-on-the-games-tab): his photo is lower and centered, he breathes, and the Z's of the name are whole | Tiny: a few lines of CSS | Nothing |
 | 5 | [Numbers that fit in their box](#5-numbers-that-fit-in-their-box), in BK Bird, Jockey Road and the new games | Tiny: a font size | Nothing |
 | 6 | [A calmer Games page](#6-a-calmer-games-page), with who's first under each game | Small: one page, and 1 read-only server call for the new games | Nothing. The server call only if you take new games |
+| 7 | [Every game fills the jackpot](#7-every-game-fills-the-jackpot), the site's own four too | Small: one line where each game pays | Split the G and the shared part |
+| 8 | [Your own card count in the binder](#8-your-own-card-count-in-the-binder): a bug fix | Tiny: one line | Nothing |
+| 9 | [Milestones for Nullo Crash](#9-milestones-for-nullo-crash), with a new card of Brand | Small: a few rows in your list of milestones, and their progress on the server | Nullo Crash. Two of them also need the friends in the sky |
+| 10 | [Chad Slots: lights that alternate, and a tile that moves](#10-chad-slots-the-lights-and-the-tile) | Tiny for the lights: one line. Small for the tile: one picture and some CSS | Nothing |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
   calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
 - **Large** is mostly about traffic: each open phone asks the server 3 to 4 more times a second. Work out what that costs first.
 - **The lightest way to get one game:** Split the G without coins. Leave out `app.provide(CLUB, …)`, and the page hides the coins and the
   jackpot by itself. No payout after midnight, and questions 1, 2 and 4 under "Decide first" matter less or not at all.
-- **The jackpot** is paid out by Split the G only, and filled by Plinko and Blow the Shack.
+- **The jackpot** is paid out by Split the G only, and [filled by every game](#7-every-game-fills-the-jackpot).
   - Without Split the G, nobody can win it, but it would still show at the top of every game. Then leave out `feedPot`, and
     the Jackpot button in `games/shared/GameHeader.vue`.
-  - With Split the G but neither of the other two, it's the 500 coins the house adds, plus whatever wasn't won.
+  - With Split the G and no other game, it's the 500 coins the house adds, 10 more for each pint, plus whatever wasn't won.
 - Each game was tried alone, with only `games/shared/` next to it: no type errors, and its tests pass.
 
 ### Every change, and where it's explained
@@ -40,10 +44,16 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 
 | File in `public/` | What was changed | Part |
 |---|---|---|
-| `assets/index-BoLM1i0I.js` | The menu, and a route for each new game | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
-| `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, and the simpler tiles | [2](#how-to-add-them), [6](#6-a-calmer-games-page) |
-| `assets/GamesPage-DBsTm_UL.css` | Karl's photo, and the simpler tiles | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page) |
+| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, and the milestones and card of Nullo Crash | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash) |
+| `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, the simpler tiles, and what moves on Chad Slots | [2](#how-to-add-them), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
+| `assets/BaccaratPage-aOpFUXmA.js` | The white Z's next to Karl's portrait are gone | [4](#4-karls-face-on-the-games-tab) |
+| `assets/BaccaratLogo-6rtP0wR_.css` | The Z's in the name of Sleepy Karl Baccarat | [4](#4-karls-face-on-the-games-tab) |
+| `assets/SlotsPage-BAsJNo74.js` | The lights around the sign | [10](#10-chad-slots-the-lights-and-the-tile) |
+| `images/games/slots-reel.webp` (new) | The symbols that roll on the tile | [10](#10-chad-slots-the-lights-and-the-tile) |
+| `assets/GamesPage-DBsTm_UL.css` | Karl's photo, the simpler tiles, and what moves on Chad Slots | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
+| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the name of Nullo Crash above its secret mission | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash) |
+| `images/cards/alt/brand-crash.webp`, `brand-crash-bg.webp` (new) | Brand's commemorative card | [9](#9-milestones-for-nullo-crash) |
 | `assets/AdminPage-DOsPAWTE.js` | No password | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `assets/VoteSteps-DfftCF9F.js` | E-transfer email and password taken out | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `site-options.js` (new) | What the menu hides, and the list of new games | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
@@ -64,11 +74,11 @@ Put the numbers you want in the first line:
 
 - **The admin page opens without a password** (`AdminPage-DOsPAWTE.js`). Only for looking around in the copy, which has no real admin
   data. On the real site, keep the password, and keep checking it on the server.
-- **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins, and made-up players in the leaderboards (`testing.mjs`). `npm start` has none of it.
+- **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins, and made-up players in the leaderboards and the binders (`testing.mjs`). `npm start` has none of it.
   Two games also have code for it, turned on by `redo` in `new-games/server.ts`:
   - **Split the G:** endless replays and a choice of glass. Never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then
     hides both by itself.
-  - **Nullo Crash:** a launch button. Take that code out: step 3 of [Nullo Crash, with Brand](#nullo-crash-with-brand) says where.
+  - **Nullo Crash:** a launch button, a height for the flight, and a button to see the real game. **Whoever can pick the height can win any bet.** Take that code out: step 3 of [Nullo Crash, with Brand](#nullo-crash-with-brand) says where.
 - **Guests with 1000 coins**, topped up every day, kept by cookie in `.new-games.json`. The real site has accounts and Goon Coins.
 - **The voting texts without the e-transfer email and password** (`VoteSteps-DfftCF9F.js`). They were only taken out because this
   repository is public.
@@ -126,9 +136,9 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 
 | 2a. Plinko | 2b. Blow the Shack | 2c. Nullo Crash | 2d. Shack Street |
 |---|---|---|---|
-| <img src="screenshots/plinko.webp" width="200" alt="Balls falling down the Plinko board"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="A stock price falling"> |
+| <img src="screenshots/plinko.webp" width="200" alt="Balls falling down the Plinko board"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="Peep's face on a rising stock price, and a big button to sell"> |
 | Drop balls down the pegs, up to 12 at once. The edges pay 30x. | 5 reels, free spins, and a bonus you can buy. Up to 500x. | Everyone is on the same flight. Bail out before Brand's rocket blows up. | Everyone trades the same stock. A new day every minute. |
-| [README](games/plinko/README.md) | [README](games/blow-the-shack/README.md) | [This site's own version](#nullo-crash-with-brand) | [README](games/shack-street/README.md) |
+| [README](games/plinko/README.md) | [README](games/blow-the-shack/README.md) | [This site's own version](#nullo-crash-with-brand) | [This site's own look](#shack-street-with-peep) |
 
 ### How to add them
 
@@ -142,9 +152,9 @@ Take the ones you like. What's in this part also goes for Split the G, which has
   bank. It keeps everything in memory and one file, so on the real site each call needs a database transaction instead.
 - **Routes,** for the games you take: `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/plinko`, with `meta: { fullscreen: true }`, like the
   site's own games.
-- **Tiles on the games page,** after the original four and in the same style. On this copy they already look like [change 6](#6-a-calmer-games-page). The names are in `newGames` in
+- **Tiles on the games page,** in the same style as the original four, in [two groups](#6-a-calmer-games-page). On this copy they already look like [change 6](#6-a-calmer-games-page). The names are in `newGames` in
   `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`.
-  Split the G and Nullo Crash also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
+  Split the G, Nullo Crash and Shack Street also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
 
 The edits to the site's own code are only these, rewritten from the compiled code:
 
@@ -169,8 +179,12 @@ What the copy adds around the games, and is worth doing too:
 - **The site's sound setting** also counts for the games, both ways. The games keep theirs in `localStorage`, `nullos.games.muted`, as `1`
   or `0`. See `mount` in `new-games/main.ts`.
 - **Haptics:** each game's `feel` event goes to the site's own haptics.
+- **iPhone Safari comes first.** Most of it is in the code already; keep to it when you change something:
+  - Safari shows the page's own background behind its bars. `backdrop.ts`, in Split the G, Nullo Crash and Shack Street, gives the page the colour of the game while it's open, or you get white bars around a dark picture.
+  - Safari cuts off letters that stick out of a box that moves. The site's Tusker font does that, so numbers that pop have extra room on top (`-mt-[0.2em] pt-[0.32em]`).
+  - In CSS, animate only `transform` and `opacity`. Canvases are drawn at 2x at most, and coarser if a phone can't keep up.
 - **Nullo Crash** needs Brand's `brand` photo, the `spa` photos of the friends in the spa, and the `crew` photos of the friends in the sky. See `BRAND`, `SPA` and
-  `CREW` in `new-games/main.ts`.
+  `CREW` in `new-games/main.ts`. **Shack Street** needs Peep's cut-out photo: `PEEP`, in the same file.
 
 **Bugs in `games/` to know about.** They were found by attacking the coin system here. `games/` is an exact copy, so it still has them:
 
@@ -200,8 +214,22 @@ For the real site. The idea is that each game is about one member of the group. 
 **What's new:** Brand's cut-out photo from his Nullos 22 card, in a rocket made from a wooden tub. He takes off from the
 real place, seen from the shore of the St. Lawrence: the Shack on its posts with solar panels and open plank stairs at each end of the porch, the deck with the long table and chairs, the round spa on its left with Peep, Jesse and Max in it, swimsuits drying on a line between two trees, a stone path to the launch platform,
 the homemade launch pad, the woods all around it, the long grass, and the rocks of the U-shaped bay, with Brand at the end of its right arm. His headlamp lights the way as it gets dark. There's
-something new to see at every height: clouds (1.5x), northern lights (2x), the Earth (3x), a space station (10x), asteroids (20x) and a
+something new to see at every height: thick clouds (1.5x), northern lights (2x), the Earth (3x), a space station and a nebula (10x), a planet with rings (15x), asteroids (20x) and a
 comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang, he floats down on a parachute. On phones the picture fills the screen, with the same three boxes at the top as Split the G.
+
+#### The way up
+
+<img src="screenshots/nullo-crash-10-climb.webp" width="560" alt="Through a ring of light at 2x, then shooting stars and a planet with rings at 15x, then the next ring at 18x">
+
+There's always something to look forward to, but only one big moment at a time:
+
+- **Gates of light at 2x, 5x, 10x, 20x, 30x and 40x** (`GATES` in `rules.ts`). You see each one come down for a second and a half, and Brand flies through it: a push, sparks and a chord, higher each time.
+  At 2x, 5x and 10x the flame gets a new colour, together with the Bail out button. Just before 2x he's deep in the clouds, and the gate brings him out under the northern lights.
+- **A gold gate at your own record**, while you're aboard, with "Your best" on it and "Past your best!" after it. It's your record from before takeoff, so bailing out can't move it. No record, or one under 1.5x: no gate.
+- **Shooting stars:** one here and there, and a whole rain of them on one flight in five (`starry`), chosen by the number of the round.
+- **A soft coin sound** each time you win another time your bet, never more than 8 a second.
+
+All of it follows the height or the number of the round, never the bang. With `prefers-reduced-motion` there are no gates, sparks or shooting stars.
 
 #### The minigames around the flight
 
@@ -210,25 +238,36 @@ comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang,
 | <img src="screenshots/nullo-crash-5-pump.webp" width="180" alt="The rocket before takeoff, its tanks filling up with pink fuel"> | <img src="screenshots/nullo-crash-6-friend.webp" width="180" alt="A friend flying next to the rocket"> | <img src="screenshots/nullo-crash-7-landing.webp" width="180" alt="A small figure under a parachute above the Shack"> | <img src="screenshots/nullo-crash-8-crew.webp" width="180" alt="The album with nine friends, some still grey"> |
 
 - **Pump:** before takeoff, everyone taps the rocket to fill the same tank. Full, it gives a longer flame and confetti. It never changes how high the flight goes.
-- **Friends:** at 8 heights, a friend flies next to the rocket for about 3 seconds: Peep (1.5x), BK (2x), Manef (3x), Thomas (5x), Jesse (7x), Karl (10x), Max (20x) and
-  Charles (32x). Tap them while you're still aboard and they join your album. You meet Sim by reaching the Moon. Meeting someone counts even if you lose the bet.
+- **Friends:** at 8 heights, a friend may fly next to the rocket for 2.2 seconds. Each has their own odds, on every flight, whatever the others do: Peep 60% (at 1.4x), BK 35% (2x),
+  Manef 45% (3x), Thomas 50% (5x), Jesse 55% (7x), Karl 65% (10x), Max 70% (20x) and Charles 75% (32x). Change `chance` in `FRIENDS`, in `rules.ts`. The album shows the odds. Tap them while you're still aboard and they join your album. You always meet Sim by reaching the Moon, which is 1 flight in 50. Meeting someone counts even if you lose the bet.
 - **Landing:** after you bail out, you have 5 seconds to steer into the spa (10 points), onto the deck (3) or in the grass (1). A tree or the rocks give nothing. It counts double from
   2x, triple from 5x and five times from 10x. The multiplier of the flight stays on screen, and you see others land. The ranking starts over every Monday.
 
 **Rules to keep**
 
 - **Never give coins for these.** Bets pay back 97%, so even small prizes would make the game pay more than it costs.
-- **Nothing may depend on `crashAt`.** Friends come at fixed heights, and the wind comes from the number of the round.
+- **Nothing may depend on `crashAt`.** Friends come at fixed heights. Who comes (`comes` in `rules.ts`) and the wind are worked out from the number of the round, so everyone aboard sees the same, and the server can check it.
 - **Taps for fun are on the picture, taps for coins are in the panel.** A thumb that's still pumping at liftoff must not hit Bail out.
 - The page sends where you landed, and the server only works out the points. Someone technical can fake a landing in the spa. That's fine for points, not for prizes.
 
 **Each one is optional.** Leave a call out of `api`, and the page hides that part: `pump`, `land` and `meet`. The last two also need `crew`, which gives the album and the ranking.
+
+**What the look follows.** Players found an earlier version overwhelming, so keep to these:
+
+- **A black outline means: you can touch this.** The rocket, the friends and the buttons have one. Scenery goes through `art.soft`, which leaves only a hint of it.
+- **Three things matter in the air:** the number, Brand, and the Bail out button. Only the button changes colour. Confetti is for winning.
+- **Big moments are short, with calm in between.** The gates are the only thing that lights up around him.
+- **One thing at a time next to the rocket.** `MEET_MS` in `rules.ts` is short enough that a friend is gone before the next one comes.
+
+**The Moon, at 50x,** is a party of 7 seconds. From 38x the stars stretch into lines. Then Brand slams down, with golden rays, a fanfare and fireworks. If you rode all the way, your
+winnings count up and it rains coins. The next round waits for it: `PARTY_MS` instead of `SHOW_MS`, in `server.ts`. The lines come from the height only, so they say nothing about the bang.
 
 **The server part** is `air.ts`. Save one `Air` next to the round, start it with `newAir()`, and in the same transaction as the round:
 
 | When | Call |
 |---|---|
 | Every request, after `advance` | `open(air, round, weekOf(now))`, with `weekOf` from `shared/clubServer.ts` |
+| When a new round replaces the last one | `over(air, lastRound)`. It finds the secret mission, so only with [change 9](#9-milestones-for-nullo-crash) |
 | Once for every bet that's paid | `out(air, round.id, playerId, bet.cashedAt, now)`. It gives the right to one landing |
 | `pump`, `land`, `meet` | The function with the same name. `land` still has to work when the next round is already open |
 | `state` | Add `view(air, playerId, now)` to what `server.ts` gives |
@@ -241,16 +280,17 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 1. Copy `games/shared/`, unless it's already there, and put `new-games/nullo-crash/` next to it. Don't copy `games/nullo-crash/`.
 2. In `NulloCrashPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
 3. Write the 4 server calls as in [games/nullo-crash/README.md](games/nullo-crash/README.md), which still applies, except for `peep`
-   and `auto`: it's now `bet(roundId, amount)`. Then take out the launch button, which is only for testing here:
+   and `auto`: it's now `bet(roundId, amount)`. Then take out the testing code. **Don't skip this:** `launch` lets a player pick how high the flight goes.
    - `game.ts`: `held` and `launch`.
    - `server.ts`: `held` (in `Round` and in `view`), `HOUR`, `advanceHeld` and `launch`.
-   - `NulloCrashPage.vue`: the "Launch (testing)" button, and the `v-else` of the `<div>` right after it.
-4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" :crew="crew" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
+   - `NulloCrashPage.vue`: from `goal` to the end of `leaveByItself`, the call to it in `receive`, the `<div>` under "Only while testing", and the `v-else` of the `<div>` right after it.
+4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" :crew="crew" milestones @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
    `nullos/site/images/cards/2022/brand.webp` on Cloudinary. The scene is made for that photo: for another one, change `PHOTO` in `scene.ts`.
    `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
+   Leave out `milestones` if you don't take [change 9](#9-milestones-for-nullo-crash): the game then never mentions them.
    `crew` has the photo of each friend in the sky, by id: `CREW` in `new-games/main.ts`. Who comes when is `FRIENDS` in `rules.ts`, and what they fly in is `friends.ts`.
 5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/`.
-6. Run the type check and the tests. This was tried in an empty project, with the launch code taken out, with and without `air.ts`: no type errors, and all 15 tests pass.
+6. Run the type check and the tests. This was tried in an empty project, with the launch code taken out, with and without `air.ts`: no type errors, and all its tests pass.
 
 | File | What it is | On the real site |
 |---|---|---|
@@ -262,9 +302,11 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 | `scene.ts` | Everything that moves. Plain canvas, no library | Copy as is |
 | `art.ts` | Everything that doesn't: the Shack, its deck and spa, the rocks, the rocket. Drawn once, then reused | Copy as is |
 | `air.ts` | The minigames. Server only | Copy as is, or leave it out with the minigames |
+| `goals.ts` | The [milestones](#9-milestones-for-nullo-crash) | Copy as is, also without change 9: `air.ts`, the page and the crew sheet need it to compile |
 | `landing.ts` | How the parachute falls, and the wind | Copy as is |
+| `backdrop.ts` | The colour behind Safari's bars. Split the G has the same file | Copy as is |
 | `friends.ts` | The friends in the sky, each in something that flies | Copy as is |
-| `CrewSheet.vue` | The album and the landing ranking | Copy as is |
+| `CrewSheet.vue` | The album, the milestones and the landing ranking | Copy as is |
 | `server.test.ts` | The tests | Copy if the site has tests |
 
 **Good to know**
@@ -281,7 +323,38 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 - [ ] Tapping the rocket fast through liftoff never bails you out.
 - [ ] If the rocket blows up right after you bail out, your landing still counts, once, and no coins move.
 - [ ] A friend can only be added while you're aboard, and once per flight.
-- [ ] It runs smoothly on a real iPhone. **This was never tested on a real phone.**
+- [ ] It runs smoothly on a real iPhone, in Safari. It does in the iPhone simulator, but that uses the power of a computer: **this was never tested on a real phone.**
+
+### Shack Street, with Peep
+
+**For the real site.** The rules, the odds, the 3% fee and the server are those of [games/shack-street/](games/shack-street/README.md), not changed. Only the screen is new.
+
+| Holding | Peep yells | Sold |
+|---|---|---|
+| <img src="screenshots/shack-street.webp" width="180" alt="A rising price with Peep's face on its tip, and a big button to sell"> | <img src="screenshots/shack-street-2-yell.webp" width="180" alt="Peep with a megaphone, yelling BK, sell this shit"> | <img src="screenshots/shack-street-3-sold.webp" width="180" alt="Confetti and coins after a sale"> |
+
+- **Like the other games:** the chart fills the screen on phones, with the same three boxes, panel and buttons as Nullo Crash.
+- **Peep's face rides the price.** Your return is above it, and the line is green when you'd make a profit after the fee, and red when not.
+- **Gold lines to break through** at +25%, +50%, double, triple and 5 times. Each has a chord, a shake and a word, and the Sell button gets hotter. After a sale, coins fly to your balance.
+  If the price then drops 8% or more, it says "Good call!". It never says what you missed.
+- **Your run:** you can trade several times in one day of the market, one trade at a time. "Your run +12 · 2 trades" is what they made or lost together, the open one included, until the closing bell.
+  On the chart, each closed trade shows its own result.
+- **Peep yells "BK, sell this shit!"** about once in three times that you short (`YELL_ODDS` in `peep.ts`). It's luck, and says nothing about the price: keep it that way, or players will read it as a tip.
+- **His mouth is a drawing** on top of his photo, with a shape for each syllable (`MOUTHS` in `peep.ts`). The photo isn't changed. Keep it a cartoon, never a mouth that looks real.
+- With `prefers-reduced-motion`, nothing shakes or flies, and Peep appears without moving.
+
+**To bring it over**
+
+1. Copy `games/shared/`, unless it's already there, and `games/shack-street/` next to it. Then copy everything in `new-games/shack-street/` into that `shack-street/`, over the old page and `scene.ts`.
+2. In those files, change the imports from `'../../games/shared/…'` to `'../shared/…'`, and from `'../../games/shack-street/…'` to `'./…'`.
+3. Write the 3 server calls as in the [README](games/shack-street/README.md).
+4. Show `<ShackStreetPage :api="…" :peep="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is `public/new-games/shack-street-peep.webp`. For another photo, move the mouth in `PeepCall.vue`
+   and the cut of the face in `dress`, in `scene.ts`. Without a photo, the game works, and only the megaphone shows.
+5. Add the route, and a tile with `shack-street-moving.webp` and `shack-street.webp`.
+
+This was tried in an empty project: no type errors, and its tests pass.
+
+**Done when** two phones see the same price, a short sometimes makes Peep yell with his mouth moving, he never covers the button to close, and everything fits on a phone 320 pixels wide.
 
 ## 3. Split the G, where you drink the pint
 
@@ -350,7 +423,10 @@ export function start(club: clubs.Club, days: split.Day[], playerId: string, nam
 }
 export function finish(club: clubs.Club, days: split.Day[], playerId: string, id: string, tilts: number[], now: number) {
   open(club, days, now)
+  const again = days.some((day) => day.pours.some((pour) => pour.id === id && pour.verdict))
   const { score } = split.finish(days, playerId, id, tilts, now)
+  // The house adds 10 coins to the jackpot for each pint, once
+  if (!again) clubs.feedPot(club, 10 / clubs.POT_SHARE)
   clubs.recordScore(club, playerId, 'Split the G', score, `${score.toFixed(2)}%`)
   return state(club, days, playerId, now)
 }
@@ -413,7 +489,7 @@ quieter while you drink, and follows the sound button.
 - [ ] Tipping all the way spills, but the gulp goes on until you let go, and still gets a score.
 - [ ] On a phone, the pint fills the screen, and the three boxes show the jackpot, your best, and your place.
 - [ ] With less motion turned on, the tile and the bubbles stand still.
-- [ ] The realistic picture runs smoothly on a real iPhone, from the home screen. **This was never tested on a real phone.**
+- [ ] The realistic picture runs smoothly on a real iPhone, from the home screen. It does in the iPhone simulator, in Safari, but **this was never tested on a real phone.**
 
 ## 4. Karl's face on the Games tab
 
@@ -425,7 +501,18 @@ Left: before. Right: after.
 
 In the styles of the games page, `.baccarat-karl` goes from `bottom: 0; left: 50%; width: 105%` to `bottom: -31%; left: 44.5%; width: 116%`. The tile already cuts off what sticks out.
 
-**Done when** you see his closed eyes and his smile under the logo, on a phone and on a computer.
+**He also breathes now** (optional), slowly. The photo itself isn't changed, and he lies still with `prefers-reduced-motion`. Take the styles under "Sleepy Karl" at the end of `assets/GamesPage-DBsTm_UL.css`.
+
+**The Z's of the name are easier to see** (optional), on the tile and in the game. The two next to "Sleepy" were small, and the top of the tile cut them off. In the styles of the logo component:
+
+| | `font-size` | `top` | `right` |
+|---|---|---|---|
+| First Z | `.55em` → `.8em` | `-.35em` → `.2em` | `-.55em` → `-1em` |
+| Last Z | `.75em` → `1.15em` | `-.8em` → `-.1em` | `-1.15em` → `-1.45em` |
+
+**The white Z's next to his portrait in the game are gone** (optional), since the name already has some. On the baccarat page, take out the `<span class="zzz">` that shows while he's asleep, and its `.zzz` styles.
+
+**Done when** you see his closed eyes and his smile under the logo, on a phone and on a computer, and both Z's are whole.
 
 ## 5. Numbers that fit in their box
 
@@ -444,6 +531,10 @@ Left: before. Right: after.
 
 ## 6. A calmer Games page
 
+**In two groups,** for the real site: **Skill games** (BK Bird, Jockey Road, Split the G) come first, then **Gambling** (Chad Slots, Sleepy Karl Baccarat, Nullo Crash, Blow the Shack, Shack Street, Plinko).
+Each group is an `<h2 class="game-kind">` across the whole width of the same grid. The names are in `gameKinds` and the group of each new game is its `kind`, in `public/site-options.js`. The style is the last
+one in `assets/GamesPage-DBsTm_UL.css`.
+
 **For the real site.** Every tile had a name, a picture, a price, a second line, a play button and a separate Leaderboard button. Now it has the picture and one line: who's first, and
 their score. That line is the leaderboard button.
 
@@ -456,6 +547,8 @@ their score. That line is the leaderboard button.
 - **The line** shows a crown, the first name of the ranking and the score: the best run in BK Bird and Jockey Road, the coins up or down in Chad Slots and Sleepy Karl Baccarat.
   It says "No score yet" when nobody played, and "Sign in to see" goes to `/account`.
 - **Gone from the page:** the prices, the daily limits, the runs left and your own best. Each game shows its own when you open it.
+- **Today's pint:** until you've drunk it, the Split the G tile says "Drink today's pint!". It goes away after your pint and comes back at midnight. It asks the `state` call of Split the G: you drank if one of the
+  entries of `board` is `mine`. See `checkPint` and `PintReminder` in `public/new-games/tiles.js`, and `.pint-reminder` at the end of the styles. Only with change 3.
 - **Loading:** the same call as the popup, once when the page opens and once when the popup opens. If it reads every account, keep its answer for a minute or so on the server: the page is
   opened far more often than the popup was.
 - **The new games** have a leaderboard too, with everyone's best score ever. The numbers were already saved, in `records` of each account. See `leaders` in `new-games/server.ts`: it gives
@@ -496,6 +589,119 @@ One tile, rewritten from the compiled code, so names will differ. The other thre
 | Chad Slots, Sleepy Karl Baccarat | the first of the list, by `net` | `+340` |
 | The new games | the highest `records[title].best`, above 0 | its `text`, such as `12x` |
 
+## 7. Every game fills the jackpot
+
+**For the real site.** Before, only Plinko and Blow the Shack added to the daily jackpot. Now every game does, with `feedPot(club, bet)` of `games/shared/clubServer.ts`, which adds 1% of
+what you give it. Players never pay extra. Call it in the same transaction that pays the game, once per play.
+
+| Game | Adds | Where | On this copy |
+|---|---|---|---|
+| Plinko, Blow the Shack | 1% of the bet | in `drop` and `spin` | Yes |
+| Nullo Crash | 1% of the bet | where a finished bet is paid, won or lost, next to `recordBet`. Not when it's placed | Yes |
+| Shack Street | 1% of the trade | where a closed trade is paid, next to `recordBet` | Yes |
+| Split the G | 10 coins, from the house | in `finish`, only the first time: `feedPot(club, 10 / POT_SHARE)` | Yes |
+| Chad Slots | 1% of the spin: `feedPot(club, 10)` | where the spin is paid | No: only on the real server |
+| Sleepy Karl Baccarat | **0.5%** of the bets on Player and Banker: `feedPot(club, bet / 2)`. Nothing for a bet that's given back | where the hand is paid | No: only on the real server |
+| BK Bird, Jockey Road | 10% of the coins earned, from the house: `feedPot(club, coins * 10)` | where the run is paid | No: only on the real server |
+
+- **Why less for baccarat:** the house only keeps about 1% of those bets. A full 1% would give all of it away.
+- **Chad Slots:** check first that it keeps more than 1% over time. Its odds aren't in this copy.
+- **The numbers of the last three rows are suggestions.** They were never run, because the server of those games isn't in this copy.
+- **The text about the jackpot,** `explainPot` in `games/shared/GameHeader.vue`, is now: "Drink your daily pint in Split the G to win it. At midnight, the 3 closest share it. Every game
+  you play adds to it." On the real site, change it there. Here, `vite.config.ts` replaces it while building, because `games/` stays an exact copy. Don't bring that over.
+- **Done when** one play in each game moves the jackpot once, also if the call is sent twice. See the last test of `new-games/server.test.ts`.
+
+## 8. Your own card count in the binder
+
+**For the real site.** A bug: look at someone else's binder, then open the list of players. "You" had the same number of cards as the person you were looking at.
+
+In `BinderPage`, the first row of that list used the count of the binder on screen. It has to count your own cards. Rewritten from the compiled code, so names will differ:
+
+```diff
+  const people = computed(() => [
+-   { id: user.uid, name: 'You', cards: shown.value.cards, … },
++   { id: user.uid, name: 'You', cards: cards.value.filter((card) => (mine.value?.cards[card.id] ?? 0) > 0).length, … },
+```
+
+`useCollection` already has that number as `found`, so `cards: found.value` works too.
+
+**Done when** the number next to "You" stays the same whoever's binder you look at.
+
+## 9. Milestones for Nullo Crash
+
+| In the binder | In the game |
+|---|---|
+| <img src="screenshots/milestones-binder.webp" width="200" alt="The Nullo Crash part of the milestones in the binder"> | <img src="screenshots/nullo-crash-9-milestones.webp" width="200" alt="The same milestones in the crew sheet of the game"> |
+
+**For the real site.** The same as for BK Bird, Chad Slots, Jockey Road and Sleepy Karl Baccarat: a free Shack Pack for each, collected in the binder. The group is `crash`, `Nullo Crash`, in `bg-pinky`.
+
+| Id | Title | Reached by | Tier |
+|---|---|---|---|
+| `crash-2` | Double | bailing out at 2x or higher | uncommon |
+| `crash-5` | Edge of Space | 5x | uncommon |
+| `crash-crew-5` | Good Company | meeting 5 different friends | rare |
+| `crash-10` | Space Station | 10x | rare |
+| `crash-20` | Asteroid Belt | 20x | epic |
+| `crash-30` | Comet Chaser | 30x | epic |
+| `crash-50` | Brand on the Moon | staying in up to 50x: about 1 flight in 50 gets there | lore |
+| `crash-crew-9` | Full Crew | meeting all 9, so the Moon too | gooner |
+| `crash-card` | Brand Card | all of the above. It also gives the commemorative card `brand-crash` | crown |
+
+**The secret mission,** `secret-crash`, "Close Call": bail out at 2x or higher, less than a tenth of a second before the bang. Like the others, it gives 500 Goon Coins and a profile picture.
+
+**To bring it over**
+
+1. Add the group, the rows and the secret mission to your lists. They're in `new-games/nullo-crash/goals.ts`, with the same texts as here.
+2. Add the card to your special cards: `{ id: 'brand-crash', title: 'Moon', year: 2022, player: 'brand', pack: 'games' }`, with `images/cards/alt/brand-crash.webp` and `brand-crash-bg.webp` from `public/`.
+   The year is 2022 because Brand has no card in 2025, the year of the other game cards. The site adds the word "Edition" to the title by itself. It has no sound and no moving picture yet.
+3. On the server, add `crashAll: { best, met }` to the player's collection, next to `jockeyAll`. `best` is `records['Nullo Crash'].best`, and `met` is how many friends are in `air.met` for that player.
+   See `crashProgress` in `new-games/server.ts`. Both are over all time.
+4. For the progress, `crash-<n>` compares `best` with `n`, and `crash-crew-<n>` compares `met`. Use whole numbers.
+5. When someone collects one, **the server checks it again** with `reached(progress)`, and gives it once. The page never decides.
+6. Give the page `milestones`, so the game shows them and says when one is reached.
+7. Put `secret-crash` in the player's `secrets` and pay the 500 coins, once, when `over(air, round)` finds it.
+
+**Good to know**
+
+- Heights only count when the bet is paid. Riding to 30x and losing gives nothing.
+- Landings in the spa and pumping give no milestone on purpose: the page reports those, so they can be faked. Meeting a friend is checked by the server, but a bot could still tap for you.
+- The secret is only looked for when the flight is over. Never tell a player sooner, because it would give the bang away.
+- On this copy, collecting only works with `npm run dev`, and is forgotten when the server restarts. The 500 coins aren't paid here.
+
+**Done when**
+
+- [ ] Bailing out at 5x reaches Double and Edge of Space, and nothing above.
+- [ ] Losing at 30x reaches nothing.
+- [ ] A milestone can't be collected before it's reached, or twice.
+- [ ] Everything is still there after Monday, when the ranking starts over.
+
+## 10. Chad Slots: the lights and the tile
+
+**For the real site.** Two parts, each optional.
+
+**The lights in the game.** Down the sides, all the lights on the left blinked together, then all those on the right, and the lowest two sat on the gold frame. Now they take turns, as on the arch.
+
+<img src="screenshots/slots-lights.webp" width="560" alt="Before: every light on the left is on, and none on the right. After: they alternate on both sides">
+
+Left: before. Right: after. The list of lights is 13 on the arch, then a left and a right one for each height, so odd and even put a whole side in one group. In the page of Chad Slots (names are from the compiled code):
+
+```diff
+- ...[6, 7.4, 8.8, 10.2, 11.6].flatMap((y) => [{ x: '4%', y: `${y}rem` }, { x: '96%', y: `${y}rem` }])
++ ...[5.95, 7.15, 8.35, 9.55, 10.75].flatMap((y) => [{ x: '4%', y: `${y}rem` }, { x: '96%', y: `${y}rem` }])
+
+- i % 2 ? 'bulb-b' : 'bulb-a'
++ (i < 13 ? i : Math.floor((i - 13) / 2) + 1) % 2 ? 'bulb-b' : 'bulb-a'
+```
+
+**The tile on the Games page.** The glare that swept over it is gone. Instead, the lights blink, the reels roll and stop one by one on three Golden Peeps, and the window lights up, every 7 seconds.
+
+- Take `slotsDemo` and `LIGHTS` from `public/new-games/tiles.js`, the styles that start with `.slots-` at the end of `assets/GamesPage-DBsTm_UL.css`, and `images/games/slots-reel.webp`.
+  Put it where `<span class="shine">` was, right after the picture. `.shine` can go.
+- `slots-reel.webp` has the game's own symbols, drawn the same way. Only transforms and opacity move, so it costs a phone very little.
+- With `prefers-reduced-motion`, you see the still picture you already have.
+
+**Done when** the lights alternate on both sides, in the game and on the tile, and on the tile the lights sit exactly on those of the picture, in Safari too.
+
 ## Decide first
 
 Questions for the owner of the site:
@@ -504,19 +710,21 @@ Questions for the owner of the site:
    halfway also gives the same full glass again, which allows practice. The jackpot is real Goon Coins. Is that fine among friends? If not,
    a started pint could count as drunk, but then a lost connection costs the day's pint. A quick bot tried here scored 67 to 81% within a tenth of a second.
    One person with three accounts can also take all three places.
-2. **Coins** (change 3)**.** The house adds 500 coins to every new jackpot, once a day at most (`POT_START`). Is that right for the real economy?
+2. **Coins** (change 3)**.** The house adds 500 coins to every new jackpot, once a day at most (`POT_START`). Is that right for the real economy? With change 7, it also adds 10 for each pint, and 10% of what BK Bird and Jockey Road pay.
 3. **The glass says "GOONNESS"** (change 3) with a gold drawing of the real Shack between two ears of barley (`paintShack` in `view.ts`, for the real site too), instead of the logo of a real brand. Keep it?
-4. **A text in the shared folder still says "pour"** (change 3): `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink"?
+4. **A text in the shared folder still says "pour"** (change 3): `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink"? This copy already shows a new text: see change 7.
 5. **Nullo Crash stars Brand** (change 2c), with his real photo. The rocket and the story are made up. Is Brand fine with it? And Peep, Jesse and Max,
    who sit in the spa with their card photos? BK, Manef, Thomas, Karl, Charles and Sim also show up in the sky, with theirs.
+   Shack Street (change 2d) has Peep's photo, with a drawn mouth, yelling "BK, sell this shit!". Are Peep and BK fine with it, and with the swear word on the site?
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 7. **The Games page without prices and limits** (change 6)**.** You only see what a game costs, and how many runs are left, once you open it. Is that fine? If not, keep the runs left on BK Bird.
+8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card?
 
 ## Check for yourself
 
 ```sh
 npm start         # the copy, with every change, on http://localhost:3000
-npm run dev       # the same for testing: signed in, Split the G as often as you like, and a launch button in Nullo Crash
+npm run dev       # the same for testing: signed in, Split the G as often as you like, and you choose when and how high Nullo Crash flies
 npm run changes   # every file that differs from the original site, and whether it's written down
 ```
 

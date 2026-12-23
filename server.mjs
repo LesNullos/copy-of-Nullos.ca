@@ -98,12 +98,24 @@ async function adminAnswer(method, name, query) {
   }
 }
 
+/** What was sent, as JSON. */
+async function bodyOf(req) {
+  let text = ''
+  for await (const chunk of req) if ((text += chunk).length > 10_000) return {}
+  try {
+    return JSON.parse(text) ?? {}
+  } catch {
+    return {}
+  }
+}
+
 async function answerApi(req, res, url) {
   const json = (status, body) => res.writeHead(status, { ...headers, 'Content-Type': 'application/json' }).end(body)
   const name = url.pathname.split('/').pop()
   const admin = await adminAnswer(req.method, name, url.searchParams)
   if (admin) return json(200, JSON.stringify(admin))
-  const test = testing && (await testAnswer(req.method, name, url.searchParams))
+  const test = testing && (await testAnswer(req.method, name, url.searchParams, () => games.crashProgress(playerOf(req) ?? ''), () => bodyOf(req)))
+  if (test?.refused) return json(400, JSON.stringify({ message: test.refused }))
   if (test) return json(200, JSON.stringify(test))
   if (req.method !== 'GET') return json(503, JSON.stringify({ message: 'This is a copy of nullos.ca: nothing can be saved here' }))
   const file = savedFile(name, url.searchParams)

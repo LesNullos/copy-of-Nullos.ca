@@ -1,7 +1,7 @@
 // The games page: the tiles of the new games, and the line under every tile with who's in first place.
 import { Co as createVNode, Io as resolveComponent, Uo as withCtx, go as createElementVNode, qo as ref } from '../assets/index-BoLM1i0I.js'
 import { t as CrownIcon } from '../assets/crown-B5URV-zp.js'
-import { newGames } from '../site-options.js'
+import { gameKinds, newGames } from '../site-options.js'
 
 const h = createElementVNode
 
@@ -9,8 +9,34 @@ const h = createElementVNode
 const boards = ref()
 export const isNewGame = (game) => newGames.some(({ id }) => id === game)
 
+/** You didn't drink today's pint in Split the G yet. False until we know, so it never shows by mistake. */
+const thirsty = ref(false)
+let midnight = 0
+async function checkPint() {
+  try {
+    const answer = await fetch('/api/new-games', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ game: 'split-the-g', call: 'state', args: [] }),
+    })
+    if (!answer.ok) return
+    const day = await answer.json()
+    thirsty.value = !day.board.some((entry) => entry.mine)
+    // A new pint for everyone at midnight, also if the page is still open
+    clearTimeout(midnight)
+    midnight = setTimeout(() => void checkPint(), day.resetsAt - day.serverNow + 1000)
+  } catch {
+    // Only a reminder: the page works without it
+  }
+}
+/** The reminder on the tile of Split the G. */
+const PintReminder = {
+  setup: () => () => (thirsty.value ? h('span', { class: 'pint-reminder' }, "Drink today's pint!") : null),
+}
+
 /** For the page and for the popup. `site` asks the site's own server, and `uid` is who's signed in. */
 export async function loadBoards(site, uid) {
+  void checkPint()
   const [own, added] = await Promise.allSettled([
     uid ? site() : {},
     fetch('/api/new-games', {
@@ -85,15 +111,36 @@ const picture = (id, moving) => {
   ])
 }
 
-export const newGameTiles = (open) =>
-  newGames.map(({ id, title, moving }) =>
+/** Where the lights of Chad Slots are on its cover, 672 by 850: the arc from left to right, then down each side. */
+const LIGHTS = [
+  [52, 184], [62, 150], [90, 118], [136, 90], [194, 70], [262, 55], [336, 52], [410, 55], [478, 70], [536, 90], [582, 118], [610, 150], [620, 184],
+  ...[224, 268, 314, 358, 404].flatMap((y) => [[52, y], [620, y]]),
+]
+const light = ([x, y]) => h('i', { style: { left: `${x / 6.72}%`, top: `${y / 8.5}%` } })
+/** What moves on the cover of Chad Slots: the lights blink in turn, and the reels stop one by one on three Golden Peeps. */
+export const slotsDemo = () =>
+  h('span', { class: 'slots-demo', 'aria-hidden': 'true' }, [
+    // All of them off, and over that two groups that take turns: only their opacity changes, which costs a phone nothing
+    h('span', { class: 'slots-off' }, LIGHTS.map(light)),
+    ...[0, 1].map((group) => h('span', { class: `slots-on slots-on-${group}` }, LIGHTS.filter((_, i) => (i < 13 ? i : Math.floor((i - 13) / 2) + 1) % 2 === group).map(light))),
+    ...[1, 2, 3].map((n) => h('span', { class: `slots-reel slots-reel-${n}` }, [h('i')])),
+    h('i', { class: 'slots-line' }),
+    h('i', { class: 'slots-win' }),
+  ])
+
+/** The title above a group of games. */
+export const gameKind = (kind) => h('h2', { key: kind, class: 'game-kind' }, gameKinds[kind])
+
+export const newGameTiles = (kind, open) =>
+  newGames.filter((game) => game.kind === kind).map(({ id, title, moving }) =>
     h('div', { key: id, class: 'tile' }, [
       createVNode(
         resolveComponent('RouterLink'),
-        { to: `/${id}`, class: 'tile-link', 'aria-label': `Play ${title}` },
+        // A screen reader reads Split the G as its name and the reminder
+        { to: `/${id}`, class: 'tile-link', 'aria-label': id === 'split-the-g' ? undefined : `Play ${title}` },
         {
           default: withCtx(() => [
-            h('span', { class: 'screen bg-[#5ec8ff]' }, [picture(id, moving), h('span', { class: 'bird-logo two-lines' }, title)]),
+            h('span', { class: 'screen bg-[#5ec8ff]' }, [picture(id, moving), h('span', { class: 'bird-logo two-lines' }, title), ' ', id === 'split-the-g' && createVNode(PintReminder)]),
           ]),
           _: 1,
         },

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { BET_MS, MAX, SHOW_MS, timeTo } from './rules'
+import { BET_MS, MAX, PARTY_MS, SHOW_MS, timeTo } from './rules'
 import { advance, cashOut, cheer, finished, newRound, placeBet, RETURN, view } from './server'
 
 /** A round where the rocket blows up at `crashAt`, with p1 and p2 in for 10 each. */
@@ -104,4 +104,11 @@ test('exactly the top also pays: everyone still in made it', () => {
   const r = round(MAX)
   advance(r, at(MAX), () => 0)
   expect(r.bets.map((b) => b.won)).toEqual([10 * MAX, 10 * MAX])
+})
+
+test('the Moon keeps the picture longer than a bang', () => {
+  const r = round(MAX)
+  const end = r.startAt + timeTo(MAX)
+  expect(advance(r, end + PARTY_MS - 10, () => 0)).toBe(r)
+  expect(advance(r, end + PARTY_MS, () => 0).id).toBe(r.id + 1)
 })

@@ -11,6 +11,82 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: Shack Street with Peep, a party on the Moon, odds for each friend, and groups of games
+
+- **Shack Street** has this site's own screen: new folder `new-games/shack-street/`. The rules and the server still come from `games/`. New `new-games/shack-street-peep.webp` (Peep's photo without its background) and
+  `new-games/shack-street-moving.webp`, and another `new-games/shack-street.webp`. It shows what all your trades of the day made or lost together (`run`). To undo it all, import the page from `../games/shack-street/` again in `new-games/main.ts`, delete the folder, and build.
+- **Nullo Crash, at 50x:** hyperspace, a hard landing, rays, fireworks, and coins that count up. The Moon stays for 7 seconds (`PARTY_MS`). Edited in `new-games/nullo-crash/`: `rules.ts`, `server.ts`, `scene.ts`,
+  `NulloCrashPage.vue` and `server.test.ts`.
+- **Nullo Crash, the friends:** each one now has their own odds of showing up (`chance` in `rules.ts`), also checked by the server (`air.ts`), and shown in `CrewSheet.vue`. To undo it, set every `chance` to 1.
+- **The Split the G tile** says "Drink today's pint!" until you did. Edited `new-games/tiles.js` and `assets/GamesPage-DBsTm_UL.css` (`.pint-reminder`).
+- **The Games page** has two groups: Skill games first, then Gambling. Edited `assets/GamesPage-CnNfreAt.js`, `assets/GamesPage-DBsTm_UL.css`, `new-games/tiles.js` and `site-options.js` (`gameKinds` and `kind`).
+
+### December 23, 2026: Sleepy Karl sleeps on his tile, and the Z's of his name
+
+- On the Games page, Karl breathes slowly. Edited `assets/GamesPage-DBsTm_UL.css`. To undo it, take out its last styles, from "Sleepy Karl: he breathes".
+- The two Z's of the game's name are bigger and a little lower, on the tile and in the game. Edited `assets/BaccaratLogo-6rtP0wR_.css`. To undo it, copy the file back from `original/assets/`.
+- In the game, the white Z's next to his portrait are gone. Edited `assets/BaccaratPage-aOpFUXmA.js`. To undo it, copy the file back from `original/assets/`.
+
+### December 23, 2026: made for iPhone Safari
+
+- Tried in Safari on the iPhone simulator, every game. Split the G and Nullo Crash no longer have white bars above and below them (new `backdrop.ts` in both), numbers that pop aren't cut off at the top
+  anymore, and Nullo Crash gets a coarser picture on a phone that can't keep up.
+- Edited `new-games/nullo-crash/NulloCrashPage.vue` and `new-games/split-the-g/SplitTheGPage.vue`. To undo it, put them back from Git, delete the two `backdrop.ts` and run `npm run build`.
+
+### December 23, 2026: the lights of Chad Slots, and its tile
+
+- In the game, the lights down the sides now take turns, and none sits on the gold frame. It was like that on the original site. Edited `assets/SlotsPage-BAsJNo74.js`.
+- On the Games page, the glare is gone from its tile. The lights blink, and the reels roll and stop on three Golden Peeps. Edited `assets/GamesPage-CnNfreAt.js`, `assets/GamesPage-DBsTm_UL.css`
+  and `new-games/tiles.js`. New `images/games/slots-reel.webp`.
+- To undo it: copy `SlotsPage-BAsJNo74.js` back from `original/assets/`. For the tile, take out `slotsDemo` in the two scripts and the styles that start with `.slots-`, put
+  ``r[11]||=O(`span`,{class:`shine`,"aria-hidden":`true`},null,-1)`` back where `slotsDemo()` was, and delete the picture.
+
+### December 23, 2026: a more exciting way up in Nullo Crash
+
+- Gates of light at 2x, 5x, 10x, 20x, 30x and 40x, and a gold one at your own record. A new flame at 2x, thicker clouds right before it, a nebula, a planet with rings, shooting stars, chords, and a soft
+  coin sound. On the ground, nothing changed.
+- Edited in `new-games/nullo-crash/`: `rules.ts`, `scene.ts`, `art.ts`, `NulloCrashPage.vue`. The chances and the coins didn't change. To undo it, put those back from Git and run `npm run build`.
+- The profile picture of the secret mission shows Brand bigger: one word in `assets/index-BoLM1i0I.js` (`fit`).
+
+### December 23, 2026: more testing buttons in Nullo Crash
+
+- Only with `npm run dev`. Next to "Launch", type how high the rocket goes: from 1 to 50 (the Moon), or empty for a random flight. "See the real game" hides these buttons and lets
+  the flights follow each other with the usual countdown, as with `npm start`. Reload the page to get the buttons back. With `npm start`, the server refuses all of it.
+- In `new-games/nullo-crash/` (`server.ts`, `game.ts`, `NulloCrashPage.vue`), `new-games/server.ts` and its tests. To undo it, put those back from Git and run `npm run build`.
+
+### December 23, 2026: milestones for Nullo Crash
+
+- Nullo Crash has milestones like the site's other games: 8, a last one with a new commemorative card of Brand, and a secret mission.
+- New `new-games/nullo-crash/goals.ts`: what they are. `air.ts` remembers the secret mission, `new-games/server.ts` gives a player's progress (`crashProgress`), and `game.ts`,
+  `NulloCrashPage.vue` and `CrewSheet.vue` show them in the game, with `milestones` in `new-games/main.ts`.
+- Edited `assets/index-BoLM1i0I.js`: the group, the milestones, their progress, the secret mission and the card. Edited `assets/BinderPage-1oXi_aVy.js`: the name of the game above its secret mission.
+- New `images/cards/alt/brand-crash.webp` and `images/cards/alt/brand-crash-bg.webp`. Edited `new-games/page.js`: the site looks at your progress again when you leave a game.
+- Edited `testing.mjs` and `server.mjs`: with `npm run dev`, you can collect milestones, until the server restarts. With `npm start`, nothing can be collected, as before.
+- To undo it: delete the two pictures, take the parts with `crash-`, `crashAll` and `brand-crash` out of the two edited files in `assets/`, put the other files back from Git, and run `npm run build`.
+
+### December 23, 2026: a calmer look for Nullo Crash
+
+- A black outline now means "you can touch this": the rocket, the friends and the buttons. The Shack, the spa, the trees, the rocks and everything in the sky lost theirs, their colours are closer
+  together, and a light evening haze lies over them.
+- In the air: only the button changes colour, no more texts for most heights, less shaking, thinner northern lights and lamp light, one trail of smoke, and no more geese and plane.
+  The three emojis are behind one button on phones. Peep now comes at 1.4x, and friends stay 2.2 seconds, so there's only one at a time. Only friends you don't have yet ask for a tap.
+- Edited in `new-games/nullo-crash/`: `scene.ts`, `art.ts`, `rules.ts`, `NulloCrashPage.vue`. New pictures: `new-games/nullo-crash.webp`, `new-games/nullo-crash-moving.webp` and in `screenshots/`.
+- To undo it, put those back from Git and run `npm run build`.
+
+### December 23, 2026: your own card count in the binder's player list
+
+- A bug of the original site: while you looked at someone else's binder, the list of players showed their number of cards next to "You".
+- Edited `assets/BinderPage-1oXi_aVy.js`. To undo it, copy the file back from `original/assets/`.
+- Edited `testing.mjs`: with `npm run dev`, there are two made-up players with a binder, to see it.
+
+### December 23, 2026: every game adds to the daily jackpot
+
+- Edited `new-games/server.ts`: Nullo Crash and Shack Street add 1% of each bet, like Plinko and Blow the Shack already did, and the house adds 10 coins for each pint in Split the G. One new
+  test in `new-games/server.test.ts`.
+- Edited `vite.config.ts`: the text that explains the jackpot is replaced while building, because `games/` stays an exact copy. Rebuilt `new-games/app.js` and `new-games/built/server.mjs`.
+- The site's own four games can't do it here, since their server isn't in this copy: see change 7 in `HANDOFF.md`.
+- To undo it: put those files back from Git.
+
 ### December 23, 2026: the handoff, updated for the Games page, the minigames and the pub
 
 - Only documents: `HANDOFF.md` has the exact edit for the Games page, and every way to bring over the new Nullo Crash was tried again. To undo it, put `HANDOFF.md` back from Git.
@@ -66,7 +142,7 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ### December 23, 2026: Nullo Crash waits for you while testing
 
-- Only with `npm run dev`: Brand stays on the platform until you press "Launch (testing)", then takes off after a count of 3. With `npm start`,
+- Only with `npm run dev`: Brand stays on the platform until you press "Launch", then takes off after a count of 3. With `npm start`,
   flights still follow each other by themselves, and the server refuses to launch.
 - In `new-games/nullo-crash/` (`server.ts`, `game.ts`, `NulloCrashPage.vue`) and `new-games/server.ts`. To undo it, put those back from Git and
   run `npm run build`.

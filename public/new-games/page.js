@@ -1,5 +1,5 @@
 // The page of each new game inside the site. The short names are what the site's compiled code calls Vue's functions.
-import { Ao as onMounted, Ft as soundSetting, Rt as soundState, ko as onBeforeUnmount, Mo as openBlock, g as haptics, oo as useRouter, qo as ref, wo as defineComponent, yo as createElementBlock } from '../assets/index-BoLM1i0I.js'
+import { Ao as onMounted, Ft as soundSetting, Rt as soundState, ko as onBeforeUnmount, Mo as openBlock, g as haptics, oo as useRouter, or as useCollection, qo as ref, wo as defineComponent, yo as createElementBlock } from '../assets/index-BoLM1i0I.js'
 
 const sound = {
   get on() {
@@ -16,6 +16,7 @@ export const gamePage = ({ id, title }) =>
     setup() {
       const el = ref()
       const router = useRouter()
+      const { refresh } = useCollection()
       let remove
       let left = false
       onMounted(async () => {
@@ -30,6 +31,8 @@ export const gamePage = ({ id, title }) =>
       onBeforeUnmount(() => {
         left = true
         remove?.()
+        // So a milestone you reached shows up right away
+        void refresh()
       })
       return () => (openBlock(), createElementBlock('div', { ref: el }, null, 512))
     },

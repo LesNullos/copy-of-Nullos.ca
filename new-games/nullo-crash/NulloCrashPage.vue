@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useClub } from '../../games/shared/club'
 import BetPicker from '../../games/shared/BetPicker.vue'
 import { vPop } from '../../games/shared/fx'
@@ -8,10 +8,12 @@ import ClubSheet from '../../games/shared/ClubSheet.vue'
 import ClubSide from '../../games/shared/ClubSide.vue'
 import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
+import { backdrop } from './backdrop'
 import CrewSheet from './CrewSheet.vue'
+import { GOALS, LAST, reached, SECRET } from './goals'
 import { game, type CrashApi, type CrashState, type CrewState } from './game'
 import { fall, startDrop, windAt, type Drop } from './landing'
-import { BETS, bonusOf, CHEER_MS, CHEERS, climbAt, FRIENDS, MAX, multiplierAt, PUMPS, spotAt, timeTo } from './rules'
+import { BET_MS, BETS, bonusOf, CHEER_MS, CHEERS, climbAt, FIREWORKS, FRIENDS, GATES, MAX, multiplierAt, PUMPS, sameGate, spotAt, timeTo, TOUCH } from './rules'
 import { createScene } from './scene'
 import StatBoxes from './StatBoxes.vue'
 import StatIcon from './StatIcon.vue'
@@ -26,21 +28,12 @@ const EXTRAS = {
   land: 'Once you’re out, steer your parachute into the spa.',
   meet: 'Still aboard? Tap the friends you fly past.',
 }
-const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[]; /** The photos of the friends in the sky, by their id in `FRIENDS`. */ crew?: Record<string, string> }>()
+const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[]; /** The photos of the friends in the sky, by their id in `FRIENDS`. */ crew?: Record<string, string>; /** The site has the milestones of `goals.ts`. Without it, the game never mentions them. */ milestones?: boolean }>()
 /** For the site's own haptics. */
 const emit = defineEmits<{ feel: [kind: 'light' | 'success' | 'error'] }>()
 
-const MILESTONES = [1.5, 2, 3, 5, 7.5, 10, 15, 20, 30, 40]
-const CALLS: Record<number, string> = {
-  1.5: 'Into the clouds!',
-  2: 'Double!',
-  3: 'Northern lights!',
-  5: 'Outer space!',
-  10: 'Space station!',
-  20: 'Asteroids!',
-  30: 'Comet!',
-  40: 'Almost there!',
-}
+/** Only the highest gates say something: the picture shows the rest. */
+const CALLS: Record<number, string> = { 10: 'Space station!', 40: 'Almost there!' }
 
 const data = ref<CrashState>()
 const phase = ref<'loading' | 'betting' | 'flying' | 'crashed'>('loading')
@@ -55,6 +48,8 @@ const busy = ref(false)
 const queued = ref(0)
 /** Ignores taps for a moment, so a frantic "Cash out" can't place the next bet. */
 const resting = ref(false)
+/** On a phone, one button opens the three emojis. */
+const cheering = ref(false)
 /** Emojis on their way up. */
 const floats = ref<{ key: number; emoji: string; name: string; left: number }[]>([])
 const callout = ref<{ key: number; text: string }>()
@@ -83,12 +78,48 @@ const howToPlay = [...HOW_TO, ...(['pump', 'land', 'meet'] as const).filter((x) 
 const crew = ref<CrewState>()
 const crewOpen = ref(false)
 const met = computed(() => FRIENDS.filter((f) => crew.value?.met[f.id]).length)
+const progress = computed(() => ({ best: club?.records[game.title]?.best ?? 0, met: met.value, secret: !!crew.value?.secret }))
+/** Milestones reached since you came in, waiting for a quiet moment. */
+const news: string[] = []
+/** What was reached before. Unknown until both the records and the crew are here. */
+let known: string[] | undefined
+watch(
+  () => (club?.data && crew.value ? [...reached(progress.value), ...(progress.value.secret ? [SECRET.id] : [])] : undefined),
+  (now) => {
+    if (!now) return
+    for (const id of known ? now.filter((x) => !known!.includes(x)) : []) news.push(id === SECRET.id ? `Secret mission: ${SECRET.title}!` : `Milestone: ${[...GOALS, LAST].find((x) => x.id === id)!.title}!`)
+    known = now
+  },
+)
+function tellNews() {
+  // Not right after the flight: that moment belongs to the bang, or to the Moon
+  if (!props.milestones || !news.length || landing.value || callout.value || phase.value !== 'betting') return
+  shout(news.length > 1 ? `${news.length} milestones reached!` : news[0]!, 2200)
+  news.length = 0
+  sound.win(true)
+  emit('feel', 'success')
+}
 /** Your own taps show right away, before the server counted them. */
 const fuel = ref(0)
 let pumps = 0
 let sending = false
 let pumpedAt = 0
 let fullRound = 0
+/** Only while testing: where the rocket blows up. Empty is random. */
+const goal = ref<number | ''>('')
+/** Only while testing: play like on the real site, without these buttons, until the page is reloaded. */
+const asReal = ref(false)
+function playReal() {
+  asReal.value = true
+  shout('Reload the page to test again', 2500)
+  leaveByItself()
+}
+/** The server waits for a launch while testing, so this asks for one as soon as a round opens. */
+function leaveByItself() {
+  if (!asReal.value || !data.value?.held) return
+  const sent = performance.now()
+  void props.api.launch(undefined, true).then((state) => receive(state, sent)).catch(() => {})
+}
 /** Your way down. */
 const landing = ref(false)
 let drop: (Drop & { round: number; height: number; rest: number; sent: boolean }) | undefined
@@ -108,6 +139,12 @@ let shownAtFall = 1
 let wonAt = 0
 let wonRound = 0
 let nextBeat = 0
+/** Your record when you took off, for the gold gate. 0 is none. */
+let record = 0
+let beaten = false
+/** The last whole number of times your bet that you heard. */
+let counting = 1
+let countedAt = 0
 let lastSecond = 0
 let restTimer = 0
 let callTimer = 0
@@ -121,10 +158,13 @@ let timer = 0
 let loading = false
 let lastLoad = 0
 let loadFailed = false
+/** Slower phones get a coarser picture instead of a slower one. */
+let quality = 2
+let pace = 16
 
 const mine = computed(() => data.value?.players.find((p) => p.mine))
-/** You first, so you never have to look for yourself. */
-const aboard = computed(() => [...(data.value?.players ?? [])].sort((a, b) => Number(b.mine) - Number(a.mine)))
+/** You first, so you never have to look for yourself. Alone, there's nobody to show: the panel already has your bet. */
+const aboard = computed(() => (data.value?.players.some((p) => !p.mine) ? [...data.value.players].sort((a, b) => Number(b.mine) - Number(a.mine)) : []))
 const riding = computed(() => phase.value === 'flying' && !!mine.value && mine.value.cashedAt === undefined)
 
 const aloft = computed(() => phase.value === 'flying' || phase.value === 'crashed')
@@ -133,18 +173,14 @@ const made = computed(() => data.value?.crashedAt === MAX)
 const best = computed(() => club?.records[game.title]?.text ?? '')
 const place = computed(() => (club?.data?.week.findIndex((x) => x.mine) ?? -1) + 1)
 
-const badge = computed(() => {
-  if (phase.value === 'crashed') return made.value ? 'bg-gold' : 'bg-reddy'
-  if (shown.value >= 10) return 'bg-pinky'
-  if (shown.value >= 5) return 'bg-orangey'
-  return shown.value >= 2 ? 'bg-yellowy' : 'bg-white'
-})
-const size = computed(() => (calm ? 1 : 1 + Math.min(0.2, Math.log(shown.value) * 0.13) + pulse.value * 0.22))
+/** White in the air: there, only the button changes colour. */
+const badge = computed(() => (phase.value !== 'crashed' ? 'bg-white' : made.value ? 'bg-gold' : 'bg-reddy'))
+const size = computed(() => (calm ? 1 : 1 + Math.min(0.2, Math.log(shown.value) * 0.13) + pulse.value * 0.12))
 
-function shout(text: string) {
+function shout(text: string, ms = 1300) {
   callout.value = { key: ++calls, text }
   clearTimeout(callTimer)
-  callTimer = window.setTimeout(() => (callout.value = undefined), 1300)
+  callTimer = window.setTimeout(() => (callout.value = undefined), ms)
 }
 
 function float(emoji: string, name: string) {
@@ -171,11 +207,69 @@ function cheer(emoji: string) {
   // A little longer than the server's wait, so what you see is what they see
   if (now - cheeredAt < CHEER_MS + 100) return
   cheeredAt = now
+  cheering.value = false
   sound.unlock()
   sound.tone(520, 900, 0.08, 0.06)
   emit('feel', 'light')
   float(emoji, 'You')
   void props.api.cheer(emoji).catch(() => {})
+}
+
+/** The party on the Moon: first where he is, then what you won, counting up. */
+const moon = ref<{ text: string; won?: number }>()
+const riches = ref(0)
+/** Room for the big text below the multiplier. Without it, the text takes its place, so it never covers Brand. */
+const roomy = ref(false)
+let moonAt = 0
+let moonTicks = 0
+const moonTimers: number[] = []
+const COUNT_AT = 2300
+const COUNT_MS = 1700
+function noParty() {
+  moonTimers.splice(0).forEach(clearTimeout)
+  moon.value = undefined
+}
+function party(won?: number) {
+  noParty()
+  moonAt = performance.now()
+  moonTicks = 0
+  riches.value = 0
+  scene.moon(won !== undefined)
+  sound.hush()
+  // A rush down, then the ground
+  sound.tone(1600, 90, TOUCH, 0.12, 'sawtooth')
+  sound.tone(110, 26, 0.9, 0.36, 'square', TOUCH)
+  sound.tone(60, 24, 1.3, 0.36, 'triangle', TOUCH)
+  // The fanfare: three short ones and a long chord, twice
+  const horn = (f: number, at: number, length: number) => [1, 1.26, 1.5].forEach((x) => sound.tone(f * x, f * x, length, 0.07, 'sawtooth', TOUCH + at))
+  for (const [f, at, length] of [[392, 0.15, 0.13], [392, 0.3, 0.13], [392, 0.45, 0.13], [523, 0.6, 0.6], [466, 1.2, 0.3], [523, 1.5, 0.3], [659, 1.8, 0.9]] as const) horn(f, at, length)
+  for (const { at } of FIREWORKS) {
+    sound.tone(500, 1500, 0.4, 0.02, 'sine', at - 0.45)
+    sound.tone(130, 34, 0.45, 0.2, 'square', at)
+    for (let i = 0; i < 4; i++) sound.tone(2600 - i * 300, 1400, 0.04, 0.03, 'square', at + 0.12 + i * 0.07)
+  }
+  const later = (ms: number, act: () => void) => moonTimers.push(window.setTimeout(act, calm ? 0 : ms))
+  later(TOUCH * 1000, () => {
+    moon.value = { text: 'On the Moon!' }
+    emit('feel', 'success')
+  })
+  if (won !== undefined) {
+    moonTimers.push(window.setTimeout(() => (moon.value = { text: '50 times your bet!', won }), COUNT_AT))
+    moonTimers.push(window.setTimeout(() => emit('feel', 'success'), COUNT_AT + COUNT_MS))
+  }
+}
+function countRiches(now: number) {
+  const won = moon.value?.won
+  if (won === undefined) return
+  const t = calm ? 1 : Math.min(1, (now - moonAt - COUNT_AT) / COUNT_MS)
+  riches.value = Math.round(won * (1 - (1 - Math.max(0, t)) ** 2))
+  // 16 coins, each a little higher, then the big one
+  if (Math.floor(t * 16) > moonTicks) {
+    moonTicks = Math.floor(t * 16)
+    pulse.value = 1
+    if (moonTicks < 16) sound.tone(700 + moonTicks * 70, 900 + moonTicks * 90, 0.07, 0.08)
+    else [1047, 1319, 1568, 2093].forEach((f, i) => sound.tone(f, f, 0.5, 0.1, 'triangle', i * 0.05))
+  }
 }
 
 /** The bang, bits of tub, and the tarp that opens. */
@@ -303,6 +397,7 @@ function receive(state: CrashState, sent: number) {
     if (!before || Math.abs(target - ahead) > 1000) ahead = target
   }
   data.value = state
+  leaveByItself()
   fuel.value = pumps || sending ? Math.max(fuel.value, state.fuel ?? 0) : (state.fuel ?? 0)
   if (fuel.value === 1 && fullRound !== state.round && state.crashedAt === undefined && got + ahead < state.startAt) {
     fullRound = state.round
@@ -318,13 +413,19 @@ function receive(state: CrashState, sent: number) {
 
   const fresh = before?.round !== state.round
   if (fresh) {
+    // The Moon and the secret mission are only counted once the flight is over
+    if (before?.players.some((p) => p.mine)) void props.api.crew?.().then((x) => (crew.value = x)).catch(() => {})
     scene.reset()
+    noParty()
     tapped.clear()
     pumps = 0
     fuel.value = state.fuel ?? 0
     error.value = ''
     const height = multiplierAt(got + ahead - state.startAt)
-    passed = MILESTONES.filter((m) => m <= height).length
+    passed = GATES.filter((g) => g.at <= height).length
+    record = 0
+    beaten = false
+    counting = 1
   }
   if (before && !fresh) {
     state.players.forEach((player, i) => {
@@ -339,8 +440,7 @@ function receive(state: CrashState, sent: number) {
     climb = Math.log(state.crashedAt)
     if (before && !document.hidden) {
       if (state.crashedAt === MAX) {
-        scene.win()
-        sound.win(true)
+        party(mine.value?.cashedAt === MAX && !drop ? mine.value.won : undefined)
       } else {
         scene.crash()
         boom()
@@ -370,9 +470,12 @@ function receive(state: CrashState, sent: number) {
       drop = { ...startDrop(state.round), round: state.round, height: mine.value.cashedAt, rest: 0, sent: false }
       landing.value = true
       shout('Steer into the spa!')
-    } else scene.jump('You', `+${mine.value.won}`, true)
-    scene.win()
-    sound.win(mine.value.cashedAt >= 5)
+    } else if (mine.value.cashedAt < MAX) scene.jump('You', `+${mine.value.won}`, true)
+    // The Moon has its own party
+    if (!moonTimers.length) {
+      scene.win()
+      sound.win(mine.value.cashedAt >= 5)
+    }
     emit('feel', 'success')
     void club?.refresh()
   }
@@ -455,7 +558,7 @@ function advance(now: number, dt: number) {
     }
     shown.value = 1
     climb = 0
-    seconds.value = Math.ceil(-ms / 1000)
+    seconds.value = Math.min(BET_MS / 1000, Math.ceil(-ms / 1000))
     // It warms up
     if (ms > -3000) sound.crowd((1 + ms / 3000) * 0.07)
     if (seconds.value !== lastSecond) {
@@ -468,11 +571,15 @@ function advance(now: number, dt: number) {
   } else {
     if (phase.value === 'betting') {
       lastSecond = 0
-      shout('Liftoff!')
       scene.liftoff(fuel.value)
       void sendPumps()
       sound.tone(120, 880, 0.5, 0.16)
       sound.tone(60, 34, 0.9, 0.3, 'sawtooth')
+    }
+    if (phase.value !== 'flying' && mine.value) {
+      // Kept for the whole flight: cashing out sets a new one
+      const old = club?.records[game.title]?.best ?? 0
+      record = old >= 1.5 && old < MAX && multiplierAt(ms) < old ? old : 0
     }
     phase.value = 'flying'
     climb = climbAt(ms)
@@ -484,13 +591,31 @@ function advance(now: number, dt: number) {
       sound.heartbeat()
       emit('feel', 'light')
     }
-    if (shown.value >= (MILESTONES[passed] ?? Infinity)) {
+    const gate = GATES[passed]
+    if (gate && shown.value >= gate.at) {
       pulse.value = 1
-      const text = CALLS[MILESTONES[passed]!]
-      if (text) shout(text)
-      scene.milestone()
-      sound.tick(3 + passed++, 0.12)
-      if (riding.value) emit('feel', 'light')
+      const text = CALLS[gate.at]
+      if (text && !(record && sameGate(record, gate.at))) shout(text)
+      if (!record || !sameGate(record, gate.at)) scene.gate(gate.color, gate.at <= 10)
+      // A chord, higher at every gate, over a whoosh
+      const note = 392 * 1.122 ** passed++
+      ;[1, 1.26, 1.5, 2].forEach((x, i) => sound.tone(note * x, note * x, 0.34, 0.07, 'triangle', i * 0.045))
+      sound.tone(200, 900, 0.3, 0.05, 'sawtooth')
+      if (riding.value) emit('feel', gate.at <= 10 ? 'success' : 'light')
+    }
+    if (riding.value && record && !beaten && shown.value > record) {
+      beaten = true
+      pulse.value = 1
+      shout('Past your best!')
+      scene.gate('255,205,60', true)
+      ;[784, 1047, 1319, 1568].forEach((f, i) => sound.tone(f, f, 0.26, 0.1, 'triangle', i * 0.06))
+      emit('feel', 'success')
+    }
+    // Another time your bet: a soft coin, never a rattle
+    if (riding.value && Math.floor(shown.value) > counting && now - countedAt > 130) {
+      counting = Math.floor(shown.value)
+      countedAt = now
+      sound.tick(Math.min(14, counting), 0.045)
     }
   }
   if (mine.value?.won !== undefined) {
@@ -504,11 +629,18 @@ function draw(now: number) {
   last = now
   pulse.value = pulse.value < 0.01 ? 0 : pulse.value * Math.exp(-dt / 130)
   advance(now, dt)
+  countRiches(now)
   descend(dt)
+  tellNews()
   const el = canvas.value
   const c = el?.getContext('2d')
   if (!el || !c) return
-  const ratio = Math.min(2, window.devicePixelRatio || 1)
+  if (dt > 0 && dt < 100) pace += (dt - pace) * 0.05
+  if (pace > 24 && quality > 1.4) {
+    quality = Math.max(1.4, quality - 0.3)
+    pace = 16
+  }
+  const ratio = Math.min(quality, window.devicePixelRatio || 1)
   const width = Math.round(el.clientWidth * ratio)
   const height = Math.round(el.clientHeight * ratio)
   if (el.width !== width || el.height !== height) {
@@ -519,13 +651,15 @@ function draw(now: number) {
   const pose = phase.value === 'crashed' ? (made.value ? 'top' : 'crashed') : phase.value === 'flying' ? 'flying' : 'ground'
   // On a phone the picture fills the screen, with everything else on top of it
   const wide = window.innerWidth >= 1024
+  roomy.value = wide
   const short = !wide && el.clientHeight <= 640
   const head = wide ? 24 : (bar.value?.offsetHeight ?? 0) - (boxes.value?.offsetHeight ?? 0) + 6
   textTop.value = wide || aloft.value ? head : (bar.value?.offsetHeight ?? 0) + 2
   const top = head + (wide ? 130 : short ? 72 : 116)
   const bottom = wide ? 0 : (root.value?.offsetHeight ?? 0) - (riders.value?.offsetTop ?? 0)
   const wait = data.value ? (data.value.startAt - now - ahead) / 1000 : 9
-  scene.draw(c, el.clientWidth, el.clientHeight, { phase: pose, climb, time: now, wait, top, bottom, fuel: fuel.value, aboard: riding.value && can.meet,
+  scene.draw(c, el.clientWidth, el.clientHeight, { phase: pose, climb, time: now, wait, top, bottom, fuel: fuel.value, aboard: riding.value && can.meet, met: crew.value?.met,
+    record: riding.value ? record : 0, round: data.value?.round,
     landing: drop && {
       t: drop.t, rest: drop.rest, x: drop.x, v: drop.v, wind: windAt(drop.round, drop.t), bonus: bonusOf(drop.height),
       others: (data.value?.landings ?? []).filter((l) => !l.mine),
@@ -547,7 +681,9 @@ function onVisibility() {
   } else void load()
 }
 
+let undress: (() => void) | undefined
 onMounted(() => {
+  undress = backdrop('#1f2560')
   if (props.brand) {
     const picture = new Image()
     picture.onload = () => scene.dress(picture)
@@ -572,6 +708,8 @@ onMounted(() => {
   document.addEventListener('visibilitychange', onVisibility)
 })
 onBeforeUnmount(() => {
+  noParty()
+  undress?.()
   cancelAnimationFrame(frame)
   clearInterval(timer)
   clearTimeout(restTimer)
@@ -599,7 +737,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <ClubSheet v-if="clubOpen && club" :club="club" @close="clubOpen = false" @how-to="howTo" />
-    <CrewSheet v-if="crewOpen && crew" :crew="crew" :photos="props.crew ?? {}" :album="can.meet" :landings="can.land" @close="crewOpen = false" />
+    <CrewSheet v-if="crewOpen && crew" :crew="crew" :photos="props.crew ?? {}" :album="can.meet" :landings="can.land" :progress="milestones ? progress : undefined" @close="crewOpen = false" />
     <ClubSide :keys="can.land ? 'Space to bet and to bail out, arrows to steer' : 'Space to bet and to bail out'" />
 
     <div class="overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black">
@@ -613,10 +751,17 @@ onBeforeUnmount(() => {
       <div class="pointer-events-none absolute inset-x-0 text-center" :style="{ top: `${textTop}px` }">
         <template v-if="phase === 'betting'">
           <!-- Only while testing -->
-          <button v-if="data?.held" type="button" class="pointer-events-auto rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.5] uppercase shadow-cartoon active:translate-y-0.5" :disabled="busy" @click="act(() => props.api.launch())">Launch (testing)</button>
+          <div v-if="data?.held && !asReal" class="flex flex-wrap items-stretch justify-center gap-2 [&>*]:pointer-events-auto">
+            <button type="button" class="rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.5] uppercase shadow-cartoon active:translate-y-0.5" :disabled="busy" @click="act(() => props.api.launch(goal || undefined))">Launch</button>
+            <label class="flex items-center gap-1 rounded-2xl border-[3px] border-black bg-white px-3 font-black shadow-cartoon">
+              to <input v-model.number="goal" type="number" inputmode="decimal" min="1" :max="MAX" step="any" placeholder="random" class="w-18 [appearance:textfield] bg-transparent text-center outline-none select-text" aria-label="Testing: how high it goes. Empty is random" /> x
+            </label>
+            <span class="basis-full"></span>
+            <button type="button" class="rounded-full border-[3px] border-black bg-white px-3 py-0.5 text-sm font-black active:translate-y-0.5" @click="playReal">See the real game</button>
+          </div>
           <div v-else class="text-white [paint-order:stroke_fill] [-webkit-text-stroke:6px_#000] max-lg:[@media(max-height:760px)]:flex max-lg:[@media(max-height:760px)]:items-center max-lg:[@media(max-height:760px)]:justify-center max-lg:[@media(max-height:760px)]:gap-2">
             <p class="pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase">Takeoff in</p>
-            <p v-pop="seconds" class="pt-[0.1em] font-tusker-7600 text-7xl leading-none lg:text-8xl max-lg:[@media(max-height:760px)]:text-4xl" :class="seconds <= 3 && 'text-yellowy'">{{ seconds }}</p>
+            <p v-pop="seconds" class="-mt-[0.2em] pt-[0.3em] font-tusker-7600 text-7xl leading-none lg:text-8xl max-lg:[@media(max-height:760px)]:text-4xl" :class="seconds <= 3 && 'text-yellowy'">{{ seconds }}</p>
           </div>
           <ol v-if="data?.history.length" class="mt-2 flex justify-center gap-1 max-lg:[@media(max-height:860px)]:hidden" aria-label="Last flights">
             <li v-for="(high, i) in data.history.slice(0, 5)" :key="i" class="rounded-full border-2 border-black px-1.5 text-xs font-black" :class="high >= 10 ? 'bg-pinky' : high >= 2 ? 'bg-greeny' : 'bg-white'">
@@ -626,19 +771,24 @@ onBeforeUnmount(() => {
         </template>
         <span
           v-else-if="phase !== 'loading'"
+          v-show="!moon || landing || roomy"
           data-multiplier
           class="inline-block min-w-40 origin-top rounded-2xl border-[3px] border-black px-4 pt-[0.12em] font-tusker-7600 text-5xl leading-[1.15] tabular-nums shadow-cartoon transition-colors duration-300 will-change-transform lg:text-7xl"
           :class="badge"
           :style="{ transform: `scale(${size})` }"
           >{{ shown.toFixed(2) }}x</span
         >
-        <p v-if="phase === 'crashed' && !callout" class="mt-4 lg:mt-8">
+        <p v-if="moon && !landing" :key="moon.text" class="font-tusker-7600 leading-[1.1] whitespace-nowrap text-yellowy uppercase [-webkit-text-stroke:9px_#000] [paint-order:stroke_fill] lg:mt-10" role="status">
+          <span v-pop="moon.text" class="block pt-[0.25em]" :class="moon.won === undefined ? 'text-[clamp(2rem,11vw,3rem)] lg:text-7xl' : 'text-xl text-white lg:text-4xl'">{{ moon.text }}</span>
+          <span v-if="moon.won !== undefined" class="-mt-[0.1em] block pt-[0.25em] text-6xl tabular-nums lg:text-8xl" :aria-label="`You won ${moon.won}`" :style="{ transform: `scale(${1 + pulse * 0.09})` }">+{{ riches.toLocaleString('en-CA') }}</span>
+        </p>
+        <p v-else-if="phase === 'crashed' && !callout && !(made && moonTimers.length)" class="mt-4 lg:mt-8">
           <span v-pop="data?.round" class="inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black shadow-cartoon">
             {{ made ? 'Brand landed on the Moon!' : 'Kaboom! Brand is fine.' }}
           </span>
         </p>
         <p v-if="callout" :key="callout.key" class="mt-6 max-lg:[@media(max-height:640px)]:mt-4 lg:mt-10" aria-live="polite">
-          <span v-pop="callout.key" class="inline-block rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-[0.12em] font-tusker-7600 text-3xl leading-[1.25] uppercase shadow-cartoon max-lg:[@media(max-height:640px)]:text-xl">{{ callout.text }}</span>
+          <span v-pop="callout.key" class="inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black max-lg:[@media(max-height:640px)]:text-base">{{ callout.text }}</span>
         </p>
       </div>
     </div>
@@ -648,7 +798,6 @@ onBeforeUnmount(() => {
       class="relative z-10 flex h-13 shrink-0 items-center gap-1.5 overflow-x-auto px-2 pb-1 max-lg:mt-auto lg:col-start-2 lg:row-start-2 lg:pb-2"
       aria-label="Who's in"
     >
-      <li v-if="!aboard.length" class="mx-auto rounded-full px-3 py-0.5 text-sm font-bold max-lg:bg-black/45 max-lg:text-white lg:text-black/60">Nobody's in yet</li>
       <li
         v-for="(player, i) in aboard"
         :key="i"
@@ -669,11 +818,13 @@ onBeforeUnmount(() => {
           :key="emoji"
           type="button"
           class="size-11 rounded-full border-[3px] border-black bg-white text-xl leading-none active:scale-90"
+          :class="!cheering && 'max-lg:hidden'"
           :aria-label="`React ${emoji}`"
           @click="cheer(emoji)"
         >
           {{ emoji }}
         </button>
+        <button type="button" class="size-11 rounded-full border-[3px] border-black bg-white text-xl leading-none active:scale-90 lg:hidden" :aria-expanded="cheering" aria-label="React" @click="cheering = !cheering">{{ cheering ? '×' : '🙂' }}</button>
       </div>
       <button
         v-if="crew && (can.meet || can.land)"
@@ -686,7 +837,7 @@ onBeforeUnmount(() => {
         <StatIcon name="crew" class="size-5" />{{ can.meet ? `${met}/${FRIENDS.length}` : 'Landings' }}
       </button>
       <!-- Always the same height, so no button moves under a thumb -->
-      <div class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-2.5 max-lg:shadow-cartoon lg:h-52">
+      <div class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:p-2.5 lg:h-52" :class="riding ? 'max-lg:border-transparent' : 'max-lg:border-black max-lg:bg-white max-lg:shadow-cartoon'">
         <button
           v-if="riding"
           type="button"
@@ -698,17 +849,18 @@ onBeforeUnmount(() => {
           @click="cashOut"
         >
           <span class="block pt-[0.12em] text-2xl leading-[1.15]">{{ busy ? 'Jumping…' : 'Bail out' }}</span>
-          <span v-pop="Math.floor(shown)" class="flex items-center justify-center gap-2 pt-[0.12em] text-6xl leading-[1.1] tabular-nums"><StatIcon name="coin" class="size-11" />{{ Math.floor(mine!.bet * shown + 1e-9) }}</span>
+          <span v-pop="Math.floor(shown)" class="-mt-[0.2em] flex items-center justify-center gap-2 pt-[0.32em] text-6xl leading-[1.1] tabular-nums"><StatIcon name="coin" class="size-11" />{{ Math.floor(mine!.bet * shown + 1e-9) }}</span>
         </button>
         <template v-else-if="mine && phase === 'betting'">
-          <p v-pop="mine.bet" class="pt-[0.12em] font-tusker-7600 text-[2rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.7rem]">You're in for {{ mine.bet }}!</p>
+          <p v-pop="mine.bet" class="-mt-[0.2em] pt-[0.32em] font-tusker-7600 text-[2rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.7rem]">You're in for {{ mine.bet }}!</p>
           <p class="font-bold">{{ landing ? 'Slide on the picture to steer!' : can.pump ? (fuel < 1 ? 'Tap the rocket to pump it up!' : 'Full tank! Hold on tight.') : 'Hold on tight, and bail out in time.' }}</p>
           <div v-if="can.pump" :class="landing && 'opacity-30'" class="mx-auto h-5 w-full max-w-60 overflow-hidden rounded-full border-[3px] border-black bg-white" role="progressbar" aria-label="Tank" :aria-valuenow="Math.round(fuel * 100)">
             <div class="h-full origin-left transition-transform duration-150" :class="fuel < 1 ? 'bg-pinky' : 'bg-yellowy'" :style="{ transform: `scaleX(${fuel})` }"></div>
           </div>
         </template>
         <template v-else-if="phase !== 'loading'">
-          <p v-if="mine?.cashedAt !== undefined" class="truncate font-bold">
+          <p v-if="mine?.cashedAt === MAX" class="font-tusker-7600 text-2xl leading-none whitespace-nowrap uppercase">You reached the Moon!</p>
+          <p v-else-if="mine?.cashedAt !== undefined" class="truncate font-bold">
             <b class="font-tusker-7600 text-2xl leading-none font-normal uppercase tabular-nums">+{{ counted }}</b>
             at {{ mine.cashedAt.toFixed(2) }}x.
             {{ phase !== 'crashed' ? 'How far will it go?' : made ? 'All the way up!' : `It went to ${data?.crashedAt?.toFixed(2)}x.` }}

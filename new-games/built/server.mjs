@@ -472,55 +472,78 @@ var CHEERS = [
 var BET_MS = 5e3;
 /** Time to see the result before the next round. */
 var SHOW_MS = 2500;
+/** The Moon gets a real party, about one flight in 50. */
+var PARTY_MS = 7e3;
 var GROWTH = 15e-5;
-/** Who you meet on the way, and how high. They're there on every flight, so they say nothing about the bang. */
+/** Who you may meet on the way, how high, and how often they come: each on their own, whatever the others do. */
 var FRIENDS = [
 	{
 		id: "peep",
 		name: "Peep",
-		at: 1.5
+		at: 1.4,
+		chance: .6
 	},
 	{
 		id: "bk",
 		name: "BK",
-		at: 2
+		at: 2,
+		chance: .35
 	},
 	{
 		id: "manef",
 		name: "Manef",
-		at: 3
+		at: 3,
+		chance: .45
 	},
 	{
 		id: "thomas",
 		name: "Thomas",
-		at: 5
+		at: 5,
+		chance: .5
 	},
 	{
 		id: "jesse",
 		name: "Jesse",
-		at: 7
+		at: 7,
+		chance: .55
 	},
 	{
 		id: "karl",
 		name: "Karl",
-		at: 10
+		at: 10,
+		chance: .65
 	},
 	{
 		id: "max",
 		name: "Max",
-		at: 20
+		at: 20,
+		chance: .7
 	},
 	{
 		id: "charles",
 		name: "Charles",
-		at: 32
+		at: 32,
+		chance: .75
 	},
 	{
 		id: "sim",
 		name: "Sim",
-		at: 50
+		at: 50,
+		chance: 1
 	}
 ];
+/**
+* Does this friend come on this flight? From the round number only, so everyone aboard sees the same, and it says nothing about
+* the bang.
+*/
+function comes(round, id) {
+	const i = FRIENDS.findIndex((f) => f.id === id);
+	if (i < 0) return false;
+	let n = Math.imul(round, 0x9e3779b1) ^ Math.imul(i + 1, 0x85ebca6b);
+	n = Math.imul(n ^ n >>> 16, 569420461);
+	n = Math.imul(n ^ n >>> 15, 0x735a2d97);
+	return ((n ^ n >>> 15) >>> 0) / 2 ** 32 < FRIENDS[i].chance;
+}
 /** Taps on the rocket before takeoff: at most `each` by one player, `once` in one call, and `full` for a full tank, plus `more` for every extra pumper. */
 var PUMPS = {
 	each: 60,
@@ -568,6 +591,57 @@ function multiplierAt(ms) {
 	return Math.min(50, Math.floor(Math.exp(climbAt(ms)) * 100 + 1e-9) / 100);
 }
 var timeTo = (multiplier) => Math.log(multiplier) / GROWTH;
+// new-games/nullo-crash/goals.ts
+var height = (need, tier, title) => ({
+	id: `crash-${need}`,
+	tier,
+	title,
+	detail: need < 50 ? `Bail out at ${need}x or higher` : "Ride all the way to the Moon, at 50x",
+	of: "best",
+	need
+});
+var crew$1 = (need, tier, title, detail) => ({
+	id: `crash-crew-${need}`,
+	tier,
+	title,
+	detail,
+	of: "met",
+	need
+});
+/** About 1 flight in 2 gets to 2x, 1 in 5 to 5x, 1 in 10 to 10x, 1 in 20 to 20x, 1 in 30 to 30x, and 1 in 50 to the Moon. */
+var GOALS = [
+	height(2, "uncommon", "Double"),
+	height(5, "uncommon", "Edge of Space"),
+	crew$1(5, "rare", "Good Company", "Meet 5 friends on the way up"),
+	height(10, "rare", "Space Station"),
+	height(20, "epic", "Asteroid Belt"),
+	height(30, "epic", "Comet Chaser"),
+	height(50, "lore", "Brand on the Moon"),
+	crew$1(FRIENDS.length, "gooner", "Full Crew", `Meet all ${FRIENDS.length} friends, Sim on the Moon too`)
+];
+/** The last one, for whoever has all the others. It gives this card too. */
+var LAST = {
+	id: "crash-card",
+	tier: "crown",
+	title: "Brand Card",
+	detail: "Reach every Nullo Crash milestone",
+	card: "brand-crash"
+};
+/** Hidden until you find it, like the other secret missions: 500 Goon Coins and a profile picture. */
+var SECRET = {
+	id: "secret-crash",
+	title: "Close Call",
+	detail: "Bailed out at 2x or higher, less than a tenth of a second before the bang",
+	from: 2,
+	ms: 100
+};
+/** Whole steps, for a bar. */
+var have = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+/** The ids of everything reached. The server checks this again before it gives anything. */
+function reached(progress) {
+	const done = GOALS.filter((goal) => have(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === GOALS.length ? [...done, LAST.id] : done;
+}
 // new-games/nullo-crash/air.ts
 var newAir = () => ({
 	week: "",
@@ -612,6 +686,15 @@ function out(air, roundId, playerId, height, now) {
 		height
 	};
 }
+/** Call once a flight is over, never before: this looks at when it blew up. */
+function over(air, round) {
+	if (round.crashAt >= 50) return;
+	for (const { playerId, cashedAt } of round.bets) {
+		if (cashedAt === void 0 || cashedAt < SECRET.from || timeTo(round.crashAt) - timeTo(cashedAt) >= SECRET.ms) continue;
+		const found = air.secret ??= [];
+		if (!found.includes(playerId)) found.push(playerId);
+	}
+}
 /** Where they came down, measured from the Shack. Once for every jump. */
 function land(air, playerId, name, roundId, x, now) {
 	if (!Number.isFinite(x)) throw new Error("That is no place to land.");
@@ -641,10 +724,10 @@ function meet(air, round, playerId, roundId, friend, now) {
 	const who = FRIENDS.find((f) => f.id === friend);
 	if (!who || who.at >= 50) throw new Error("Unknown friend.");
 	const bet = round.bets.find((b) => b.playerId === playerId);
-	if (!bet || roundId !== round.id || bet.cashedAt !== void 0 && bet.cashedAt < who.at) return;
+	if (!bet || roundId !== round.id || !comes(round.id, friend) || bet.cashedAt !== void 0 && bet.cashedAt < who.at) return;
 	const since = now - round.startAt - timeTo(who.at);
 	const end = round.startAt + timeTo(Math.min(50, round.crashAt));
-	if (round.crashAt <= who.at || since < -400 || since > 4300 || now > end + 600) return;
+	if (round.crashAt <= who.at || since < -400 || since > 3700 || now > end + 600) return;
 	const key = `${playerId} ${friend}`;
 	if (air.taps.met.includes(key)) return;
 	air.taps.met.push(key);
@@ -663,6 +746,7 @@ var view$4 = (air, playerId, now) => ({
 });
 var crew = (air, playerId) => ({
 	met: air.met[playerId] ?? {},
+	secret: !!air.secret?.includes(playerId),
 	week: [...air.points].sort((a, b) => b.points - a.points).map(({ name, points, playerId: who }) => ({
 		name,
 		points,
@@ -686,6 +770,8 @@ function newRound(id, opensAt, random, history = []) {
 }
 var top = (round) => Math.min(50, round.crashAt);
 var endAt = (round) => round.startAt + timeTo(top(round));
+/** When the next round opens. */
+var nextAt = (round) => endAt(round) + (round.crashAt >= 50 ? PARTY_MS : SHOW_MS);
 function pay$1(bet, multiplier) {
 	bet.cashedAt = multiplier;
 	bet.won = Math.floor(bet.amount * multiplier + 1e-9);
@@ -702,9 +788,9 @@ function advance(round, now, random) {
 	}
 	if (now - round.startAt > DAY) return newRound(round.id + 1, now, random(), round.history);
 	let current = round;
-	while (now >= endAt(current) + SHOW_MS) {
+	while (now >= nextAt(current)) {
 		const history = [top(current), ...current.history].slice(0, 6);
-		current = newRound(current.id + 1, endAt(current) + SHOW_MS, random(), history);
+		current = newRound(current.id + 1, nextAt(current), random(), history);
 	}
 	return current;
 }
@@ -719,11 +805,13 @@ function advanceHeld(before, now, random) {
 	}
 	return round;
 }
-/** Takes off after a count of 3. */
-function launch(round, now) {
+/** Takes off after a count of 3, or with the usual time to bet if it's `real`. `height` is where it blows up, or the Moon at `MAX`. Without it, nobody knows, as always. */
+function launch(round, now, height, real = false) {
+	if (height != null && !(typeof height === "number" && height >= 1 && height <= 50)) throw new Error(`Pick a height from 1 to 50.`);
 	if (!round.held) return;
+	if (height != null) round.crashAt = Math.floor(height * 100 + 1e-9) / 100;
 	round.held = false;
-	round.startAt = now + 3e3;
+	round.startAt = now + (real ? BET_MS : 3e3);
 }
 function placeBet(round, playerId, name, roundId, amount, now) {
 	if (!BETS$2.includes(amount)) throw new Error("Pick one of the bets.");
@@ -773,7 +861,7 @@ function view$3(round, playerId, now) {
 			won: b.won
 		})),
 		crashedAt: over ? top(round) : void 0,
-		nextAt: over ? endAt(round) + SHOW_MS : void 0,
+		nextAt: over ? nextAt(round) : void 0,
 		history: round.history,
 		cheers: round.cheers.filter((c) => now - c.at < 4e3).map((c) => ({
 			id: c.id,
@@ -1526,6 +1614,8 @@ var TITLES = {
 	"shack-street": "Shack Street",
 	plinko: "Plinko"
 };
+/** Coins the house adds to the jackpot for every finished pint, since a pint is free. The other games add a share of each bet. */
+var PINT_ADDS = 10;
 function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = false } = {}) {
 	const saved = load(file, clock());
 	const bank = saved.club;
@@ -1602,6 +1692,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			if (saved.paidBets.includes(bet.playerId)) continue;
 			saved.paidBets.push(bet.playerId);
 			recordBet(bank, bet.playerId, "Nullo Crash", bet.amount, bet.won ?? 0);
+			feedPot(bank, bet.amount);
 			if (bet.won === void 0) continue;
 			pay(bank, bet.playerId, bet.won);
 			out(saved.air, round.id, bet.playerId, bet.cashedAt, now);
@@ -1613,7 +1704,10 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		const last = saved.round;
 		const round = (redo ? advanceHeld : advance)(last, now, random);
 		payBets(last, now);
-		if (round.id !== last?.id) saved.paidBets = [];
+		if (round.id !== last?.id) {
+			saved.paidBets = [];
+			if (last) over(saved.air, last);
+		}
 		saved.round = round;
 		open$1(saved.air, round, weekOf(now));
 		return {
@@ -1626,6 +1720,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			pay(bank, playerId, won);
 			const text = `+${Math.round((won / amount - 1) * 100)}%`;
 			recordBet(bank, playerId, "Shack Street", amount, won, text);
+			feedPot(bank, amount);
 			brag(playerId, "Shack Street", amount, won, 1.5, text);
 		}
 	}
@@ -1687,7 +1782,9 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				},
 				finish(id, tilts) {
 					const { now } = daysNow();
+					const again = saved.pints.some((day) => day.pours.some((pour) => pour.id === id && pour.verdict));
 					const { score } = finish(saved.pints, me.id, id, tilts, now);
+					if (!again) feedPot(bank, PINT_ADDS / POT_SHARE);
 					recordScore(bank, me.id, "Split the G", score, `${score.toFixed(2)}%`);
 					return state();
 				}
@@ -1701,7 +1798,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 					...view$4(saved.air, me.id, now)
 				};
 			};
-			const crew$1 = () => crew(saved.air, me.id);
+			const crew$2 = () => crew(saved.air, me.id);
 			return {
 				state,
 				bet(roundId, amount) {
@@ -1719,17 +1816,17 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 					payBets(round, now);
 					return state();
 				},
-				launch() {
+				launch(height, real) {
 					if (!redo) throw new Error("Only while testing.");
 					const { round, now } = roundNow();
-					launch(round, now);
+					launch(round, now, height, real === true);
 					return state();
 				},
 				cheer(emoji) {
 					const { round, now } = roundNow();
 					cheer(round, me.id, me.name, emoji, now);
 				},
-				crew: crew$1,
+				crew: crew$2,
 				pump(roundId, count) {
 					const { round, now } = roundNow();
 					pump(saved.air, round, me.id, roundId, count, now);
@@ -1737,12 +1834,12 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				land(roundId, x) {
 					const { now } = roundNow();
 					land(saved.air, me.id, me.name, roundId, x, now);
-					return crew$1();
+					return crew$2();
 				},
 				meet(roundId, friend) {
 					const { round, now } = roundNow();
 					meet(saved.air, round, me.id, roundId, friend, now);
-					return crew$1();
+					return crew$2();
 				}
 			};
 		},
@@ -1790,6 +1887,20 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 	};
 	return {
 		save,
+		/** What a player did in Nullo Crash, and the milestones they reached: for the player's collection, and to check a claim. */
+		crashProgress(playerId) {
+			roundNow();
+			const { met, secret } = crew(saved.air, playerId);
+			const progress = {
+				best: bank.accounts.find((a) => a.id === playerId)?.records?.[TITLES["nullo-crash"]]?.best ?? 0,
+				met: Object.keys(met).length,
+				secret
+			};
+			return {
+				...progress,
+				reached: reached(progress)
+			};
+		},
 		/** Runs from start to end without waiting for anything, so two calls can never mix. */
 		handle(playerId, game, call, args) {
 			const me = join(playerId);

@@ -55,6 +55,8 @@ export interface Landing {
 export interface CrewState {
   /** How often you met each of `FRIENDS`, by id. */
   met: Record<string, number>
+  /** You found the secret mission of `goals.ts`. */
+  secret: boolean
   /** Best first. */
   week: { name: string; points: number; mine: boolean }[]
 }
@@ -64,8 +66,8 @@ export interface CrashApi {
   state(): Promise<CrashState>
   bet(round: number, amount: number): Promise<CrashState>
   cashOut(round: number): Promise<CrashState>
-  /** Only while testing: take off now. The real site doesn't need it. */
-  launch(): Promise<CrashState>
+  /** Only while testing: take off now, and blow up at `height` if you give one. `real` gives the usual time to bet. The real site must never have this. */
+  launch(height?: number, real?: boolean): Promise<CrashState>
   /** `emoji` is one of `CHEERS`. Everyone sees it. */
   cheer(emoji: string): Promise<void>
   // The minigames. Each one can be left out: the page then hides it
