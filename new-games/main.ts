@@ -16,8 +16,11 @@ const pages: Record<string, Component> = {
   'shack-street': ShackStreetPage,
   plinko: PlinkoPage,
 }
+const CARDS = 'https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards'
 /** The cut-out photo of his Nullos 22 card. */
-const BRAND = 'https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards/2022/brand.webp'
+const BRAND = `${CARDS}/2022/brand.webp`
+/** Peep, Jesse and Max, in the spa of Nullo Crash. */
+const SPA = ['2022/peep', 'alt/2022-jesse-0', '2024/max'].map((card) => `${CARDS}/${card}.webp`)
 
 /** Sends every call of a game's `api` to the server. */
 function connect<Api extends object>(game: string): Api {
@@ -61,7 +64,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createClub(club))
   app.mount(el)

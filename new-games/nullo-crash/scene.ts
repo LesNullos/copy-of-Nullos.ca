@@ -64,6 +64,15 @@ const SKY: readonly [number, Color, Color, Color][] = [
 ]
 const CONFETTI = ['#ff9cdd', '#5fd0b4', '#ffe927', '#70acfe', '#ffffff', '#ffa24b']
 const LAMPS = ['#ff6161', '#ffe927', '#5fd0b4', '#70acfe', '#ff9cdd']
+/**
+ * Who's in the spa: which part of the photo is above the water (x, y, width, height), how wide that is, and where they sit. Those behind come
+ * first. The photos themselves are in `main.ts`, in the same order.
+ */
+const BATHERS = [
+  { cut: [60, 0, 730, 600], w: 40, x: 1, y: -3 },
+  { cut: [90, 0, 510, 480], w: 33, x: -23, y: 2 },
+  { cut: [185, 0, 440, 390], w: 32, x: 24, y: 2 },
+] as const
 const PHOTO = { w: 428, h: 500, scale: 0.3, x: -68, y: -130, lamp: { x: -11.5, y: -118 } }
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -114,11 +123,18 @@ export function createScene(calm: boolean) {
     geese: [art.goose(true), art.goose(false)],
     curtain: art.curtain(),
     yard: art.yard(),
+    leftWood: art.leftWood(),
+    behind: art.behind(),
+    backTree: art.backTree(),
+    lineTree: art.lineTree(),
+    pad: art.pad(),
+    frontTree: art.frontTree(),
   }
   const collar = art.collar(once.hull)
   const sheet = document.createElement('canvas')
-  let wide: { w: number; far: art.Sprite; trees: art.Sprite; near: art.Sprite; shore: art.Sprite } | undefined
+  let wide: { w: number; far: art.Sprite; trees: art.Sprite; near: art.Sprite; shore: art.Sprite; herbs: art.Sprite; tall: art.Sprite; wood: art.Sprite } | undefined
   let brand: art.Sprite | undefined
+  const bathers: (art.Sprite | undefined)[] = []
 
   let last = 0
   let lift = 0
@@ -320,6 +336,11 @@ export function createScene(calm: boolean) {
     dress(picture: HTMLImageElement) {
       brand = art.photo(picture, PHOTO.w, PHOTO.h)
     },
+    /** Someone gets in the spa: `i` is their place in `BATHERS`. */
+    join(i: number, picture: HTMLImageElement) {
+      const who = BATHERS[i]
+      if (who) bathers[i] = art.bather(picture, who.cut, who.w)
+    },
     reset() {
       lift = shake = flash = broke = down = boost = scroll = 0
       bang = 9
@@ -408,9 +429,19 @@ export function createScene(calm: boolean) {
       const free = Math.max(120, h - view.top - view.bottom)
       const big = w >= 700
       // The beach below the rocket, where there's space for it
-      const room = big ? 96 : Math.max(24, Math.min(50, (free - 290) * 0.35))
+      const room = big ? 150 : Math.max(24, Math.min(78, (free - 290) * 0.4))
       // It stands to the right of the Shack, and moves to the middle as it climbs
-      const pad = big ? w / 2 + 90 : w * 0.62
+      const pad = big ? w / 2 + 115 : w * 0.64
+      /** How far the shore comes forward: a bay in a U shape, with Brand at the end of the right arm. */
+      const edge = (x: number) => {
+        const bend = (from: number, to: number) => {
+          const t = Math.min(1, Math.max(0, (x - from) / (to - from)))
+          return t * t * (3 - 2 * t)
+        }
+        const right = bend(pad - (big ? 230 : 125), pad - (big ? 90 : 45))
+        const left = bend(big ? pad - 420 : w * 0.17, big ? pad - 620 : -w * 0.06)
+        return (right * (big ? 112 : 74) + left * (big ? 85 : 50)) * (1 + Math.sin(x / 31) * 0.07 + Math.sin(x / 13) * 0.04)
+      }
       size = Math.max(0.5, Math.min(big ? 1.5 : 1.12, free / 335))
       ground = h - view.bottom - room + high
       const rest = h - view.bottom - room - 123 * size
@@ -424,13 +455,35 @@ export function createScene(calm: boolean) {
       const rumble = calm ? 0 : shake + (flying ? 0.8 + heat * 2.4 : 0) + eager * 1.6
       rocket = { x: pad + (w / 2 - pad) * lift + sway, y: Math.min(still + heave - pop * size, fell ? ground - 30 * size : Infinity) }
 
+      /** The Shack: how big, where, and how far up from where Brand takes off. */
+      const s = big ? 1.25 : Math.min(0.62, (w / 390) * 0.62)
+      const camp = big ? w / 2 - 258 : 196 * s
+      const slope = 120 * s + (big ? 16 : 8)
+      /** Where the grass gives way to the rocks: never a straight line. */
+      const rim = (px: number) => (Math.sin(px / 53) * 9 + Math.sin(px / 21 + 2) * 5 + Math.sin(px / 127 + 1) * 8) * (big ? 1.1 : 0.5)
+      /** The stone path, measured from the Shack down. */
+      const way = [
+        ...([[36, 9], [70, 12], [100, 15], [117, 28], [122, 48], [124, 72]] as const).map(([px, py]) => [camp + px * s, py * s] as const),
+        [Math.max(camp + 126 * s, pad - (big ? 90 : 60)), slope - (big ? 18 : 12)] as const,
+      ]
+
       if (!wide || wide.w !== w) {
         wide = {
           w,
           far: art.mountains(w + 40, big ? 210 : 130, '#5b3f86', '#f7b3a4', 2),
           trees: art.forest(w + 40, big ? 120 : 84, 34, '#33285f', undefined, 4),
           near: art.forest(w + 40, big ? 190 : 118, 46, '#15233f', '#1f4354', 8),
-          shore: art.shore(w + 40, big ? 146 : 76, big),
+          shore: art.shore(w + 40, big ? 58 : 30, big, (px) => edge(px - 20), rim),
+          herbs: art.herbs(w + 40, big ? 190 : 100, big),
+          tall: art.tallHerbs(
+            w + 40,
+            (px) => slope - (big ? 20 : 8) + rim(px),
+            big ? 1.4 : 0.8,
+            (px) => (px - 20 < camp - 125 * s ? 88 : px - 20 < camp + 112 * s ? 96 : 40) * s,
+            way.map(([px, py]) => [px + 20, py] as const),
+            big ? 21 : 11,
+          ),
+          wood: art.wood(big ? w / 2 + 180 : w - 120, big),
         }
       }
 
@@ -621,8 +674,7 @@ export function createScene(calm: boolean) {
       }
 
       // Seen from the shore of the St. Lawrence: the Shack, its deck and spa, then the rocks, then the river
-      const s = big ? 1.25 : Math.min(0.62, (w / 390) * 0.62)
-      const back = ground - 88 * s - (big ? 16 : 8)
+      const back = ground - slope
       const water = ground + (big ? 34 : 20)
       if (back < h + 240) {
         art.stamp(c, wide.near, -20, back + 2)
@@ -636,14 +688,14 @@ export function createScene(calm: boolean) {
         c.lineWidth = 3
         c.strokeStyle = '#000'
         c.stroke()
-        art.stamp(c, wide.shore, -20, water)
+        art.stamp(c, wide.herbs, -20, back)
 
         const river = c.createLinearGradient(0, water, 0, water + 190)
         river.addColorStop(0, '#d9788f')
         river.addColorStop(0.35, '#7a4a92')
         river.addColorStop(1, '#262a68')
         c.fillStyle = river
-        const lap = (x: number) => water + Math.sin(x / 23) * 3 + (calm ? 0 : Math.sin(time / 700 + x / 41) * 2.2)
+        const lap = (x: number) => water + edge(x) + 3 + Math.sin(x / 23) * 3 + (calm ? 0 : Math.sin(time / 700 + x / 41) * 2.2)
         c.beginPath()
         for (let x = -40; x <= w + 40; x += 10) c.lineTo(x, lap(x))
         c.lineTo(w + 40, h + 600)
@@ -654,10 +706,12 @@ export function createScene(calm: boolean) {
         c.beginPath()
         for (let x = -40; x <= w + 40; x += 10) c.lineTo(x, lap(x))
         c.stroke()
+        c.strokeStyle = '#ffe9dc'
         c.lineWidth = 2
         for (let i = 0; i < w / 15; i++) {
           const y = water + 11 + fixed(i + 611) * 150
           const x = fixed(i + 640) * w + (calm ? 0 : Math.sin(time / 1100 + i) * 7)
+          if (y < water + Math.max(edge(x), edge(x + 28)) + (big ? 52 : 26)) continue
           c.globalAlpha = 0.25 + fixed(i + 670) * 0.35
           c.beginPath()
           c.moveTo(x, y)
@@ -666,10 +720,40 @@ export function createScene(calm: boolean) {
         }
         c.globalAlpha = 1
 
-        const x = big ? w / 2 - 300 : 160 * s
+        const x = camp
         glow(c, x - 40 * s, back - 40 * s, 130 * s, '255,190,90', 0.35)
+        art.stamp(c, once.behind, x, back, s)
+        art.stamp(c, wide.wood, x + 138 * s, back)
+        art.stamp(c, once.leftWood, x, back, s)
+        art.stamp(c, once.backTree, x, back, s)
         art.stamp(c, once.shack, x, back, s)
+        art.stamp(c, once.lineTree, x, back, s)
+        // From the stairs, past the right of the table, to where Brand takes off
+        art.path(c, way.map(([px, py]) => [px, py + back] as const), s)
         art.stamp(c, once.yard, x, back, s)
+        BATHERS.forEach((who, i) => {
+          const picture = bathers[i]
+          if (!picture) return
+          const bx = x + (art.SPA.x + who.x) * s
+          const by = back + (art.SPA.y + who.y + 3) * s
+          const bob = calm ? 0 : (1 + Math.sin(time / 1500 + i * 2)) * 0.9 * s
+          c.save()
+          c.beginPath()
+          c.rect(bx - 40 * s, by - 80 * s, 80 * s, 80 * s)
+          c.clip()
+          art.stamp(c, picture, bx, by + bob, s)
+          c.restore()
+          // The water around them
+          c.strokeStyle = '#d9fbff'
+          c.lineWidth = 1.6 * s
+          c.beginPath()
+          c.ellipse(bx, by, who.w * 0.46 * s, 2.6 * s, 0, 0, Math.PI)
+          c.stroke()
+        })
+        art.stamp(c, wide.tall, -20, back)
+        art.stamp(c, once.frontTree, x, back, s)
+        // Closest to you, so in front of the grass
+        art.stamp(c, wide.shore, -20, water)
         /** Smoke or steam that rises and fades. */
         const rise = (px: number, py: number, high: number, r: number, alpha: number) => {
           for (let i = 0; i < 4; i++) {
@@ -684,22 +768,11 @@ export function createScene(calm: boolean) {
         }
         rise(60, -194, 62, 5, 0.42)
         rise(art.SPA.pipe.x, art.SPA.pipe.y - 14, 58, 5, 0.5)
-        rise(art.SPA.x - 12, art.SPA.y - 4, 26, 6, 0.34)
-        rise(art.SPA.x + 14, art.SPA.y - 2, 22, 5, 0.3)
+        rise(art.SPA.x - 42, art.SPA.y - 4, 30, 5, 0.3)
+        rise(art.SPA.x + 40, art.SPA.y - 2, 26, 5, 0.3)
 
-        // Where it takes off: a pallet on two logs
-        c.strokeStyle = '#000'
-        c.lineWidth = 3
-        c.fillStyle = '#c98a4f'
-        const half = 86 * size
-        for (const side of [-1, 1]) {
-          c.beginPath()
-          c.arc(pad + side * half * 0.62, ground + 4, 9 * size, 0, Math.PI * 2)
-          c.fill()
-          c.stroke()
-        }
-        c.fillRect(pad - half, ground - 10 * size, half * 2, 9 * size)
-        c.strokeRect(pad - half, ground - 10 * size, half * 2, 9 * size)
+        // Where it takes off
+        art.stamp(c, once.pad, pad, ground, size)
       }
 
       if (flying && !calm && climb > 0.12) {

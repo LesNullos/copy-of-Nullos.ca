@@ -11,13 +11,31 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: numbers that fit in their box
+
+- `public/assets/FlappyPage-DTt06CQQ.js` and `public/assets/JockeyPage-Do0Clpvo.js`: the numbers in the three boxes at the top get smaller on narrow phones, so
+  `610 km` doesn't touch the sides. To undo it, copy both files back from `original/assets/`.
+- `StatBoxes.vue` of Split the G and Nullo Crash: the size follows the length of the number. To undo it, put them back from Git and run `npm run build`.
+
+### December 23, 2026: Karl's face on the Games tab
+
+- `public/assets/GamesPage-DBsTm_UL.css`: on the Sleepy Karl Baccarat tile, his photo is lower, a bit more to the left and slightly bigger (`.baccarat-karl`: `bottom`, `left` and `width`), so the
+  logo doesn't cover his eyes. To undo it, copy the file back from `original/assets/`.
+
+### December 23, 2026: Nullo Crash waits for you while testing
+
+- Only with `npm run dev`: Brand stays on the platform until you press "Launch (testing)", then takes off after a count of 3. With `npm start`,
+  flights still follow each other by themselves, and the server refuses to launch.
+- In `new-games/nullo-crash/` (`server.ts`, `game.ts`, `NulloCrashPage.vue`) and `new-games/server.ts`. To undo it, put those back from Git and
+  run `npm run build`.
+
 ### December 23, 2026: Nullo Crash is about Brand
 
-- New `new-games/nullo-crash/`, used instead of `games/nullo-crash/`, which didn't change. Brand flies a homemade rocket from the rocks in front of the Shack, with the photo and
+- New `new-games/nullo-crash/`, used instead of `games/nullo-crash/`, which didn't change. Brand flies a homemade rocket from the shore in front of the Shack (its deck, spa with Peep, Jesse and Max, clothesline, stone path and woods), with the photo and
   the headlamp of his Nullos 22 card. All new: the scene, full screen on phones, three boxes at the top, sounds, a parachute after the bang, and a landing
   on the Moon at 50x, which used to look like a crash.
 - The auto bail-out is gone, from the page and from the server: you always have to tap yourself. The odds are the same. One fix in `server.ts`: a flight of exactly 50.00x now pays everyone still in. It has a test.
-- `new-games/main.ts` and `new-games/server.ts` use the new folder, and `main.ts` has Brand's photo instead of Peep's.
+- `new-games/main.ts` and `new-games/server.ts` use the new folder, and `main.ts` has Brand's photo instead of Peep's, plus the 3 photos for the spa.
 - On the games page: a new picture, `new-games/nullo-crash.webp`, and a moving one, `new-games/nullo-crash-moving.webp` (`moving` in `site-options.js`):
   the rocket shakes on the pad, about to launch. It repeats every 2.5 seconds, without a visible cut.
 - Rebuilt `new-games/app.js` and `new-games/built/server.mjs`. New `screenshots/`.

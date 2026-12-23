@@ -45,7 +45,7 @@ interface Options {
   clock?: () => number
   /** From 0 up to, but not including, 1. */
   random?: () => number
-  /** For testing only: Split the G as often as you like, with the glass you choose. */
+  /** For testing only: Split the G as often as you like, with the glass you choose, and Nullo Crash only takes off when you say so. */
   redo?: boolean
 }
 
@@ -139,7 +139,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
   function roundNow() {
     const now = clock()
     const last = saved.round
-    const round = crash.advance(last, now, random)
+    const round = (redo ? crash.advanceHeld : crash.advance)(last, now, random)
     payBets(last, now)
     if (round.id !== last?.id) saved.paidBets = []
     saved.round = round
@@ -224,6 +224,12 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
           const { round, now } = roundNow()
           crash.cashOut(round, me.id, roundId, now)
           payBets(round, now)
+          return state()
+        },
+        launch() {
+          if (!redo) throw new Error('Only while testing.')
+          const { round, now } = roundNow()
+          crash.launch(round, now)
           return state()
         },
         cheer(emoji) {

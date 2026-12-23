@@ -11,7 +11,7 @@ npm run dev   # the same, for testing
 ```
 
 **For testing**, `npm run dev` signs you in as a test player with every card and some coins, and lets you play Split the G as often as you
-like, with the glass you choose. Both commands use the same address, so stop one before starting the other.
+like, with the glass you choose. Nullo Crash only takes off when you press **Launch (testing)**. Both commands use the same address, so stop one before starting the other.
 
 **On a phone:** connect it to the same Wi-Fi as the computer, and open the phone address that `npm start` shows. To get it as an app on
 an iPhone, use Safari's Share button, then Add to Home Screen. The computer has to stay on, with `npm start` running.

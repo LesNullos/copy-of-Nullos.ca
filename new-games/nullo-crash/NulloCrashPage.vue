@@ -19,7 +19,7 @@ const HOW_TO = [
   'The higher Brand flies, the more your bet is worth. The Moon is at 50x.',
   'Bail out before his rocket blows up, or lose your bet.',
 ]
-const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string }>()
+const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[] }>()
 /** For the site's own haptics. */
 const emit = defineEmits<{ feel: [kind: 'light' | 'success' | 'error'] }>()
 
@@ -413,6 +413,11 @@ onMounted(() => {
     picture.onload = () => scene.dress(picture)
     picture.src = props.brand
   }
+  props.spa?.forEach((src, i) => {
+    const picture = new Image()
+    picture.onload = () => scene.join(i, picture)
+    picture.src = src
+  })
   void load()
   frame = requestAnimationFrame(draw)
   timer = window.setInterval(poll, 60)
@@ -456,7 +461,9 @@ onBeforeUnmount(() => {
       </div>
       <div class="pointer-events-none absolute inset-x-0 text-center" :style="{ top: `${textTop}px` }">
         <template v-if="phase === 'betting'">
-          <div class="text-white [paint-order:stroke_fill] [-webkit-text-stroke:6px_#000] max-lg:[@media(max-height:760px)]:flex max-lg:[@media(max-height:760px)]:items-center max-lg:[@media(max-height:760px)]:justify-center max-lg:[@media(max-height:760px)]:gap-2">
+          <!-- Only while testing -->
+          <button v-if="data?.held" type="button" class="pointer-events-auto rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.5] uppercase shadow-cartoon active:translate-y-0.5" :disabled="busy" @click="act(() => props.api.launch())">Launch (testing)</button>
+          <div v-else class="text-white [paint-order:stroke_fill] [-webkit-text-stroke:6px_#000] max-lg:[@media(max-height:760px)]:flex max-lg:[@media(max-height:760px)]:items-center max-lg:[@media(max-height:760px)]:justify-center max-lg:[@media(max-height:760px)]:gap-2">
             <p class="pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase">Takeoff in</p>
             <p v-pop="seconds" class="pt-[0.1em] font-tusker-7600 text-7xl leading-none lg:text-8xl max-lg:[@media(max-height:760px)]:text-4xl" :class="seconds <= 3 && 'text-yellowy'">{{ seconds }}</p>
           </div>

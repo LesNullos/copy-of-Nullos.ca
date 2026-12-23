@@ -8,6 +8,8 @@ export const RETURN = 0.97
 export interface Round {
   id: number
   startAt: number
+  /** Only while testing: waiting for `launch`, or `false` once launched. */
+  held?: boolean
   /** Secret until the round is over. */
   crashAt: number
   bets: { playerId: string; name: string; amount: number; cashedAt?: number; won?: number }[]
@@ -50,6 +52,26 @@ export function advance(round: Round | undefined, now: number, random: () => num
   return current
 }
 
+const HOUR = 3_600_000
+
+/** For testing only: use it instead of `advance`, and no flight leaves before `launch`. */
+export function advanceHeld(before: Round | undefined, now: number, random: () => number): Round {
+  if (before?.held) before.startAt = now + HOUR
+  const round = advance(before, now, random)
+  if (round.held === undefined && !round.bets.length) {
+    round.held = true
+    round.startAt = now + HOUR
+  }
+  return round
+}
+
+/** Takes off after a count of 3. */
+export function launch(round: Round, now: number) {
+  if (!round.held) return
+  round.held = false
+  round.startAt = now + 3000
+}
+
 export function placeBet(round: Round, playerId: string, name: string, roundId: number, amount: number, now: number) {
   if (!BETS.includes(amount)) throw new Error('Pick one of the bets.')
   if (round.bets.some((b) => b.playerId === playerId)) return
@@ -83,6 +105,7 @@ export function view(round: Round, playerId: string, now: number): CrashState {
     serverNow: now,
     round: round.id,
     startAt: round.startAt,
+    held: round.held || undefined,
     players: round.bets.map((b) => ({
       name: b.name,
       bet: b.amount,

@@ -25,6 +25,8 @@ export interface CrashState {
   round: number
   /** Bets close and Brand takes off. */
   startAt: number
+  /** He waits until someone calls `launch`: only while testing. */
+  held?: boolean
   players: CrashPlayer[]
   /** Only once the rocket blew up. Never send it earlier. */
   crashedAt?: number
@@ -41,6 +43,8 @@ export interface CrashApi {
   state(): Promise<CrashState>
   bet(round: number, amount: number): Promise<CrashState>
   cashOut(round: number): Promise<CrashState>
+  /** Only while testing: take off now. The real site doesn't need it. */
+  launch(): Promise<CrashState>
   /** `emoji` is one of `CHEERS`. Everyone sees it. */
   cheer(emoji: string): Promise<void>
 }

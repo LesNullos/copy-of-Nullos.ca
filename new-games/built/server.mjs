@@ -519,6 +519,23 @@ function advance(round, now, random) {
 	}
 	return current;
 }
+var HOUR = 36e5;
+/** For testing only: use it instead of `advance`, and no flight leaves before `launch`. */
+function advanceHeld(before, now, random) {
+	if (before?.held) before.startAt = now + HOUR;
+	const round = advance(before, now, random);
+	if (round.held === void 0 && !round.bets.length) {
+		round.held = true;
+		round.startAt = now + HOUR;
+	}
+	return round;
+}
+/** Takes off after a count of 3. */
+function launch(round, now) {
+	if (!round.held) return;
+	round.held = false;
+	round.startAt = now + 3e3;
+}
 function placeBet(round, playerId, name, roundId, amount, now) {
 	if (!BETS$2.includes(amount)) throw new Error("Pick one of the bets.");
 	if (round.bets.some((b) => b.playerId === playerId)) return;
@@ -558,6 +575,7 @@ function view$3(round, playerId, now) {
 		serverNow: now,
 		round: round.id,
 		startAt: round.startAt,
+		held: round.held || void 0,
 		players: round.bets.map((b) => ({
 			name: b.name,
 			bet: b.amount,
@@ -1394,7 +1412,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 	function roundNow() {
 		const now = clock();
 		const last = saved.round;
-		const round = advance(last, now, random);
+		const round = (redo ? advanceHeld : advance)(last, now, random);
 		payBets(last, now);
 		if (round.id !== last?.id) saved.paidBets = [];
 		saved.round = round;
@@ -1483,6 +1501,12 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 					const { round, now } = roundNow();
 					cashOut(round, me.id, roundId, now);
 					payBets(round, now);
+					return state();
+				},
+				launch() {
+					if (!redo) throw new Error("Only while testing.");
+					const { round, now } = roundNow();
+					launch(round, now);
 					return state();
 				},
 				cheer(emoji) {

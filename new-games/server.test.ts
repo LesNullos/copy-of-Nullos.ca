@@ -97,6 +97,28 @@ test('crash: reaching the top is paid even if nobody was looking', () => {
   expect(club('ann').coins).toBe(5900)
 })
 
+test('crash: while testing, he waits for the launch', () => {
+  const { time, ann } = setup(() => 0.9, undefined, true)
+  const { round, held } = ann<CrashState>('nullo-crash', 'state')
+  expect(held).toBe(true)
+  ann('nullo-crash', 'bet', round, 100)
+  time.now += 5 * HOUR
+  expect(ann<CrashState>('nullo-crash', 'state')).toMatchObject({ round, held: true })
+  const launched = ann<CrashState>('nullo-crash', 'launch')
+  expect(launched.held).toBeUndefined()
+  expect(launched.startAt).toBe(time.now + 3000)
+  time.now += 10 * 60_000
+  // The one after waits again, and nobody missed a flight
+  expect(ann<CrashState>('nullo-crash', 'state')).toMatchObject({ round: expect.any(Number), held: true, players: [] })
+  expect(ann<CrashState>('nullo-crash', 'state').startAt).toBeGreaterThan(time.now)
+})
+
+test('crash: nobody can launch it on the real site', () => {
+  const { ann } = setup()
+  expect(ann<CrashState>('nullo-crash', 'state').held).toBeUndefined()
+  expect(() => ann('nullo-crash', 'launch')).toThrow('testing')
+})
+
 test('shack street: same prices for everyone, never the future, and the bell pays once', () => {
   const { time, ann, bob, club } = setup(Math.random)
   time.now = Math.ceil(NOON / 60_000) * 60_000 + 5000

@@ -19,6 +19,8 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone | The shared part |
 | 2d | [Shack Street](#the-games-one-by-one): one stock everyone trades | Large: 3 server calls, one live market for everyone | The shared part |
 | 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
+| 4 | [Karl's face on the Games tab](#4-karls-face-on-the-games-tab): his photo is lower and centered | Tiny: one line of CSS | Nothing |
+| 5 | [Numbers that fit in their box](#5-numbers-that-fit-in-their-box), in BK Bird, Jockey Road and the new games | Tiny: a font size | Nothing |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
   calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
@@ -46,7 +48,7 @@ Put the numbers you want in the first line:
 - **The admin page opens without a password** (`AdminPage-DOsPAWTE.js`). Only for looking around in the copy, which has no real admin
   data. On the real site, keep the password, and keep checking it on the server.
 - **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins (`testing.mjs`), and Split the G with
-  endless replays and a choice of glass (`redo` in `new-games/server.ts`). `npm start` has none of it. On the real site, never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then hides both by itself.
+  endless replays and a choice of glass, and Nullo Crash waiting for a launch button (`redo` in `new-games/server.ts`). `npm start` has none of it. On the real site, never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then hides both by itself.
 - **Guests with 1000 coins**, topped up every day, kept by cookie in `.new-games.json`. The real site has accounts and Goon Coins.
 - **The voting texts without the e-transfer email and password** (`VoteSteps-DfftCF9F.js`). They were only taken out because this
   repository is public.
@@ -138,7 +140,7 @@ What the copy adds around the games, and is worth doing too:
 - **The site's sound setting** also counts for the games, both ways. The games keep theirs in `localStorage`, `nullos.games.muted`, as `1`
   or `0`. See `mount` in `new-games/main.ts`.
 - **Haptics:** each game's `feel` event goes to the site's own haptics.
-- **Nullo Crash** needs Brand's `brand` photo. See `BRAND` in `new-games/main.ts`.
+- **Nullo Crash** needs Brand's `brand` photo, and the `spa` photos of the friends in the spa. See `BRAND` and `SPA` in `new-games/main.ts`.
 
 **Bugs in `games/` to know about.** They were found by attacking the coin system here. `games/` is an exact copy, so it still has them:
 
@@ -166,7 +168,8 @@ For the real site. The idea is that each game is about one member of the group. 
 **there's no auto bail-out anymore**, you always have to tap yourself. Only at 50x is everyone still in paid by itself.
 
 **What's new:** Brand's cut-out photo from his Nullos 22 card, in a rocket made from a wooden tub. He takes off from the
-real place, seen from the shore of the St. Lawrence: the Shack on its posts with solar panels and open plank stairs at each end of the porch, the deck with the long table and chairs, the round spa on the left, and the rocks. His headlamp lights the way as it gets dark. There's
+real place, seen from the shore of the St. Lawrence: the Shack on its posts with solar panels and open plank stairs at each end of the porch, the deck with the long table and chairs, the round spa on its left with Peep, Jesse and Max in it, swimsuits drying on a line between two trees, a stone path to the launch platform,
+the homemade launch pad, the woods all around it, the long grass, and the rocks of the U-shaped bay, with Brand at the end of its right arm. His headlamp lights the way as it gets dark. There's
 something new to see at every height: clouds (1.5x), northern lights (2x), the Earth (3x), a space station (10x), asteroids (20x) and a
 comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang, he floats down on a parachute. On phones the picture fills the screen, with the same three boxes at the top as Split the G.
 
@@ -175,9 +178,10 @@ comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang,
 1. Copy `games/shared/`, unless it's already there, and put `new-games/nullo-crash/` next to it. Don't copy `games/nullo-crash/`.
 2. In `NulloCrashPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
 3. Write the 4 server calls as in [games/nullo-crash/README.md](games/nullo-crash/README.md), which still applies, except for `peep`
-   and `auto`: it's now `bet(roundId, amount)`.
-4. Show `<NulloCrashPage :api="…" :brand="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
+   and `auto`: it's now `bet(roundId, amount)`. Leave out `launch`, `advanceHeld` and `held`: they're only for testing here.
+4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
    `nullos/site/images/cards/2022/brand.webp` on Cloudinary. The scene is made for that photo: for another one, change `PHOTO` in `scene.ts`.
+   `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
 5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/`.
 
 | File | What it is | On the real site |
@@ -193,7 +197,7 @@ comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang,
 **Good to know**
 
 - What you see depends only on the height. Never add a sign that the bang is coming: the page doesn't know, and players would look for a pattern.
-- Without the photo, or if it doesn't load, a simple Brand is drawn instead.
+- Without the photo, or if it doesn't load, a simple Brand is drawn instead. A friend whose photo doesn't load just isn't in the spa.
 - With `prefers-reduced-motion`, nothing shakes, flashes or streaks by.
 
 **Done when**
@@ -326,6 +330,24 @@ score is in.
 - [ ] With less motion turned on, the tile and the bubbles stand still.
 - [ ] The realistic picture runs smoothly on a real iPhone, from the home screen. **This was never tested on a real phone.**
 
+## 4. Karl's face on the Games tab
+
+**For the real site.** On the tile of Sleepy Karl Baccarat, the logo covered Karl's eyes. His photo is now lower and a bit more to the left, so you see his whole face.
+
+In the styles of the games page, `.baccarat-karl` goes from `bottom: 0; left: 50%; width: 105%` to `bottom: -31%; left: 44.5%; width: 116%`. The tile already cuts off what sticks out.
+
+**Done when** you see his closed eyes and his smile under the logo, on a phone and on a computer.
+
+## 5. Numbers that fit in their box
+
+**For the real site.** In the three boxes at the top of a game, a long number touched the sides, such as `1,000` coins or `610 km`.
+
+- **BK Bird and Jockey Road:** the numbers are `min(1.5rem, 6vw)` instead of always `text-2xl`. `610 km` is `min(1.3rem, 5.3vw)`, on one line.
+- **Split the G and Nullo Crash:** the size follows the length of the number and the width of the box. See `fit` in their `StatBoxes.vue`. If you
+  make one shared box for all the games, use that one: it also works for coins in the millions.
+
+**Done when** `1,234,567` has some space on both sides, on a phone 320 pixels wide.
+
 ## Decide first
 
 Questions for the owner of the site:
@@ -337,7 +359,8 @@ Questions for the owner of the site:
 2. **Coins** (change 3)**.** The house adds 500 coins to every new jackpot, once a day at most (`POT_START`). Is that right for the real economy?
 3. **The glass says "GOONNESS"** (change 3) with a gold drawing of the real Shack between two ears of barley (`paintShack` in `view.ts`, for the real site too), instead of the logo of a real brand. Keep it?
 4. **A text in the shared folder still says "pour"** (change 3): `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink"?
-5. **Nullo Crash stars Brand** (change 2c), with his real photo. The rocket and the story are made up. Is Brand fine with it?
+5. **Nullo Crash stars Brand** (change 2c), with his real photo. The rocket and the story are made up. Is Brand fine with it? And Peep, Jesse and Max,
+   who sit in the spa with their card photos?
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 
 ## Check for yourself

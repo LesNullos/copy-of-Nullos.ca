@@ -145,24 +145,28 @@ export const shack = () =>
   })
 
 /**
- * What's in front of the Shack, measured from the same 0, 0. The big deck, with a long wooden table and wooden chairs. On its left the round
- * wooden spa, made at home: the pipe of its stove is on the side of the house.
+ * What's in front of the Shack, measured from the same 0, 0. A low deck with a long wooden table and
+ * wooden chairs. On its left, on the grass, the round wooden spa, made at home, with the pipe of its stove on the side of the house. The front
+ * of the deck goes on a little to the left, to get in the spa.
  */
-export const SPA = { x: -96, y: 22, pipe: { x: -84, y: -62 } }
+export const SPA = { x: -110, y: 15, pipe: { x: -96, y: -58 } }
 export const yard = () =>
-  sprite(-145, -75, 290, 150, (c) => {
+  sprite(-170, -74, 285, 156, (c) => {
     const board = '#c98a4f'
     const dark = '#8a5630'
     // The deck, seen a little from above
-    for (const x of [-34, 20, 74, 124]) {
+    for (const x of [-50, 0, 50, 96]) {
       c.fillStyle = dark
       c.lineWidth = 2.5
-      c.fillRect(x - 4, 50, 8, 15)
-      c.strokeRect(x - 4, 50, 8, 15)
+      c.fillRect(x - 4, 62, 8, 15)
+      c.strokeRect(x - 4, 62, 8, 15)
     }
-    shape(c, board, [[-38, 12], [124, 12], [136, 48], [-46, 48]], 3)
-    lines(c, '#00000045', 1.6, [[-40, 20], [126, 20]], [[-42, 28], [129, 28]], [[-44, 38], [132, 38]])
-    shape(c, dark, [[-46, 48], [136, 48], [136, 56], [-46, 56]], 3)
+    shape(c, board, [[-54, 22], [96, 22], [106, 60], [-60, 60]], 3)
+    lines(c, '#00000045', 1.6, [[-55, 30], [98, 30]], [[-57, 39], [101, 39]], [[-58, 49], [103, 49]])
+    shape(c, dark, [[-60, 60], [106, 60], [106, 68], [-60, 68]], 3)
+    c.save()
+    c.translate(-17, 15)
+    c.scale(0.85, 0.85)
     const chair = (x: number, y: number, back: boolean) => {
       c.fillStyle = back ? '#a86c39' : '#b97a42'
       c.lineWidth = 2.2
@@ -186,12 +190,13 @@ export const yard = () =>
     lines(c, '#00000040', 1.5, [[-26, 14], [112, 14]])
     shape(c, dark, [[-30, 20], [116, 20], [116, 24], [-30, 24]], 2.2)
     for (const x of [6, 43, 80]) chair(x, 44, false)
+    c.restore()
     // The spa. Its pipe first: it's behind, closest to the house
     const { x, y, pipe } = SPA
     lines(c, '#000', 10, [[pipe.x, y], [pipe.x, pipe.y]])
     lines(c, '#8d95a5', 5.5, [[pipe.x, y], [pipe.x, pipe.y]])
     shape(c, '#6b7384', [[pipe.x - 11, pipe.y], [pipe.x, pipe.y - 10], [pipe.x + 11, pipe.y]], 2.5)
-    const [rx, ry, deep] = [40, 13, 34]
+    const [rx, ry, deep] = [45, 13, 30]
     c.beginPath()
     c.moveTo(x - rx, y)
     c.lineTo(x - rx + 2, y + deep)
@@ -229,36 +234,177 @@ export const yard = () =>
     c.lineWidth = 2
     c.stroke()
     lines(c, '#d9fbff', 2, [[x - 18, y], [x - 6, y + 2]], [[x + 6, y - 1], [x + 17, y + 1]])
+    // The way to the spa: the front of the deck, a bit longer, in front of it
+    for (const px of [-114, -84]) {
+      c.fillStyle = dark
+      c.lineWidth = 2.5
+      c.fillRect(px - 4, 62, 8, 15)
+      c.strokeRect(px - 4, 62, 8, 15)
+    }
+    shape(c, board, [[-119, 48], [-50, 48], [-50, 60], [-122, 60]])
+    shape(c, dark, [[-122, 60], [-50, 60], [-50, 68], [-122, 68]])
+    lines(c, '#00000045', 1.6, [[-119, 54], [-50, 54]])
+    lines(c, '#000', 3, [[-58, 48], [-119, 48], [-122, 60], [-122, 68], [-50, 68]], [[-122, 60], [-50, 60]])
   })
 
-/** The rocks of the shore, down to the water at 0. */
-export const shore = (w: number, deep: number, big: boolean) =>
-  sprite(0, -deep - 14, w, deep + 34, (c) => {
-    shape(c, '#6d6785', [[-5, -deep], [w + 5, -deep], [w + 5, 4], [-5, 4]])
-    const rocks: { x: number; y: number; r: number; tint: number }[] = []
-    for (let row = 0; row * 7 < deep + 8; row++) {
-      const near = Math.min(1, (row * 7) / deep)
-      const r = (5 + near * 9) * (big ? 1.5 : 1)
-      for (let i = -1; i * r * 2.1 < w + 30; i++) {
-        const n = row * 97 + i
-        rocks.push({ x: i * r * 2.1 + fixed(n) * r * 1.6, y: -deep + row * 7 + fixed(n + 7) * 5, r: r * (0.62 + fixed(n + 3) * 0.6), tint: Math.floor(fixed(n + 5) * 4) })
-      }
-    }
-    for (const { x, y, r, tint } of rocks) {
-      const points = Array.from({ length: 8 }, (_, i) => {
-        const a = (i / 8) * Math.PI * 2 + 0.3
-        const far = r * (0.84 + fixed(i + x) * 0.3)
-        return [x + Math.cos(a) * far * 1.15, y + Math.sin(a) * far * 0.72] as Point
-      })
-      shape(c, ['#8d87a2', '#a59db3', '#77718f', '#bcafb8'][tint]!, points, r > 8 ? 2.2 : 1.5)
-      lines(c, '#ffffff55', r * 0.16, [[x - r * 0.55, y - r * 0.28], [x + r * 0.1, y - r * 0.42]])
+/** Grass and wild herbs, from the Shack at 0 down to the rocks. */
+export const herbs = (w: number, deep: number, big: boolean) =>
+  sprite(0, -16, w, deep + 20, (c) => {
+    const tufts = Array.from({ length: Math.round((w * deep) / (big ? 420 : 190)) }, (_, i) => ({ x: fixed(i + 801) * w, y: fixed(i + 1907) * deep, i }))
+    tufts.sort((a, b) => a.y - b.y)
+    for (const { x, y, i } of tufts) {
+      const r = (3.5 + (y / deep) * 4.5) * (big ? 1.5 : 1) * (0.7 + fixed(i + 33) * 0.6)
+      const color = ['#4f9a6a', '#3d8460', '#77b36b', '#25594a'][i % 4]!
+      for (const lean of [-0.7, -0.25, 0.2, 0.65]) lines(c, color, r * 0.24, [[x + lean * r * 0.4, y], [x + lean * r, y - r * (1.25 - Math.abs(lean) * 0.5)]])
+      if (i % 9 === 0) dot(c, ['#ffe9a8', '#f4b6d8', '#ffffff'][(i / 9) % 3]!, x + r * 0.2, y - r * 1.3, r * 0.2, 0)
     }
   }, 2)
 
-function pine(c: Paint, x: number, y: number, h: number, dark: string, light?: string) {
+/** One clump of long grass. */
+function clump(c: Paint, x: number, y: number, high: number, k: number, i: number) {
+  for (let b = 0; b < 6; b++) {
+    const lean = (b - 2.5) * 0.17 + (fixed(i * 7 + b) - 0.5) * 0.25
+    const tall = high * (0.65 + fixed(i * 5 + b + 9) * 0.45)
+    const tip: Point = [x + lean * tall, y - tall]
+    c.strokeStyle = ['#2c6b50', '#4f9a6a', '#7dbb6c', '#3d8460', '#a3c96f'][(i + b) % 5]!
+    c.lineWidth = 1.7 * k
+    c.beginPath()
+    c.moveTo(x + (b - 2.5) * 1.3 * k, y)
+    c.quadraticCurveTo(x + lean * tall * 0.25, y - tall * 0.6, tip[0], tip[1])
+    c.stroke()
+    // Some have gone to seed
+    if (b === 2 && i % 3 === 0) lines(c, '#e3c78a', 2.8 * k, [tip, [tip[0] - lean * 5 * k, tip[1] + 5 * k]])
+  }
+  c.strokeStyle = '#000'
+}
+
+/** Long grass, from the Shack at 0 down to `low`. `from` is where it starts at each spot, and none grows closer than `clear` to the path. */
+export const tallHerbs = (w: number, low: (x: number) => number, k: number, from: (x: number) => number, path: readonly Point[], clear: number) =>
+  sprite(0, -70, w, low(0) + 140, (c) => {
+    const open = (x: number, y: number) =>
+      path.every(([bx, by], i) => {
+        const [ax, ay] = path[Math.max(0, i - 1)]!
+        const long = (bx - ax) ** 2 + (by - ay) ** 2 || 1
+        const t = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / long))
+        return Math.hypot(x - ax - (bx - ax) * t, y - ay - (by - ay) * t) > clear
+      })
+    const clumps = Array.from({ length: Math.round((w / k) * 0.75) }, (_, i) => {
+      const x = fixed(i + 1201) * w
+      return { x, y: from(x) + fixed(i + 1301) ** 0.7 * (low(x) - from(x)), i }
+    }).filter(({ x, y }) => open(x, y))
+    clumps.sort((a, b) => a.y - b.y)
+    for (const { x, y, i } of clumps) clump(c, x, y, (17 + fixed(i + 1401) * 15) * k, k, i)
+  }, 2)
+
+/** A big rock with an odd shape, no two the same. */
+function boulder(c: Paint, x: number, y: number, r: number, n: number) {
+  const wide = 0.95 + fixed(n + 3) * 0.6
+  const tall = 0.6 + fixed(n + 6) * 0.45
+  const points = Array.from({ length: 9 }, (_, i): Point => {
+    const a = (i / 9) * Math.PI * 2 + fixed(n + 1)
+    const far = r * (0.66 + fixed(n * 9 + i) * 0.52)
+    return [x + Math.cos(a) * far * wide, y + Math.sin(a) * far * tall]
+  })
+  const [light, dark] = [['#b3abc2', '#6f6988'], ['#9f97b3', '#5f5a7a'], ['#c4b8c2', '#7d7390'], ['#8f8aa8', '#575273']][Math.floor(fixed(n + 5) * 4)] as [string, string]
+  shape(c, ramp(c, x, y - r * tall, x + r * 0.4, y + r * tall, light, dark), points, 2.6)
+  // Its flat sides
+  const mid: Point = [x + (fixed(n + 11) - 0.5) * r * 0.5, y - r * tall * 0.15]
+  const top = points.filter(([, py]) => py < y - r * tall * 0.2)
+  if (top.length > 1) shape(c, '#ffffff30', [...top, mid])
+  lines(c, '#00000070', 1.6, [mid, points[1]!], [mid, points[4]!])
+  if (r < 30) return
+  // The huge ones have more sides, cracks and moss
+  shape(c, '#00000026', [points[1]!, points[2]!, points[3]!, points[4]!, mid])
+  shape(c, '#ffffff1c', [points[4]!, points[5]!, mid])
+  lines(c, '#00000055', 1.6, [mid, points[7]!], [mid, points[2]!])
+  const side: Point = [(mid[0] + points[2]![0]) / 2, (mid[1] + points[2]![1]) / 2]
+  lines(c, '#00000060', 1.6, [side, [side[0] + r * 0.2, side[1] - r * 0.12], [side[0] + r * 0.34, side[1] - r * 0.02]])
+  for (let i = 0; i < 9; i++) {
+    const t = fixed(n + i + 60)
+    const [a, b] = [points[5 + (i % 3)]!, points[6 + (i % 3)]!]
+    dot(c, ['#5d9a68', '#7dbb6c', '#4a8560'][i % 3]!, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + r * 0.07, r * (0.035 + fixed(n + i + 80) * 0.045))
+  }
+}
+
+/**
+ * The rocks of the shore. The water starts at 0, or lower where the shore comes forward: `edge` says how much. The land is a bay in a U shape,
+ * with Brand at the end of its right arm. `rim` is where the grass ends, higher or lower at each spot, so the two run into each other.
+ */
+export const shore = (w: number, deep: number, big: boolean, edge: (x: number) => number, rim: (x: number) => number) => {
+  let low = 0
+  for (let x = 0; x <= w; x += 8) low = Math.max(low, edge(x))
+  return sprite(0, -deep - 60, w, deep + low + 96, (c) => {
+    const k = big ? 1.5 : 1
+    const bed: Point[] = []
+    for (let x = -10; x <= w + 10; x += 8) bed.push([x, rim(x) - deep + 5 * k])
+    for (let x = w + 5; x > -10; x -= 8) bed.push([x, edge(x) - 3])
+    shape(c, '#6d6785', bed)
+    for (let y = -deep - 24 * k, row = 0; y < low; row++) {
+      const near = Math.max(0, Math.min(1.5, (y + deep) / (deep + 30)))
+      const r = (5 + near * 8) * k
+      for (let i = -1; i * r * 2.1 < w + 30; i++) {
+        const n = row * 97 + i
+        const px = i * r * 2.1 + fixed(n) * r * 1.6
+        const py = y + fixed(n + 7) * 5
+        if (py > edge(px) - r * 0.2) continue
+        // Fewer and fewer toward the grass
+        const inside = (py - rim(px) + deep) / (16 * k)
+        if (inside < 1 && fixed(n + 77) > 0.12 + Math.max(0, inside + 0.5) * 0.6) continue
+        const size = r * (0.62 + fixed(n + 3) * 0.6)
+        const points = Array.from({ length: 8 }, (_, q) => {
+          const a = (q / 8) * Math.PI * 2 + 0.3
+          const far = size * (0.78 + fixed(q + px) * 0.42)
+          return [px + Math.cos(a) * far * 1.15, py + Math.sin(a) * far * 0.72] as Point
+        })
+        shape(c, ['#8d87a2', '#a59db3', '#77718f', '#bcafb8'][Math.floor(fixed(n + 5) * 4)]!, points, size > 8 ? 2.2 : 1.5)
+        lines(c, '#ffffff55', size * 0.16, [[px - size * 0.55, py - size * 0.28], [px + size * 0.1, py - size * 0.42]])
+      }
+      y += 4 + r * 0.42
+    }
+    // Grass that comes up between the first rocks
+    const tufts = Array.from({ length: Math.round(w / (7 * k)) }, (_, i) => {
+      const x = fixed(i + 1601) * w
+      return { x, y: rim(x) - deep + (fixed(i + 1701) ** 1.6 * 30 - 3) * k, i }
+    }).filter(({ x, y }) => y < edge(x) - 12 * k)
+    tufts.sort((a, b) => a.y - b.y)
+    for (const { x, y, i } of tufts) clump(c, x, y, (9 + fixed(i + 1801) * 9) * k * (big ? 0.95 : 0.8), k * (big ? 0.9 : 0.8), i)
+    // The big odd ones, where the shore comes forward, and a few in the water just off it
+    const rocks: { x: number; y: number; r: number; n: number; wet: boolean }[] = []
+    for (let n = 0; n < w / (big ? 13 : 8); n++) {
+      const x = fixed(n + 501) * w
+      const end = edge(x)
+      const r = (11 + fixed(n + 521) * 13) * k
+      const y = 26 * k + fixed(n + 541) * (end - 26 * k)
+      if (end > 45 * k) rocks.push({ x, y, r, n, wet: false })
+      else if (n % 5 === 0) rocks.push({ x, y: end + (26 + fixed(n + 561) * 22) * k, r: r * 0.55, n, wet: true })
+    }
+    // And huge ones at the back of the bay, in front of the deck, with their feet in the water
+    const gap = big ? 128 : 58
+    for (let i = 0; i * gap < w; i++) {
+      const n = i + 900
+      const x = i * gap + fixed(n) * gap * 0.5
+      const end = edge(x)
+      const r = (33 + fixed(n + 40) * 20) * (big ? 1.4 : 0.72)
+      if (end <= 45 * k) rocks.push({ x, y: end - r * (0.2 + fixed(n + 20) * 0.3), r, n, wet: false })
+    }
+    rocks.sort((a, b) => a.y - b.y)
+    for (const { x, y, r, n, wet } of rocks) {
+      if (wet) {
+        c.beginPath()
+        c.ellipse(x, y + r * 0.35, r * 1.5, r * 0.55, 0, 0, Math.PI * 2)
+        c.fillStyle = '#ffe9dc99'
+        c.fill()
+      }
+      boulder(c, x, y, r, n)
+    }
+  }, 2)
+}
+
+/** `bare`: without its trunk, for the ones that get a longer one. */
+function pine(c: Paint, x: number, y: number, h: number, dark: string, light?: string, bare = false) {
   const w = h * 0.4
   c.fillStyle = dark
-  c.fillRect(x - h * 0.03, y - h * 0.12, h * 0.06, h * 0.14)
+  if (!bare) c.fillRect(x - h * 0.03, y - h * 0.12, h * 0.06, h * 0.14)
   for (let i = 0; i < 4; i++) {
     const top = y - h + i * h * 0.19
     const half = (w * (0.42 + i * 0.2)) / 2 + 2
@@ -274,6 +420,196 @@ export const forest = (w: number, tall: number, gap: number, dark: string, light
       pine(c, i * gap + fixed(i + seed) * gap * 0.6, 3, tall * (0.62 + fixed(i * 3 + seed) * 0.55), dark, light)
     }
   }, 2)
+
+/** The thick wood on the right of the Shack: rows of trees, closer and closer. */
+export const wood = (w: number, big: boolean) => {
+  const k = big ? 1.5 : 1
+  return sprite(-30, -165 * k, w + 30, 215 * k, (c) => {
+    for (let row = 0; row < 4; row++) {
+      const [dark, light] = [['#17304a', '#214b5c'], ['#1a3c4e', '#286058'], ['#1d4850', '#33735f'], ['#205550', '#418a68']][row] as [string, string]
+      for (let i = 0; i * 25 * k < w + 30; i++) {
+        const n = row * 53 + i
+        const x = (row * 11 + i * 25 + fixed(n + 71) * 15) * k
+        pine(c, x, (row * 11 + fixed(n + 5) * 6) * k, (96 + fixed(n + 17) * 52 - row * 5) * k, dark, light)
+      }
+    }
+  }, 2)
+}
+
+/** The trees on the left of the spa, as far as the widest screen goes. Closer and closer, like the wood on the right. */
+export const leftWood = () =>
+  sprite(-760, -200, 620, 290, (c) => {
+    for (let row = 0; row < 4; row++) {
+      const [dark, light] = [['#17304a', '#214b5c'], ['#1a3c4e', '#286058'], ['#1d4850', '#33735f'], ['#205550', '#418a68']][row] as [string, string]
+      for (let i = 0; i < 19; i++) {
+        const n = row * 61 + i
+        const x = -172 - row * 13 - i * 30 - fixed(n + 301) * 14
+        pine(c, x, row * 21 + fixed(n + 311) * 9, 118 + fixed(n + 317) * 52, dark, light)
+      }
+    }
+  }, 2)
+
+/** The trees behind the Shack, higher than its roof. */
+export const behind = () =>
+  sprite(-215, -290, 450, 300, (c) => {
+    for (let row = 0; row < 2; row++) {
+      const [dark, light] = [['#15233f', '#1f4354'], ['#17304a', '#214b5c']][row] as [string, string]
+      for (let i = 0; i < 13; i++) {
+        const n = row * 41 + i
+        pine(c, -152 + row * 11 + i * 25 + fixed(n + 601) * 10, 0, 205 - row * 14 + fixed(n + 611) * 58, dark, light)
+      }
+    }
+  }, 2)
+
+/** The tree behind the spa, measured from the same 0, 0 as the Shack. */
+export const backTree = () =>
+  sprite(-200, -250, 110, 260, (c) => {
+    lines(c, '#33241f', 8, [[-148, 4], [-148, -90]])
+    pine(c, -148, -42, 200, '#1a3c4e', '#286058', true)
+  })
+
+/** The slim tree between the deck and the Shack, with a bare trunk so it hides neither the door nor the window. */
+export const lineTree = () =>
+  sprite(-80, -205, 64, 225, (c) => {
+    lines(c, '#000', 9, [[-48, 15], [-48, -110]])
+    lines(c, '#5b3a2b', 5, [[-48, 15], [-48, -110]])
+    pine(c, -48, -76, 118, '#1d4850', '#33735f', true)
+  })
+
+/** The tree beside the spa, close to you, and the clothesline from it to `lineTree`, with the swimsuits. */
+export const frontTree = () =>
+  sprite(-220, -230, 180, 325, (c) => {
+    const rope = (t: number): Point => [-168 + t * 120, -40 - t * 28 + Math.sin(t * Math.PI) * 7]
+    const line = Array.from({ length: 13 }, (_, i) => rope(i / 12))
+    lines(c, '#000', 2.6, line)
+    lines(c, '#f4ead8', 1.2, line)
+    /** Hangs something at a spot on the line. It's smaller farther away. */
+    const hang = (t: number, size: number, draw: () => void) => {
+      const [x, y] = rope(t)
+      c.save()
+      c.translate(x!, y!)
+      c.rotate(-0.15)
+      c.scale(size, size)
+      draw()
+      c.fillStyle = '#ffe927'
+      for (const px of [-4.5, 4.5]) c.fillRect(px - 0.8, -2, 1.6, 4)
+      c.restore()
+    }
+    hang(0.17, 1.4, () => {
+      // Swim shorts with a stripe
+      shape(c, '#ff5f5f', [[-6, 0], [6, 0], [7.5, 13], [1.2, 13], [0, 6], [-1.2, 13], [-7.5, 13]], 1.6)
+      lines(c, '#fff', 1.4, [[-5, 2.6], [5, 2.6]])
+    })
+    hang(0.37, 1.3, () => {
+      // A one-piece
+      shape(c, '#ffe927', [[-5, 0], [-3, 0], [-2, 4], [2, 4], [3, 0], [5, 0], [4.4, 8], [5.6, 13], [1.4, 17], [-1.4, 17], [-5.6, 13], [-4.4, 8]], 1.6)
+      for (const [x, y] of [[-2, 8], [2, 10], [-1, 13]] as const) dot(c, '#ff7ac0', x, y, 1.1)
+    })
+    hang(0.71, 1.15, () => {
+      shape(c, '#5fd0b4', [[-6, 0], [6, 0], [7, 11], [1.2, 11], [0, 5], [-1.2, 11], [-7, 11]], 1.6)
+      for (const [x, y] of [[-3.5, 4], [3.5, 6], [-4, 9]] as const) dot(c, '#fff', x, y, 1)
+    })
+    hang(0.88, 1.05, () => {
+      // Swim briefs
+      shape(c, '#6fa8ff', [[-6, 0], [6, 0], [6.5, 4], [1.5, 9], [-1.5, 9], [-6.5, 4]], 1.6)
+    })
+    lines(c, '#000', 12, [[-168, 88], [-168, -80]])
+    lines(c, '#5b3a2b', 7.5, [[-168, 88], [-168, -80]])
+    for (const [y, way] of [[58, -1], [22, -1], [-18, -1]] as const) lines(c, '#3d2620', 3, [[-168, y], [-168 + way * 9, y - 5]])
+    pine(c, -168, -24, 190, '#205550', '#418a68', true)
+  })
+
+/** The homemade launch pad, under the middle of the rocket: steel beams on two stacks of timber, with a plate below that turns the flames aside. */
+export const pad = () =>
+  sprite(-120, -34, 240, 90, (c) => {
+    // Rocks black from the tests
+    for (const [x, y, rx, ry, a] of [[0, 30, 62, 13, 0.35], [0, 29, 44, 9, 0.45]] as const) {
+      c.fillStyle = `rgba(20,14,26,${a})`
+      c.beginPath()
+      c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
+      c.fill()
+    }
+    const steel = (y0: number, y1: number) => ramp(c, 0, y0, 0, y1, '#aab3c2', '#59617a')
+    // The plate for the flames, bent like a tent
+    shape(c, steel(4, 32), [[0, 5], [34, 30], [25, 34], [0, 17], [-25, 34], [-34, 30]], 2.4)
+    lines(c, '#2a2233', 5, [[-9, 14], [0, 8], [9, 14]])
+    /** A timber you see from the side. */
+    const beam = (x: number, y: number, w: number, tint: string) => {
+      shape(c, tint, [[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + 9.5], [x - w / 2, y + 9.5]], 2.4)
+      lines(c, '#00000050', 1.1, [[x - w / 2 + 4, y + 3.4], [x + w * 0.2, y + 3]], [[x - w * 0.15, y + 6.6], [x + w / 2 - 4, y + 6.3]])
+    }
+    /** One that comes toward you: only its end. */
+    const end = (x: number, y: number) => {
+      shape(c, '#e3b077', [[x - 6, y], [x + 6, y], [x + 6, y + 9.5], [x - 6, y + 9.5]], 2.4)
+      c.strokeStyle = '#8a5630'
+      c.lineWidth = 1.1
+      for (const r of [1.4, 3.2]) {
+        c.beginPath()
+        c.ellipse(x, y + 4.8, r * 1.2, r, 0, 0, Math.PI * 2)
+        c.stroke()
+      }
+      c.strokeStyle = '#000'
+    }
+    for (const side of [-1, 1]) {
+      const x = side * 61
+      beam(x, 27, 50, '#8f5c35')
+      for (const d of [-16, 0, 16]) end(x + d, 17.5)
+      beam(x, 8, 46, '#a86c39')
+      for (const d of [-15, 15]) end(x + d, -1.5)
+      // A steel brace, down to the plate
+      lines(c, '#000', 5.5, [[side * 38, 1], [side * 24, 27]])
+      lines(c, '#8d95a5', 2.6, [[side * 38, 1], [side * 24, 27]])
+    }
+    // The two steel beams the rocket stands on, one behind the other
+    shape(c, '#59617a', [[-90, -15], [90, -15], [90, -10], [-90, -10]], 2.2)
+    shape(c, steel(-10, 0), [[-96, -10], [96, -10], [96, -6.5], [-96, -6.5]], 2.2)
+    shape(c, '#454c63', [[-93, -6.5], [93, -6.5], [93, -3.5], [-93, -3.5]], 1.6)
+    shape(c, steel(-4, 1), [[-96, -3.5], [96, -3.5], [96, 0], [-96, 0]], 2.2)
+    for (let x = -88; x <= 88; x += 16) dot(c, '#d7dde8', x, -8.2, 1.1)
+    // Yellow and black, so nobody trips
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 4; k++) shape(c, k % 2 ? '#111' : '#ffe927', [[side * (96 - k * 5), -10], [side * (91 - k * 5), -10], [side * (91 - k * 5), -6.5], [side * (96 - k * 5), -6.5]])
+      lines(c, '#000', 2, [[side * 96, -10], [side * 76, -10]], [[side * 96, -6.5], [side * 76, -6.5]])
+    }
+    // The gas can, and its hose
+    c.strokeStyle = '#000'
+    c.lineWidth = 4.5
+    c.beginPath()
+    c.moveTo(-98, 26)
+    c.bezierCurveTo(-88, 46, -52, 44, -40, 38)
+    c.bezierCurveTo(-30, 33, -26, 12, -16, -4)
+    c.stroke()
+    c.strokeStyle = '#e8853b'
+    c.lineWidth = 2
+    c.stroke()
+    c.strokeStyle = '#000'
+    shape(c, '#e8453c', [[-114, 18], [-109, 13], [-95, 13], [-92, 17], [-92, 37], [-114, 37]], 2.4)
+    lines(c, '#8f1f1f', 1.8, [[-110, 20], [-96, 34]], [[-96, 20], [-110, 34]])
+    lines(c, '#000', 2.6, [[-107, 13], [-106, 8], [-99, 8], [-98, 13]])
+  })
+
+/** Flat stones, one after the other along these points. */
+export function path(c: Paint, points: readonly Point[], size: number) {
+  let n = 0
+  let left = 0
+  for (let i = 1; i < points.length; i++) {
+    const [ax, ay] = points[i - 1]!
+    const [bx, by] = points[i]!
+    const long = Math.hypot(bx - ax, (by - ay) * 1.5)
+    for (; left < long; left += 14 * size, n++) {
+      const t = left / long
+      c.beginPath()
+      c.ellipse(ax + (bx - ax) * t + (fixed(n + 41) - 0.5) * 4 * size, ay + (by - ay) * t, size * (6 + fixed(n) * 1.8), size * 3.5, (fixed(n + 9) - 0.5) * 0.4, 0, Math.PI * 2)
+      c.fillStyle = ['#b9b1c4', '#a39bb1', '#cbc2cc'][n % 3]!
+      c.fill()
+      c.strokeStyle = '#000'
+      c.lineWidth = 1.7 * size
+      c.stroke()
+    }
+    left -= long
+  }
+}
+
 export const mountains = (w: number, tall: number, color: string, snow: string, seed: number) =>
   sprite(0, -tall, w, tall + 4, (c) => {
     for (let i = 0; i * 130 < w + 260; i++) {
@@ -441,6 +777,15 @@ export const chute = (colors: string[], half = 88) =>
       c.stroke()
     }
   })
+
+/** The part of a cut-out photo that's above the water. `w` is how wide it gets. */
+export function bather(picture: CanvasImageSource, [x, y, pw, ph]: readonly [number, number, number, number], w: number): Sprite {
+  const h = (w * ph) / pw
+  return sprite(-w / 2, -h, w, h, (c) => {
+    c.imageSmoothingQuality = 'high'
+    c.drawImage(picture, x, y, pw, ph, -w / 2, -h, w, h)
+  }, 5)
+}
 
 /** His cut-out photo, as it is on his card. */
 export function photo(picture: CanvasImageSource, w: number, h: number): Sprite {
