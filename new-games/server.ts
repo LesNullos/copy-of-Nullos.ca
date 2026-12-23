@@ -4,8 +4,8 @@ import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { costOf, type Bought } from '../games/blow-the-shack/rules'
 import type { ShackApi, Spin } from '../games/blow-the-shack/game'
 import { spin } from '../games/blow-the-shack/server'
-import type { CrashApi } from '../games/nullo-crash/game'
-import * as crash from '../games/nullo-crash/server'
+import type { CrashApi } from './nullo-crash/game'
+import * as crash from './nullo-crash/server'
 import type { Drop, PlinkoApi } from '../games/plinko/game'
 import { drop } from '../games/plinko/server'
 import type { MarketApi } from '../games/shack-street/game'
@@ -211,11 +211,11 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       }
       return {
         state,
-        bet(roundId, amount, auto) {
+        bet(roundId, amount) {
           const { round, now } = roundNow()
           if (!round.bets.some((b) => b.playerId === me.id)) {
             club.check(bank, me.id, amount)
-            crash.placeBet(round, me.id, me.name, roundId, amount, now, auto)
+            crash.placeBet(round, me.id, me.name, roundId, amount, now)
             club.take(bank, me.id, amount)
           }
           return state()

@@ -1,10 +1,10 @@
 // Shows one of the games inside the site. The site only exists as compiled code, so the games run as their own small Vue app.
 import { createApp, h, type Component } from 'vue'
 import BlowTheShackPage from '../games/blow-the-shack/BlowTheShackPage.vue'
-import NulloCrashPage from '../games/nullo-crash/NulloCrashPage.vue'
 import PlinkoPage from '../games/plinko/PlinkoPage.vue'
 import ShackStreetPage from '../games/shack-street/ShackStreetPage.vue'
 import { CLUB, createClub, type ClubApi } from '../games/shared/club'
+import NulloCrashPage from './nullo-crash/NulloCrashPage.vue'
 import SplitTheGPage from './split-the-g/SplitTheGPage.vue'
 import GameRoot from './GameRoot.vue'
 import css from './style.css?inline'
@@ -16,7 +16,8 @@ const pages: Record<string, Component> = {
   'shack-street': ShackStreetPage,
   plinko: PlinkoPage,
 }
-const PEEP = 'https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/profiles/Peep/Peep-avatar.webp'
+/** The cut-out photo of his Nullos 22 card. */
+const BRAND = 'https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards/2022/brand.webp'
 
 /** Sends every call of a game's `api` to the server. */
 function connect<Api extends object>(game: string): Api {
@@ -60,7 +61,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { peep: PEEP }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createClub(club))
   app.mount(el)

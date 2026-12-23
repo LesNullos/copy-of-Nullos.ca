@@ -10,7 +10,7 @@ npm start     # then open http://localhost:3000 (nothing to install, needs Node 
 npm run dev   # the same, for testing
 ```
 
-**For testing**, `npm run dev` signs you in as a test player with sample cards and coins, and lets you play Split the G as often as you
+**For testing**, `npm run dev` signs you in as a test player with every card and some coins, and lets you play Split the G as often as you
 like, with the glass you choose. Both commands use the same address, so stop one before starting the other.
 
 **On a phone:** connect it to the same Wi-Fi as the computer, and open the phone address that `npm start` shows. To get it as an app on
@@ -31,6 +31,7 @@ The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are
 - `games/`: an exact copy of that repository's folder. Copy a newer version over it, then run `npm run build`.
 - `new-games/split-the-g/`: this site's own Split the G, where you drink a realistic pint yourself. It replaces the one in `games/`, which
   stays untouched. `sim.ts` has every number that makes it harder or easier, and `view.ts` draws what you see.
+- `new-games/nullo-crash/`: this site's own Nullo Crash, about Brand instead of Peep, and without the auto bail-out. `art.ts` and `scene.ts` draw it.
 - `new-games/`: what connects them to this site. `server.ts` decides every result and moves the coins, `main.ts` shows the game.
 - After changing either, run `npm install` once, then `npm test`, `npm run check` and `npm run build`. The built files are kept
   in the repository, so `npm start` needs none of that.

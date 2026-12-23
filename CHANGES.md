@@ -11,6 +11,24 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: Nullo Crash is about Brand
+
+- New `new-games/nullo-crash/`, used instead of `games/nullo-crash/`, which didn't change. Brand flies a homemade rocket from the rocks in front of the Shack, with the photo and
+  the headlamp of his Nullos 22 card. All new: the scene, full screen on phones, three boxes at the top, sounds, a parachute after the bang, and a landing
+  on the Moon at 50x, which used to look like a crash.
+- The auto bail-out is gone, from the page and from the server: you always have to tap yourself. The odds are the same. One fix in `server.ts`: a flight of exactly 50.00x now pays everyone still in. It has a test.
+- `new-games/main.ts` and `new-games/server.ts` use the new folder, and `main.ts` has Brand's photo instead of Peep's.
+- On the games page: a new picture, `new-games/nullo-crash.webp`, and a moving one, `new-games/nullo-crash-moving.webp` (`moving` in `site-options.js`):
+  the rocket shakes on the pad, about to launch. It repeats every 2.5 seconds, without a visible cut.
+- Rebuilt `new-games/app.js` and `new-games/built/server.mjs`. New `screenshots/`.
+- To undo it: point the imports in `main.ts` and `server.ts` back to `../games/nullo-crash/`, put `PEEP` back in `main.ts` from Git, remove `moving` for
+  this game, and run `npm run build`.
+
+### December 23, 2026: every card in the binder while testing
+
+- Only with `npm run dev`: the test player now owns every card, also the special ones, instead of most of the yearly ones (`testing.mjs`).
+  Nothing in `public/` changed. To undo it, put `testing.mjs` back from Git.
+
 ### December 23, 2026: an easier handoff for Split the G
 
 - Only `HANDOFF.md`: a table of the files, the code for the 3 server calls, what each box shows, and the fixes for the bugs in `games/`.

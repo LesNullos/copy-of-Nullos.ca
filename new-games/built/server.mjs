@@ -455,20 +455,12 @@ function spin(bet, random, buy) {
 		won: sum([...wins, ...acts].map((w) => w.won))
 	};
 }
-// games/nullo-crash/rules.ts
+// new-games/nullo-crash/rules.ts
 var BETS$2 = [
 	10,
 	20,
 	50,
 	100
-];
-/** Heights where a bet can cash out by itself. */
-var AUTOS = [
-	1.5,
-	2,
-	3,
-	5,
-	10
 ];
 /** What friends can throw at the flight, and how long to wait between two. */
 var CHEERS = [
@@ -488,7 +480,7 @@ function multiplierAt(ms) {
 	return Math.min(50, Math.floor(Math.exp(climbAt(ms)) * 100 + 1e-9) / 100);
 }
 var timeTo = (multiplier) => Math.log(multiplier) / GROWTH;
-// games/nullo-crash/server.ts
+// new-games/nullo-crash/server.ts
 /** Share of the bets that comes back to players over time. */
 var RETURN = .97;
 /** `random` is from 0 up to, but not including, 1. */
@@ -516,11 +508,7 @@ var DAY = 864e5;
 */
 function advance(round, now, random) {
 	if (!round) return newRound(1, now, random());
-	for (const bet of round.bets) {
-		const { auto } = bet;
-		if (bet.cashedAt === void 0 && auto && auto < round.crashAt && now >= round.startAt + timeTo(auto)) pay$1(bet, auto);
-	}
-	if (round.crashAt > 50 && now >= endAt(round)) {
+	if (round.crashAt >= 50 && now >= endAt(round)) {
 		for (const bet of round.bets) if (bet.cashedAt === void 0) pay$1(bet, 50);
 	}
 	if (now - round.startAt > DAY) return newRound(round.id + 1, now, random(), round.history);
@@ -531,16 +519,14 @@ function advance(round, now, random) {
 	}
 	return current;
 }
-function placeBet(round, playerId, name, roundId, amount, now, auto) {
+function placeBet(round, playerId, name, roundId, amount, now) {
 	if (!BETS$2.includes(amount)) throw new Error("Pick one of the bets.");
-	if (auto != null && !AUTOS.includes(auto)) throw new Error("Pick one of the heights.");
 	if (round.bets.some((b) => b.playerId === playerId)) return;
-	if (roundId !== round.id || now >= round.startAt) throw new Error("Too late, Peep already took off.");
+	if (roundId !== round.id || now >= round.startAt) throw new Error("Too late, Brand already took off.");
 	round.bets.push({
 		playerId,
 		name,
-		amount,
-		auto: auto ?? void 0
+		amount
 	});
 }
 /** Pays the height at the moment the server hears about it. A repeated tap does nothing. */
@@ -576,7 +562,6 @@ function view$3(round, playerId, now) {
 			name: b.name,
 			bet: b.amount,
 			mine: b.playerId === playerId,
-			auto: b.playerId === playerId ? b.auto : void 0,
 			cashedAt: b.cashedAt,
 			won: b.won
 		})),
@@ -1485,11 +1470,11 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			};
 			return {
 				state,
-				bet(roundId, amount, auto) {
+				bet(roundId, amount) {
 					const { round, now } = roundNow();
 					if (!round.bets.some((b) => b.playerId === me.id)) {
 						check(bank, me.id, amount);
-						placeBet(round, me.id, me.name, roundId, amount, now, auto);
+						placeBet(round, me.id, me.name, roundId, amount, now);
 						take(bank, me.id, amount);
 					}
 					return state();

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import type { Spin } from '../games/blow-the-shack/game'
-import type { CrashState } from '../games/nullo-crash/game'
+import type { CrashState } from './nullo-crash/game'
 import type { Drop } from '../games/plinko/game'
 import type { MarketState } from '../games/shack-street/game'
 import type { ClubState } from '../games/shared/club'
@@ -87,13 +87,14 @@ test('crash: everyone is on the same flight, and a cash-out is paid once', () =>
   expect(club('bob').records['Nullo Crash']).toMatchObject({ streak: 0 })
 })
 
-test('crash: an automatic cash-out is paid even if nobody was looking', () => {
-  const { time, ann, club } = setup(() => 0.9)
+test('crash: reaching the top is paid even if nobody was looking', () => {
+  const { time, ann, club } = setup(() => 0.99)
   const { round } = ann<CrashState>('nullo-crash', 'state')
+  // A height to get out by itself, as in games/nullo-crash, does nothing here
   ann('nullo-crash', 'bet', round, 100, 2)
   time.now += HOUR
   ann('nullo-crash', 'state')
-  expect(club('ann').coins).toBe(1100)
+  expect(club('ann').coins).toBe(5900)
 })
 
 test('shack street: same prices for everyone, never the future, and the bell pays once', () => {

@@ -14,16 +14,16 @@ var t = {}, n = [], r = () => {}, i = () => !1, a = (e) => e.charCodeAt(0) === 1
 		let i = t[r];
 		return i === void 0 ? (++n > E && (t = /* @__PURE__ */ Object.create(null), n = 1), t[r] = e(r)) : i;
 	});
-}, O = /-\w/g, k = /* @__PURE__ */ D((e) => e.replace(O, (e) => e.slice(1).toUpperCase())), A = /\B([A-Z])/g, j = /* @__PURE__ */ D((e) => e.replace(A, "-$1").toLowerCase()), ee = /* @__PURE__ */ D((e) => e.charAt(0).toUpperCase() + e.slice(1)), te = /* @__PURE__ */ D((e) => e ? `on${ee(e)}` : ""), M = (e, t) => !Object.is(e, t), N = (e, ...t) => {
+}, O = /-\w/g, k = /* @__PURE__ */ D((e) => e.replace(O, (e) => e.slice(1).toUpperCase())), A = /\B([A-Z])/g, j = /* @__PURE__ */ D((e) => e.replace(A, "-$1").toLowerCase()), ee = /* @__PURE__ */ D((e) => e.charAt(0).toUpperCase() + e.slice(1)), M = /* @__PURE__ */ D((e) => e ? `on${ee(e)}` : ""), N = (e, t) => !Object.is(e, t), P = (e, ...t) => {
 	for (let n = 0; n < e.length; n++) e[n](...t);
-}, ne = (e, t, n, r = !1) => {
+}, te = (e, t, n, r = !1) => {
 	Object.defineProperty(e, t, {
 		configurable: !0,
 		enumerable: !1,
 		writable: r,
 		value: n
 	});
-}, P = (e) => {
+}, ne = (e) => {
 	let t = parseFloat(e);
 	return isNaN(t) ? e : t;
 }, F = (e) => {
@@ -34,7 +34,7 @@ function L(e) {
 	if (d(e)) {
 		let t = {};
 		for (let n = 0; n < e.length; n++) {
-			let r = e[n], i = g(r) ? se(r) : L(r);
+			let r = e[n], i = g(r) ? R(r) : L(r);
 			if (i) for (let e in i) t[e] = i[e];
 		}
 		return t;
@@ -42,7 +42,7 @@ function L(e) {
 	if (g(e) || v(e)) return e;
 }
 var ie = /;(?![^(]*\))/g, ae = /:([^]+)/, oe = /"(?:[^"\\]|\\[^])*"|'(?:[^'\\]|\\[^])*'|\\[^]|\/\*[^]*?\*\//g;
-function se(e) {
+function R(e) {
 	let t = {};
 	return e.replace(oe, (e) => e.startsWith("/*") ? "" : e).split(ie).forEach((e) => {
 		if (e) {
@@ -51,33 +51,33 @@ function se(e) {
 		}
 	}), t;
 }
-function R(e) {
+function z(e) {
 	let t = "";
 	if (g(e)) t = e;
 	else if (d(e)) for (let n = 0; n < e.length; n++) {
-		let r = R(e[n]);
+		let r = z(e[n]);
 		r && (t += r + " ");
 	}
 	else if (v(e)) for (let n in e) e[n] && (t += n + " ");
 	return t.trim();
 }
-function ce(e) {
+function se(e) {
 	if (!e) return null;
 	let { class: t, style: n } = e;
-	return t && !g(t) && (e.class = R(t)), n && (e.style = L(n)), e;
+	return t && !g(t) && (e.class = z(t)), n && (e.style = L(n)), e;
 }
-var z = "itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly", le = /* @__PURE__ */ e(z);
-z + "";
-function ue(e) {
+var B = "itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly", ce = /* @__PURE__ */ e(B);
+B + "";
+function le(e) {
 	return !!e || e === "";
 }
-function B(e, t, n) {
+function V(e, t, n) {
 	if (e.length !== t.length) return !1;
 	let r = !0;
 	for (let i = 0; r && i < e.length; i++) r = pe(e[i], t[i], n);
 	return r;
 }
-function V(e, t, n) {
+function ue(e, t, n) {
 	if (e.size !== t.size) return !1;
 	let r = Array.from(t), i = new Uint8Array(r.length);
 	for (let t of e) {
@@ -93,7 +93,7 @@ function V(e, t, n) {
 }
 function de(e, t, n) {
 	let r = f(e), i = f(t);
-	if (r || i || (r = p(e), i = p(t), r || i)) return r && i ? V(e, t, n) : !1;
+	if (r || i || (r = p(e), i = p(t), r || i)) return r && i ? ue(e, t, n) : !1;
 	if (Object.keys(e).length !== Object.keys(t).length) return !1;
 	for (let r in e) {
 		let i = u(e, r), a = u(t, r);
@@ -112,14 +112,14 @@ function fe(e, t, n, r) {
 function pe(e, t, n) {
 	if (e === t) return !0;
 	let r = m(e), i = m(t);
-	return r || i ? r && i ? e.getTime() === t.getTime() : !1 : (r = _(e), i = _(t), r || i ? e === t : (r = d(e), i = d(t), r || i ? r && i ? fe(e, t, n, B) : !1 : (r = v(e), i = v(t), r || i ? !r || !i ? !1 : fe(e, t, n, de) : String(e) === String(t))));
+	return r || i ? r && i ? e.getTime() === t.getTime() : !1 : (r = _(e), i = _(t), r || i ? e === t : (r = d(e), i = d(t), r || i ? r && i ? fe(e, t, n, V) : !1 : (r = v(e), i = v(t), r || i ? !r || !i ? !1 : fe(e, t, n, de) : String(e) === String(t))));
 }
 function me(e) {
 	return Object.getPrototypeOf(e) === null && e[Symbol.toPrimitive] == null && typeof e.toString != "function" && typeof e.valueOf != "function" ? x(e) : String(e);
 }
-var he = (e) => !!(e && e.__v_isRef === !0), H = (e) => g(e) ? e : e == null ? "" : d(e) || v(e) && (e.toString === b || !h(e.toString)) ? he(e) ? H(e.value) : JSON.stringify(e, ge, 2) : String(e), ge = (e, t) => he(t) ? ge(e, t.value) : f(t) ? { [`Map(${t.size})`]: [...t.entries()].reduce((e, [t, n], r) => (e[_e(t, r) + " =>"] = n, e), {}) } : p(t) ? { [`Set(${t.size})`]: [...t.values()].map((e) => _e(e)) } : _(t) ? _e(t) : v(t) && !d(t) && !C(t) ? String(t) : t, _e = (e, t = "") => _(e) ? `Symbol(${e.description ?? t})` : e, ve, ye = class {
+var H = (e) => !!(e && e.__v_isRef === !0), U = (e) => g(e) ? e : e == null ? "" : d(e) || v(e) && (e.toString === b || !h(e.toString)) ? H(e) ? U(e.value) : JSON.stringify(e, he, 2) : String(e), he = (e, t) => H(t) ? he(e, t.value) : f(t) ? { [`Map(${t.size})`]: [...t.entries()].reduce((e, [t, n], r) => (e[ge(t, r) + " =>"] = n, e), {}) } : p(t) ? { [`Set(${t.size})`]: [...t.values()].map((e) => ge(e)) } : _(t) ? ge(t) : v(t) && !d(t) && !C(t) ? String(t) : t, ge = (e, t = "") => _(e) ? `Symbol(${e.description ?? t})` : e, _e, ve = class {
 	constructor(e = !1) {
-		this.detached = e, this._active = !0, this._on = 0, this.effects = [], this.cleanups = [], this._isPaused = !1, this._warnOnRun = !0, this.__v_skip = !0, !e && ve && (ve.active ? (this.parent = ve, this.index = (ve.scopes || (ve.scopes = [])).push(this) - 1) : (this._active = !1, this._warnOnRun = !1));
+		this.detached = e, this._active = !0, this._on = 0, this.effects = [], this.cleanups = [], this._isPaused = !1, this._warnOnRun = !0, this.__v_skip = !0, !e && _e && (_e.active ? (this.parent = _e, this.index = (_e.scopes || (_e.scopes = [])).push(this) - 1) : (this._active = !1, this._warnOnRun = !1));
 	}
 	get active() {
 		return this._active;
@@ -149,22 +149,22 @@ var he = (e) => !!(e && e.__v_isRef === !0), H = (e) => g(e) ? e : e == null ? "
 	}
 	run(e) {
 		if (this._active) {
-			let t = ve;
+			let t = _e;
 			try {
-				return ve = this, e();
+				return _e = this, e();
 			} finally {
-				ve = t;
+				_e = t;
 			}
 		}
 	}
 	on() {
-		++this._on === 1 && (this.prevScope = ve, ve = this);
+		++this._on === 1 && (this.prevScope = _e, _e = this);
 	}
 	off() {
 		if (this._on > 0 && --this._on === 0) {
-			if (ve === this) ve = this.prevScope;
+			if (_e === this) _e = this.prevScope;
 			else {
-				let e = ve;
+				let e = _e;
 				for (; e;) {
 					if (e.prevScope === this) {
 						e.prevScope = this.prevScope;
@@ -195,71 +195,71 @@ var he = (e) => !!(e && e.__v_isRef === !0), H = (e) => g(e) ? e : e == null ? "
 		}
 	}
 };
-function be() {
-	return ve;
+function ye() {
+	return _e;
 }
-function xe(e, t = !1) {
-	ve && (ve.active ? ve.cleanups.push(e) : e());
+function be(e, t = !1) {
+	_e && (_e.active ? _e.cleanups.push(e) : e());
 }
-var U, Se = /* @__PURE__ */ new WeakSet(), Ce = class {
+var W, xe = /* @__PURE__ */ new WeakSet(), Se = class {
 	constructor(e) {
-		this.fn = e, this.deps = void 0, this.depsTail = void 0, this.flags = 5, this.next = void 0, this.cleanup = void 0, this.scheduler = void 0, ve && (ve.active ? ve.effects.push(this) : this.flags &= -2);
+		this.fn = e, this.deps = void 0, this.depsTail = void 0, this.flags = 5, this.next = void 0, this.cleanup = void 0, this.scheduler = void 0, _e && (_e.active ? _e.effects.push(this) : this.flags &= -2);
 	}
 	pause() {
 		this.flags |= 64;
 	}
 	resume() {
-		this.flags & 64 && (this.flags &= -65, Se.has(this) && (Se.delete(this), this.trigger()));
+		this.flags & 64 && (this.flags &= -65, xe.has(this) && (xe.delete(this), this.trigger()));
 	}
 	notify() {
-		this.flags & 2 && !(this.flags & 32) || this.flags & 8 || et(this);
+		this.flags & 2 && !(this.flags & 32) || this.flags & 8 || Ee(this);
 	}
 	run() {
 		if (!(this.flags & 1)) return this.fn();
-		this.flags |= 2, pt(this), rt(this);
-		let e = U, t = lt;
-		U = this, lt = !0;
+		this.flags |= 2, ft(this), nt(this);
+		let e = W, t = ct;
+		W = this, ct = !0;
 		try {
 			return this.fn();
 		} finally {
-			it(this), U = e, lt = t, this.flags &= -3;
+			rt(this), W = e, ct = t, this.flags &= -3;
 		}
 	}
 	stop() {
 		if (this.flags & 1) {
-			for (let e = this.deps; e; e = e.nextDep) st(e);
-			this.deps = this.depsTail = void 0, pt(this), this.onStop && this.onStop(), this.flags &= -2;
+			for (let e = this.deps; e; e = e.nextDep) ot(e);
+			this.deps = this.depsTail = void 0, ft(this), this.onStop && this.onStop(), this.flags &= -2;
 		}
 	}
 	trigger() {
-		this.flags & 64 ? Se.add(this) : this.scheduler ? this.scheduler() : this.runIfDirty();
+		this.flags & 64 ? xe.add(this) : this.scheduler ? this.scheduler() : this.runIfDirty();
 	}
 	runIfDirty() {
-		at(this) && this.run();
+		it(this) && this.run();
 	}
 	get dirty() {
-		return at(this);
+		return it(this);
 	}
-}, we = 0, Te, Ee;
-function et(e, t = !1) {
-	e.flags |= 8, t ? (e.next = Ee, Ee = e) : (e.next = Te, Te = e);
+}, Ce = 0, we, Te;
+function Ee(e, t = !1) {
+	e.flags |= 8, t ? (e.next = Te, Te = e) : (e.next = we, we = e);
+}
+function et() {
+	Ce++;
 }
 function tt() {
-	we++;
-}
-function nt() {
-	if (--we > 0) return;
-	if (Ee) {
-		let e = Ee;
-		for (Ee = void 0; e;) {
+	if (--Ce > 0) return;
+	if (Te) {
+		let e = Te;
+		for (Te = void 0; e;) {
 			let t = e.next;
 			e.next = void 0, e.flags &= -9, e = t;
 		}
 	}
 	let e;
-	for (; Te;) {
-		let t = Te;
-		for (Te = void 0; t;) {
+	for (; we;) {
+		let t = we;
+		for (we = void 0; t;) {
 			let n = t.next;
 			if (t.next = void 0, t.flags &= -9, t.flags & 1) try {
 				t.trigger();
@@ -271,249 +271,249 @@ function nt() {
 	}
 	if (e) throw e;
 }
-function rt(e) {
+function nt(e) {
 	for (let t = e.deps; t; t = t.nextDep) t.version = -1, t.prevActiveLink = t.dep.activeLink, t.dep.activeLink = t;
 }
-function it(e) {
+function rt(e) {
 	let t, n = e.depsTail, r = n;
 	for (; r;) {
 		let e = r.prevDep;
-		r.version === -1 ? (r === n && (n = e), st(r), ct(r)) : t = r, r.dep.activeLink = r.prevActiveLink, r.prevActiveLink = void 0, r = e;
+		r.version === -1 ? (r === n && (n = e), ot(r), st(r)) : t = r, r.dep.activeLink = r.prevActiveLink, r.prevActiveLink = void 0, r = e;
 	}
 	e.deps = t, e.depsTail = n;
 }
-function at(e) {
-	for (let t = e.deps; t; t = t.nextDep) if (t.dep.version !== t.version || t.dep.computed && (ot(t.dep.computed) || t.dep.version !== t.version)) return !0;
+function it(e) {
+	for (let t = e.deps; t; t = t.nextDep) if (t.dep.version !== t.version || t.dep.computed && (at(t.dep.computed) || t.dep.version !== t.version)) return !0;
 	return !!e._dirty;
 }
-function ot(e) {
-	if (e.flags & 4 && !(e.flags & 16) || (e.flags &= -17, e.globalVersion === mt) || (e.globalVersion = mt, !e.isSSR && e.flags & 128 && (!e.deps && !e._dirty || !at(e)))) return;
+function at(e) {
+	if (e.flags & 4 && !(e.flags & 16) || (e.flags &= -17, e.globalVersion === pt) || (e.globalVersion = pt, !e.isSSR && e.flags & 128 && (!e.deps && !e._dirty || !it(e)))) return;
 	e.flags |= 2;
-	let t = e.dep, n = U, r = lt;
-	U = e, lt = !0;
+	let t = e.dep, n = W, r = ct;
+	W = e, ct = !0;
 	try {
-		rt(e);
+		nt(e);
 		let n = e.fn(e._value);
-		(t.version === 0 || M(n, e._value)) && (e.flags |= 128, e._value = n, t.version++);
+		(t.version === 0 || N(n, e._value)) && (e.flags |= 128, e._value = n, t.version++);
 	} catch (e) {
 		throw t.version++, e;
 	} finally {
-		U = n, lt = r, it(e), e.flags &= -3;
+		W = n, ct = r, rt(e), e.flags &= -3;
 	}
 }
-function st(e, t = !1) {
+function ot(e, t = !1) {
 	let { dep: n, prevSub: r, nextSub: i } = e;
 	if (r && (r.nextSub = i, e.prevSub = void 0), i && (i.prevSub = r, e.nextSub = void 0), n.subs === e && (n.subs = r, !r && n.computed)) {
 		n.computed.flags &= -5;
-		for (let e = n.computed.deps; e; e = e.nextDep) st(e, !0);
+		for (let e = n.computed.deps; e; e = e.nextDep) ot(e, !0);
 	}
 	!t && !--n.sc && n.map && n.map.delete(n.key);
 }
-function ct(e) {
+function st(e) {
 	let { prevDep: t, nextDep: n } = e;
 	t && (t.nextDep = n, e.prevDep = void 0), n && (n.prevDep = t, e.nextDep = void 0);
 }
-var lt = !0, ut = [];
+var ct = !0, lt = [];
+function ut() {
+	lt.push(ct), ct = !1;
+}
 function dt() {
-	ut.push(lt), lt = !1;
+	let e = lt.pop();
+	ct = e === void 0 || e;
 }
-function ft() {
-	let e = ut.pop();
-	lt = e === void 0 || e;
-}
-function pt(e) {
+function ft(e) {
 	let { cleanup: t } = e;
 	if (e.cleanup = void 0, t) {
-		let e = U;
-		U = void 0;
+		let e = W;
+		W = void 0;
 		try {
 			t();
 		} finally {
-			U = e;
+			W = e;
 		}
 	}
 }
-var mt = 0, ht = class {
+var pt = 0, mt = class {
 	constructor(e, t) {
 		this.sub = e, this.dep = t, this.version = t.version, this.nextDep = this.prevDep = this.nextSub = this.prevSub = this.prevActiveLink = void 0;
 	}
-}, gt = class {
+}, ht = class {
 	constructor(e) {
 		this.computed = e, this.version = 0, this.activeLink = void 0, this.subs = void 0, this.map = void 0, this.key = void 0, this.sc = 0, this.__v_skip = !0;
 	}
 	track(e) {
-		if (!U || !lt || U === this.computed) return;
+		if (!W || !ct || W === this.computed) return;
 		let t = this.activeLink;
-		if (t === void 0 || t.sub !== U) t = this.activeLink = new ht(U, this), U.deps ? (t.prevDep = U.depsTail, U.depsTail.nextDep = t, U.depsTail = t) : U.deps = U.depsTail = t, _t(t);
+		if (t === void 0 || t.sub !== W) t = this.activeLink = new mt(W, this), W.deps ? (t.prevDep = W.depsTail, W.depsTail.nextDep = t, W.depsTail = t) : W.deps = W.depsTail = t, gt(t);
 		else if (t.version === -1 && (t.version = this.version, t.nextDep)) {
 			let e = t.nextDep;
-			e.prevDep = t.prevDep, t.prevDep && (t.prevDep.nextDep = e), t.prevDep = U.depsTail, t.nextDep = void 0, U.depsTail.nextDep = t, U.depsTail = t, U.deps === t && (U.deps = e);
+			e.prevDep = t.prevDep, t.prevDep && (t.prevDep.nextDep = e), t.prevDep = W.depsTail, t.nextDep = void 0, W.depsTail.nextDep = t, W.depsTail = t, W.deps === t && (W.deps = e);
 		}
 		return t;
 	}
 	trigger(e) {
-		this.version++, mt++, this.notify(e);
+		this.version++, pt++, this.notify(e);
 	}
 	notify(e) {
-		tt();
+		et();
 		try {
 			for (let e = this.subs; e; e = e.prevSub) e.sub.notify() && e.sub.dep.notify();
 		} finally {
-			nt();
+			tt();
 		}
 	}
 };
-function _t(e) {
+function gt(e) {
 	if (e.dep.sc++, e.sub.flags & 4) {
 		let t = e.dep.computed;
 		if (t && !e.dep.subs) {
 			t.flags |= 20;
-			for (let e = t.deps; e; e = e.nextDep) _t(e);
+			for (let e = t.deps; e; e = e.nextDep) gt(e);
 		}
 		let n = e.dep.subs;
 		n !== e && (e.prevSub = n, n && (n.nextSub = e)), e.dep.subs = e;
 	}
 }
-var vt = /* @__PURE__ */ new WeakMap(), yt = /* @__PURE__ */ Symbol(""), bt = /* @__PURE__ */ Symbol(""), xt = /* @__PURE__ */ Symbol("");
-function St(e, t, n) {
-	if (lt && U) {
-		let t = vt.get(e);
-		t || vt.set(e, t = /* @__PURE__ */ new Map());
+var _t = /* @__PURE__ */ new WeakMap(), vt = /* @__PURE__ */ Symbol(""), yt = /* @__PURE__ */ Symbol(""), bt = /* @__PURE__ */ Symbol("");
+function xt(e, t, n) {
+	if (ct && W) {
+		let t = _t.get(e);
+		t || _t.set(e, t = /* @__PURE__ */ new Map());
 		let r = t.get(n);
-		r || (t.set(n, r = new gt()), r.map = t, r.key = n), r.track();
+		r || (t.set(n, r = new ht()), r.map = t, r.key = n), r.track();
 	}
 }
-function Ct(e, t, n, r, i, a) {
-	let o = vt.get(e);
+function St(e, t, n, r, i, a) {
+	let o = _t.get(e);
 	if (!o) {
-		mt++;
+		pt++;
 		return;
 	}
 	let s = (e) => {
 		e && e.trigger();
 	};
-	if (tt(), t === "clear") o.forEach(s);
+	if (et(), t === "clear") o.forEach(s);
 	else {
 		let i = d(e), a = i && w(n);
 		if (i && n === "length") {
 			let e = Number(r);
 			o.forEach((t, n) => {
-				(n === "length" || n === xt || !_(n) && n >= e) && s(t);
+				(n === "length" || n === bt || !_(n) && n >= e) && s(t);
 			});
-		} else switch ((n !== void 0 || o.has(void 0)) && s(o.get(n)), a && s(o.get(xt)), t) {
+		} else switch ((n !== void 0 || o.has(void 0)) && s(o.get(n)), a && s(o.get(bt)), t) {
 			case "add":
-				i ? a && s(o.get("length")) : (s(o.get(yt)), f(e) && s(o.get(bt)));
+				i ? a && s(o.get("length")) : (s(o.get(vt)), f(e) && s(o.get(yt)));
 				break;
 			case "delete":
-				i || (s(o.get(yt)), f(e) && s(o.get(bt)));
+				i || (s(o.get(vt)), f(e) && s(o.get(yt)));
 				break;
-			case "set": f(e) && s(o.get(yt));
+			case "set": f(e) && s(o.get(vt));
 		}
 	}
-	nt();
+	tt();
+}
+function Ct(e) {
+	let t = /* @__PURE__ */ fr(e);
+	return t === e || (xt(t, "iterate", bt), /* @__PURE__ */ ur(e)) ? t : /* @__PURE__ */ lr(e) ? /* @__PURE__ */ cr(e) ? t.map((e) => mr(pr(e))) : t.map(mr) : t.map(pr);
 }
 function wt(e) {
-	let t = /* @__PURE__ */ W(e);
-	return t === e || (St(t, "iterate", xt), /* @__PURE__ */ dr(e)) ? t : /* @__PURE__ */ ur(e) ? /* @__PURE__ */ lr(e) ? t.map((e) => mr(pr(e))) : t.map(mr) : t.map(pr);
+	return xt(e = /* @__PURE__ */ fr(e), "iterate", bt), e;
 }
-function Tt(e) {
-	return St(e = /* @__PURE__ */ W(e), "iterate", xt), e;
+var Tt = (e) => mr(pr(e));
+function Et(e) {
+	return /* @__PURE__ */ lr(e) ? /* @__PURE__ */ cr(e) ? Tt : mr : pr;
 }
-var Et = (e) => mr(pr(e));
-function en(e) {
-	return /* @__PURE__ */ ur(e) ? /* @__PURE__ */ lr(e) ? Et : mr : pr;
-}
-var tn = {
+var en = {
 	__proto__: null,
 	[Symbol.iterator]() {
-		return nn(this, Symbol.iterator, en(this));
+		return tn(this, Symbol.iterator, Et(this));
 	},
 	concat(...e) {
-		return wt(this).concat(...e.map((e) => d(e) ? wt(e) : e));
+		return Ct(this).concat(...e.map((e) => d(e) ? Ct(e) : e));
 	},
 	entries() {
-		let e = en(this);
-		return nn(this, "entries", (t) => (t[1] = e(t[1]), t));
+		let e = Et(this);
+		return tn(this, "entries", (t) => (t[1] = e(t[1]), t));
 	},
 	every(e, t) {
-		return on(this, "every", e, t, void 0, arguments);
+		return an(this, "every", e, t, void 0, arguments);
 	},
 	filter(e, t) {
-		return on(this, "filter", e, t, (e) => e.map(en(this)), arguments);
+		return an(this, "filter", e, t, (e) => e.map(Et(this)), arguments);
 	},
 	find(e, t) {
-		return on(this, "find", e, t, (e) => en(this)(e), arguments);
+		return an(this, "find", e, t, (e) => Et(this)(e), arguments);
 	},
 	findIndex(e, t) {
-		return on(this, "findIndex", e, t, void 0, arguments);
+		return an(this, "findIndex", e, t, void 0, arguments);
 	},
 	findLast(e, t) {
-		return on(this, "findLast", e, t, (e) => en(this)(e), arguments);
+		return an(this, "findLast", e, t, (e) => Et(this)(e), arguments);
 	},
 	findLastIndex(e, t) {
-		return on(this, "findLastIndex", e, t, void 0, arguments);
+		return an(this, "findLastIndex", e, t, void 0, arguments);
 	},
 	forEach(e, t) {
-		return on(this, "forEach", e, t, void 0, arguments);
+		return an(this, "forEach", e, t, void 0, arguments);
 	},
 	includes(...e) {
-		return cn(this, "includes", e);
+		return sn(this, "includes", e);
 	},
 	indexOf(...e) {
-		return cn(this, "indexOf", e);
+		return sn(this, "indexOf", e);
 	},
 	join(e) {
-		return wt(this).join(e);
+		return Ct(this).join(e);
 	},
 	lastIndexOf(...e) {
-		return cn(this, "lastIndexOf", e);
+		return sn(this, "lastIndexOf", e);
 	},
 	map(e, t) {
-		return on(this, "map", e, t, void 0, arguments);
+		return an(this, "map", e, t, void 0, arguments);
 	},
 	pop() {
-		return ln(this, "pop");
+		return cn(this, "pop");
 	},
 	push(...e) {
-		return ln(this, "push", e);
+		return cn(this, "push", e);
 	},
 	reduce(e, ...t) {
-		return sn(this, "reduce", e, t);
+		return on(this, "reduce", e, t);
 	},
 	reduceRight(e, ...t) {
-		return sn(this, "reduceRight", e, t);
+		return on(this, "reduceRight", e, t);
 	},
 	shift() {
-		return ln(this, "shift");
+		return cn(this, "shift");
 	},
 	some(e, t) {
-		return on(this, "some", e, t, void 0, arguments);
+		return an(this, "some", e, t, void 0, arguments);
 	},
 	splice(...e) {
-		return ln(this, "splice", e);
+		return cn(this, "splice", e);
 	},
 	toReversed() {
-		return wt(this).toReversed();
+		return Ct(this).toReversed();
 	},
 	toSorted(e) {
-		return wt(this).toSorted(e);
+		return Ct(this).toSorted(e);
 	},
 	toSpliced(...e) {
-		return wt(this).toSpliced(...e);
+		return Ct(this).toSpliced(...e);
 	},
 	unshift(...e) {
-		return ln(this, "unshift", e);
+		return cn(this, "unshift", e);
 	},
 	values() {
-		return nn(this, "values", en(this));
+		return tn(this, "values", Et(this));
 	}
 };
-function nn(e, t, n) {
-	let r = Tt(e), i = r[t], a = i.call(r);
-	if (r !== e && !/* @__PURE__ */ dr(e)) {
+function tn(e, t, n) {
+	let r = wt(e), i = r[t], a = i.call(r);
+	if (r !== e && !/* @__PURE__ */ ur(e)) {
 		if (a[Symbol.toStringTag] === "Array Iterator") {
 			let e = Object.create(Object.getPrototypeOf(a));
-			return e.next = () => rn(a.next(), n), i !== an[t] && Object.defineProperties(e, {
+			return e.next = () => nn(a.next(), n), i !== rn[t] && Object.defineProperties(e, {
 				return: { get() {
 					let e = a.return;
 					return typeof e == "function" ? e.bind(a) : e;
@@ -524,24 +524,24 @@ function nn(e, t, n) {
 				} }
 			}), e;
 		}
-		a._next = a.next, a.next = () => rn(a._next(), n);
+		a._next = a.next, a.next = () => nn(a._next(), n);
 	}
 	return a;
 }
-function rn(e, t) {
+function nn(e, t) {
 	return e.done || (e.value = t(e.value)), e;
 }
-var an = Array.prototype;
-function on(e, t, n, r, i, a) {
-	let o = Tt(e), s = o !== e && !/* @__PURE__ */ dr(e), c = o[t];
-	if (c !== an[t]) {
+var rn = Array.prototype;
+function an(e, t, n, r, i, a) {
+	let o = wt(e), s = o !== e && !/* @__PURE__ */ ur(e), c = o[t];
+	if (c !== rn[t]) {
 		let t = c.apply(e, a);
 		return s ? pr(t) : t;
 	}
 	let l = n;
 	if (o !== e) {
 		if (s) {
-			let t = en(e);
+			let t = Et(e);
 			l = function(r, i) {
 				return n.call(this, t(r), i, e);
 			};
@@ -552,11 +552,11 @@ function on(e, t, n, r, i, a) {
 	let u = c.call(o, l, r);
 	return s && i ? i(u) : u;
 }
-function sn(e, t, n, r) {
-	let i = Tt(e), a = i !== e && !/* @__PURE__ */ dr(e), o = n, s = !1;
+function on(e, t, n, r) {
+	let i = wt(e), a = i !== e && !/* @__PURE__ */ ur(e), o = n, s = !1;
 	if (i !== e) {
 		if (a) {
-			let t = en(e);
+			let t = Et(e);
 			s = r.length === 0, o = function(r, i, a) {
 				return s && (s = !1, r = t(r)), n.call(this, r, t(i), a, e);
 			};
@@ -565,26 +565,26 @@ function sn(e, t, n, r) {
 		});
 	}
 	let c = i[t](o, ...r);
-	return s ? en(e)(c) : c;
+	return s ? Et(e)(c) : c;
 }
-function cn(e, t, n) {
-	let r = /* @__PURE__ */ W(e);
-	St(r, "iterate", xt);
+function sn(e, t, n) {
+	let r = /* @__PURE__ */ fr(e);
+	xt(r, "iterate", bt);
 	let i = r[t](...n);
-	return (i === -1 || i === !1) && /* @__PURE__ */ fr(n[0]) ? (n[0] = /* @__PURE__ */ W(n[0]), r[t](...n)) : i;
+	return (i === -1 || i === !1) && /* @__PURE__ */ dr(n[0]) ? (n[0] = /* @__PURE__ */ fr(n[0]), r[t](...n)) : i;
 }
-function ln(e, t, n = []) {
-	dt(), tt();
-	let r = (/* @__PURE__ */ W(e))[t].apply(e, n);
-	return nt(), ft(), r;
+function cn(e, t, n = []) {
+	ut(), et();
+	let r = (/* @__PURE__ */ fr(e))[t].apply(e, n);
+	return tt(), dt(), r;
 }
-var un = /* @__PURE__ */ e("__proto__,__v_isRef,__isVue"), dn = /* @__PURE__ */ new Set(/* @__PURE__ */ Object.getOwnPropertyNames(Symbol).filter((e) => e !== "arguments" && e !== "caller").map((e) => Symbol[e]).filter(_));
-function fn(e) {
+var ln = /* @__PURE__ */ e("__proto__,__v_isRef,__isVue"), un = /* @__PURE__ */ new Set(/* @__PURE__ */ Object.getOwnPropertyNames(Symbol).filter((e) => e !== "arguments" && e !== "caller").map((e) => Symbol[e]).filter(_));
+function dn(e) {
 	_(e) || (e = String(e));
-	let t = /* @__PURE__ */ W(this);
-	return St(t, "has", e), t.hasOwnProperty(e);
+	let t = /* @__PURE__ */ fr(this);
+	return xt(t, "has", e), t.hasOwnProperty(e);
 }
-var pn = class {
+var fn = class {
 	constructor(e = !1, t = !1) {
 		this._isReadonly = e, this._isShallow = t;
 	}
@@ -594,46 +594,46 @@ var pn = class {
 		if (t === "__v_isReactive") return !r;
 		if (t === "__v_isReadonly") return r;
 		if (t === "__v_isShallow") return i;
-		if (t === "__v_raw") return n === (r ? i ? ir : rr : i ? nr : tr).get(e) || Object.getPrototypeOf(e) === Object.getPrototypeOf(n) ? e : void 0;
+		if (t === "__v_raw") return n === (r ? i ? rr : nr : i ? tr : er).get(e) || Object.getPrototypeOf(e) === Object.getPrototypeOf(n) ? e : void 0;
 		let a = d(e);
 		if (!r) {
 			let e;
-			if (a && (e = tn[t])) return e;
-			if (t === "hasOwnProperty") return fn;
+			if (a && (e = en[t])) return e;
+			if (t === "hasOwnProperty") return dn;
 		}
 		let o = Reflect.get(e, t, /* @__PURE__ */ hr(e) ? e : n);
-		if ((_(t) ? dn.has(t) : un(t)) || (r || St(e, "get", t), i)) return o;
+		if ((_(t) ? un.has(t) : ln(t)) || (r || xt(e, "get", t), i)) return o;
 		if (/* @__PURE__ */ hr(o)) {
 			let e = a && w(t) ? o : o.value;
-			return r && v(e) ? /* @__PURE__ */ sr(e) : e;
+			return r && v(e) ? /* @__PURE__ */ or(e) : e;
 		}
-		return v(o) ? r ? /* @__PURE__ */ sr(o) : /* @__PURE__ */ or(o) : o;
+		return v(o) ? r ? /* @__PURE__ */ or(o) : /* @__PURE__ */ ar(o) : o;
 	}
-}, mn = class extends pn {
+}, pn = class extends fn {
 	constructor(e = !1) {
 		super(!1, e);
 	}
 	set(e, t, n, r) {
 		let i = e[t], a = d(e) && w(t);
 		if (!this._isShallow) {
-			let e = /* @__PURE__ */ ur(i);
-			if (!/* @__PURE__ */ dr(n) && !/* @__PURE__ */ ur(n) && (i = /* @__PURE__ */ W(i), n = /* @__PURE__ */ W(n)), !a && /* @__PURE__ */ hr(i) && !/* @__PURE__ */ hr(n)) return e || (i.value = n), !0;
+			let e = /* @__PURE__ */ lr(i);
+			if (!/* @__PURE__ */ ur(n) && !/* @__PURE__ */ lr(n) && (i = /* @__PURE__ */ fr(i), n = /* @__PURE__ */ fr(n)), !a && /* @__PURE__ */ hr(i) && !/* @__PURE__ */ hr(n)) return e || (i.value = n), !0;
 		}
 		let o = a ? Number(t) < e.length : u(e, t), s = Reflect.set(e, t, n, /* @__PURE__ */ hr(e) ? e : r);
-		return e === /* @__PURE__ */ W(r) && s && (o ? M(n, i) && Ct(e, "set", t, n, i) : Ct(e, "add", t, n)), s;
+		return e === /* @__PURE__ */ fr(r) && s && (o ? N(n, i) && St(e, "set", t, n, i) : St(e, "add", t, n)), s;
 	}
 	deleteProperty(e, t) {
 		let n = u(e, t), r = e[t], i = Reflect.deleteProperty(e, t);
-		return i && n && Ct(e, "delete", t, void 0, r), i;
+		return i && n && St(e, "delete", t, void 0, r), i;
 	}
 	has(e, t) {
 		let n = Reflect.has(e, t);
-		return _(t) && dn.has(t) || St(e, "has", t), n;
+		return _(t) && un.has(t) || xt(e, "has", t), n;
 	}
 	ownKeys(e) {
-		return St(e, "iterate", d(e) ? "length" : yt), Reflect.ownKeys(e);
+		return xt(e, "iterate", d(e) ? "length" : vt), Reflect.ownKeys(e);
 	}
-}, hn = class extends pn {
+}, mn = class extends fn {
 	constructor(e = !1) {
 		super(!0, e);
 	}
@@ -643,11 +643,11 @@ var pn = class {
 	deleteProperty(e, t) {
 		return !0;
 	}
-}, gn = /* @__PURE__ */ new mn(), _n = /* @__PURE__ */ new hn(), vn = /* @__PURE__ */ new mn(!0), yn = (e) => e, bn = (e) => Reflect.getPrototypeOf(e);
-function xn(e, t, n) {
+}, hn = /* @__PURE__ */ new pn(), gn = /* @__PURE__ */ new mn(), _n = /* @__PURE__ */ new pn(!0), vn = (e) => e, yn = (e) => Reflect.getPrototypeOf(e);
+function bn(e, t, n) {
 	return function(...r) {
-		let i = this.__v_raw, a = /* @__PURE__ */ W(i), o = f(a), c = e === "entries" || e === Symbol.iterator && o, l = e === "keys" && o, u = i[e](...r), d = n ? yn : t ? mr : pr;
-		return !t && St(a, "iterate", l ? bt : yt), s(Object.create(u), { next() {
+		let i = this.__v_raw, a = /* @__PURE__ */ fr(i), o = f(a), c = e === "entries" || e === Symbol.iterator && o, l = e === "keys" && o, u = i[e](...r), d = n ? vn : t ? mr : pr;
+		return !t && xt(a, "iterate", l ? yt : vt), s(Object.create(u), { next() {
 			let { value: e, done: t } = u.next();
 			return t ? {
 				value: e,
@@ -659,60 +659,60 @@ function xn(e, t, n) {
 		} });
 	};
 }
-function Sn(e) {
+function xn(e) {
 	return function(...t) {
 		return e === "delete" ? !1 : e === "clear" ? void 0 : this;
 	};
 }
-function Cn(e, t) {
+function Sn(e, t) {
 	let n = {
 		get(n) {
-			let r = this.__v_raw, i = /* @__PURE__ */ W(r), a = /* @__PURE__ */ W(n);
-			e || (M(n, a) && St(i, "get", n), St(i, "get", a));
-			let { has: o } = bn(i), s = t ? yn : e ? mr : pr;
+			let r = this.__v_raw, i = /* @__PURE__ */ fr(r), a = /* @__PURE__ */ fr(n);
+			e || (N(n, a) && xt(i, "get", n), xt(i, "get", a));
+			let { has: o } = yn(i), s = t ? vn : e ? mr : pr;
 			if (o.call(i, n)) return s(r.get(n));
 			if (o.call(i, a)) return s(r.get(a));
 			r !== i && r.get(n);
 		},
 		get size() {
 			let t = this.__v_raw;
-			return !e && St(/* @__PURE__ */ W(t), "iterate", yt), t.size;
+			return !e && xt(/* @__PURE__ */ fr(t), "iterate", vt), t.size;
 		},
 		has(t) {
-			let n = this.__v_raw, r = /* @__PURE__ */ W(n), i = /* @__PURE__ */ W(t);
-			return e || (M(t, i) && St(r, "has", t), St(r, "has", i)), t === i ? n.has(t) : n.has(t) || n.has(i);
+			let n = this.__v_raw, r = /* @__PURE__ */ fr(n), i = /* @__PURE__ */ fr(t);
+			return e || (N(t, i) && xt(r, "has", t), xt(r, "has", i)), t === i ? n.has(t) : n.has(t) || n.has(i);
 		},
 		forEach(n, r) {
-			let i = this, a = i.__v_raw, o = /* @__PURE__ */ W(a), s = t ? yn : e ? mr : pr;
-			return !e && St(o, "iterate", yt), a.forEach((e, t) => n.call(r, s(e), s(t), i));
+			let i = this, a = i.__v_raw, o = /* @__PURE__ */ fr(a), s = t ? vn : e ? mr : pr;
+			return !e && xt(o, "iterate", vt), a.forEach((e, t) => n.call(r, s(e), s(t), i));
 		}
 	};
 	return s(n, e ? {
-		add: Sn("add"),
-		set: Sn("set"),
-		delete: Sn("delete"),
-		clear: Sn("clear")
+		add: xn("add"),
+		set: xn("set"),
+		delete: xn("delete"),
+		clear: xn("clear")
 	} : {
 		add(e) {
-			let n = /* @__PURE__ */ W(this), r = bn(n), i = /* @__PURE__ */ W(e), a = !t && !/* @__PURE__ */ dr(e) && !/* @__PURE__ */ ur(e) ? i : e;
-			return r.has.call(n, a) || M(e, a) && r.has.call(n, e) || M(i, a) && r.has.call(n, i) || (n.add(a), Ct(n, "add", a, a)), this;
+			let n = /* @__PURE__ */ fr(this), r = yn(n), i = /* @__PURE__ */ fr(e), a = !t && !/* @__PURE__ */ ur(e) && !/* @__PURE__ */ lr(e) ? i : e;
+			return r.has.call(n, a) || N(e, a) && r.has.call(n, e) || N(i, a) && r.has.call(n, i) || (n.add(a), St(n, "add", a, a)), this;
 		},
 		set(e, n) {
-			t || /* @__PURE__ */ dr(n) || /* @__PURE__ */ ur(n) || (n = /* @__PURE__ */ W(n));
-			let r = /* @__PURE__ */ W(this), { has: i, get: a } = bn(r), o = i.call(r, e);
-			o ||= (e = /* @__PURE__ */ W(e), i.call(r, e));
+			t || /* @__PURE__ */ ur(n) || /* @__PURE__ */ lr(n) || (n = /* @__PURE__ */ fr(n));
+			let r = /* @__PURE__ */ fr(this), { has: i, get: a } = yn(r), o = i.call(r, e);
+			o ||= (e = /* @__PURE__ */ fr(e), i.call(r, e));
 			let s = a.call(r, e);
-			return r.set(e, n), o ? M(n, s) && Ct(r, "set", e, n, s) : Ct(r, "add", e, n), this;
+			return r.set(e, n), o ? N(n, s) && St(r, "set", e, n, s) : St(r, "add", e, n), this;
 		},
 		delete(e) {
-			let t = /* @__PURE__ */ W(this), { has: n, get: r } = bn(t), i = n.call(t, e);
-			i ||= (e = /* @__PURE__ */ W(e), n.call(t, e));
+			let t = /* @__PURE__ */ fr(this), { has: n, get: r } = yn(t), i = n.call(t, e);
+			i ||= (e = /* @__PURE__ */ fr(e), n.call(t, e));
 			let a = r ? r.call(t, e) : void 0, o = t.delete(e);
-			return i && Ct(t, "delete", e, void 0, a), o;
+			return i && St(t, "delete", e, void 0, a), o;
 		},
 		clear() {
-			let e = /* @__PURE__ */ W(this), t = e.size !== 0, n = e.clear();
-			return t && Ct(e, "clear", void 0, void 0, void 0), n;
+			let e = /* @__PURE__ */ fr(this), t = e.size !== 0, n = e.clear();
+			return t && St(e, "clear", void 0, void 0, void 0), n;
 		}
 	}), [
 		"keys",
@@ -720,15 +720,15 @@ function Cn(e, t) {
 		"entries",
 		Symbol.iterator
 	].forEach((r) => {
-		n[r] = xn(r, e, t);
+		n[r] = bn(r, e, t);
 	}), n;
 }
-function wn(e, t) {
-	let n = Cn(e, t);
+function Cn(e, t) {
+	let n = Sn(e, t);
 	return (r, i, a) => i === "__v_isReactive" ? !e : i === "__v_isReadonly" ? e : i === "__v_isShallow" ? t : i === "__v_raw" ? r : Reflect.get(u(n, i) && i in r ? n : r, i, a);
 }
-var Tn = { get: /* @__PURE__ */ wn(!1, !1) }, En = { get: /* @__PURE__ */ wn(!1, !0) }, er = { get: /* @__PURE__ */ wn(!0, !1) }, tr = /* @__PURE__ */ new WeakMap(), nr = /* @__PURE__ */ new WeakMap(), rr = /* @__PURE__ */ new WeakMap(), ir = /* @__PURE__ */ new WeakMap();
-function ar(e) {
+var wn = { get: /* @__PURE__ */ Cn(!1, !1) }, Tn = { get: /* @__PURE__ */ Cn(!1, !0) }, En = { get: /* @__PURE__ */ Cn(!0, !1) }, er = /* @__PURE__ */ new WeakMap(), tr = /* @__PURE__ */ new WeakMap(), nr = /* @__PURE__ */ new WeakMap(), rr = /* @__PURE__ */ new WeakMap();
+function ir(e) {
 	switch (e) {
 		case "Object":
 		case "Array": return 1;
@@ -740,44 +740,44 @@ function ar(e) {
 	}
 }
 // @__NO_SIDE_EFFECTS__
-function or(e) {
-	return /* @__PURE__ */ ur(e) ? e : cr(e, !1, gn, Tn, tr);
+function ar(e) {
+	return /* @__PURE__ */ lr(e) ? e : sr(e, !1, hn, wn, er);
 }
 // @__NO_SIDE_EFFECTS__
-function sr(e) {
-	return cr(e, !0, _n, er, rr);
+function or(e) {
+	return sr(e, !0, gn, En, nr);
 }
-function cr(e, t, n, r, i) {
+function sr(e, t, n, r, i) {
 	if (!v(e) || e.__v_raw && !(t && e.__v_isReactive) || e.__v_skip || !Object.isExtensible(e)) return e;
 	let a = i.get(e);
 	if (a) return a;
-	let o = ar(S(e));
+	let o = ir(S(e));
 	if (o === 0) return e;
 	let s = new Proxy(e, o === 2 ? r : n);
 	return i.set(e, s), s;
 }
 // @__NO_SIDE_EFFECTS__
-function lr(e) {
-	return /* @__PURE__ */ ur(e) ? /* @__PURE__ */ lr(e.__v_raw) : !!(e && e.__v_isReactive);
+function cr(e) {
+	return /* @__PURE__ */ lr(e) ? /* @__PURE__ */ cr(e.__v_raw) : !!(e && e.__v_isReactive);
 }
 // @__NO_SIDE_EFFECTS__
-function ur(e) {
+function lr(e) {
 	return !!(e && e.__v_isReadonly);
 }
 // @__NO_SIDE_EFFECTS__
-function dr(e) {
+function ur(e) {
 	return !!(e && e.__v_isShallow);
 }
 // @__NO_SIDE_EFFECTS__
-function fr(e) {
+function dr(e) {
 	return e ? !!e.__v_raw : !1;
 }
 // @__NO_SIDE_EFFECTS__
-function W(e) {
+function fr(e) {
 	let t = e && e.__v_raw;
-	return t ? /* @__PURE__ */ W(t) : e;
+	return t ? /* @__PURE__ */ fr(t) : e;
 }
-var pr = (e) => v(e) ? /* @__PURE__ */ or(e) : e, mr = (e) => v(e) ? /* @__PURE__ */ sr(e) : e;
+var pr = (e) => v(e) ? /* @__PURE__ */ ar(e) : e, mr = (e) => v(e) ? /* @__PURE__ */ or(e) : e;
 // @__NO_SIDE_EFFECTS__
 function hr(e) {
 	return e ? e.__v_isRef === !0 : !1;
@@ -791,14 +791,14 @@ function gr(e, t) {
 }
 var _r = class {
 	constructor(e, t) {
-		this.dep = new gt(), this.__v_isRef = !0, this.__v_isShallow = !1, this._rawValue = t ? e : /* @__PURE__ */ W(e), this._value = t ? e : pr(e), this.__v_isShallow = t;
+		this.dep = new ht(), this.__v_isRef = !0, this.__v_isShallow = !1, this._rawValue = t ? e : /* @__PURE__ */ fr(e), this._value = t ? e : pr(e), this.__v_isShallow = t;
 	}
 	get value() {
 		return this.dep.track(), this._value;
 	}
 	set value(e) {
-		let t = this._rawValue, n = this.__v_isShallow || /* @__PURE__ */ dr(e) || /* @__PURE__ */ ur(e);
-		e = n ? e : /* @__PURE__ */ W(e), M(e, t) && (this._rawValue = e, this._value = n ? e : pr(e), this.dep.trigger());
+		let t = this._rawValue, n = this.__v_isShallow || /* @__PURE__ */ ur(e) || /* @__PURE__ */ lr(e);
+		e = n ? e : /* @__PURE__ */ fr(e), N(e, t) && (this._rawValue = e, this._value = n ? e : pr(e), this.dep.trigger());
 	}
 };
 function K(e) {
@@ -812,12 +812,12 @@ var vr = {
 	}
 };
 function yr(e) {
-	return /* @__PURE__ */ lr(e) ? e : new Proxy(e, vr);
+	return /* @__PURE__ */ cr(e) ? e : new Proxy(e, vr);
 }
 var br = class {
 	constructor(e) {
 		this.__v_isRef = !0, this._value = void 0;
-		let t = this.dep = new gt(), { get: n, set: r } = e(t.track.bind(t), t.trigger.bind(t));
+		let t = this.dep = new ht(), { get: n, set: r } = e(t.track.bind(t), t.trigger.bind(t));
 		this._get = n, this._set = r;
 	}
 	get value() {
@@ -828,14 +828,14 @@ var br = class {
 	}
 }, xr = class {
 	constructor(e, t, n) {
-		this.fn = e, this.setter = t, this._value = void 0, this.dep = new gt(this), this.__v_isRef = !0, this.deps = void 0, this.depsTail = void 0, this.flags = 16, this.globalVersion = mt - 1, this.next = void 0, this.effect = this, this.__v_isReadonly = !t, this.isSSR = n;
+		this.fn = e, this.setter = t, this._value = void 0, this.dep = new ht(this), this.__v_isRef = !0, this.deps = void 0, this.depsTail = void 0, this.flags = 16, this.globalVersion = pt - 1, this.next = void 0, this.effect = this, this.__v_isReadonly = !t, this.isSSR = n;
 	}
 	notify() {
-		if (this.flags |= 16, !(this.flags & 8) && U !== this) return et(this, !0), !0;
+		if (this.flags |= 16, !(this.flags & 8) && W !== this) return Ee(this, !0), !0;
 	}
 	get value() {
 		let e = this.dep.track();
-		return ot(this), e && (e.version = this.dep.version), this._value;
+		return at(this), e && (e.version = this.dep.version), this._value;
 	}
 	set value(e) {
 		this.setter && this.setter(e);
@@ -854,18 +854,18 @@ function Er(e, t = !1, n = Tr) {
 	}
 }
 function ei(e, n, i = t) {
-	let { immediate: a, deep: o, once: s, scheduler: l, augmentJob: u, call: f, onStop: p } = i, m = (e) => o ? e : /* @__PURE__ */ dr(e) || o === !1 || o === 0 ? ti(e, 1) : ti(e), g, _, v, y, b = !1, x = !1;
-	if (/* @__PURE__ */ hr(e) ? (_ = () => e.value, b = /* @__PURE__ */ dr(e)) : /* @__PURE__ */ lr(e) ? (_ = () => m(e), b = !0) : d(e) ? (x = !0, b = e.some((e) => /* @__PURE__ */ lr(e) || /* @__PURE__ */ dr(e)), _ = () => e.map((e) => {
+	let { immediate: a, deep: o, once: s, scheduler: l, augmentJob: u, call: f, onStop: p } = i, m = (e) => o ? e : /* @__PURE__ */ ur(e) || o === !1 || o === 0 ? ti(e, 1) : ti(e), g, _, v, y, b = !1, x = !1;
+	if (/* @__PURE__ */ hr(e) ? (_ = () => e.value, b = /* @__PURE__ */ ur(e)) : /* @__PURE__ */ cr(e) ? (_ = () => m(e), b = !0) : d(e) ? (x = !0, b = e.some((e) => /* @__PURE__ */ cr(e) || /* @__PURE__ */ ur(e)), _ = () => e.map((e) => {
 		if (/* @__PURE__ */ hr(e)) return e.value;
-		if (/* @__PURE__ */ lr(e)) return m(e);
+		if (/* @__PURE__ */ cr(e)) return m(e);
 		if (h(e)) return f ? f(e, 2) : e();
 	})) : _ = h(e) ? n ? f ? () => f(e, 2) : e : () => {
 		if (v) {
-			dt();
+			ut();
 			try {
 				v();
 			} finally {
-				ft();
+				dt();
 			}
 		}
 		let t = Tr;
@@ -879,7 +879,7 @@ function ei(e, n, i = t) {
 		let e = _, t = o === !0 ? 1e400 : o;
 		_ = () => ti(e(), x ? t + 1 : t);
 	}
-	let S = be(), C = () => {
+	let S = ye(), C = () => {
 		g.stop(), S && S.active && c(S.effects, g);
 	}, w = !1;
 	if (s && n) {
@@ -897,9 +897,9 @@ function ei(e, n, i = t) {
 		if (!w && g.flags & 1 && (g.dirty || e)) {
 			if (n) {
 				let t = g.run();
-				if (e || o || b || (x ? t.some((e, t) => M(e, T[t])) : M(t, T))) {
+				if (e || o || b || (x ? t.some((e, t) => N(e, T[t])) : N(t, T))) {
 					let e = Tr;
-					dt();
+					ut();
 					try {
 						v && v(), Tr = g;
 						let e = [
@@ -909,13 +909,13 @@ function ei(e, n, i = t) {
 						];
 						T = t, f ? f(n, 3, e) : n(...e);
 					} finally {
-						Tr = e, ft();
+						Tr = e, dt();
 					}
 				}
 			} else g.run();
 		}
 	};
-	return u && u(E), g = new Ce(_), g.scheduler = l ? () => l(E, !1) : E, y = (e) => Er(e, !1, g), v = g.onStop = () => {
+	return u && u(E), g = new Se(_), g.scheduler = l ? () => l(E, !1) : E, y = (e) => Er(e, !1, g), v = g.onStop = () => {
 		let e = wr.get(g);
 		if (e) {
 			if (f) f(e, 4);
@@ -930,9 +930,9 @@ function ti(e, t = 1e400, n) {
 	if (t <= 0 || !v(e) || e.__v_skip || ((n ||= /* @__PURE__ */ new Map()).get(e) || 0) >= t) return e;
 	if (n.set(e, t), t--, /* @__PURE__ */ hr(e)) ti(e.value, t, n);
 	else if (d(e)) {
-		if (/* @__PURE__ */ lr(e) && !/* @__PURE__ */ ur(e) && !/* @__PURE__ */ dr(e)) {
-			let r = /* @__PURE__ */ W(e);
-			St(r, "iterate", xt);
+		if (/* @__PURE__ */ cr(e) && !/* @__PURE__ */ lr(e) && !/* @__PURE__ */ ur(e)) {
+			let r = /* @__PURE__ */ fr(e);
+			xt(r, "iterate", bt);
 			for (let e = 0; e < r.length; e++) {
 				let i = r[e];
 				ti(/* @__PURE__ */ hr(i) ? i : pr(i), t, n);
@@ -943,7 +943,7 @@ function ti(e, t = 1e400, n) {
 	});
 	else if (C(e)) {
 		for (let r in e) ti(e[r], t, n);
-		let r = /* @__PURE__ */ W(e);
+		let r = /* @__PURE__ */ fr(e);
 		for (let i of Object.getOwnPropertySymbols(r)) Object.prototype.propertyIsEnumerable.call(r, i) && ti(e[i], t, n);
 	}
 	return e;
@@ -981,11 +981,11 @@ function ii(e, n, r, i = !0, a = !1) {
 			t = t.parent;
 		}
 		if (s) {
-			dt(), ni(s, null, 10, [
+			ut(), ni(s, null, 10, [
 				e,
 				i,
 				o
-			]), ft();
+			]), dt();
 			return;
 		}
 	}
@@ -1136,12 +1136,12 @@ function na(e, t, n, r) {
 		let l = a[c];
 		o ? l.oldValue = o[c].value : r === "mounted" && l.oldValue !== void 0 && (l = s({}, l, { oldValue: void 0 }));
 		let u = l.dir[r];
-		u && (dt(), ri(u, n, 8, [
+		u && (ut(), ri(u, n, 8, [
 			e.el,
 			l,
 			i,
 			t
-		]), ft());
+		]), dt());
 	}
 }
 function ra(e, t) {
@@ -1174,10 +1174,10 @@ function ca(e, n, i = t) {
 		}
 	}
 	let p = lu, m;
-	if (p && be() !== p.scope) {
+	if (p && ye() !== p.scope) {
 		if (p.scope.active) {
-			let e = p.scope.run(() => new ye());
-			e.run(() => xe(() => Promise.resolve().then(() => {
+			let e = p.scope.run(() => new ve());
+			e.run(() => be(() => Promise.resolve().then(() => {
 				p = null, m && (m.i = null);
 			}))), u.onStop = () => e.stop();
 		} else p = null;
@@ -1387,7 +1387,7 @@ function to(e, n, r, a, o = !1) {
 		a.shapeFlag & 512 && a.type.__asyncResolved && a.component.subTree.component && to(e, n, r, a.component.subTree);
 		return;
 	}
-	let s = a.shapeFlag & 4 ? Cu(a.component) : a.el, l = o ? null : s, { i: f, r: p } = e, m = n && n.r, _ = f.refs === t ? f.refs = {} : f.refs, v = f.setupState, y = /* @__PURE__ */ W(v), b = v === t ? i : (e) => !Ea(_, e) && u(y, e), x = (e, t) => !(t && Ea(_, t));
+	let s = a.shapeFlag & 4 ? Cu(a.component) : a.el, l = o ? null : s, { i: f, r: p } = e, m = n && n.r, _ = f.refs === t ? f.refs = {} : f.refs, v = f.setupState, y = /* @__PURE__ */ fr(v), b = v === t ? i : (e) => !Ea(_, e) && u(y, e), x = (e, t) => !(t && Ea(_, t));
 	if (m != null && m !== p) {
 		if (no(n), g(m)) _[m] = null, b(m) && (v[m] = null);
 		else if (/* @__PURE__ */ hr(m)) {
@@ -1453,9 +1453,9 @@ function co(e, t, n, r) {
 function lo(e, t, n = lu, r = !1) {
 	if (n) {
 		let i = n[e] || (n[e] = []), a = t.__weh ||= (...r) => {
-			dt();
+			ut();
 			let i = pu(n), a = ri(t, n, e, r);
-			return i(), ft(), a;
+			return i(), dt(), a;
 		};
 		return r ? i.unshift(a) : i.push(a), a;
 	}
@@ -1485,8 +1485,8 @@ function To(e, t) {
 function Eo(e, t, n, r) {
 	let i, a = n && n[r], o = d(e);
 	if (o || g(e)) {
-		let n = o && /* @__PURE__ */ lr(e), r = !1, s = !1;
-		n && (r = !/* @__PURE__ */ dr(e), s = /* @__PURE__ */ ur(e), e = Tt(e)), i = Array(e.length);
+		let n = o && /* @__PURE__ */ cr(e), r = !1, s = !1;
+		n && (r = !/* @__PURE__ */ ur(e), s = /* @__PURE__ */ lr(e), e = wt(e)), i = Array(e.length);
 		for (let n = 0, o = e.length; n < o; n++) i[n] = t(r ? s ? mr(pr(e[n])) : pr(e[n]) : e[n], n, void 0, a && a[n]);
 	} else if (typeof e == "number") {
 		if (!Number.isInteger(e) || e < 0) i = [];
@@ -1567,7 +1567,7 @@ var ns = (e) => e ? hu(e) ? Cu(e) : ns(e.parent) : null, rs = /* @__PURE__ */ s(
 			else ss && (s[n] = 0);
 		}
 		let d = rs[n], f, p;
-		if (d) return n === "$attrs" && St(e.attrs, "get", ""), d(e);
+		if (d) return n === "$attrs" && xt(e.attrs, "get", ""), d(e);
 		if ((f = c.__cssModules) && (f = f[n])) return f;
 		if (r !== t && u(r, n)) return s[n] = 4, r[n];
 		if (p = l.config.globalProperties, u(p, n)) return p[n];
@@ -1591,14 +1591,14 @@ var ss = !0;
 function cs(e) {
 	let t = fs(e), n = e.proxy, i = e.ctx;
 	ss = !1, t.beforeCreate && us(t.beforeCreate, e, "bc");
-	let { data: a, computed: o, methods: s, watch: c, provide: l, inject: u, created: f, beforeMount: p, mounted: m, beforeUpdate: g, updated: _, activated: y, deactivated: b, beforeDestroy: x, beforeUnmount: S, destroyed: C, unmounted: w, render: T, renderTracked: E, renderTriggered: D, errorCaptured: O, serverPrefetch: k, expose: A, inheritAttrs: j, components: ee, directives: te, filters: M } = t;
+	let { data: a, computed: o, methods: s, watch: c, provide: l, inject: u, created: f, beforeMount: p, mounted: m, beforeUpdate: g, updated: _, activated: y, deactivated: b, beforeDestroy: x, beforeUnmount: S, destroyed: C, unmounted: w, render: T, renderTracked: E, renderTriggered: D, errorCaptured: O, serverPrefetch: k, expose: A, inheritAttrs: j, components: ee, directives: M, filters: N } = t;
 	if (u && ls(u, i, null), s) for (let e in s) {
 		let t = s[e];
 		h(t) && (i[e] = t.bind(n));
 	}
 	if (a) {
 		let t = a.call(n, n);
-		v(t) && (e.data = /* @__PURE__ */ or(t));
+		v(t) && (e.data = /* @__PURE__ */ ar(t));
 	}
 	if (ss = !0, o) for (let e in o) {
 		let t = o[e], a = Tu({
@@ -1620,10 +1620,10 @@ function cs(e) {
 		});
 	}
 	f && us(f, e, "c");
-	function N(e, t) {
+	function P(e, t) {
 		d(t) ? t.forEach((t) => e(t.bind(n))) : t && e(t.bind(n));
 	}
-	if (N(fo, p), N(po, m), N(mo, g), N(ho, _), N(ao, y), N(oo, b), N(xo, O), N(bo, E), N(yo, D), N(go, S), N(_o, w), N(vo, k), d(A)) {
+	if (P(fo, p), P(po, m), P(mo, g), P(ho, _), P(ao, y), P(oo, b), P(xo, O), P(bo, E), P(yo, D), P(go, S), P(_o, w), P(vo, k), d(A)) {
 		if (A.length) {
 			let t = e.exposed ||= {};
 			A.forEach((e) => {
@@ -1635,7 +1635,7 @@ function cs(e) {
 			});
 		} else e.exposed ||= {};
 	}
-	T && e.render === r && (e.render = T), j != null && (e.inheritAttrs = j), ee && (e.components = ee), te && (e.directives = te), k && Ta(e);
+	T && e.render === r && (e.render = T), j != null && (e.inheritAttrs = j), ee && (e.components = ee), M && (e.directives = M), k && Ta(e);
 }
 function ls(e, t, n = r) {
 	d(e) && (e = gs(e));
@@ -1822,16 +1822,16 @@ function ws(e, n, r = t) {
 			return ca(e, null, { flush: "sync" });
 		}(() => {
 			let t = e[a];
-			M(l, t) && (l = t, c());
+			N(l, t) && (l = t, c());
 		}), {
 			get() {
 				return s(), r.get ? r.get(l) : l;
 			},
 			set(e) {
 				let s = r.set ? r.set(e) : e;
-				if (!M(s, l) && !(u !== t && M(e, u))) return;
+				if (!N(s, l) && !(u !== t && N(e, u))) return;
 				let f = i.vnode.props, p = !!(f && (n in f || a in f || o in f) && (`onUpdate:${n}` in f || `onUpdate:${a}` in f || `onUpdate:${o}` in f));
-				p || (l = e, c()), i.emit(`update:${n}`, s), M(e, u) && (M(e, s) && !M(s, d) || p && u !== t && !M(s, l)) && c(), u = e, d = s;
+				p || (l = e, c()), i.emit(`update:${n}`, s), N(e, u) && (N(e, s) && !N(s, d) || p && u !== t && !N(s, l)) && c(), u = e, d = s;
 			}
 		};
 	});
@@ -1849,9 +1849,9 @@ var Ts = (e, t) => t === "modelValue" || t === "model-value" ? e.modelModifiers 
 function Es(e, n, ...r) {
 	if (e.isUnmounted) return;
 	let i = e.vnode.props || t, a = r, o = n.startsWith("update:"), s = o && Ts(i, n.slice(7));
-	s && (s.trim && (a = r.map((e) => g(e) ? e.trim() : e)), s.number && (a = a.map(P)));
-	let c, l = i[c = te(n)] || i[c = te(k(n))];
-	!l && o && (l = i[c = te(j(n))]), l && ri(l, e, 6, a);
+	s && (s.trim && (a = r.map((e) => g(e) ? e.trim() : e)), s.number && (a = a.map(ne)));
+	let c, l = i[c = M(n)] || i[c = M(k(n))];
+	!l && o && (l = i[c = M(j(n))]), l && ri(l, e, 6, a);
 	let u = i[c + "Once"];
 	if (u) {
 		if (!e.emitted) e.emitted = {};
@@ -1965,11 +1965,11 @@ function mc(e, t, n, r = !1) {
 	e.propsDefaults = /* @__PURE__ */ Object.create(null), gc(e, t, i, a);
 	for (let t in e.propsOptions[0]) t in i || (i[t] = void 0);
 	e.props = n ? r ? i : /* @__PURE__ */ function(e) {
-		return cr(e, !1, vn, En, nr);
+		return sr(e, !1, _n, Tn, tr);
 	}(i) : e.type.props ? i : a, e.attrs = a;
 }
 function hc(e, t, n, r) {
-	let { props: i, attrs: a, vnode: { patchFlag: o } } = e, s = /* @__PURE__ */ W(i), [c] = e.propsOptions, l = !1;
+	let { props: i, attrs: a, vnode: { patchFlag: o } } = e, s = /* @__PURE__ */ fr(i), [c] = e.propsOptions, l = !1;
 	if ((r || o > 0) && !(o & 16)) {
 		if (o & 8) {
 			let n = e.vnode.dynamicProps;
@@ -1992,7 +1992,7 @@ function hc(e, t, n, r) {
 		for (let a in s) t && (u(t, a) || (r = j(a)) !== a && u(t, r)) || (c ? n && (n[a] !== void 0 || n[r] !== void 0) && (i[a] = _c(c, s, a, void 0, e, !0)) : delete i[a]);
 		if (a !== s) for (let e in a) t && u(t, e) || (delete a[e], l = !0);
 	}
-	l && Ct(e.attrs, "set", "");
+	l && St(e.attrs, "set", "");
 }
 function gc(e, n, r, i) {
 	let [a, o] = e.propsOptions, s = !1, c;
@@ -2002,7 +2002,7 @@ function gc(e, n, r, i) {
 		a && u(a, d = k(t)) ? !o || !o.includes(d) ? r[d] = l : (c ||= {})[d] = l : nc(e.emitsOptions, t) || t in i && l === i[t] || (i[t] = l, s = !0);
 	}
 	if (o) {
-		let n = /* @__PURE__ */ W(r), i = c || t;
+		let n = /* @__PURE__ */ fr(r), i = c || t;
 		for (let t = 0; t < o.length; t++) {
 			let s = o[t];
 			r[s] = _c(a, n, s, i[s], e, !u(i, s));
@@ -2094,7 +2094,7 @@ var xc = (e) => e === "_" || e === "_ctx" || e === "$stable", Sc = (e) => d(e) ?
 	let r = e.slots = fc();
 	if (e.vnode.shapeFlag & 32) {
 		let e = t._;
-		e ? (Ec(r, t, n), n && ne(r, "_", e, !0)) : wc(t, r);
+		e ? (Ec(r, t, n), n && te(r, "_", e, !0)) : wc(t, r);
 	} else t && Tc(e, t);
 }, tl = (e, n, r) => {
 	let { vnode: i, slots: a } = e, o = !0, s = t;
@@ -2111,7 +2111,7 @@ function rl(e, i) {
 	a.__VUE__ = !0;
 	let { insert: o, remove: s, patchProp: c, createElement: l, createText: u, createComment: d, setText: f, setElementText: p, parentNode: m, nextSibling: h, setScopeId: g = r, insertStaticContent: _ } = e, v = (e, t, r, i = null, a = null, o = null, s = void 0, c = null, l = !!t.dynamicChildren) => {
 		if (e === t) return;
-		e && !wl(e, t) && (i = le(e), oe(e, a, o, !0), e = null), t.patchFlag === -2 && (l = !1, t.dynamicChildren = null), t.dynamicChildren && e && e.dynamicChildren && e.dynamicChildren.hasOnce && (t.dynamicChildren === n && (t.dynamicChildren = []), t.dynamicChildren.hasOnce = !0);
+		e && !wl(e, t) && (i = ce(e), oe(e, a, o, !0), e = null), t.patchFlag === -2 && (l = !1, t.dynamicChildren = null), t.dynamicChildren && e && e.dynamicChildren && e.dynamicChildren.hasOnce && (t.dynamicChildren === n && (t.dynamicChildren = []), t.dynamicChildren.hasOnce = !0);
 		let { type: u, ref: d, shapeFlag: f } = t;
 		switch (u) {
 			case pl:
@@ -2126,7 +2126,7 @@ function rl(e, i) {
 			case q:
 				ee(e, t, r, i, a, o, s, c, l);
 				break;
-			default: f & 1 ? w(e, t, r, i, a, o, s, c, l) : f & 6 ? te(e, t, r, i, a, o, s, c, l) : (f & 64 || f & 128) && u.process(e, t, r, i, a, o, s, c, l, B);
+			default: f & 1 ? w(e, t, r, i, a, o, s, c, l) : f & 6 ? M(e, t, r, i, a, o, s, c, l) : (f & 64 || f & 128) && u.process(e, t, r, i, a, o, s, c, l, V);
 		}
 		d != null && a ? to(d, e && e.ref, o, t || e, !t) : d == null && e && e.ref != null && to(e.ref, null, o, e, !0);
 	}, y = (e, t, n, r) => {
@@ -2222,17 +2222,17 @@ function rl(e, i) {
 	}, ee = (e, t, n, r, i, a, s, c, l) => {
 		let d = t.el = e ? e.el : u(""), f = t.anchor = e ? e.anchor : u(""), { patchFlag: p, dynamicChildren: m, slotScopeIds: h } = t;
 		h && (c = c ? c.concat(h) : h), e == null ? (o(d, n, r), o(f, n, r), O(t.children || [], n, f, i, a, s, c, l)) : p > 0 && p & 64 && m && e.dynamicChildren && e.dynamicChildren.length === m.length ? (A(e.dynamicChildren, m, n, i, a, s, c), (t.key != null || i && t === i.subTree) && ol(e, t, !0)) : I(e, t, n, f, i, a, s, c, l);
-	}, te = (e, t, n, r, i, a, o, s, c) => {
-		t.slotScopeIds = s, e == null ? t.shapeFlag & 512 ? i.ctx.activate(t, n, r, o, c) : M(t, n, r, i, a, o, c) : ne(e, t, c);
-	}, M = (e, t, n, r, i, a, o) => {
+	}, M = (e, t, n, r, i, a, o, s, c) => {
+		t.slotScopeIds = s, e == null ? t.shapeFlag & 512 ? i.ctx.activate(t, n, r, o, c) : N(t, n, r, i, a, o, c) : te(e, t, c);
+	}, N = (e, t, n, r, i, a, o) => {
 		let s = e.component = cu(e, r, i);
-		if (io(e) && (s.ctx.renderer = B), _u(s, !1, o), s.asyncDep) {
-			if (i && i.registerDep(s, P, o, a), !e.el) {
+		if (io(e) && (s.ctx.renderer = V), _u(s, !1, o), s.asyncDep) {
+			if (i && i.registerDep(s, ne, o, a), !e.el) {
 				let r = s.subTree = Z(ml);
 				b(null, r, t, n), e.placeholder = r.el;
 			}
-		} else P(s, e, t, n, i, a, o);
-	}, ne = (e, t, n) => {
+		} else ne(s, e, t, n, i, a, o);
+	}, te = (e, t, n) => {
 		let r = t.component = e.component;
 		if (sc(e, t, n)) {
 			if (r.asyncDep && !r.asyncResolved) {
@@ -2241,7 +2241,7 @@ function rl(e, i) {
 			}
 			r.next = t, r.update();
 		} else t.el = e.el, t.placeholder = e.placeholder, r.vnode = t;
-	}, P = (e, t, n, r, i, a, o) => {
+	}, ne = (e, t, n, r, i, a, o) => {
 		let s = () => {
 			if (e.isMounted) {
 				let { next: t, bu: n, u: r, parent: s, vnode: c } = e;
@@ -2258,12 +2258,12 @@ function rl(e, i) {
 					}
 				}
 				let u = t, d;
-				al(e, !1), t ? (t.el = c.el, F(e, t, o)) : t = c, n && N(n), (d = t.props && t.props.onVnodeBeforeUpdate) && au(d, s, t, c), al(e, !0);
+				al(e, !1), t ? (t.el = c.el, F(e, t, o)) : t = c, n && P(n), (d = t.props && t.props.onVnodeBeforeUpdate) && au(d, s, t, c), al(e, !0);
 				let f = rc(e), p = e.subTree;
-				e.subTree = f, v(p, f, m(p.el || ul(p)), le(p), e, i, a), t.el = f.el, u === null && uc(e, f.el), r && nl(r, i), (d = t.props && t.props.onVnodeUpdated) && nl(() => au(d, s, t, c), i);
+				e.subTree = f, v(p, f, m(p.el || ul(p)), ce(p), e, i, a), t.el = f.el, u === null && uc(e, f.el), r && nl(r, i), (d = t.props && t.props.onVnodeUpdated) && nl(() => au(d, s, t, c), i);
 			} else {
 				let o, { el: s, props: c } = t, { bm: l, m: u, parent: d, root: f, type: p } = e, m = ro(t);
-				if (al(e, !1), l && N(l), !m && (o = c && c.onVnodeBeforeMount) && au(o, d, t), al(e, !0), s && de) {
+				if (al(e, !1), l && P(l), !m && (o = c && c.onVnodeBeforeMount) && au(o, d, t), al(e, !0), s && de) {
 					let t = () => {
 						e.subTree = rc(e), de(s, e.subTree, e, i, null);
 					};
@@ -2281,14 +2281,14 @@ function rl(e, i) {
 			}
 		};
 		e.scope.on();
-		let c = e.effect = new Ce(s);
+		let c = e.effect = new Se(s);
 		e.scope.off();
 		let l = e.update = c.run.bind(c), u = e.job = c.runIfDirty.bind(c);
 		u.i = e, u.id = e.uid, c.scheduler = () => hi(u), al(e, !0), l();
 	}, F = (e, t, n) => {
 		t.component = e;
 		let r = e.vnode.props;
-		e.vnode = t, e.next = null, hc(e, t.props, r, n), tl(e, t.children, n), dt(), vi(e), ft();
+		e.vnode = t, e.next = null, hc(e, t.props, r, n), tl(e, t.children, n), ut(), vi(e), dt();
 	}, I = (e, t, n, r, i, a, o, s, c = !1) => {
 		let l = e && e.children, u = e ? e.shapeFlag : 0, d = t.children, { patchFlag: f, shapeFlag: m } = t;
 		if (f > 0) {
@@ -2301,7 +2301,7 @@ function rl(e, i) {
 				return;
 			}
 		}
-		m & 8 ? (u & 16 && z(l, i, a), d !== l && p(n, d)) : u & 16 ? m & 16 ? ie(l, d, n, r, i, a, o, s, c) : z(l, i, a, !0) : (u & 8 && p(n, ""), m & 16 && O(d, n, r, i, a, o, s, c));
+		m & 8 ? (u & 16 && B(l, i, a), d !== l && p(n, d)) : u & 16 ? m & 16 ? ie(l, d, n, r, i, a, o, s, c) : B(l, i, a, !0) : (u & 8 && p(n, ""), m & 16 && O(d, n, r, i, a, o, s, c));
 	}, L = (e, t, r, i, a, o, s, c, l) => {
 		e ||= n, t ||= n;
 		let u = e.length, d = t.length, f = Math.min(u, d), p = 0;
@@ -2309,7 +2309,7 @@ function rl(e, i) {
 			let n = t[p] = l ? nu(t[p]) : tu(t[p]);
 			v(e[p], n, r, null, a, o, s, c, l);
 		}
-		u > d ? z(e, a, o, !0, !1, f) : O(t, r, i, a, o, s, c, l, f);
+		u > d ? B(e, a, o, !0, !1, f) : O(t, r, i, a, o, s, c, l, f);
 	}, ie = (e, t, r, i, a, o, s, c, l) => {
 		let u = 0, d = t.length, f = e.length - 1, p = d - 1;
 		for (; u <= f && u <= p;) {
@@ -2360,7 +2360,7 @@ function rl(e, i) {
 		let { el: a, type: c, transition: l, children: u, shapeFlag: d } = e;
 		if (d & 6) ae(e.component.subTree, t, n, r);
 		else if (d & 128) e.suspense.move(t, n, r);
-		else if (d & 64) c.move(e, t, n, B);
+		else if (d & 64) c.move(e, t, n, V);
 		else if (c === q) {
 			o(a, t, n);
 			for (let e = 0; e < u.length; e++) ae(u[e], t, n, r);
@@ -2382,24 +2382,24 @@ function rl(e, i) {
 		} else o(a, t, n);
 	}, oe = (e, t, n, r = !1, i = !1) => {
 		let { type: a, props: o, ref: s, children: c, dynamicChildren: l, shapeFlag: u, patchFlag: d, dirs: f, cacheIndex: p, memo: m } = e;
-		if ((d === -2 || l && l.hasOnce) && (i = !1), s != null && (dt(), to(s, null, n, e, !0), ft()), p == null || e.ctx && e.ctx !== t || (t.renderCache[p] = void 0), u & 256 && t.ctx.deactivate(e)) return;
+		if ((d === -2 || l && l.hasOnce) && (i = !1), s != null && (ut(), to(s, null, n, e, !0), dt()), p == null || e.ctx && e.ctx !== t || (t.renderCache[p] = void 0), u & 256 && t.ctx.deactivate(e)) return;
 		let h = u & 1 && f, g = !ro(e), _;
-		if (g && (_ = o && o.onVnodeBeforeUnmount) && au(_, t, e), u & 6) ce(e.component, n, r);
+		if (g && (_ = o && o.onVnodeBeforeUnmount) && au(_, t, e), u & 6) se(e.component, n, r);
 		else {
 			if (u & 128) {
 				e.suspense.unmount(n, r);
 				return;
 			}
-			h && na(e, null, t, "beforeUnmount"), u & 64 ? e.type.remove(e, t, n, B, r) : l && !l.hasOnce && (a !== q || d > 0 && d & 64) ? z(l, t, n, !1, !0) : (a === q && d & 384 || !i && u & 16) && z(c, t, n), r && se(e);
+			h && na(e, null, t, "beforeUnmount"), u & 64 ? e.type.remove(e, t, n, V, r) : l && !l.hasOnce && (a !== q || d > 0 && d & 64) ? B(l, t, n, !1, !0) : (a === q && d & 384 || !i && u & 16) && B(c, t, n), r && R(e);
 		}
 		let v = m != null && p == null;
 		(g && (_ = o && o.onVnodeUnmounted) || h || v) && nl(() => {
 			_ && au(_, t, e), h && na(e, null, t, "unmounted"), v && (e.el = null);
 		}, n);
-	}, se = (e) => {
+	}, R = (e) => {
 		let { type: t, el: n, anchor: r, transition: i } = e, a = t === q;
 		if (a && !i) {
-			R(n, r);
+			z(n, r);
 			return;
 		}
 		if (t === hl) {
@@ -2407,50 +2407,50 @@ function rl(e, i) {
 			return;
 		}
 		let o = a ? Ca(e) : e, c = () => {
-			a ? m(n) && R(n, r) : s(n), i && !i.persisted && i.afterLeave && i.afterLeave();
+			a ? m(n) && z(n, r) : s(n), i && !i.persisted && i.afterLeave && i.afterLeave();
 		};
 		if (o && o.shapeFlag & 1 && i && !i.persisted) {
 			let { leave: e, delayLeave: t } = i, n = o.el, r = () => e(n, c);
 			t ? t(n, c, r) : r();
 		} else c();
-	}, R = (e, t) => {
+	}, z = (e, t) => {
 		let n;
 		for (; e !== t;) n = h(e), s(e), e = n;
 		s(t);
-	}, ce = (e, t, n) => {
+	}, se = (e, t, n) => {
 		let { bum: r, scope: i, job: a, subTree: o, um: s, m: c, a: l } = e;
-		ll(c), ll(l), r && N(r), i.stop(), a ? (a.flags |= 8, oe(o, e, t, n)) : o && (o.transition = e.vnode.transition, oe(o, e, t, n)), s && nl(s, t);
+		ll(c), ll(l), r && P(r), i.stop(), a ? (a.flags |= 8, oe(o, e, t, n)) : o && (o.transition = e.vnode.transition, oe(o, e, t, n)), s && nl(s, t);
 		let u = () => {
 			e.isUnmounted = !0;
 		};
 		u.flags = 16, nl(u, t);
-	}, z = (e, t, n, r = !1, i = !1, a = 0) => {
+	}, B = (e, t, n, r = !1, i = !1, a = 0) => {
 		for (let o = a; o < e.length; o++) oe(e[o], t, n, r, i);
-	}, le = (e) => {
-		if (e.shapeFlag & 6) return le(e.component.subTree);
+	}, ce = (e) => {
+		if (e.shapeFlag & 6) return ce(e.component.subTree);
 		if (e.shapeFlag & 128) return e.suspense.next();
 		let t = h(e.anchor || e.el), n = t && t[da];
 		return n ? h(n) : t;
-	}, ue = (e, t, n) => {
+	}, le = (e, t, n) => {
 		xi(() => {
 			e == null ? t._vnode && oe(t._vnode, null, null, !0) : v(t._vnode || null, e, t, null, null, null, n), t._vnode = e;
 		}, e && t._vnode ? void 0 : e && e.component ? e.component.uid : su);
-	}, B = {
+	}, V = {
 		p: v,
 		um: oe,
 		m: ae,
-		r: se,
-		mt: M,
+		r: R,
+		mt: N,
 		mc: O,
 		pc: I,
 		pbc: A,
-		n: le,
+		n: ce,
 		o: e
-	}, V, de;
-	return i && ([V, de] = i(B)), {
-		render: ue,
-		hydrate: V,
-		createApp: Ss(ue, V)
+	}, ue, de;
+	return i && ([ue, de] = i(V)), {
+		render: le,
+		hydrate: ue,
+		createApp: Ss(le, ue)
 	};
 }
 function il({ type: e, props: t }, n) {
@@ -2572,10 +2572,10 @@ var Z = function(e, t = null, n = null, r = 0, i = null, a = !1) {
 	}
 	if (o = e, h(o) && "__vccOpts" in o && (e = e.__vccOpts), t) {
 		t = function(e) {
-			return e ? /* @__PURE__ */ fr(e) ? s({}, e) : pc(e) ? s({}, e[xu] || e) : e : null;
+			return e ? /* @__PURE__ */ dr(e) ? s({}, e) : pc(e) ? s({}, e[xu] || e) : e : null;
 		}(t);
 		let { class: e, style: n } = t;
-		e && !g(e) && (t.class = R(e)), v(n) && (/* @__PURE__ */ fr(n) && !d(n) && (n = s({}, n)), t.style = L(n));
+		e && !g(e) && (t.class = z(e)), v(n) && (/* @__PURE__ */ dr(n) && !d(n) && (n = s({}, n)), t.style = L(n));
 	}
 	let c = g(e) ? 1 : dl(e) ? 128 : fa(e) ? 64 : v(e) ? 4 : h(e) ? 2 : 0;
 	return X(e, t, n, r, i, c, a, !0);
@@ -2658,7 +2658,7 @@ function iu(...e) {
 	let t = {};
 	for (let n = 0; n < e.length; n++) {
 		let r = e[n];
-		for (let e in r) if (e === "class") t.class !== r.class && (t.class = R([t.class, r.class]));
+		for (let e in r) if (e === "class") t.class !== r.class && (t.class = z([t.class, r.class]));
 		else if (e === "style") t.style = L([t.style, r.style]);
 		else if (a(e)) {
 			let n = t[e], i = r[e];
@@ -2684,7 +2684,7 @@ function cu(e, n, r) {
 		effect: null,
 		update: null,
 		job: null,
-		scope: new ye(!0),
+		scope: new ve(!0),
 		render: null,
 		proxy: null,
 		exposed: null,
@@ -2772,7 +2772,7 @@ function vu(e, t) {
 	e.accessCache = /* @__PURE__ */ Object.create(null), e.proxy = new Proxy(e.ctx, as);
 	let { setup: r } = n;
 	if (r) {
-		dt();
+		ut();
 		let n = e.setupContext = r.length > 1 ? function(e) {
 			return {
 				attrs: new Proxy(e.attrs, Su),
@@ -2783,7 +2783,7 @@ function vu(e, t) {
 				}
 			};
 		}(e) : null, i = pu(e), a = ni(r, e, 0, [e.props, n]), o = y(a);
-		if (ft(), i(), (o || e.sp) && !ro(e) && Ta(e), o) {
+		if (dt(), i(), (o || e.sp) && !ro(e) && Ta(e), o) {
 			if (a.then(mu, mu), t) return a.then((n) => {
 				fu(!0);
 				try {
@@ -2806,20 +2806,20 @@ function bu(e, t, n) {
 	e.render ||= i.render || r;
 	{
 		let t = pu(e);
-		dt();
+		ut();
 		try {
 			cs(e);
 		} finally {
-			ft(), t();
+			dt(), t();
 		}
 	}
 }
 var xu = /* @__PURE__ */ Symbol(), Su = { get(e, t) {
-	return St(e, "get", ""), t === xu ? e : e[t];
+	return xt(e, "get", ""), t === xu ? e : e[t];
 } };
 function Cu(e) {
 	var t;
-	return e.exposed ? e.exposeProxy ||= new Proxy(yr((t = e.exposed, !u(t, "__v_skip") && Object.isExtensible(t) && ne(t, "__v_skip", !0), t)), {
+	return e.exposed ? e.exposeProxy ||= new Proxy(yr((t = e.exposed, !u(t, "__v_skip") && Object.isExtensible(t) && te(t, "__v_skip", !0), t)), {
 		get(t, n) {
 			if (n in t) return t[n];
 			if (n in rs) return rs[n](e);
@@ -3099,8 +3099,8 @@ function gf(e, t, n, r) {
 	return e.tagName === "TEXTAREA" && (t === "width" || t === "height") && g(r) && n === r;
 }
 var _f = "http://www.w3.org/1999/xlink";
-function vf(e, t, n, r, i, a = le(t)) {
-	r && t.startsWith("xlink:") ? n == null ? e.removeAttributeNS(_f, t.slice(6, t.length)) : e.setAttributeNS(_f, t, n) : n == null || a && !ue(n) ? e.removeAttribute(t) : e.setAttribute(t, a ? "" : _(n) ? String(n) : n);
+function vf(e, t, n, r, i, a = ce(t)) {
+	r && t.startsWith("xlink:") ? n == null ? e.removeAttributeNS(_f, t.slice(6, t.length)) : e.setAttributeNS(_f, t, n) : n == null || a && !le(n) ? e.removeAttribute(t) : e.setAttribute(t, a ? "" : _(n) ? String(n) : n);
 }
 function yf(e, t, n, r, i) {
 	if (t === "innerHTML" || t === "textContent") {
@@ -3116,7 +3116,7 @@ function yf(e, t, n, r, i) {
 	let o = !1;
 	if (n === "" || n == null) {
 		let r = typeof e[t];
-		r === "boolean" ? n = ue(n) : n == null && r === "string" ? (n = "", o = !0) : r === "number" && (n = 0, o = !0);
+		r === "boolean" ? n = le(n) : n == null && r === "string" ? (n = "", o = !0) : r === "number" && (n = 0, o = !0);
 	}
 	try {
 		e[t] = n;
@@ -3216,7 +3216,7 @@ var op = /* @__PURE__ */ new WeakMap(), sp = /* @__PURE__ */ new WeakMap(), cp =
 				n.addEventListener("transitionend", i);
 			}), i = [];
 		}), () => {
-			let l = /* @__PURE__ */ W(e), u = gd(l), d = l.tag || q;
+			let l = /* @__PURE__ */ fr(e), u = gd(l), d = l.tag || q;
 			if (i = [], s = void 0, a) for (let e = 0; e < a.length; e++) {
 				let t = a[e];
 				t.el && t.el instanceof Element && !t.el[nf] && (i.push(t), xa(t, ya(t, u, r, n)), op.set(t, hp(t.el)));
@@ -3351,7 +3351,7 @@ function am(e) {
 		let n = t, r = await e();
 		s.data && r.serverNow < s.data.serverNow || (s.data = r, !s.pending && n === t && (s.coins = r.coins, s.records = r.records));
 	}
-	let a = () => i(() => e.state()).catch(() => {}), o = () => void (document.hidden || a()), s = /* @__PURE__ */ or({
+	let a = () => i(() => e.state()).catch(() => {}), o = () => void (document.hidden || a()), s = /* @__PURE__ */ ar({
 		data: void 0,
 		coins: 0,
 		records: {},
@@ -3421,30 +3421,30 @@ var om = Symbol("club"), sm = () => ia(om, void 0), cm = { class: "flex gap-2" }
 		}, [(J(!0), Y(q, null, Eo([0, ...e.autos], (t) => (J(), Y("button", {
 			key: t,
 			type: "button",
-			class: R(["min-h-11 rounded-full border-[3px] border-black text-sm font-black", n.value === t ? "bg-black text-white" : "bg-white"]),
+			class: z(["min-h-11 rounded-full border-[3px] border-black text-sm font-black", n.value === t ? "bg-black text-white" : "bg-white"]),
 			"aria-pressed": n.value === t,
 			onClick: (e) => function(e) {
 				n.value = e, i.value = !1;
 			}(t)
-		}, H(t ? e.autoText(t) : "Off"), 11, um))), 128))], 8, lm)) : (J(), Y(q, { key: 1 }, [
+		}, U(t ? e.autoText(t) : "Off"), 11, um))), 128))], 8, lm)) : (J(), Y(q, { key: 1 }, [
 			X("div", dm, [(J(!0), Y(q, null, Eo(e.bets, (n) => (J(), Y("button", {
 				key: n,
 				type: "button",
-				class: R(["min-h-11 rounded-xl border-[3px] border-black font-black", [t.value === n ? "bg-black text-white" : "bg-white", K(r)?.data && K(r).coins < n && "opacity-40"]]),
+				class: z(["min-h-11 rounded-xl border-[3px] border-black font-black", [t.value === n ? "bg-black text-white" : "bg-white", K(r)?.data && K(r).coins < n && "opacity-40"]]),
 				"aria-pressed": t.value === n,
 				disabled: e.disabled,
 				onClick: (e) => t.value = n
-			}, H(n), 11, fm))), 128))]),
+			}, U(n), 11, fm))), 128))]),
 			e.autos ? (J(), Y("button", {
 				key: 0,
 				type: "button",
-				class: R(["min-h-11 w-20 rounded-full border-[3px] border-black text-sm leading-tight font-black", n.value ? "bg-greeny" : "bg-white"]),
+				class: z(["min-h-11 w-20 rounded-full border-[3px] border-black text-sm leading-tight font-black", n.value ? "bg-greeny" : "bg-white"]),
 				disabled: e.disabled,
 				onClick: o[0] ||= (e) => i.value = !0
 			}, [
 				o[1] ||= Q(" Auto", -1),
 				o[2] ||= X("br", null, null, -1),
-				Q(H(n.value ? e.autoText(n.value) : "off"), 1)
+				Q(U(n.value ? e.autoText(n.value) : "off"), 1)
 			], 10, pm)) : $("", !0),
 			es(a.$slots, "default")
 		], 64))]));
@@ -3531,7 +3531,7 @@ var vm = {
 	__name: "GameError",
 	props: { text: {} },
 	setup(e) {
-		return (t, n) => e.text ? (J(), Y("p", bm, H(e.text), 1)) : $("", !0);
+		return (t, n) => e.text ? (J(), Y("p", bm, U(e.text), 1)) : $("", !0);
 	}
 });
 // games/shared/shareCard.ts
@@ -3583,38 +3583,38 @@ var wm = { key: 0 }, Tm = {
 			let e = t.club.data?.best;
 			r.value = e && await Sm(e);
 		}, { immediate: !0 }), (t, a) => e.club.data ? (J(), Y("div", wm, [
-			e.club.data.lastWeek ? (J(), Y("p", Tm, " Last week: 👑 " + H(e.club.data.lastWeek.best ?? "nobody") + ", 🤡 " + H(e.club.data.lastWeek.worst ?? "nobody"), 1)) : $("", !0),
+			e.club.data.lastWeek ? (J(), Y("p", Tm, " Last week: 👑 " + U(e.club.data.lastWeek.best ?? "nobody") + ", 🤡 " + U(e.club.data.lastWeek.worst ?? "nobody"), 1)) : $("", !0),
 			X("ol", Em, [(J(!0), Y(q, null, Eo(e.club.data.week, (t, n) => (J(), Y("li", {
 				key: n,
-				class: R(["flex justify-between rounded-xl border-2 border-black px-3 py-1 font-black", t.mine ? "bg-yellowy" : "bg-white"])
-			}, [X("span", eh, H(n === 0 && t.profit > 0 ? "👑" : n === e.club.data.week.length - 1 && t.profit < 0 ? "🤡" : `${n + 1}.`) + " " + H(t.mine ? "You" : t.name), 1), X("span", { class: R(["tabular-nums", t.profit > 0 ? "text-emerald-700" : t.profit < 0 ? "text-red-700" : ""]) }, H(i(t.profit)), 3)], 2))), 128)), e.club.data.week.length ? $("", !0) : (J(), Y("li", th, "Nobody has played yet. The crown is free!"))]),
+				class: z(["flex justify-between rounded-xl border-2 border-black px-3 py-1 font-black", t.mine ? "bg-yellowy" : "bg-white"])
+			}, [X("span", eh, U(n === 0 && t.profit > 0 ? "👑" : n === e.club.data.week.length - 1 && t.profit < 0 ? "🤡" : `${n + 1}.`) + " " + U(t.mine ? "You" : t.name), 1), X("span", { class: z(["tabular-nums", t.profit > 0 ? "text-emerald-700" : t.profit < 0 ? "text-red-700" : ""]) }, U(i(t.profit)), 3)], 2))), 128)), e.club.data.week.length ? $("", !0) : (J(), Y("li", th, "Nobody has played yet. The crown is free!"))]),
 			e.club.data.best && r.value ? (J(), Y("button", {
 				key: 1,
 				type: "button",
 				class: "mt-3 min-h-12 w-full rounded-xl border-[3px] border-black bg-pinky font-black shadow-cartoon active:translate-y-0.5",
 				onClick: a[0] ||= (e) => K(Cm)(r.value)
-			}, " Share my best win: " + H(e.club.data.best.text) + ", +" + H(e.club.data.best.won), 1)) : $("", !0),
+			}, " Share my best win: " + U(e.club.data.best.text) + ", +" + U(e.club.data.best.won), 1)) : $("", !0),
 			Object.keys(e.club.records).length ? (J(), Y(q, { key: 2 }, [a[1] ||= X("h2", { class: "mt-4 font-tusker-7600 text-2xl uppercase" }, "My records", -1), X("ul", nh, [(J(!0), Y(q, null, Eo(e.club.records, (e, t) => (J(), Y("li", {
 				key: t,
 				class: "flex items-center gap-2 rounded-xl border-2 border-black px-3 py-1 text-sm font-bold"
 			}, [
-				X("span", rh, H(t), 1),
-				e.bestStreak > 1 ? (J(), Y("span", ih, H(e.bestStreak) + " wins in a row", 1)) : $("", !0),
-				X("span", ah, H(e.text || "No win yet"), 1)
+				X("span", rh, U(t), 1),
+				e.bestStreak > 1 ? (J(), Y("span", ih, U(e.bestStreak) + " wins in a row", 1)) : $("", !0),
+				X("span", ah, U(e.text || "No win yet"), 1)
 			]))), 128))])], 64)) : $("", !0),
 			a[2] ||= X("h2", { class: "mt-4 font-tusker-7600 text-2xl uppercase" }, "Big wins", -1),
 			X("ul", oh, [(J(!0), Y(q, null, Eo(e.club.data.wins, (e) => (J(), Y("li", {
 				key: e.id,
 				class: "flex items-center gap-2 rounded-xl border-2 border-black pl-3 text-sm font-bold"
-			}, [X("span", sh, [X("span", ch, H(e.mine ? "You" : e.name) + ": " + H(e.text) + " on " + H(e.game), 1), X("span", lh, "+" + H(e.won), 1)]), (J(!0), Y(q, null, Eo(K(Ep), (t) => (J(), Y("button", {
+			}, [X("span", sh, [X("span", ch, U(e.mine ? "You" : e.name) + ": " + U(e.text) + " on " + U(e.game), 1), X("span", lh, "+" + U(e.won), 1)]), (J(!0), Y(q, null, Eo(K(Ep), (t) => (J(), Y("button", {
 				key: t,
 				type: "button",
-				class: R(["min-h-11 min-w-11 rounded-lg disabled:opacity-60", e.reactions[t].includes("You") && "bg-yellowy"]),
+				class: z(["min-h-11 min-w-11 rounded-lg disabled:opacity-60", e.reactions[t].includes("You") && "bg-yellowy"]),
 				disabled: e.mine,
 				"aria-label": `${t} from ${e.reactions[t].join(", ") || "nobody"}`,
 				onClick: (n) => o(e.id, t)
-			}, H(t) + H(e.reactions[t].length || ""), 11, uh))), 128))]))), 128)), e.club.data.wins.length ? $("", !0) : (J(), Y("li", dh, "No big wins yet."))]),
-			n.value ? (J(), Y("p", fh, H(n.value), 1)) : $("", !0)
+			}, U(t) + U(e.reactions[t].length || ""), 11, uh))), 128))]))), 128)), e.club.data.wins.length ? $("", !0) : (J(), Y("li", dh, "No big wins yet."))]),
+			n.value ? (J(), Y("p", fh, U(n.value), 1)) : $("", !0)
 		])) : $("", !0);
 	}
 }), mh = {
@@ -3629,7 +3629,7 @@ var wm = { key: 0 }, Tm = {
 	props: { keys: {} },
 	setup(e) {
 		let t = sm(), n = window.matchMedia("(min-width: 64rem)"), r = /* @__PURE__ */ G(n.matches), i = () => r.value = n.matches;
-		return po(() => n.addEventListener("change", i)), go(() => n.removeEventListener("change", i)), (n, i) => r.value ? (J(), Y("div", mh, [K(t)?.data ? (J(), Y("section", hh, [i[0] ||= X("h2", { class: "font-tusker-7600 text-2xl uppercase" }, "This week", -1), Z(ph, { club: K(t) }, null, 8, ["club"])])) : $("", !0), X("p", gh, H(e.keys), 1)])) : $("", !0);
+		return po(() => n.addEventListener("change", i)), go(() => n.removeEventListener("change", i)), (n, i) => r.value ? (J(), Y("div", mh, [K(t)?.data ? (J(), Y("section", hh, [i[0] ||= X("h2", { class: "font-tusker-7600 text-2xl uppercase" }, "This week", -1), Z(ph, { club: K(t) }, null, 8, ["club"])])) : $("", !0), X("p", gh, U(e.keys), 1)])) : $("", !0);
 	}
 }), vh = {
 	key: 0,
@@ -3797,17 +3797,17 @@ var wm = { key: 0 }, Tm = {
 				X("p", tg, [s[4] ||= X("span", {
 					class: "size-5 rounded-full border-2 border-black bg-gold",
 					"aria-hidden": "true"
-				}, null, -1), Q(H(K(n).coins.toLocaleString("en-CA")), 1)]),
+				}, null, -1), Q(U(K(n).coins.toLocaleString("en-CA")), 1)]),
 				y.value && y.value.streak > 1 ? ta((J(), Y("p", {
 					key: 0,
 					class: "-ml-1 shrink-0 text-sm font-black tabular-nums",
 					"aria-label": `${y.value.streak} wins in a row`
-				}, [Q(" 🔥" + H(y.value.streak), 1)], 8, ng)), [[K(vm), y.value.streak]]) : $("", !0),
+				}, [Q(" 🔥" + U(y.value.streak), 1)], 8, ng)), [[K(vm), y.value.streak]]) : $("", !0),
 				ta((J(), Y("button", {
 					type: "button",
 					class: "relative min-w-0 flex-1 rounded-full border-[3px] border-black bg-pinky py-0.5 text-center text-sm leading-6 font-black tabular-nums after:absolute after:-inset-y-2 after:inset-x-0",
 					onClick: _
-				}, [X("span", rg, "Jackpot " + H(K(n).data.pot.toLocaleString("en-CA")), 1)])), [[K(vm), K(n).data.pot]]),
+				}, [X("span", rg, "Jackpot " + U(K(n).data.pot.toLocaleString("en-CA")), 1)])), [[K(vm), K(n).data.pot]]),
 				X("button", {
 					type: "button",
 					class: "relative rounded-full border-[3px] border-black bg-yellowy px-3 py-0.5 text-sm leading-6 font-black after:absolute after:-inset-2 lg:hidden",
@@ -3821,9 +3821,9 @@ var wm = { key: 0 }, Tm = {
 			])) : $("", !0),
 			a.value ? ta((J(), Y("div", {
 				key: a.value.key,
-				class: R(["absolute inset-x-2 top-full mt-1 flex items-center gap-1 rounded-2xl border-[3px] border-black pl-3 shadow-cartoon", a.value.best ? "bg-yellowy" : "bg-white"]),
+				class: z(["absolute inset-x-2 top-full mt-1 flex items-center gap-1 rounded-2xl border-[3px] border-black pl-3 shadow-cartoon", a.value.best ? "bg-yellowy" : "bg-white"]),
 				role: "status"
-			}, [X("span", { class: R(["min-w-0 flex-1 py-2 leading-tight", a.value.best ? "pr-3 text-center font-tusker-7600 text-2xl uppercase" : "text-sm font-black"]) }, H(a.value.text), 3), a.value.win ? (J(!0), Y(q, { key: 0 }, Eo(K(Ep), (e) => (J(), Y("button", {
+			}, [X("span", { class: z(["min-w-0 flex-1 py-2 leading-tight", a.value.best ? "pr-3 text-center font-tusker-7600 text-2xl uppercase" : "text-sm font-black"]) }, U(a.value.text), 3), a.value.win ? (J(!0), Y(q, { key: 0 }, Eo(K(Ep), (e) => (J(), Y("button", {
 				key: e,
 				type: "button",
 				class: "size-11 text-2xl",
@@ -3832,8 +3832,8 @@ var wm = { key: 0 }, Tm = {
 					let { win: t } = a.value;
 					a.value = void 0, n.react(t.id, e).catch(() => {});
 				}(e)
-			}, H(e), 9, ig))), 128)) : $("", !0)], 2)), [[K(vm), a.value.key]]) : $("", !0),
-			X("div", ag, [o.value ? (J(), Y("div", og, [ta((J(), Y("span", sg, [Q(H(o.value.text), 1)])), [[K(vm), o.value.won]]), ta((J(), Y("span", cg, [Q("+" + H(o.value.won), 1)])), [[K(vm), o.value.won]])])) : $("", !0), Z(ym, {
+			}, U(e), 9, ig))), 128)) : $("", !0)], 2)), [[K(vm), a.value.key]]) : $("", !0),
+			X("div", ag, [o.value ? (J(), Y("div", og, [ta((J(), Y("span", sg, [Q(U(o.value.text), 1)])), [[K(vm), o.value.won]]), ta((J(), Y("span", cg, [Q("+" + U(o.value.won), 1)])), [[K(vm), o.value.won]])])) : $("", !0), Z(ym, {
 				ref_key: "confetti",
 				ref: i
 			}, null, 512)]),
@@ -3848,7 +3848,7 @@ var wm = { key: 0 }, Tm = {
 				X("ol", dg, [(J(!0), Y(q, null, Eo(e.howTo, (e, t) => (J(), Y("li", {
 					key: t,
 					class: "flex gap-3"
-				}, [X("span", fg, H(t + 1), 1), X("span", null, H(e), 1)]))), 128))]),
+				}, [X("span", fg, U(t + 1), 1), X("span", null, U(e), 1)]))), 128))]),
 				X("button", {
 					type: "button",
 					class: "mt-4 min-h-14 w-full rounded-2xl border-[3px] border-black bg-yellowy text-xl font-black shadow-cartoon active:translate-y-0.5",
@@ -4427,7 +4427,7 @@ var S_ = /* @__PURE__ */ wa({
 			class: "fixed inset-0 z-50 flex items-end justify-center bg-black/60 lg:items-center",
 			onClick: a[2] ||= xp((e) => t.$emit("close"), ["self"])
 		}, [X("div", C_, [
-			X("div", w_, [X("div", null, [a[3] ||= X("h2", { class: "font-tusker-7600 text-3xl leading-none text-yellowy uppercase [-webkit-text-stroke:6px_#000] [paint-order:stroke_fill]" }, "Prizes", -1), X("p", T_, "In coins, for a bet of " + H(e.bet), 1)]), X("button", {
+			X("div", w_, [X("div", null, [a[3] ||= X("h2", { class: "font-tusker-7600 text-3xl leading-none text-yellowy uppercase [-webkit-text-stroke:6px_#000] [paint-order:stroke_fill]" }, "Prizes", -1), X("p", T_, "In coins, for a bet of " + U(e.bet), 1)]), X("button", {
 				type: "button",
 				class: "min-h-11 rounded-xl border-[3px] border-black bg-white px-4 font-black text-black",
 				onClick: a[0] ||= (e) => t.$emit("close")
@@ -4436,10 +4436,10 @@ var S_ = /* @__PURE__ */ wa({
 				key: e,
 				type: "button",
 				role: "tab",
-				class: R(["min-h-11 rounded-xl font-black", r.value === e ? "bg-yellowy text-black" : "text-white"]),
+				class: z(["min-h-11 rounded-xl font-black", r.value === e ? "bg-yellowy text-black" : "text-white"]),
 				"aria-selected": r.value === e,
 				onClick: (t) => r.value = e
-			}, H(e), 11, e1)), 64))]),
+			}, U(e), 11, e1)), 64))]),
 			(J(), Y("div", {
 				key: r.value,
 				role: "tabpanel",
@@ -4449,7 +4449,7 @@ var S_ = /* @__PURE__ */ wa({
 				X("div", n1, [X("table", r1, [X("thead", i1, [X("tr", null, [a[4] ||= X("th", { class: "py-1.5 pl-3 text-left text-sm" }, "Reels in a row", -1), (J(), Y(q, null, Eo(3, (e) => X("th", {
 					key: e,
 					class: "w-[22%] font-tusker-7600 text-xl font-normal"
-				}, H(e + 2), 1)), 64))])]), X("tbody", null, [(J(!0), Y(q, null, Eo(K(yg), (t, n) => (J(), Y("tr", {
+				}, U(e + 2), 1)), 64))])]), X("tbody", null, [(J(!0), Y(q, null, Eo(K(yg), (t, n) => (J(), Y("tr", {
 					key: n,
 					class: "border-t-2 border-[#8a4f2a]/25 first:border-t-0"
 				}, [X("td", a1, [Z(S_, {
@@ -4457,8 +4457,8 @@ var S_ = /* @__PURE__ */ wa({
 					class: "size-11"
 				}, null, 8, ["symbol"])]), (J(!0), Y(q, null, Eo(t, (t, n) => (J(), Y("td", {
 					key: n,
-					class: R(n === 2 ? "font-tusker-7600 text-2xl" : "text-lg")
-				}, H(c(t * e.bet / 10)), 3))), 128))]))), 128))])])]),
+					class: z(n === 2 ? "font-tusker-7600 text-2xl" : "text-lg")
+				}, U(c(t * e.bet / 10)), 3))), 128))]))), 128))])])]),
 				a[6] ||= X("p", { class: "mt-3 text-sm" }, "Start from the left reel. Every way to line up a symbol pays.", -1),
 				X("div", o1, [Z(S_, {
 					symbol: "wild",
@@ -4469,7 +4469,7 @@ var S_ = /* @__PURE__ */ wa({
 					X("div", c1, [Z(S_, {
 						symbol: "hat",
 						class: "size-14 shrink-0"
-					}), X("div", null, [X("h3", l1, H(K(6)) + " hats", 1), X("p", null, H(K(6)) + " free spins", 1)])]),
+					}), X("div", null, [X("h3", l1, U(K(6)) + " hats", 1), X("p", null, U(K(6)) + " free spins", 1)])]),
 					a[8] ||= X("p", { class: "mt-2 text-sm" }, "Each hat upgrades the house on its spot:", -1),
 					X("ol", u1, [(J(), Y(q, null, Eo(i, (e) => X("li", { key: e.name }, [(J(), Y("svg", d1, [
 						X("path", {
@@ -4484,15 +4484,15 @@ var S_ = /* @__PURE__ */ wa({
 							d: "M25 31h10v14H25z",
 							fill: "#3a1d0c"
 						}, null, -1)
-					])), Q(" " + H(e.name), 1)])), 64))]),
+					])), Q(" " + U(e.name), 1)])), 64))]),
 					a[9] ||= X("p", { class: "mt-2 text-sm" }, "Then the wolf blows them all down, and you win what's inside. Better houses hide bigger prizes.", -1),
-					X("p", m1, H(K(3)) + " hats in one free spin add another spin. The builder pig can throw in extra hats.", 1)
+					X("p", m1, U(K(3)) + " hats in one free spin add another spin. The builder pig can throw in extra hats.", 1)
 				]),
 				X("section", h1, [
 					X("div", g1, [Z(S_, {
 						symbol: "wolf",
 						class: "size-14 shrink-0"
-					}), X("div", null, [X("h3", _1, H(K(3)) + " wolves", 1), a[10] ||= X("p", null, "Mansion climb", -1)])]),
+					}), X("div", null, [X("h3", _1, U(K(3)) + " wolves", 1), a[10] ||= X("p", null, "Mansion climb", -1)])]),
 					a[11] ||= X("p", { class: "mt-2 text-sm" }, "You win the floor where he stops. A brick house can hide another climb.", -1),
 					X("button", {
 						type: "button",
@@ -4531,15 +4531,15 @@ var S_ = /* @__PURE__ */ wa({
 				], -1),
 				X("ol", y1, [(J(!0), Y(q, null, Eo(K(l), (e) => (J(), Y("li", {
 					key: e.prize,
-					class: R(["flex items-center gap-2 border-b-[3px] border-black px-3", [e.color, e.name ? "min-h-12 py-1" : "h-9"]])
+					class: z(["flex items-center gap-2 border-b-[3px] border-black px-3", [e.color, e.name ? "min-h-12 py-1" : "h-9"]])
 				}, [
 					X("span", b1, [
-						e.name ? (J(), Y("span", x1, H(e.name), 1)) : $("", !0),
-						e.perk ? (J(), Y("span", S1, H(e.perk), 1)) : $("", !0),
-						e.name ? $("", !0) : (J(), Y("span", C1, H(e.won), 1))
+						e.name ? (J(), Y("span", x1, U(e.name), 1)) : $("", !0),
+						e.perk ? (J(), Y("span", S1, U(e.perk), 1)) : $("", !0),
+						e.name ? $("", !0) : (J(), Y("span", C1, U(e.won), 1))
 					]),
-					e.name && e.won ? (J(), Y("span", w1, H(e.won), 1)) : $("", !0),
-					X("span", T1, H(e.chance), 1)
+					e.name && e.won ? (J(), Y("span", w1, U(e.won), 1)) : $("", !0),
+					X("span", T1, U(e.chance), 1)
 				], 2))), 128))]),
 				a[14] ||= X("div", { class: "h-3 rounded-sm border-[3px] border-black bg-[#2f7d5b]" }, null, -1),
 				a[15] ||= X("p", { class: "mt-2 text-sm" }, "On the right: the chance he stops on that floor.", -1)
@@ -4606,18 +4606,18 @@ var S_ = /* @__PURE__ */ wa({
 			"wolf",
 			"log",
 			"pint"
-		], C, w = sm(), T, E = 0, D = !1, O = -1, k = [], A = "Good luck!", j, ee = 0, te = 0, M = "reels", N = 0, ne = 3, P, F, I, re = [], L = [], ie = {
+		], C, w = sm(), T, E = 0, D = !1, O = -1, k = [], A = "Good luck!", j, ee = 0, M = 0, N = "reels", P = 0, te = 3, ne, F, I, re = [], L = [], ie = {
 			floor: 0,
 			length: 0
-		}, ae = 0, oe = /* @__PURE__ */ new Map(), se = 0, ce = 0, z = 0, le = 0, ue = [], B = 0, V = (e) => new Promise((t) => ue.push({
-			until: B + e,
+		}, ae = 0, oe = /* @__PURE__ */ new Map(), R = 0, se = 0, B = 0, ce = 0, le = [], V = 0, ue = (e) => new Promise((t) => le.push({
+			until: V + e,
 			done: t
 		})), de = Tu(() => a.value === "spinning" ? "Stop" : a.value === "bonus" ? f.value ? "Fast!" : "Speed up" : `Spin ${o.value}`);
 		function fe(e, t = 1500) {
 			c.value = {
-				key: ++se,
+				key: ++R,
 				text: e
-			}, clearTimeout(ce), ce = window.setTimeout(() => c.value = void 0, t);
+			}, clearTimeout(se), se = window.setTimeout(() => c.value = void 0, t);
 		}
 		function pe() {
 			C = void 0, D = !1, k = [];
@@ -4628,28 +4628,28 @@ var S_ = /* @__PURE__ */ wa({
 			C = {
 				symbols: e,
 				done: t
-			}, _e();
-		}), he = (e, t) => e.filter((e) => e === t).length, ge = (e, t) => !I && (e >= 2 || t === 5);
-		function _e() {
+			}, ge();
+		}), H = (e, t) => e.filter((e) => e === t).length, he = (e, t) => !I && (e >= 2 || t === 5);
+		function ge() {
 			if (!C) return;
-			let e = D || m.value, t = B + (D ? 60 : e ? 130 : 380), n = 0, r = 0;
+			let e = D || m.value, t = V + (D ? 60 : e ? 130 : 380), n = 0, r = 0;
 			x.forEach((i, a) => {
 				let o = C.symbols[a];
 				if (i.spinning) {
-					t += D ? 70 : ge(n, r) ? 1100 : e ? 80 : 210, i.from = i.turned, i.length = t - B, i.stopAt = t, i.to = Math.ceil(i.turned + Math.max(3, l0 * i.length / 2)), i.faces = new Map([...i.faces].filter(([e]) => e <= i.turned + 1));
+					t += D ? 70 : he(n, r) ? 1100 : e ? 80 : 210, i.from = i.turned, i.length = t - V, i.stopAt = t, i.to = Math.ceil(i.turned + Math.max(3, l0 * i.length / 2)), i.faces = new Map([...i.faces].filter(([e]) => e <= i.turned + 1));
 					for (let [e, t] of b(o, i.to)) i.faces.set(e, t);
 				}
-				n += he(o, "wolf"), r += he(o, "hat");
+				n += H(o, "wolf"), r += H(o, "hat");
 			});
 		}
-		function ve() {
-			d.value = d.value ? 0 : u0, d.value && a.value === "idle" && ye();
+		function _e() {
+			d.value = d.value ? 0 : u0, d.value && a.value === "idle" && ve();
+		}
+		async function ve(e) {
+			p.value = u.value = !1, a.value === "idle" && (!e && d.value && d.value--, await ye(e), d.value && (await ue((k.length ? 1e3 : 350) / (m.value ? 2 : 1)), d.value && a.value === "idle" && ve()));
 		}
 		async function ye(e) {
-			p.value = u.value = !1, a.value === "idle" && (!e && d.value && d.value--, await be(e), d.value && (await V((k.length ? 1e3 : 350) / (m.value ? 2 : 1)), d.value && a.value === "idle" && ye()));
-		}
-		async function be(e) {
-			v.unlock(), U(), l.value = "", c.value = void 0;
+			v.unlock(), W(), l.value = "", c.value = void 0;
 			let t = Tg(o.value, e);
 			if (l.value = w?.refuse(t) ?? "", l.value) return d.value = 0, i("feel", "error");
 			a.value = "spinning", A = "Good luck!", E = o.value, s.value -= t, T = w?.play(_g.title, t), pe(), i("feel", "light");
@@ -4663,69 +4663,69 @@ var S_ = /* @__PURE__ */ wa({
 			}
 			let m = p.reels.map((e) => [...e]);
 			for (let { spot: e, under: t } of p.thrown) m[e % 5][Math.floor(e / 5)] = t;
-			await me(m), p.thrown.length && await xe(p);
+			await me(m), p.thrown.length && await be(p);
 			let { acts: g } = p, _ = p.won - g.reduce((e, t) => e + t.won, 0);
 			(function(e, t) {
 				k = e, O = -1, t && (s.value += t, T?.win(t), j = {
 					to: t,
-					at: B,
+					at: V,
 					length: Math.min(1400, 300 + t / E * 120)
 				}, ee = 0);
-			})(p.wins, _), g.length ? (a.value = "bonus", P = g[0].kind === "climb" ? "wolf" : "hat", fe(`${he(p.reels.flat(), P)} ${P === "wolf" ? "wolves" : "hats"}!`, 1600), gm(h.value, 12), v.win(!0), v.tone(90, 45, .8, .3, "sawtooth"), i("feel", "success"), await V(1700), U(), await Ce(g, t), T?.done(), f.value = !1, a.value = "idle") : (_ ? Se(_) : A = "Spin again!", T?.done(), a.value = "idle");
+			})(p.wins, _), g.length ? (a.value = "bonus", ne = g[0].kind === "climb" ? "wolf" : "hat", fe(`${H(p.reels.flat(), ne)} ${ne === "wolf" ? "wolves" : "hats"}!`, 1600), gm(h.value, 12), v.win(!0), v.tone(90, 45, .8, .3, "sawtooth"), i("feel", "success"), await ue(1700), W(), await Se(g, t), T?.done(), f.value = !1, a.value = "idle") : (_ ? xe(_) : A = "Spin again!", T?.done(), a.value = "idle");
 		}
-		async function xe(e) {
-			fe("Builder pig!", 1100), L = e.thrown.map((e) => e.spot), N = B, L.forEach((e, t) => v.tone(500 + t * 90, 900 + t * 90, .16, .12, "triangle", .1 + t * .1)), i("feel", "success"), await V(1100), x.forEach((t, n) => t.faces = b(e.reels[n], t.turned)), L = [], gm(h.value, 6), v.tone(150, 60, .14, .3, "square");
+		async function be(e) {
+			fe("Builder pig!", 1100), L = e.thrown.map((e) => e.spot), P = V, L.forEach((e, t) => v.tone(500 + t * 90, 900 + t * 90, .16, .12, "triangle", .1 + t * .1)), i("feel", "success"), await ue(1100), x.forEach((t, n) => t.faces = b(e.reels[n], t.turned)), L = [], gm(h.value, 6), v.tone(150, 60, .14, .3, "square");
 		}
-		function U() {
+		function W() {
 			j && (A = `Win ${j.to}`), j = void 0;
 		}
-		function Se(e) {
+		function xe(e) {
 			let t = e / E;
 			t >= 10 ? (fe(t >= 50 ? "Monster win!" : "Big win!", 2200), _.value?.burst(.5, .5, t >= 50 ? 320 : 200), gm(h.value, 14), v.win(!0), i("feel", "success")) : t > 1 && (_.value?.burst(.5, .55, 24 + t * 12), v.win(), i("feel", "success"));
 		}
-		async function Ce(e, t) {
+		async function Se(e, t) {
 			F = {
 				total: 0,
 				text: ""
 			};
 			let n = e.reduce((e, t) => e + t.won, 0);
-			for (let [t, n] of e.entries()) n.kind === "climb" ? (t && (fe(`Combo ${e.slice(0, t + 1).filter((e) => e.kind === "climb").length}x!`, 1300), v.win(!0)), await we(n)) : await Te(n), v.hush();
-			F.text = "Total win", s.value += n, T?.win(n), n >= Math.max(t * 1.5, E * 10) ? Se(n) : (fe(`+${n}`, 1700), n > t && (_.value?.burst(.5, .4, 90), v.win()), i("feel", "success")), await V(2300), A = `Win ${n}`, F = I = P = void 0, k = [], ne !== 3 && (ne = 3, x.forEach((e) => e.faces.clear())), M = "reels";
+			for (let [t, n] of e.entries()) n.kind === "climb" ? (t && (fe(`Combo ${e.slice(0, t + 1).filter((e) => e.kind === "climb").length}x!`, 1300), v.win(!0)), await Ce(n)) : await we(n), v.hush();
+			F.text = "Total win", s.value += n, T?.win(n), n >= Math.max(t * 1.5, E * 10) ? xe(n) : (fe(`+${n}`, 1700), n > t && (_.value?.burst(.5, .4, 90), v.win()), i("feel", "success")), await ue(2300), A = `Win ${n}`, F = I = ne = void 0, k = [], te !== 3 && (te = 3, x.forEach((e) => e.faces.clear())), N = "reels";
 		}
-		async function we({ floor: e, won: t }) {
-			M = "climb", N = B, ae = 0, ie = {
+		async function Ce({ floor: e, won: t }) {
+			N = "climb", P = V, ae = 0, ie = {
 				floor: e,
 				length: 1500 + e * 260
-			}, F.text = "How high will he climb?", await V(ie.length + 250);
+			}, F.text = "How high will he climb?", await ue(ie.length + 250);
 			let { prize: n } = xg[e];
 			F.text = Sg(n) ? "Let the pigs build!" : "What a view!", F.total += t, fe(Sg(n) ? `${f_[n]}!` : typeof n == "number" ? `+${t}` : `${n}! +${t}`, 1600);
 			let r = Sg(n) || t >= E * 20;
-			_.value?.burst(.5, .4, t >= E * 200 ? 400 : r ? 200 : 60), r && gm(h.value, 14), v.win(r), i("feel", "success"), await V(1800);
+			_.value?.burst(.5, .4, t >= E * 200 ? 400 : r ? 200 : 60), r && gm(h.value, 14), v.win(r), i("feel", "success"), await ue(1800);
 		}
-		async function Te({ kind: e, start: t, spins: n, houses: r }) {
-			M = "reels", P = void 0, k = [], I = t.map(() => 0), re = t.map(() => -9999), ne * 5 !== t.length && (ne = t.length / 5, x.forEach((e) => e.faces.clear())), A = `${f_[e]}!`;
+		async function we({ kind: e, start: t, spins: n, houses: r }) {
+			N = "reels", ne = void 0, k = [], I = t.map(() => 0), re = t.map(() => -9999), te * 5 !== t.length && (te = t.length / 5, x.forEach((e) => e.faces.clear())), A = `${f_[e]}!`;
 			let a = 6;
-			F.text = `${a} spins left`, await V(350), Ee(t), await V(900);
-			for (let e of n) a--, F.text = a ? `${a} spin${a > 1 ? "s" : ""} left` : "Last spin!", A = "Hats build houses!", pe(), await V(220), await me(e.reels), Ee(e.frames), e.more && (a++, F.text = `${a} spin${a > 1 ? "s" : ""} left`, fe("+1 spin!", 900), v.win()), k = e.wins, e.won && (F.total += e.won, A = `Win ${e.won}`, v.tick(Math.min(12, Math.round(e.won / E * 4)), .12), e.won > E && (_.value?.burst(.5, .6, Math.min(200, 20 + e.won / E * 15)), v.win(e.won >= E * 10))), await V(e.more ? 1e3 : e.won ? 800 : 350);
-			M = "houses", oe = /* @__PURE__ */ new Map(), F.text = "Huff… and puff!", v.tone(120, 420, .8, .12, "sine"), await V(1e3);
+			F.text = `${a} spins left`, await ue(350), Te(t), await ue(900);
+			for (let e of n) a--, F.text = a ? `${a} spin${a > 1 ? "s" : ""} left` : "Last spin!", A = "Hats build houses!", pe(), await ue(220), await me(e.reels), Te(e.frames), e.more && (a++, F.text = `${a} spin${a > 1 ? "s" : ""} left`, fe("+1 spin!", 900), v.win()), k = e.wins, e.won && (F.total += e.won, A = `Win ${e.won}`, v.tick(Math.min(12, Math.round(e.won / E * 4)), .12), e.won > E && (_.value?.burst(.5, .6, Math.min(200, 20 + e.won / E * 15)), v.win(e.won >= E * 10))), await ue(e.more ? 1e3 : e.won ? 800 : 350);
+			N = "houses", oe = /* @__PURE__ */ new Map(), F.text = "Huff… and puff!", v.tone(120, 420, .8, .12, "sine"), await ue(1e3);
 			let o = [...r].sort((e, t) => I[e.spot] - I[t.spot]);
 			for (let [e, { spot: t, prize: n, won: r }] of o.entries()) {
 				let a = I[t] === 3;
-				a && (v.heartbeat(), await V(420)), oe.set(t, {
+				a && (v.heartbeat(), await ue(420)), oe.set(t, {
 					text: n === "climb" ? "Climb!" : typeof n == "number" ? `+${r}` : n.toUpperCase(),
-					at: B
-				}), F.total += r, v.crowd(.25), v.tick(Math.min(e, 14), .13), i("feel", "light"), a && (gm(h.value, 6), _.value?.burst(.5, .4, n === "climb" ? 200 : 30)), typeof n == "string" && (fe(n === "climb" ? "Climb again!" : `${n}! +${r}`, 1300), v.win(!0), i("feel", "success"), await V(1100)), await V(a ? 480 : 190);
+					at: V
+				}), F.total += r, v.crowd(.25), v.tick(Math.min(e, 14), .13), i("feel", "light"), a && (gm(h.value, 6), _.value?.burst(.5, .4, n === "climb" ? 200 : 30)), typeof n == "string" && (fe(n === "climb" ? "Climb again!" : `${n}! +${r}`, 1300), v.win(!0), i("feel", "success"), await ue(1100)), await ue(a ? 480 : 190);
 			}
-			v.crowd(0), await V(700);
+			v.crowd(0), await ue(700);
 		}
-		function Ee(e) {
+		function Te(e) {
 			let t = [...e.keys()].filter((t) => e[t] !== I[t]);
 			if (!t.length) return;
 			let n = t.some((t) => e[t] === 3);
-			for (let e of t) re[e] = B;
+			for (let e of t) re[e] = V;
 			I = [...e], t.forEach((t, n) => v.tone(240 * e[t], 90, .09, .2, "square", n * .05)), n && (v.tick(10, .14), gm(h.value, 7)), i("feel", n ? "success" : "light");
 		}
-		function et(e) {
+		function Ee(e) {
 			let t = 0, n = 0;
 			if (O = -1, x.forEach((r, a) => {
 				let o = C?.symbols[a] ?? [];
@@ -4734,27 +4734,27 @@ var S_ = /* @__PURE__ */ wa({
 						r.turned += l0 * e;
 						return;
 					}
-					ge(t, n) && O < 0 && !D && (O = a);
-					let s = Math.min(1, 1 - (r.stopAt - B) / r.length);
+					he(t, n) && O < 0 && !D && (O = a);
+					let s = Math.min(1, 1 - (r.stopAt - V) / r.length);
 					if (r.turned = r.from + (r.to - r.from) * (1 - (1 - s) ** 2), s < 1) return;
-					r.turned = r.to, r.spinning = !1, r.landedAt = B, r.faces = b(o, r.to), v.tone(150, 60, .1, .24, "sine");
-					let c = he(o, "wolf") * 2 + he(o, "hat");
-					c && v.tick(3 + c + a, .12), he(o, "wolf") && !I && gm(h.value, 4), i("feel", "light");
+					r.turned = r.to, r.spinning = !1, r.landedAt = V, r.faces = b(o, r.to), v.tone(150, 60, .1, .24, "sine");
+					let c = H(o, "wolf") * 2 + H(o, "hat");
+					c && v.tick(3 + c + a, .12), H(o, "wolf") && !I && gm(h.value, 4), i("feel", "light");
 				}
-				t += he(o, "wolf"), n += he(o, "hat");
-			}), O >= 0 ? (A = t >= 2 ? "One more wolf…" : "One more hat…", v.hum(180 + O * 40 + Math.sin(B / 60) * 14, .05), B > te && (te = B + 380, v.heartbeat(), i("feel", "light"))) : v.hush(), C && x.every((e) => !e.spinning)) {
+				t += H(o, "wolf"), n += H(o, "hat");
+			}), O >= 0 ? (A = t >= 2 ? "One more wolf…" : "One more hat…", v.hum(180 + O * 40 + Math.sin(V / 60) * 14, .05), V > M && (M = V + 380, v.heartbeat(), i("feel", "light"))) : v.hush(), C && x.every((e) => !e.spinning)) {
 				let { done: e } = C;
 				C = void 0, O = -1, v.hush(), e();
 			}
 		}
-		function tt(e) {
-			z = requestAnimationFrame(tt);
-			let t = Math.min(50, Math.max(0, e - le));
-			le = e, f.value && (t *= 3), B += t;
-			let n = ue.filter((e) => e.until <= B);
-			if (ue = ue.filter((e) => e.until > B), n.forEach((e) => e.done()), x.some((e) => e.spinning) && et(t), j) {
-				let e = Math.min(1, (B - j.at) / j.length);
-				A = `Win ${Math.round(j.to * (1 - (1 - e) ** 2))}`, e * 12 > ee && v.tick(ee++, .05), e === 1 && U();
+		function et(e) {
+			B = requestAnimationFrame(et);
+			let t = Math.min(50, Math.max(0, e - ce));
+			ce = e, f.value && (t *= 3), V += t;
+			let n = le.filter((e) => e.until <= V);
+			if (le = le.filter((e) => e.until > V), n.forEach((e) => e.done()), x.some((e) => e.spinning) && Ee(t), j) {
+				let e = Math.min(1, (V - j.at) / j.length);
+				A = `Win ${Math.round(j.to * (1 - (1 - e) ** 2))}`, e * 12 > ee && v.tick(ee++, .05), e === 1 && W();
 			}
 			let r = g.value, a = r?.getContext("2d");
 			if (!r || !a) return;
@@ -4765,47 +4765,47 @@ var S_ = /* @__PURE__ */ wa({
 				r.clientWidth,
 				r.clientHeight,
 				o,
-				B
+				V
 			];
-			if (M === "climb") {
-				let e = Math.min(1, (B - N) / ie.length), t = ie.floor * (1 - (1 - e) ** 2.4);
+			if (N === "climb") {
+				let e = Math.min(1, (V - P) / ie.length), t = ie.floor * (1 - (1 - e) ** 2.4);
 				Math.round(t) > ae && (ae = Math.round(t), v.tick(ae, .12), i("feel", "light")), y_(...l, t, e === 1, E, F);
-			} else if (M === "houses") {
+			} else if (N === "houses") {
 				let e = new Map([...oe].map(([e, t]) => [e, {
 					text: t.text,
-					for: B - t.at
+					for: V - t.at
 				}]));
 				x_(...l, {
 					levels: I,
 					opened: e
 				}, F);
 			} else v_(...l, {
-				rows: ne,
+				rows: te,
 				turned: x.map((e) => e.turned),
 				symbolAt: (e, t) => x[e].faces.get(t) ?? function(e) {
 					let t = S[(e % S.length + S.length) % S.length];
 					return t === "wolf" && I ? "pint" : t;
 				}(t * 7 + e * 4),
 				spinning: x.map((e) => e.spinning),
-				landedFor: x.map((e) => B - e.landedAt),
+				landedFor: x.map((e) => V - e.landedAt),
 				tense: O,
 				wins: k,
-				hot: P,
+				hot: ne,
 				frames: I,
-				builtFor: re.map((e) => B - e),
+				builtFor: re.map((e) => V - e),
 				thrown: L,
-				throwing: (B - N) / 1e3,
+				throwing: (V - P) / 1e3,
 				sign: A,
 				hud: F
 			});
 		}
-		function nt() {
+		function tt() {
 			document.hidden && (v.hush(), d.value = 0);
 		}
 		return po(() => {
-			z = requestAnimationFrame(tt), document.addEventListener("visibilitychange", nt);
+			B = requestAnimationFrame(et), document.addEventListener("visibilitychange", tt);
 		}), go(() => {
-			cancelAnimationFrame(z), clearTimeout(ce), T?.leave(), document.removeEventListener("visibilitychange", nt), v.close();
+			cancelAnimationFrame(B), clearTimeout(se), T?.leave(), document.removeEventListener("visibilitychange", tt), v.close();
 		}), (e, t) => (J(), Y("div", e0, [
 			Z(mg, {
 				sound: K(v),
@@ -4834,14 +4834,14 @@ var S_ = /* @__PURE__ */ wa({
 					"aria-label": "Slot machine"
 				}, null, 512),
 				X("p", {
-					class: R(["absolute top-2 left-2 rounded-full border-[3px] border-black px-3 text-lg font-black tabular-nums", s.value > 0 ? "bg-greeny" : s.value < 0 ? "bg-reddy" : "invisible"]),
+					class: z(["absolute top-2 left-2 rounded-full border-[3px] border-black px-3 text-lg font-black tabular-nums", s.value > 0 ? "bg-greeny" : s.value < 0 ? "bg-reddy" : "invisible"]),
 					"aria-label": "Up or down so far"
-				}, H(s.value > 0 ? `+${s.value}` : s.value), 3),
+				}, U(s.value > 0 ? `+${s.value}` : s.value), 3),
 				c.value ? (J(), Y("p", {
 					key: c.value.key,
 					class: "pointer-events-none absolute inset-x-0 top-[38%] z-30 text-center",
 					"aria-live": "polite"
-				}, [ta((J(), Y("span", { class: R(["inline-block font-tusker-7600 leading-none text-yellowy uppercase [-webkit-text-stroke:12px_#000] [paint-order:stroke_fill]", c.value.text.length > 9 ? "text-6xl" : "text-8xl"]) }, [Q(H(c.value.text), 1)], 2)), [[K(vm), c.value.key]])])) : $("", !0),
+				}, [ta((J(), Y("span", { class: z(["inline-block font-tusker-7600 leading-none text-yellowy uppercase [-webkit-text-stroke:12px_#000] [paint-order:stroke_fill]", c.value.text.length > 9 ? "text-6xl" : "text-8xl"]) }, [Q(U(c.value.text), 1)], 2)), [[K(vm), c.value.key]])])) : $("", !0),
 				Z(ym, {
 					ref_key: "confetti",
 					ref: _
@@ -4849,7 +4849,7 @@ var S_ = /* @__PURE__ */ wa({
 				a.value === "bonus" ? $("", !0) : (J(), Y("button", {
 					key: 1,
 					type: "button",
-					class: R(["absolute top-2 right-2 min-h-11 rounded-full border-[3px] border-black px-3 font-black", m.value ? "bg-yellowy" : "bg-white"]),
+					class: z(["absolute top-2 right-2 min-h-11 rounded-full border-[3px] border-black px-3 font-black", m.value ? "bg-yellowy" : "bg-white"]),
 					"aria-pressed": m.value,
 					onClick: t[0] ||= (e) => m.value = !m.value
 				}, " Turbo ", 10, t0)),
@@ -4865,13 +4865,13 @@ var S_ = /* @__PURE__ */ wa({
 					X("button", {
 						type: "button",
 						class: "mt-2 min-h-13 w-full rounded-xl border-[3px] border-black bg-yellowy text-lg font-black",
-						onClick: t[1] ||= (e) => ye("free")
-					}, " Free spins for " + H(K(Tg)(o.value, "free")), 1),
+						onClick: t[1] ||= (e) => ve("free")
+					}, " Free spins for " + U(K(Tg)(o.value, "free")), 1),
 					X("button", {
 						type: "button",
 						class: "mt-2 min-h-13 w-full rounded-xl border-[3px] border-black bg-pinky text-lg font-black",
-						onClick: t[2] ||= (e) => ye("climb")
-					}, " Mansion climb for " + H(K(Tg)(o.value, "climb")), 1),
+						onClick: t[2] ||= (e) => ve("climb")
+					}, " Mansion climb for " + U(K(Tg)(o.value, "climb")), 1),
 					X("button", {
 						type: "button",
 						class: "mt-1 min-h-11 w-full font-black",
@@ -4901,17 +4901,17 @@ var S_ = /* @__PURE__ */ wa({
 				X("div", i0, [
 					X("button", {
 						type: "button",
-						class: R(["w-18 shrink-0 rounded-2xl border-[3px] border-black leading-tight font-black shadow-cartoon active:translate-y-0.5", d.value ? "bg-reddy" : "bg-white"]),
+						class: z(["w-18 shrink-0 rounded-2xl border-[3px] border-black leading-tight font-black shadow-cartoon active:translate-y-0.5", d.value ? "bg-reddy" : "bg-white"]),
 						"aria-pressed": d.value > 0,
-						onClick: ve
-					}, [d.value ? (J(), Y(q, { key: 0 }, [X("span", o0, H(d.value), 1), t[13] ||= X("span", { class: "text-xs" }, "Stop auto", -1)], 64)) : (J(), Y(q, { key: 1 }, [t[14] ||= Q("Auto", -1), X("span", { class: "block text-xs" }, H(u0) + " spins")], 64))], 10, a0),
+						onClick: _e
+					}, [d.value ? (J(), Y(q, { key: 0 }, [X("span", o0, U(d.value), 1), t[13] ||= X("span", { class: "text-xs" }, "Stop auto", -1)], 64)) : (J(), Y(q, { key: 1 }, [t[14] ||= Q("Auto", -1), X("span", { class: "block text-xs" }, U(u0) + " spins")], 64))], 10, a0),
 					X("button", {
 						type: "button",
-						class: R(["min-w-0 flex-1 rounded-2xl border-[3px] border-black font-tusker-7600 text-3xl uppercase shadow-cartoon active:translate-y-0.5 disabled:opacity-50", a.value === "spinning" ? "bg-reddy" : "bg-yellowy"]),
+						class: z(["min-w-0 flex-1 rounded-2xl border-[3px] border-black font-tusker-7600 text-3xl uppercase shadow-cartoon active:translate-y-0.5 disabled:opacity-50", a.value === "spinning" ? "bg-reddy" : "bg-yellowy"]),
 						disabled: a.value === "bonus" && f.value,
 						"data-key": "Space",
-						onClick: t[7] ||= (e) => (a.value === "spinning" ? (D = !0, _e()) : a.value === "bonus" ? f.value = !0 : ye(), void 0)
-					}, H(de.value), 11, s0),
+						onClick: t[7] ||= (e) => (a.value === "spinning" ? (D = !0, ge()) : a.value === "bonus" ? f.value = !0 : ve(), void 0)
+					}, U(de.value), 11, s0),
 					X("button", {
 						type: "button",
 						class: "w-18 shrink-0 rounded-2xl border-[3px] border-black bg-pinky leading-tight font-black shadow-cartoon active:translate-y-0.5 disabled:opacity-50",
@@ -4928,569 +4928,15 @@ var S_ = /* @__PURE__ */ wa({
 		]));
 	}
 }), f0 = {
-	id: "nullo-crash",
-	title: "Nullo Crash",
-	route: "/nullo-crash"
+	id: "plinko",
+	title: "Plinko",
+	route: "/plinko"
 }, p0 = [
 	10,
 	20,
 	50,
 	100
 ], m0 = [
-	1.5,
-	2,
-	3,
-	5,
-	10
-], h0 = [
-	"🔥",
-	"😱",
-	"🐔"
-], g0 = 15e-5, _0 = (e) => g0 * Math.max(0, e);
-function v0(e) {
-	return Math.min(50, Math.floor(Math.exp(_0(e)) * 100 + 1e-9) / 100);
-}
-var y0 = (e) => Math.log(e) / g0, b0 = [
-	"#ff9cdd",
-	"#5fd0b4",
-	"#ffe927",
-	"#70acfe",
-	"#ffffff"
-], x0 = [
-	[
-		112,
-		172,
-		254
-	],
-	[
-		255,
-		140,
-		170
-	],
-	[
-		120,
-		60,
-		170
-	],
-	[
-		18,
-		14,
-		48
-	]
-], S0 = [
-	{
-		at: 10,
-		x: .2,
-		size: 46,
-		color: "#e9eef3",
-		ring: !1
-	},
-	{
-		at: 20,
-		x: .82,
-		size: 54,
-		color: "#ff6161",
-		ring: !1
-	},
-	{
-		at: 30,
-		x: .2,
-		size: 58,
-		color: "#ffc233",
-		ring: !0
-	},
-	{
-		at: 40,
-		x: .8,
-		size: 70,
-		color: "#5fd0b4",
-		ring: !0
-	}
-], C0 = (e, t) => (e % t + t) % t;
-function w0(e) {
-	let t = e * (x0.length - 1), n = Math.min(x0.length - 2, Math.floor(t)), r = (e) => Math.round(x0[n][e] + (x0[n + 1][e] - x0[n][e]) * (t - n));
-	return `rgb(${r(0)},${r(1)},${r(2)})`;
-}
-var T0 = (e) => 500 * e + 900 * e * e;
-function E0(e) {
-	let t = 0, n = 0, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0, l = 0, u = [], d = [];
-	function f(e, t, n) {
-		for (let r = 0; r < e; r++) {
-			let e = Math.random() * Math.PI * 2, r = t * (.3 + Math.random() * .7);
-			u.push({
-				x: l / 2,
-				y: c,
-				vx: Math.cos(e) * r,
-				vy: Math.sin(e) * r,
-				age: 0,
-				life: 1,
-				size: 7,
-				color: "#fff",
-				gravity: 500,
-				...n()
-			});
-		}
-	}
-	let p = (e) => e[Math.floor(Math.random() * e.length)];
-	return {
-		reset() {
-			n = a = o = s = r = i = 0, u = [], d = [];
-		},
-		jump(e, t) {
-			let n = d.length % 2 ? 1 : -1;
-			d.push({
-				x: l / 2,
-				age: 0,
-				side: n,
-				name: e,
-				won: t
-			});
-		},
-		milestone() {
-			r = Math.max(r, 5), f(14, 260, () => ({
-				color: p(b0),
-				life: .6,
-				size: 5,
-				gravity: 0
-			}));
-		},
-		win() {
-			i = .5, f(90, 620, () => ({
-				color: p(b0),
-				life: 1.6,
-				size: 5 + Math.random() * 6
-			}));
-		},
-		crash() {
-			r = 22, i = 1, a = -260, f(46, 480, () => ({
-				color: p([
-					"#ff6161",
-					"#ffa24b",
-					"#ffe927",
-					"#444"
-				]),
-				life: .9,
-				size: 6 + Math.random() * 9
-			}));
-		},
-		draw(f, m, h, g) {
-			let { phase: _, climb: v, time: y, picture: b } = g, x = Math.min(.05, Math.max(0, (y - t) / 1e3));
-			t = y, l = m;
-			let S = Math.min(1, v / 2.5), C = _ === "flying", w = T0(v);
-			C && (n += (1 - n) * (1 - Math.exp(-x * 2.2))), r *= Math.exp(-x * 6), i = Math.max(0, i - x * 3);
-			let T = e ? 0 : r + (C ? S * 2.5 : 0);
-			f.save(), f.fillStyle = w0(S), f.fillRect(0, 0, m, h), f.translate((Math.random() - .5) * T, (Math.random() - .5) * T), f.lineJoin = f.lineCap = "round", f.strokeStyle = "#000", f.fillStyle = "#fff", f.globalAlpha = Math.max(0, S * 1.5 - .5);
-			for (let e = 0; e < 45; e++) f.fillRect(e * 97 % m, C0(e * 61 + w * (.08 + e % 3 * .05), h), 2 + e % 2, 2 + e % 2);
-			for (let e of S0) {
-				let t = h * .45 + (w - T0(Math.log(e.at))) * .3;
-				if (t < -120 || t > h + 120) continue;
-				let n = e.x * m;
-				f.globalAlpha = 1, f.lineWidth = 4, f.fillStyle = e.color, f.beginPath(), f.arc(n, t, e.size, 0, Math.PI * 2), f.fill(), f.stroke(), f.fillStyle = "rgba(0,0,0,.14)";
-				for (let [r, i, a] of [
-					[
-						-.35,
-						-.3,
-						.2
-					],
-					[
-						.3,
-						.1,
-						.26
-					],
-					[
-						-.2,
-						.45,
-						.14
-					]
-				]) f.beginPath(), f.arc(n + r * e.size, t + i * e.size, a * e.size, 0, Math.PI * 2), f.fill();
-				if (e.ring) {
-					for (let [r, i] of [[11, "#000"], [6, "#fff4c7"]]) f.lineWidth = r, f.strokeStyle = i, f.beginPath(), f.ellipse(n, t, e.size * 1.6, e.size * .35, -.3, 0, Math.PI), f.stroke();
-					f.strokeStyle = "#000";
-				}
-				f.fillStyle = "#fff";
-			}
-			for (let e = 0; e < 7; e++) {
-				let t = .45 + e % 3 * .35, n = C0(e * 137, m + 80) - 40, r = C0(e * 173 + w * t, h + 200) - 100;
-				f.globalAlpha = (1 - S * .85) * (.45 + t * .4), f.beginPath(), f.ellipse(n, r, 40 * t, 14 * t, 0, 0, Math.PI * 2), f.ellipse(n + 14 * t, r - 11 * t, 21 * t, 16 * t, 0, 0, Math.PI * 2), f.fill();
-			}
-			if (C && !e) {
-				f.strokeStyle = "#fff", f.lineWidth = 3;
-				for (let e = 0; e < 14; e++) {
-					f.globalAlpha = S * (.25 + e % 4 * .12);
-					let t = C0(e * 71 + 13, m), n = 30 + S * 110, r = C0(e * 131 + w * 2.2, h + 300) - 150;
-					f.beginPath(), f.moveTo(t, r), f.lineTo(t, r + n), f.stroke();
-				}
-				f.strokeStyle = "#000";
-			}
-			f.globalAlpha = 1;
-			let E = h - 34 + w;
-			E < h + 10 && (f.fillStyle = "#5fd0b4", f.lineWidth = 4, f.fillRect(-30, E, m + 60, 90), f.strokeRect(-30, E, m + 60, 90));
-			let D = h - 78;
-			c = D + (h * .58 - D) * n, C && (c += Math.sin(y / 260) * 7 * n), _ === "ground" && (c += Math.sin(y / 420) * 2), _ === "crashed" && (a += 1900 * x, o += a * x, s += x * 9);
-			let O = C ? Math.sin(y / 410) * (4 + S * 12) * n : 0;
-			C && !e && Math.random() < x * (25 + S * 60) && u.push({
-				x: m / 2 + O + (Math.random() - .5) * 16,
-				y: c + 48,
-				vx: (Math.random() - .5) * 50,
-				vy: 160 + S * 320,
-				age: 0,
-				life: .7,
-				size: 6 + Math.random() * 7,
-				color: p([
-					"#ffa24b",
-					"#ffe927",
-					"#ffffff"
-				]),
-				gravity: 0
-			}), u = u.filter((e) => (e.age += x) < e.life);
-			for (let e of u) e.vy += e.gravity * x, e.vx *= Math.exp(-x * 1.5), e.x += e.vx * x, e.y += e.vy * x, f.globalAlpha = 1 - e.age / e.life, f.fillStyle = e.color, f.beginPath(), f.arc(e.x, e.y, e.size * (1 - e.age / e.life * .5), 0, Math.PI * 2), f.fill();
-			f.globalAlpha = 1, d = d.filter((e) => (e.age += x) < 2.6);
-			for (let e of d) {
-				let t = Math.max(46, Math.min(m - 46, e.x + e.side * (30 + (1 - Math.exp(-e.age * 2)) * m * .3))), n = c - 20 + e.age * 95;
-				f.globalAlpha = Math.min(1, (2.6 - e.age) * 2), f.lineWidth = 3, f.fillStyle = "#5fd0b4", f.beginPath(), f.arc(t, n - 24, 22, Math.PI, 0), f.closePath(), f.fill(), f.stroke(), f.lineWidth = 2, f.beginPath(), f.moveTo(t - 20, n - 24), f.lineTo(t, n), f.lineTo(t + 20, n - 24), f.stroke(), f.textAlign = "center", f.lineWidth = 4, f.fillStyle = "#fff", f.font = "900 14px -apple-system, sans-serif", f.strokeText(e.name, t, n + 14), f.fillText(e.name, t, n + 14), f.fillStyle = "#ffe927", f.font = "900 18px -apple-system, sans-serif", f.strokeText(e.won, t, n + 33), f.fillText(e.won, t, n + 33);
-			}
-			if (f.globalAlpha = 1, f.save(), f.translate(m / 2 + O, c + o), f.rotate(_ === "crashed" ? s : O * .012), C) {
-				let e = 24 + S * 34 + Math.sin(y / 34) * 7;
-				f.lineWidth = 3, f.fillStyle = "#ffa24b", f.beginPath(), f.moveTo(-14, 36), f.quadraticCurveTo(-10, 40 + e * .6, 0, 38 + e), f.quadraticCurveTo(10, 40 + e * .6, 14, 36), f.fill(), f.stroke(), f.fillStyle = "#ffe927", f.beginPath(), f.ellipse(0, 40, 6, e * .4, 0, 0, Math.PI * 2), f.fill();
-			}
-			let k = Math.sin(y / (C ? 70 : 300)) * (C ? 6 : 2);
-			if (f.lineWidth = 4, f.fillStyle = "#ff6161", f.beginPath(), f.moveTo(-24, 14), f.quadraticCurveTo(-42, 28, -40 + k, 46), f.quadraticCurveTo(0, 36 - k, 40 + k, 46), f.quadraticCurveTo(42, 28, 24, 14), f.closePath(), f.fill(), f.stroke(), f.beginPath(), f.arc(0, 0, 34, 0, Math.PI * 2), f.fillStyle = "#ffe927", f.fill(), b?.complete && b.naturalWidth) {
-				f.save(), f.clip();
-				let e = 68 / Math.min(b.naturalWidth, b.naturalHeight), t = b.naturalWidth * e, n = b.naturalHeight * e;
-				f.drawImage(b, -t / 2, -n / 2, t, n), f.restore();
-			} else {
-				f.fillStyle = "#000";
-				let e = 4 + S * 2;
-				f.beginPath(), f.arc(-11, -6, e, 0, Math.PI * 2), f.arc(11, -6, e, 0, Math.PI * 2), f.fill(), f.beginPath(), _ === "crashed" ? f.arc(0, 14, 7, 0, Math.PI * 2) : f.arc(0, 4, 15, .2, Math.PI - .2), f.stroke();
-			}
-			f.beginPath(), f.arc(0, 0, 34, 0, Math.PI * 2), f.stroke(), f.restore(), f.restore(), i > 0 && !e && (f.fillStyle = `rgba(255,255,255,${i * .7})`, f.fillRect(0, 0, m, h));
-		}
-	};
-}
-// games/nullo-crash/NulloCrashPage.vue?vue&type=script&setup=true&lang.ts
-var ev = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden bg-white select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]" }, tv = {
-	class: "flex h-13 shrink-0 lg:col-start-2 lg:row-start-2 items-center gap-1.5 overflow-x-auto px-2 pb-2",
-	"aria-label": "Who's in"
-}, nv = {
-	key: 0,
-	class: "w-full text-center text-sm font-bold text-black/60"
-}, rv = { class: "relative min-h-0 flex-1 overflow-hidden border-y-[3px] border-black lg:col-start-1 lg:row-span-full lg:row-start-1 lg:border-y-0 lg:border-r-[3px]" }, iv = { class: "pointer-events-none absolute inset-x-0 top-6 text-center" }, av = {
-	key: 2,
-	class: "mx-auto mt-5 w-fit rounded-full border-[3px] border-black bg-white px-4 py-1 text-xl font-black shadow-cartoon"
-}, ov = { class: "inline-block rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-1 font-tusker-7600 text-3xl uppercase shadow-cartoon" }, sv = {
-	class: "pointer-events-none absolute inset-0 overflow-hidden",
-	"aria-hidden": "true"
-}, cv = { class: "text-4xl leading-none" }, lv = { class: "rounded-full border-2 border-black bg-white px-1.5 text-xs font-black" }, uv = {
-	key: 0,
-	class: "absolute right-2 bottom-2 flex flex-col gap-1",
-	role: "group",
-	"aria-label": "React to the flight"
-}, dv = ["aria-label", "onClick"], fv = {
-	class: "pointer-events-none absolute bottom-3 left-2 flex gap-1",
-	"aria-label": "Last rounds"
-}, pv = { class: "relative mx-auto flex h-56 w-full max-w-sm lg:col-start-2 lg:row-start-4 shrink-0 flex-col justify-center gap-2 px-4 py-3 text-center" }, mv = ["disabled"], hv = { class: "block text-2xl" }, gv = { class: "block text-6xl tabular-nums" }, _v = { class: "font-tusker-7600 text-4xl uppercase" }, vv = { class: "font-bold" }, yv = { class: "font-tusker-7600 text-3xl uppercase tabular-nums" }, bv = { class: "text-sm font-bold" }, xv = {
-	key: 1,
-	class: "font-tusker-7600 text-3xl uppercase"
-}, Sv = {
-	key: 2,
-	class: "font-bold"
-}, Cv = ["disabled"], wv = { class: "block font-tusker-7600 text-4xl leading-none uppercase" }, Tv = { class: "text-xs font-bold" }, Ev = {
-	key: 3,
-	class: "font-bold"
-}, ey = /* @__PURE__ */ wa({
-	__name: "NulloCrashPage",
-	props: {
-		api: {},
-		peep: {}
-	},
-	emits: ["feel"],
-	setup(e, { emit: t }) {
-		let n = [
-			"Bet before takeoff. Everyone rides the same flight.",
-			"The higher Peep flies, the more your bet is worth.",
-			"Cash out before he falls, or lose your bet. Auto does it for you."
-		], r = e, i = t, a = [
-			1.5,
-			2,
-			3,
-			5,
-			7.5,
-			10,
-			15,
-			20,
-			30,
-			40
-		], o = {
-			2: "Double!",
-			3: "Triple!",
-			5: "Outer space!",
-			10: "To the moon!",
-			20: "Mars!",
-			30: "Unreal!",
-			40: "Legendary!"
-		}, s = /* @__PURE__ */ G(), c = /* @__PURE__ */ G("loading"), l = /* @__PURE__ */ G(p0[0]), u = /* @__PURE__ */ G(0), d = /* @__PURE__ */ G(1), f = /* @__PURE__ */ G(0), p = /* @__PURE__ */ G(0), m = /* @__PURE__ */ G(0), h = /* @__PURE__ */ G(!1), g = /* @__PURE__ */ G(0), _ = /* @__PURE__ */ G(!1), v = /* @__PURE__ */ G([]), y = /* @__PURE__ */ G(), b = /* @__PURE__ */ G(""), x = /* @__PURE__ */ G(), S = window.matchMedia("(prefers-reduced-motion: reduce)").matches, C = sm(), w = E0(S), T = gg(), E = 0, D = 0, O = 1e400, k = 0, A = 0, j = 0, ee = 1, te = 0, M = 0, N = 0, ne = 0, P = 0, F = 0, I = 0, re = 0, ie = -1e400, ae, oe = 0, se = 0, ce = 0, z = !1, le = 0, ue = !1, B, V = Tu(() => s.value?.players.find((e) => e.mine)), de = Tu(() => c.value === "flying" && !!V.value && V.value.cashedAt === void 0), fe = Tu(() => c.value === "crashed" ? "bg-reddy" : d.value >= 10 ? "bg-pinky" : d.value >= 5 ? "bg-orangey" : d.value >= 2 ? "bg-yellowy" : "bg-white"), pe = Tu(() => S ? 1 : 1 + Math.min(.3, Math.log(d.value) * .13) + m.value * .22);
-		function me(e) {
-			y.value = {
-				key: ++I,
-				text: e
-			}, clearTimeout(F), F = window.setTimeout(() => y.value = void 0, 1300);
-		}
-		function he(e, t) {
-			v.value = [...v.value, {
-				key: ++re,
-				emoji: e,
-				name: t,
-				left: 8 + Math.random() * 55
-			}].slice(-12);
-		}
-		let ge = { mounted(e, { value: t }) {
-			let n = S ? 0 : -e.parentElement.clientHeight * .6, r = e.animate([
-				{
-					transform: `scale(${S ? 1 : .4})`,
-					opacity: 0
-				},
-				{
-					transform: `translateY(${n * .15}px) scale(1.15)`,
-					opacity: 1,
-					offset: .12
-				},
-				{
-					transform: `translateY(${n * .75}px)`,
-					opacity: 1,
-					offset: .75
-				},
-				{
-					transform: `translateY(${n}px)`,
-					opacity: 0
-				}
-			], {
-				duration: 2400,
-				easing: "linear",
-				fill: "both"
-			});
-			r.onfinish = () => v.value = v.value.filter((e) => e.key !== t);
-		} };
-		function _e(e) {
-			let t = performance.now();
-			t - ie < 500 || (ie = t, T.unlock(), T.tone(520, 900, .08, .06), i("feel", "light"), he(e, "You"), r.api.cheer(e).catch(() => {}));
-		}
-		function ve() {
-			_.value = !0, clearTimeout(P), P = window.setTimeout(() => _.value = !1, 900);
-		}
-		function ye(e, t) {
-			let n = s.value;
-			if (n && e.serverNow < n.serverNow) return;
-			let r = performance.now();
-			O *= 1.05, r - t <= O && (O = r - t, D = e.serverNow - (t + r) / 2, !n || Math.abs(D - E) > 1e3) && (E = D), s.value = e;
-			for (let { id: t, emoji: n, name: r, mine: i } of e.cheers) ae === void 0 || i || t <= ae || (he(n, r), T.tone(420, 700, .06, .03));
-			ae = Math.max(ae ?? 0, ...e.cheers.map((e) => e.id));
-			let o = n?.round !== e.round;
-			if (o) {
-				w.reset(), b.value = "";
-				let t = v0(r + E - e.startAt);
-				A = a.filter((e) => e <= t).length;
-			}
-			if (n && !o && e.players.forEach((e, t) => {
-				e.mine || e.cashedAt === void 0 || n.players[t]?.cashedAt !== void 0 || (w.jump(e.name, `+${e.won}`), T.tone(700, 1e3, .1, .06));
-			}), e.crashedAt !== void 0 && (o || n?.crashedAt === void 0) && (j = r, ee = o ? e.crashedAt : d.value, k = Math.log(e.crashedAt), n && !document.hidden)) {
-				if (w.crash(), T.lose(), ve(), y.value = void 0, V.value?.cashedAt !== void 0) {
-					let t = y0(e.crashedAt) - y0(V.value.cashedAt);
-					t < 1e3 && (me(`${(Math.max(10, t) / 1e3).toFixed(2)}s to spare!`), w.win(), T.win()), i("feel", "light");
-				} else V.value && i("feel", "error");
-			}
-			V.value?.cashedAt !== void 0 && M !== e.round && (M = e.round, te = r, ve(), m.value = 1, w.win(), T.win(V.value.cashedAt >= 5), i("feel", "success"), C?.refresh());
-		}
-		async function be() {
-			if (!(z || document.hidden)) {
-				z = !0, le = performance.now();
-				try {
-					let e = performance.now();
-					ye(await r.api.state(), e), ue && (b.value = ""), ue = !1;
-				} catch (e) {
-					ue = !0, b.value = e.message;
-				} finally {
-					z = !1;
-				}
-			}
-		}
-		async function xe(e) {
-			if (!h.value && s.value) {
-				T.unlock(), h.value = !0, b.value = "", ue = !1, i("feel", "light");
-				try {
-					let t = performance.now();
-					ye(await e(s.value.round), t);
-				} catch (e) {
-					b.value = e.message;
-				} finally {
-					h.value = !1, C?.refresh();
-				}
-			}
-		}
-		function U() {
-			if (!_.value) {
-				if (!g.value && (b.value = C?.refuse(l.value) ?? "", b.value)) return i("feel", "error");
-				if (T.unlock(), c.value === "betting") {
-					let e = l.value;
-					xe((t) => r.api.bet(t, e, u.value || void 0));
-				} else g.value = g.value ? 0 : l.value, T.tone(330, g.value ? 620 : 220, .1), i("feel", "light");
-			}
-		}
-		function Se(e) {
-			l.value = e, g.value &&= e;
-		}
-		function Ce() {
-			de.value && xe((e) => r.api.cashOut(e));
-		}
-		function we(e, t) {
-			let n = s.value;
-			if (!n) return;
-			E += Math.max(-t * .05, Math.min(t * .05, D - E));
-			let l = e + E - n.startAt;
-			if (n.crashedAt !== void 0) c.value = "crashed", d.value = ee + (n.crashedAt - ee) * Math.min(1, Math.max(0, (e - j) / 220));
-			else if (l < 0) {
-				if (c.value = "betting", g.value && !V.value && !h.value) {
-					let e = g.value;
-					g.value = 0, xe((t) => r.api.bet(t, e, u.value || void 0));
-				}
-				d.value = 1, k = 0, f.value = Math.ceil(-l / 1e3), f.value !== ne && (ne = f.value) <= 3 && (T.tone(440, 440, .12, .14), V.value && i("feel", "light"));
-			} else if (c.value === "betting" && (ne = 0, me("Liftoff!"), w.milestone(), T.tone(120, 880, .5, .16)), c.value = "flying", k = _0(l), d.value = v0(l), T.hum(110 * Math.exp(k * .6), .05 + Math.min(.05, k * .02)), de.value && e > N && (N = e + Math.max(300, 950 - k * 260), T.heartbeat(), i("feel", "light")), d.value >= (a[A] ?? 1e400)) {
-				m.value = 1;
-				let e = o[a[A]];
-				e && me(e), w.milestone(), T.tick(3 + A++, .12), de.value && i("feel", "light");
-			}
-			V.value?.won !== void 0 && (p.value = Math.round(V.value.won * (1 - (1 - Math.min(1, Math.max(0, e - te) / 700)) ** 3)));
-		}
-		function Te(e) {
-			se = requestAnimationFrame(Te);
-			let t = Math.min(100, Math.max(0, e - oe));
-			oe = e, m.value = m.value < .01 ? 0 : m.value * Math.exp(-t / 130), we(e, t);
-			let n = x.value, r = n?.getContext("2d");
-			if (!n || !r) return;
-			let i = Math.min(2, window.devicePixelRatio || 1), a = Math.round(n.clientWidth * i), o = Math.round(n.clientHeight * i);
-			(n.width !== a || n.height !== o) && (n.width = a, n.height = o), r.setTransform(i, 0, 0, i, 0, 0);
-			let s = c.value === "flying" || c.value === "crashed" ? c.value : "ground";
-			w.draw(r, n.clientWidth, n.clientHeight, {
-				phase: s,
-				climb: k,
-				time: e,
-				picture: B
-			});
-		}
-		function Ee() {
-			performance.now() - le >= (c.value === "flying" ? 240 : c.value === "crashed" ? 400 : 1e3) && be();
-		}
-		function et() {
-			document.hidden ? (T.hush(), g.value = 0) : be();
-		}
-		return po(() => {
-			r.peep && (B = new Image(), B.src = r.peep), be(), se = requestAnimationFrame(Te), ce = window.setInterval(Ee, 60), document.addEventListener("visibilitychange", et);
-		}), go(() => {
-			cancelAnimationFrame(se), clearInterval(ce), clearTimeout(P), clearTimeout(F), document.removeEventListener("visibilitychange", et), T.close();
-		}), (e, t) => (J(), Y("div", ev, [
-			Z(mg, {
-				sound: K(T),
-				game: K(f0),
-				"how-to": n
-			}, {
-				default: ea(() => [es(e.$slots, "header", {}, () => [t[2] ||= X("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Nullo Crash", -1)])]),
-				_: 3
-			}, 8, ["sound", "game"]),
-			Z(_h, { keys: "Space to bet and to cash out" }),
-			X("ul", tv, [s.value?.players.length ? $("", !0) : (J(), Y("li", nv, "Nobody's in yet")), (J(!0), Y(q, null, Eo(s.value?.players, (e, n) => (J(), Y("li", {
-				key: n,
-				class: R(["shrink-0 rounded-xl border-[3px] border-black px-2 text-center text-xs leading-tight font-bold transition-colors", e.cashedAt === void 0 ? c.value === "crashed" ? "bg-reddy" : "bg-white" : "bg-greeny"])
-			}, [
-				Q(H(e.mine ? "You" : e.name), 1),
-				t[3] ||= X("br", null, null, -1),
-				Q(" " + H(e.cashedAt === void 0 ? c.value === "crashed" ? `-${e.bet}` : e.bet : `${e.cashedAt.toFixed(2)}x +${e.won}`), 1)
-			], 2))), 128))]),
-			X("div", rv, [
-				X("canvas", {
-					ref_key: "canvas",
-					ref: x,
-					class: "absolute inset-0 block h-full w-full",
-					role: "img",
-					"aria-label": "Peep flying"
-				}, null, 512),
-				X("div", iv, [
-					c.value === "betting" ? (J(), Y(q, { key: 0 }, [t[4] ||= X("p", { class: "font-tusker-7600 text-3xl uppercase" }, "Takeoff in", -1), ta((J(), Y("p", { class: R(["font-tusker-7600 text-8xl", f.value <= 3 && "text-yellowy [-webkit-text-stroke:5px_#000] [paint-order:stroke_fill]"]) }, [Q(H(f.value), 1)], 2)), [[K(vm), f.value]])], 64)) : c.value === "loading" ? $("", !0) : (J(), Y("span", {
-						key: 1,
-						"data-multiplier": "",
-						class: R(["inline-block min-w-40 rounded-2xl border-[3px] border-black px-4 pt-1 font-tusker-7600 text-5xl lg:text-7xl tabular-nums shadow-cartoon transition-colors duration-300 will-change-transform", fe.value]),
-						style: L({ transform: `scale(${pe.value})` })
-					}, H(d.value.toFixed(2)) + "x", 7)),
-					c.value === "crashed" ? (J(), Y("p", av, H(s.value?.crashedAt === K(50) ? "Peep made it to the top!" : "Peep fell!"), 1)) : $("", !0),
-					y.value ? (J(), Y("p", {
-						key: y.value.key,
-						class: "mt-5",
-						"aria-live": "polite"
-					}, [ta((J(), Y("span", ov, [Q(H(y.value.text), 1)])), [[K(vm), y.value.key]])])) : $("", !0)
-				]),
-				X("div", sv, [(J(!0), Y(q, null, Eo(v.value, (e) => ta((J(), Y("span", {
-					key: e.key,
-					class: "absolute bottom-10 flex flex-col items-center",
-					style: L({ left: `${e.left}%` })
-				}, [X("span", cv, H(e.emoji), 1), X("span", lv, H(e.name), 1)], 4)), [[ge, e.key]])), 128))]),
-				c.value === "loading" ? $("", !0) : (J(), Y("div", uv, [(J(!0), Y(q, null, Eo(K(h0), (e) => (J(), Y("button", {
-					key: e,
-					type: "button",
-					class: "size-11 rounded-full border-[3px] border-black bg-white text-xl leading-none active:scale-90",
-					"aria-label": `React ${e}`,
-					onClick: (t) => _e(e)
-				}, H(e), 9, dv))), 128))])),
-				X("ol", fv, [(J(!0), Y(q, null, Eo(s.value?.history.slice(0, 4), (e, t) => (J(), Y("li", {
-					key: t,
-					class: R(["rounded-full border-2 border-black px-1.5 text-xs font-black", e >= 2 ? "bg-greeny" : "bg-white"])
-				}, H(e.toFixed(2)) + "x ", 3))), 128))])
-			]),
-			X("div", pv, [Z(xm, { text: b.value }, null, 8, ["text"]), de.value ? (J(), Y("button", {
-				key: 0,
-				type: "button",
-				class: R(["min-h-0 w-full flex-1 touch-none rounded-2xl border-[3px] border-black font-tusker-7600 uppercase shadow-cartoon transition-colors duration-300 active:translate-y-0.5", d.value >= 10 ? "bg-pinky" : d.value >= 5 ? "bg-orangey" : d.value >= 2 ? "bg-yellowy" : "bg-greeny"]),
-				disabled: h.value,
-				onPointerdown: xp(Ce, ["prevent"]),
-				"data-key": "Space",
-				onClick: Ce
-			}, [X("span", hv, H(h.value ? "Cashing out…" : V.value.auto ? `Cash out (auto ${V.value.auto}x)` : "Cash out"), 1), ta((J(), Y("span", gv, [Q(H(Math.floor(V.value.bet * d.value + 1e-9)), 1)])), [[K(vm), Math.floor(d.value)]])], 42, mv)) : V.value && c.value === "betting" ? (J(), Y(q, { key: 1 }, [ta((J(), Y("p", _v, [Q("You're in for " + H(V.value.bet) + "!", 1)])), [[K(vm), V.value.bet]]), X("p", vv, H(V.value.auto ? `Cashing out by itself at ${V.value.auto}x.` : "Hold on tight."), 1)], 64)) : c.value === "loading" ? b.value ? $("", !0) : (J(), Y("p", Ev, "Loading…")) : (J(), Y(q, { key: 2 }, [
-				V.value?.cashedAt === void 0 ? V.value ? (J(), Y("p", xv, "You lost " + H(V.value.bet), 1)) : (J(), Y("p", Sv, H(c.value === "betting" ? "Get in before takeoff!" : "Get in on the next flight!"), 1)) : (J(), Y(q, { key: 0 }, [X("p", yv, "You got " + H(p.value) + "!", 1), X("p", bv, " You jumped at " + H(V.value.cashedAt.toFixed(2)) + "x. " + H(c.value === "crashed" ? `Peep went to ${s.value?.crashedAt?.toFixed(2)}x.` : "How far will Peep go?"), 1)], 64)),
-				Z(mm, {
-					auto: u.value,
-					"onUpdate:auto": [t[0] ||= (e) => u.value = e, t[1] ||= (e) => i("feel", "light")],
-					"model-value": l.value,
-					bets: K(p0),
-					disabled: h.value || _.value,
-					autos: K(m0),
-					"auto-text": (e) => `${e}x`,
-					"auto-label": "Cash out by itself at",
-					"onUpdate:modelValue": Se
-				}, null, 8, [
-					"auto",
-					"model-value",
-					"bets",
-					"disabled",
-					"autos",
-					"auto-text"
-				]),
-				X("button", {
-					type: "button",
-					class: R(["h-20 w-full shrink-0 rounded-2xl border-[3px] border-black shadow-cartoon active:translate-y-0.5 disabled:opacity-50", g.value ? "bg-greeny" : "bg-yellowy"]),
-					disabled: h.value || _.value,
-					"data-key": "Space",
-					onClick: U
-				}, [X("span", wv, H(g.value ? `In for ${g.value}` : `Bet ${l.value}`), 1), X("span", Tv, H(g.value ? "Next flight. Tap to cancel" : c.value === "betting" ? "On this flight" : "On the next flight"), 1)], 10, Cv)
-			], 64))])
-		]));
-	}
-}), ty = {
-	id: "plinko",
-	title: "Plinko",
-	route: "/plinko"
-}, ny = [
-	10,
-	20,
-	50,
-	100
-], ry = [
 	30,
 	6,
 	2.5,
@@ -5502,15 +4948,15 @@ var ev = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 	2.5,
 	6,
 	30
-], iy = (e) => e.filter(Boolean).length, ay = [
+], h0 = (e) => e.filter(Boolean).length, g0 = [
 	"#ff3d6e",
 	"#ff7a3d",
 	"#ffc233",
 	"#5fd0b4",
 	"#70acfe",
 	"#a98bff"
-], oy = (e) => ay[Math.min(e, 10 - e)];
-function sy(e, t) {
+], _0 = (e) => g0[Math.min(e, 10 - e)];
+function v0(e, t) {
 	let n = Math.min(e / 11.3, 46), r = t - 40 - 8, i = (r - 78 - 8) / 10, a = Math.min(10, n * .28), o = e / 2;
 	return {
 		gap: n,
@@ -5531,29 +4977,29 @@ function sy(e, t) {
 		})
 	};
 }
-var cy = /* @__PURE__ */ new Map();
-function ly(e) {
-	let t = cy.get(e);
+var y0 = /* @__PURE__ */ new Map();
+function b0(e) {
+	let t = y0.get(e);
 	if (!t) {
 		t = document.createElement("canvas"), t.width = t.height = 64;
 		let n = t.getContext("2d"), r = n.createRadialGradient(32, 32, 0, 32, 32, 32);
-		r.addColorStop(0, e), r.addColorStop(.35, `${e}88`), r.addColorStop(1, `${e}00`), n.fillStyle = r, n.fillRect(0, 0, 64, 64), cy.set(e, t);
+		r.addColorStop(0, e), r.addColorStop(.35, `${e}88`), r.addColorStop(1, `${e}00`), n.fillStyle = r, n.fillRect(0, 0, 64, 64), y0.set(e, t);
 	}
 	return t;
 }
-function uy(e) {
-	let t = /* @__PURE__ */ new Map(), n = ry.map(() => ({
+function x0(e) {
+	let t = /* @__PURE__ */ new Map(), n = m0.map(() => ({
 		age: 9,
 		color: "#ffffff"
 	})), r = 0, i = 0, a = 0, o, s = (e, t, n, r, i, a) => {
-		e.globalAlpha = Math.max(0, Math.min(1, a)), e.drawImage(ly(i), t - r, n - r, r * 2, r * 2), e.globalAlpha = 1;
+		e.globalAlpha = Math.max(0, Math.min(1, a)), e.drawImage(b0(i), t - r, n - r, r * 2, r * 2), e.globalAlpha = 1;
 	};
 	function c(e, t, n) {
 		let r = document.createElement("canvas");
 		r.width = Math.round(e * n), r.height = Math.round(t * n);
 		let i = r.getContext("2d");
 		i.scale(n, n);
-		let { gap: a, slotTop: o } = sy(e, t), s = e / 2, c = i.createLinearGradient(0, 0, 0, t);
+		let { gap: a, slotTop: o } = v0(e, t), s = e / 2, c = i.createLinearGradient(0, 0, 0, t);
 		c.addColorStop(0, "#160a3d"), c.addColorStop(.55, "#4b1d8f"), c.addColorStop(1, "#c2408f"), i.fillStyle = c, i.fillRect(0, 0, e, t);
 		let l = i.createLinearGradient(0, 30, 0, o);
 		return l.addColorStop(0, "rgba(112,172,254,.30)"), l.addColorStop(1, "rgba(22,10,61,.62)"), i.fillStyle = l, i.beginPath(), i.moveTo(s - a * 1.3, 46), i.lineTo(s + a * 1.3, 46), i.lineTo(s + a * 6.1, o + 10), i.lineTo(s - a * 6.1, o + 10), i.closePath(), i.fill(), r;
@@ -5568,8 +5014,8 @@ function uy(e) {
 		hitSlot(e) {
 			n[e] = {
 				age: 0,
-				color: oy(e)
-			}, ry[e] >= 6 && (r = 1);
+				color: _0(e)
+			}, m0[e] >= 6 && (r = 1);
 		},
 		release() {
 			i = 1;
@@ -5577,7 +5023,7 @@ function uy(e) {
 		draw(l, u, d, f, p, m) {
 			let h = Math.min(.05, Math.max(0, (p - a) / 1e3));
 			a = p, r = Math.max(0, r - h / 1.6), i = Math.max(0, i - h * 6);
-			let { gap: g, slotHeight: _, slotTop: v, radius: y, mouth: b, peg: x } = sy(u, d), S = u / 2;
+			let { gap: g, slotHeight: _, slotTop: v, radius: y, mouth: b, peg: x } = v0(u, d), S = u / 2;
 			o && o.width === Math.round(u * f) && o.height === Math.round(d * f) || (o = c(u, d, f)), l.drawImage(o, 0, 0, u, d), l.fillStyle = "#fff";
 			for (let t = 0; t < 12; t++) {
 				let n = t / 12 * Math.PI * 2 + (e ? 0 : p / 9e3);
@@ -5599,10 +5045,10 @@ function uy(e) {
 				let d = 4.5 + u * 2.5;
 				l.lineWidth = 2, l.fillStyle = u > 0 ? "#fff" : "#d9c9ff", l.beginPath(), l.arc(i, a, d, 0, Math.PI * 2), l.fill(), l.stroke(), l.fillStyle = "#fff", l.beginPath(), l.arc(i - d * .3, a - d * .35, d * .35, 0, Math.PI * 2), l.fill();
 			}
-			l.textAlign = "center", l.textBaseline = "middle", ry.forEach((t, r) => {
+			l.textAlign = "center", l.textBaseline = "middle", m0.forEach((t, r) => {
 				let i = n[r];
 				i.age += h;
-				let a = oy(r), o = Math.max(0, 1 - i.age / .7), c = S + (r - 5) * g, u = g - 3, d = v + (e ? 0 : Math.sin(Math.min(1, i.age / .35) * Math.PI) * 10);
+				let a = _0(r), o = Math.max(0, 1 - i.age / .7), c = S + (r - 5) * g, u = g - 3, d = v + (e ? 0 : Math.sin(Math.min(1, i.age / .35) * Math.PI) * 10);
 				if (o > 0) {
 					let e = t >= 6 ? v - 40 : 150, n = l.createLinearGradient(0, v, 0, v - e);
 					n.addColorStop(0, a), n.addColorStop(1, `${a}00`), l.globalAlpha = o * .75, l.fillStyle = n, l.beginPath(), l.moveTo(c - u / 2, v), l.lineTo(c + u / 2, v), l.lineTo(c + u * .9, v - e), l.lineTo(c - u * .9, v - e), l.fill(), l.globalAlpha = 1;
@@ -5621,7 +5067,7 @@ function uy(e) {
 	};
 }
 // games/plinko/PlinkoPage.vue?vue&type=script&setup=true&lang.ts
-var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden bg-white select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]" }, fy = { class: "relative mx-auto flex w-full max-w-sm lg:col-start-2 lg:row-start-4 shrink-0 flex-col gap-3 p-4 text-center" }, py = { class: "flex h-20 gap-2" }, my = ["aria-pressed"], hy = { class: "block text-2xl tabular-nums" }, gy = ["disabled"], _y = 12, vy = 25, yy = 450, by = /* @__PURE__ */ wa({
+var S0 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden bg-white select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]" }, C0 = { class: "relative mx-auto flex w-full max-w-sm lg:col-start-2 lg:row-start-4 shrink-0 flex-col gap-3 p-4 text-center" }, w0 = { class: "flex h-20 gap-2" }, T0 = ["aria-pressed"], E0 = { class: "block text-2xl tabular-nums" }, ev = ["disabled"], tv = 12, nv = 25, rv = 450, iv = /* @__PURE__ */ wa({
 	__name: "PlinkoPage",
 	props: { api: {} },
 	emits: ["feel"],
@@ -5636,19 +5082,19 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 			"#8fe8ff",
 			"#7dffb0",
 			"#ffa24b"
-		], o = /* @__PURE__ */ G(ny[0]), s = /* @__PURE__ */ G(0), c = /* @__PURE__ */ G(0), l = /* @__PURE__ */ G(0), u = /* @__PURE__ */ G(), d = /* @__PURE__ */ G([]), f = /* @__PURE__ */ G(""), p = /* @__PURE__ */ G(), m = /* @__PURE__ */ G(), h = /* @__PURE__ */ G(), g = sm(), _ = uy(hm()), v = gg(), y = [], b = [], x = 0, S = 0, C = 0, w = 0, T = 0, E = 0;
+		], o = /* @__PURE__ */ G(p0[0]), s = /* @__PURE__ */ G(0), c = /* @__PURE__ */ G(0), l = /* @__PURE__ */ G(0), u = /* @__PURE__ */ G(), d = /* @__PURE__ */ G([]), f = /* @__PURE__ */ G(""), p = /* @__PURE__ */ G(), m = /* @__PURE__ */ G(), h = /* @__PURE__ */ G(), g = sm(), _ = x0(hm()), v = gg(), y = [], b = [], x = 0, S = 0, C = 0, w = 0, T = 0, E = 0;
 		function D() {
-			c.value = c.value ? 0 : vy, E = 0;
+			c.value = c.value ? 0 : nv, E = 0;
 		}
 		function O() {
 			document.hidden && (c.value = 0);
 		}
 		async function k() {
-			if (y.length >= _y) return;
+			if (y.length >= tv) return;
 			if (v.unlock(), f.value = g?.refuse(o.value) ?? "", f.value) return c.value = 0, i("feel", "error");
 			let e = {
 				bet: o.value,
-				ticket: g?.play(ty.title, o.value),
+				ticket: g?.play(f0.title, o.value),
 				color: a[w++ % a.length],
 				hop: 0,
 				t: 0,
@@ -5666,7 +5112,7 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 			}
 		}
 		function A(e, t, n) {
-			let r = iy(e.drop.path), a = ry[r], o = e.drop.won, s = o - e.bet;
+			let r = h0(e.drop.path), a = m0[r], o = e.drop.won, s = o - e.bet;
 			l.value += o, e.ticket?.win(o), e.ticket?.done(), _.hitSlot(r), d.value = [{
 				key: ++x,
 				slot: r
@@ -5684,12 +5130,12 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 		function j(e) {
 			S = requestAnimationFrame(j);
 			let t = Math.min(50, Math.max(0, e - C));
-			C = e, c.value && e >= E && y.length < _y && (E = e + yy, c.value--, k());
+			C = e, c.value && e >= E && y.length < tv && (E = e + rv, c.value--, k());
 			let n = m.value, r = n?.getContext("2d");
 			if (!n || !r) return;
 			let i = n.clientWidth, a = n.clientHeight, o = Math.min(2, window.devicePixelRatio || 1);
 			(n.width !== Math.round(i * o) || n.height !== Math.round(a * o)) && (n.width = Math.round(i * o), n.height = Math.round(a * o)), r.setTransform(o, 0, 0, o, 0, 0);
-			let { mouth: l, spot: u } = sy(i, a), d = [];
+			let { mouth: l, spot: u } = v0(i, a), d = [];
 			for (let n of y) {
 				let r = n.drop?.path;
 				if (n.squash = Math.max(0, n.squash - t / 110), !r) {
@@ -5701,7 +5147,7 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 				let a = i(Math.max(0, n.hop - 1)), o = Math.max(a, n.hop - 1 - a), s = n.hop >= 9 && o >= n.hop - 2 && !hm();
 				for (n.t += t / (s ? 330 : 150); n.t >= 1 && n.hop <= 10;) --n.t, n.hop < 10 && (_.hitPeg(n.hop, i(n.hop), n.color), n.squash = 1, v.tick(n.hop, .05)), n.hop++;
 				if (n.hop > 10) {
-					let e = u(10, iy(r));
+					let e = u(10, h0(r));
 					d.push([
 						n,
 						e.x,
@@ -5732,10 +5178,10 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 			cancelAnimationFrame(S), clearTimeout(T), document.removeEventListener("visibilitychange", O);
 			for (let e of y) e.ticket?.leave();
 			v.close();
-		}), (e, t) => (J(), Y("div", dy, [
+		}), (e, t) => (J(), Y("div", S0, [
 			Z(mg, {
 				sound: K(v),
-				game: K(ty),
+				game: K(f0),
 				"how-to": n
 			}, {
 				default: ea(() => [es(e.$slots, "header", {}, () => [t[1] ||= X("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Plinko", -1)])]),
@@ -5755,9 +5201,9 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 					"aria-label": "Plinko board"
 				}, null, 512),
 				X("p", {
-					class: R(["absolute top-2 left-2 rounded-full border-[3px] border-black px-3 text-lg font-black tabular-nums", l.value > 0 ? "bg-greeny" : l.value < 0 ? "bg-reddy" : "invisible"]),
+					class: z(["absolute top-2 left-2 rounded-full border-[3px] border-black px-3 text-lg font-black tabular-nums", l.value > 0 ? "bg-greeny" : l.value < 0 ? "bg-reddy" : "invisible"]),
 					"aria-label": "Up or down so far"
-				}, H(l.value > 0 ? `+${l.value}` : l.value), 3),
+				}, U(l.value > 0 ? `+${l.value}` : l.value), 3),
 				Z(dp, {
 					tag: "ol",
 					class: "pointer-events-none absolute top-2 right-2 flex w-11 flex-col gap-1",
@@ -5769,56 +5215,56 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 					default: ea(() => [(J(!0), Y(q, null, Eo(d.value, (e) => (J(), Y("li", {
 						key: e.key,
 						class: "rounded-lg border-2 border-black text-center text-xs font-black",
-						style: L({ background: K(oy)(e.slot) })
-					}, H(K(ry)[e.slot]) + "x ", 5))), 128))]),
+						style: L({ background: K(_0)(e.slot) })
+					}, U(K(m0)[e.slot]) + "x ", 5))), 128))]),
 					_: 1
 				}),
 				u.value ? (J(), Y("p", {
 					key: u.value.key,
 					class: "pointer-events-none absolute inset-x-0 top-1/3 z-30 text-center",
 					"aria-live": "polite"
-				}, [ta((J(), Y("span", { class: R(["inline-block font-tusker-7600 text-yellowy [-webkit-text-stroke:12px_#000] [paint-order:stroke_fill]", u.value.text.length > 3 ? "text-[9rem]" : "text-[7rem]"]) }, [Q(H(u.value.text), 1)], 2)), [[K(vm), u.value.key]])])) : $("", !0),
+				}, [ta((J(), Y("span", { class: z(["inline-block font-tusker-7600 text-yellowy [-webkit-text-stroke:12px_#000] [paint-order:stroke_fill]", u.value.text.length > 3 ? "text-[9rem]" : "text-[7rem]"]) }, [Q(U(u.value.text), 1)], 2)), [[K(vm), u.value.key]])])) : $("", !0),
 				Z(ym, {
 					ref_key: "confetti",
 					ref: h
 				}, null, 512)
 			], 512),
-			X("div", fy, [
+			X("div", C0, [
 				Z(xm, { text: f.value }, null, 8, ["text"]),
 				Z(mm, {
 					modelValue: o.value,
 					"onUpdate:modelValue": t[0] ||= (e) => o.value = e,
-					bets: K(ny)
+					bets: K(p0)
 				}, null, 8, ["modelValue", "bets"]),
-				X("div", py, [X("button", {
+				X("div", w0, [X("button", {
 					type: "button",
-					class: R(["w-18 shrink-0 rounded-2xl border-[3px] border-black leading-tight font-black shadow-cartoon active:translate-y-0.5", c.value ? "bg-reddy" : "bg-white"]),
+					class: z(["w-18 shrink-0 rounded-2xl border-[3px] border-black leading-tight font-black shadow-cartoon active:translate-y-0.5", c.value ? "bg-reddy" : "bg-white"]),
 					"aria-pressed": c.value > 0,
 					onClick: D
-				}, [c.value ? (J(), Y(q, { key: 0 }, [X("span", hy, H(c.value), 1), t[2] ||= X("span", { class: "text-xs" }, "Stop auto", -1)], 64)) : (J(), Y(q, { key: 1 }, [t[3] ||= Q("Auto", -1), X("span", { class: "block text-xs" }, H(vy) + " drops")], 64))], 10, my), X("button", {
+				}, [c.value ? (J(), Y(q, { key: 0 }, [X("span", E0, U(c.value), 1), t[2] ||= X("span", { class: "text-xs" }, "Stop auto", -1)], 64)) : (J(), Y(q, { key: 1 }, [t[3] ||= Q("Auto", -1), X("span", { class: "block text-xs" }, U(nv) + " drops")], 64))], 10, T0), X("button", {
 					type: "button",
 					class: "h-20 min-w-0 flex-1 rounded-2xl border-[3px] border-black bg-yellowy font-tusker-7600 text-4xl uppercase shadow-cartoon active:translate-y-0.5 disabled:opacity-50",
-					disabled: s.value >= _y,
+					disabled: s.value >= tv,
 					"data-key": "Space",
 					onClick: k
-				}, " Drop " + H(o.value), 9, gy)])
+				}, " Drop " + U(o.value), 9, ev)])
 			])
 		]));
 	}
-}), xy = {
+}), av = {
 	id: "shack-street",
 	title: "Shack Street",
 	route: "/shack-street"
-}, Sy = [
+}, ov = [
 	20,
 	50,
 	100,
 	200
-], Cy = 5e4, wy = .03, Ty = 1.5, Ey = [
+], sv = 5e4, cv = .03, lv = 1.5, uv = [
 	10,
 	25,
 	50
-], e2 = (e, t, n) => e === "up" ? n / t : 2 - n / t, t2 = (e, t, n, r) => Math.max(0, Math.floor(t * e2(e, n, r) * .97 + 1e-9)), n2 = [
+], dv = (e, t, n) => e === "up" ? n / t : 2 - n / t, fv = (e, t, n, r) => Math.max(0, Math.floor(t * dv(e, n, r) * .97 + 1e-9)), pv = [
 	{
 		ticker: "PEEP",
 		name: "Peep Airlines"
@@ -5843,14 +5289,14 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 		ticker: "GOON",
 		name: "Goon Coin Bank"
 	}
-], r2 = (e) => n2[e % n2.length], i2 = [
+], mv = (e) => pv[e % pv.length], hv = [
 	"signs a deal with Costco",
 	"finds $40 in an old coat",
 	"gets a like from a celebrity",
 	"is \"basically free money\", says a cousin",
 	"invents a second flavour",
 	"wins Employee of the Month"
-], a2 = [
+], gv = [
 	"boss seen crying in the parking lot",
 	"forgot to pay the wifi",
 	"factory is full of raccoons",
@@ -5859,16 +5305,16 @@ var dy = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 	"sends \"u up?\" to every investor"
 ];
 // games/shack-street/scene.ts
-function o2(e, t, n, r, i, a = "#fff", o = "center") {
+function _v(e, t, n, r, i, a = "#fff", o = "center") {
 	e.font = `${i}px tusker-7600, Impact, sans-serif`, e.textAlign = o, e.textBaseline = "middle", e.lineJoin = "round", e.lineWidth = i * .3, e.strokeStyle = "#000", e.strokeText(t, n, r), e.fillStyle = a, e.fillText(t, n, r);
 }
-function s2(e, t, n, r, i, a) {
+function vv(e, t, n, r, i, a) {
 	e.save(), e.translate(t, n), e.rotate(-i * .35), e.fillStyle = i > .15 ? "#5fd0b4" : i < -.15 ? "#ff6161" : "#ffe927", e.strokeStyle = "#000", e.lineWidth = 3, e.beginPath(), e.arc(0, 0, r, 0, Math.PI * 2), e.fill(), e.stroke(), e.fillStyle = "#000";
 	let o = Math.abs(i) > .6 ? 1.6 : 1;
 	for (let t of [-1, 1]) e.beginPath(), e.ellipse(t * r * .35, -r * .2, r * .1 * o, r * .16 * o, 0, 0, Math.PI * 2), e.fill();
 	e.beginPath(), Math.abs(i) > .6 ? e.ellipse(0, r * .38, r * .28, r * (.2 + .06 * Math.sin(a / 60)), 0, 0, Math.PI * 2) : (e.moveTo(-r * .4, r * .32), e.quadraticCurveTo(0, r * (.32 + i * 1.4 + .1), r * .4, r * .32)), Math.abs(i) > .6 ? e.fill() : e.stroke(), e.restore();
 }
-function c2() {
+function yv() {
 	let e = 80, t = 125, n;
 	function r(e, t, r) {
 		let i = Math.round(e * r), a = Math.round(t * r);
@@ -5945,10 +5391,10 @@ function c2() {
 		if (n.globalAlpha = 1, p) {
 			let e = (e, t, r, a) => {
 				let o = Math.max(98, Math.min(v + 8, x(e)));
-				n.setLineDash([7, 6]), n.lineWidth = 2.5, n.strokeStyle = t, n.beginPath(), n.moveTo(0, o), n.lineTo(i, o), n.stroke(), n.setLineDash([]), o2(n, r, 26, o + a * 13, 13, t, "left");
+				n.setLineDash([7, 6]), n.lineWidth = 2.5, n.strokeStyle = t, n.beginPath(), n.moveTo(0, o), n.lineTo(i, o), n.stroke(), n.setLineDash([]), _v(n, r, 26, o + a * 13, 13, t, "left");
 			}, r = p.side === "up";
 			e(p.price, "#fff", r ? "You bought: go up!" : "You shorted: go down!", d >= p.price ? 1 : -1);
-			let a = p.price * Ty;
+			let a = p.price * lv;
 			!r && a < t * 1.15 && e(a, "#ff6161", "Your short ends here", -1);
 		}
 		for (let e of f) for (let [t, r] of [[e.openedAt, e.price], [e.closedAt, e.closedPrice]]) {
@@ -5956,49 +5402,49 @@ function c2() {
 			let a = b(t), o = x(r), s = t === e.closedAt && r === e.closedPrice;
 			n.strokeStyle = "#000", n.lineWidth = 2.5, n.fillStyle = e.side === "up" ? "#5fd0b4" : "#ff6161";
 			let c = e.side === "up" ? 1 : -1;
-			n.beginPath(), s ? n.arc(a, o, 5, 0, Math.PI * 2) : (n.moveTo(a, o + c * 7), n.lineTo(a - 7, o + c * 19), n.lineTo(a + 7, o + c * 19), n.closePath()), n.fill(), n.stroke(), u - t > 8 || t === 100 || o2(n, `${e.mine ? "You" : e.name} ${s ? "out" : e.side === "up" ? "bought" : "shorted"}`, Math.max(46, Math.min(a, i - 60)), o + c * 30, 13, e.mine ? "#ffe927" : "#fff");
+			n.beginPath(), s ? n.arc(a, o, 5, 0, Math.PI * 2) : (n.moveTo(a, o + c * 7), n.lineTo(a - 7, o + c * 19), n.lineTo(a + 7, o + c * 19), n.closePath()), n.fill(), n.stroke(), u - t > 8 || t === 100 || _v(n, `${e.mine ? "You" : e.name} ${s ? "out" : e.side === "up" ? "bought" : "shorted"}`, Math.max(46, Math.min(a, i - 60)), o + c * 30, 13, e.mine ? "#ffe927" : "#fff");
 		}
 		let w = l[Math.max(0, l.length - 5)], T = Math.max(-1, Math.min(1, Math.log(d / w) * 4)), E = b(u), D = x(d), O = h % 900 / 900;
-		n.globalAlpha = 1 - O, n.strokeStyle = S, n.lineWidth = 4, n.beginPath(), n.arc(E, D, 15 + O * 26, 0, Math.PI * 2), n.stroke(), n.globalAlpha = 1, s2(n, E, D, 16, T, h), p && o2(n, m, Math.min(E, i - 40), D - 36, 26, S);
+		n.globalAlpha = 1 - O, n.strokeStyle = S, n.lineWidth = 4, n.beginPath(), n.arc(E, D, 15 + O * 26, 0, Math.PI * 2), n.stroke(), n.globalAlpha = 1, vv(n, E, D, 16, T, h), p && _v(n, m, Math.min(E, i - 40), D - 36, 26, S);
 	} };
 }
 // games/shack-street/ShackStreetPage.vue?vue&type=script&setup=true&lang.ts
-var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden bg-white select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]" }, u2 = {
+var bv = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden bg-white select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]" }, xv = {
 	class: "flex h-13 shrink-0 lg:col-start-2 lg:row-start-2 items-center gap-1.5 overflow-x-auto px-2 pb-2",
 	"aria-label": "Who's in"
-}, d2 = {
+}, Sv = {
 	key: 0,
 	class: "w-full text-center text-sm font-bold text-black/60"
-}, f2 = {
+}, Cv = {
 	key: 0,
 	class: "pointer-events-none absolute inset-x-0 top-0"
-}, p2 = { class: "h-2 bg-black/50" }, m2 = { class: "flex items-start justify-between p-2" }, h2 = { class: "text-center text-white" }, g2 = { class: "text-xs font-bold" }, _2 = {
+}, wv = { class: "h-2 bg-black/50" }, Tv = { class: "flex items-start justify-between p-2" }, Ev = { class: "text-center text-white" }, ey = { class: "text-xs font-bold" }, ty = {
 	"data-price": "",
 	class: "font-tusker-7600 text-4xl leading-none tabular-nums [-webkit-text-stroke:6px_#000] [paint-order:stroke_fill]"
-}, v2 = { class: "inline-block font-tusker-7600 text-5xl text-yellowy uppercase [-webkit-text-stroke:10px_#000] [paint-order:stroke_fill]" }, y2 = {
+}, ny = { class: "inline-block font-tusker-7600 text-5xl text-yellowy uppercase [-webkit-text-stroke:10px_#000] [paint-order:stroke_fill]" }, ry = {
 	key: 3,
 	class: "absolute inset-x-3 top-20 bottom-2 flex items-center justify-center"
-}, b2 = { class: "max-h-full w-full max-w-xs overflow-hidden rounded-2xl border-[3px] border-black bg-white p-2 text-center shadow-cartoon" }, x2 = { class: "mt-1 space-y-0.5" }, S2 = { class: "truncate" }, C2 = {
+}, iy = { class: "max-h-full w-full max-w-xs overflow-hidden rounded-2xl border-[3px] border-black bg-white p-2 text-center shadow-cartoon" }, ay = { class: "mt-1 space-y-0.5" }, oy = { class: "truncate" }, sy = {
 	key: 0,
 	class: "text-sm font-bold"
-}, w2 = { class: "relative mx-auto flex h-52 w-full max-w-sm lg:col-start-2 lg:row-start-4 shrink-0 flex-col justify-center gap-2 px-4 py-3 text-center" }, T2 = ["disabled"], E2 = { class: "block text-2xl" }, e4 = {
+}, cy = { class: "relative mx-auto flex h-52 w-full max-w-sm lg:col-start-2 lg:row-start-4 shrink-0 flex-col justify-center gap-2 px-4 py-3 text-center" }, ly = ["disabled"], uy = { class: "block text-2xl" }, dy = {
 	class: "block text-6xl tabular-nums",
 	"data-roi": ""
-}, t4 = { class: "block text-xl tabular-nums" }, n4 = {
+}, fy = { class: "block text-xl tabular-nums" }, py = {
 	key: 0,
 	class: "font-black"
-}, r4 = {
+}, my = {
 	key: 1,
 	class: "text-sm leading-tight font-bold"
-}, i4 = { class: "grid h-20 grid-cols-2 gap-2" }, a4 = [
+}, hy = { class: "grid h-20 grid-cols-2 gap-2" }, gy = [
 	"aria-pressed",
 	"disabled",
 	"data-key",
 	"onClick"
-], o4 = { class: "block font-tusker-7600 text-3xl leading-none uppercase" }, s4 = { class: "text-xs font-bold" }, c4 = {
+], _y = { class: "block font-tusker-7600 text-3xl leading-none uppercase" }, vy = { class: "text-xs font-bold" }, yy = {
 	key: 2,
 	class: "font-bold"
-}, l4 = /* @__PURE__ */ wa({
+}, by = /* @__PURE__ */ wa({
 	__name: "ShackStreetPage",
 	props: { api: {} },
 	emits: ["feel"],
@@ -6028,13 +5474,13 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 				at: 5,
 				text: "To the moon!"
 			}
-		], o = /* @__PURE__ */ G(), s = /* @__PURE__ */ G(Sy[0]), c = /* @__PURE__ */ G(0), l = /* @__PURE__ */ G(100), u = /* @__PURE__ */ G("loading"), d = /* @__PURE__ */ G(!1), f = /* @__PURE__ */ G(0), p = /* @__PURE__ */ G(!1), m = /* @__PURE__ */ G(!1), h = /* @__PURE__ */ G(/* @__PURE__ */ new Map()), g = /* @__PURE__ */ G(0), _ = /* @__PURE__ */ G(), v = /* @__PURE__ */ G(), y = /* @__PURE__ */ G(), b = /* @__PURE__ */ G(""), x = /* @__PURE__ */ G(), S = /* @__PURE__ */ G(), C = /* @__PURE__ */ G(), w = sm(), T = c2(), E = gg(), D = 0, O = 0, k = 1e400, A = 0, j = 0, ee = /* @__PURE__ */ new Set(), te = 1, M = 0, N = 0, ne = 0, P = 0, F = 0, I = 0, re = 0, ie = 0, ae = 0, oe = !1, se = !1, ce = Tu(() => o.value?.prices.at(-1) ?? 100), z = Tu(() => o.value?.trades.find((e) => e.mine && e.closedAt === void 0)), le = (e) => e.won ?? t2(e.side, e.amount, e.price, ce.value), ue = Tu(() => z.value ? le(z.value) : 0), B = Tu(() => {
-			let e = z.value;
-			return e ? `${pe(Math.round((ue.value / e.amount - 1) * 100))}%` : "";
-		}), V = Tu(() => [...h.value.values()].reduce((e, t) => e + t, 0)), de = Tu(() => Math.round((ce.value / 100 - 1) * 100)), fe = Tu(() => r2(o.value?.day ?? 0)), pe = (e) => e > 0 ? `+${e}` : String(e), me = Tu(() => {
+		], o = /* @__PURE__ */ G(), s = /* @__PURE__ */ G(ov[0]), c = /* @__PURE__ */ G(0), l = /* @__PURE__ */ G(100), u = /* @__PURE__ */ G("loading"), d = /* @__PURE__ */ G(!1), f = /* @__PURE__ */ G(0), p = /* @__PURE__ */ G(!1), m = /* @__PURE__ */ G(!1), h = /* @__PURE__ */ G(/* @__PURE__ */ new Map()), g = /* @__PURE__ */ G(0), _ = /* @__PURE__ */ G(), v = /* @__PURE__ */ G(), y = /* @__PURE__ */ G(), b = /* @__PURE__ */ G(""), x = /* @__PURE__ */ G(), S = /* @__PURE__ */ G(), C = /* @__PURE__ */ G(), w = sm(), T = yv(), E = gg(), D = 0, O = 0, k = 1e400, A = 0, j = 0, ee = /* @__PURE__ */ new Set(), M = 1, N = 0, P = 0, te = 0, ne = 0, F = 0, I = 0, re = 0, ie = 0, ae = 0, oe = !1, R = !1, se = Tu(() => o.value?.prices.at(-1) ?? 100), B = Tu(() => o.value?.trades.find((e) => e.mine && e.closedAt === void 0)), ce = (e) => e.won ?? fv(e.side, e.amount, e.price, se.value), le = Tu(() => B.value ? ce(B.value) : 0), V = Tu(() => {
+			let e = B.value;
+			return e ? `${pe(Math.round((le.value / e.amount - 1) * 100))}%` : "";
+		}), ue = Tu(() => [...h.value.values()].reduce((e, t) => e + t, 0)), de = Tu(() => Math.round((se.value / 100 - 1) * 100)), fe = Tu(() => mv(o.value?.day ?? 0)), pe = (e) => e > 0 ? `+${e}` : String(e), me = Tu(() => {
 			let e = o.value;
 			return e ? e.trades.filter((t) => t.closedAt === void 0 || t.closedAt > e.prices.length - 17).sort((e, t) => Number(e.closedAt !== void 0) - Number(t.closedAt !== void 0) || Number(t.mine) - Number(e.mine)) : [];
-		}), he = Tu(() => {
+		}), H = Tu(() => {
 			let e = /* @__PURE__ */ new Map();
 			for (let t of o.value?.trades ?? []) {
 				let n = t.mine ? "You" : t.name, r = e.get(n) ?? {
@@ -6042,36 +5488,36 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 					mine: t.mine,
 					profit: 0
 				};
-				r.profit += le(t) - t.amount, e.set(n, r);
+				r.profit += ce(t) - t.amount, e.set(n, r);
 			}
 			return [...e.values()].sort((e, t) => t.profit - e.profit).map((e, t) => ({
 				...e,
 				place: t + 1
 			})).filter((e) => e.place <= 3 || e.mine);
 		});
-		function ge(e) {
+		function he(e) {
 			v.value = {
-				key: ++N,
+				key: ++P,
 				text: e
-			}, clearTimeout(ne), ne = window.setTimeout(() => v.value = void 0, 1400);
+			}, clearTimeout(te), te = window.setTimeout(() => v.value = void 0, 1400);
 		}
-		function _e() {
+		function ge() {
 			m.value = !0, clearTimeout(F), F = window.setTimeout(() => m.value = !1, 600);
 		}
-		function ve(e) {
+		function _e(e) {
 			let t = e.won - e.amount;
-			if (w?.refresh(), _e(), E.hush(), t > 0) {
+			if (w?.refresh(), ge(), E.hush(), t > 0) {
 				g.value++;
 				let n = e.won / e.amount;
-				ge(te < .75 ? `Diamond hands! +${t}` : g.value > 2 ? `${g.value} in a row! +${t}` : `+${t}`), C.value?.burst(.5, .5, Math.min(400, 60 + n * 60)), n >= 1.5 && gm(x.value, 14), E.win(n >= 1.4), i("feel", "success");
-			} else g.value = 0, e.forced ? (ge(e.side === "down" ? "Short squeezed!" : "Wiped out!"), gm(x.value, 16), E.lose(), i("feel", "error")) : (E.tone(300, 140, .35, .12), i("feel", "light"));
+				he(M < .75 ? `Diamond hands! +${t}` : g.value > 2 ? `${g.value} in a row! +${t}` : `+${t}`), C.value?.burst(.5, .5, Math.min(400, 60 + n * 60)), n >= 1.5 && gm(x.value, 14), E.win(n >= 1.4), i("feel", "success");
+			} else g.value = 0, e.forced ? (he(e.side === "down" ? "Short squeezed!" : "Wiped out!"), gm(x.value, 16), E.lose(), i("feel", "error")) : (E.tone(300, 140, .35, .12), i("feel", "light"));
 		}
-		function ye(e, t) {
+		function ve(e, t) {
 			let n = o.value;
 			if (n && e.serverNow < n.serverNow) return;
 			let r = performance.now();
 			k *= 1.02, r - t <= k && (k = r - t, O = e.serverNow - (t + r) / 2, !n || Math.abs(O - D) > 1e3) && (D = O);
-			let i = z.value, s = n?.day !== e.day;
+			let i = B.value, s = n?.day !== e.day;
 			s && (l.value = n ? 100 : e.prices.at(-1), y.value = void 0, b.value = ""), o.value = e;
 			let c = [...e.yesterday, ...e.trades];
 			for (let t of c) t.mine && (n ? e.trades.includes(t) || h.value.has(t.id) : t.closedAt === void 0) && h.value.set(t.id, (t.won ?? 0) - t.amount);
@@ -6080,67 +5526,67 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 			let u = e.prices.length - 1;
 			if (n && !s && !document.hidden) for (let t = Math.max(n.prices.length, u - 3); t <= u; t++) {
 				let n = e.prices[t] / e.prices[t - 1];
-				n > 1.2 || n < .8 ? be(t, n > 1) : t === u && E.tone(n > 1 ? 620 : 380, n > 1 ? 760 : 310, .06, z.value ? .07 : .03);
+				n > 1.2 || n < .8 ? ye(t, n > 1) : t === u && E.tone(n > 1 ? 620 : 380, n > 1 ? 760 : 310, .06, B.value ? .07 : .03);
 			}
-			let d = z.value;
+			let d = B.value;
 			if (d && d.id !== i?.id) {
-				let e = e2(d.side, d.price, ce.value);
-				j = a.filter((t) => e >= t.at).length, te = 1;
+				let e = dv(d.side, d.price, se.value);
+				j = a.filter((t) => e >= t.at).length, M = 1;
 			}
 			let f = i && c.find((e) => e.id === i.id && e.closedAt !== void 0);
-			f && ve(f);
+			f && _e(f);
 		}
-		function be(e, t) {
+		function ye(e, t) {
 			y.value = {
 				key: e,
 				text: function(e, t, n) {
-					let r = n ? i2 : a2;
-					return `${r2(e).ticker} ${r[(e * 7 + t * 5) % r.length]}`;
+					let r = n ? hv : gv;
+					return `${mv(e).ticker} ${r[(e * 7 + t * 5) % r.length]}`;
 				}(o.value.day, e, t),
 				up: t
-			}, clearTimeout(P), P = window.setTimeout(() => y.value = void 0, 3200);
-			let n = z.value && z.value.side === "up" === t;
-			gm(x.value, z.value ? 14 : 7), t ? [
+			}, clearTimeout(ne), ne = window.setTimeout(() => y.value = void 0, 3200);
+			let n = B.value && B.value.side === "up" === t;
+			gm(x.value, B.value ? 14 : 7), t ? [
 				523,
 				659,
 				784
-			].forEach((e, t) => E.tone(e, e * 1.2, .14, .12, "square", t * .06)) : E.tone(420, 60, .5, .2, "sawtooth"), z.value && i("feel", n ? "success" : "error");
+			].forEach((e, t) => E.tone(e, e * 1.2, .14, .12, "square", t * .06)) : E.tone(420, 60, .5, .2, "sawtooth"), B.value && i("feel", n ? "success" : "error");
 		}
-		async function xe() {
+		async function be() {
 			if (!(oe || document.hidden)) {
 				oe = !0, ae = performance.now();
 				try {
 					let e = performance.now();
-					ye(await r.api.state(), e), se && (b.value = ""), se = !1;
+					ve(await r.api.state(), e), R && (b.value = ""), R = !1;
 				} catch (e) {
-					se = !0, b.value = e.message;
+					R = !0, b.value = e.message;
 				} finally {
 					oe = !1;
 				}
 			}
 		}
-		async function U(e) {
+		async function W(e) {
 			if (p.value || m.value || !o.value) return;
-			E.unlock(), p.value = !0, b.value = "", se = !1, i("feel", "light");
-			let t = z.value;
+			E.unlock(), p.value = !0, b.value = "", R = !1, i("feel", "light");
+			let t = B.value;
 			try {
 				let t = performance.now();
-				ye(await e(), t);
+				ve(await e(), t);
 			} catch (e) {
-				await xe(), z.value?.id === t?.id && (b.value = e.message);
+				await be(), B.value?.id === t?.id && (b.value = e.message);
 			} finally {
 				p.value = !1, w?.refresh();
 			}
 		}
-		async function Se(e) {
+		async function xe(e) {
 			if (b.value = w?.refuse(s.value) ?? "", b.value) return i("feel", "error");
-			await U(() => r.api.open(e, s.value, c.value || void 0)), z.value && (_e(), e === "up" ? E.tone(300, 900, .18, .14) : E.tone(700, 240, .18, .14));
+			await W(() => r.api.open(e, s.value, c.value || void 0)), B.value && (ge(), e === "up" ? E.tone(300, 900, .18, .14) : E.tone(700, 240, .18, .14));
 		}
-		function Ce() {
-			let e = z.value;
-			e && u.value === "open" && U(() => r.api.close(e.id));
+		function Se() {
+			let e = B.value;
+			e && u.value === "open" && W(() => r.api.close(e.id));
 		}
-		function we(e, t) {
+		function Ce(e, t) {
 			let n = o.value;
 			if (!n) return;
 			D += (O - D) * (1 - Math.exp(-t / 400));
@@ -6151,33 +5597,33 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 					.22,
 					.44
 				]) E.tone(1300, 1250, .5, .12, "triangle", e);
-				E.hush(), _e();
+				E.hush(), ge();
 			}
-			u.value = s ? "open" : "closed", A = Math.min(100, Math.max(n.prices.length - 1, (r - n.openAt) / 500)), l.value += (ce.value - l.value) * (1 - Math.exp(-t / 110));
+			u.value = s ? "open" : "closed", A = Math.min(100, Math.max(n.prices.length - 1, (r - n.openAt) / 500)), l.value += (se.value - l.value) * (1 - Math.exp(-t / 110));
 			let c = Math.max(0, Math.ceil(((s ? n.closeAt : n.nextAt) - r) / 1e3));
 			s && c !== f.value && c <= 5 && E.tone(660, 660, .09, .12), f.value = c;
 			let h = s && A > 70;
-			if (h && !d.value && (ge("Rush hour!"), [
+			if (h && !d.value && (he("Rush hour!"), [
 				440,
 				554,
 				659,
 				880
 			].forEach((e, t) => E.tone(e, e, .14, .12, "square", t * .08))), d.value = h, s && _.value && !p.value && !m.value) {
 				let e = _.value;
-				_.value = void 0, z.value || Se(e);
+				_.value = void 0, B.value || xe(e);
 			}
 			if (!s) return;
-			let g = z.value;
+			let g = B.value;
 			if (!g) return;
-			let v = e2(g.side, g.price, l.value);
-			te = Math.min(te, v), E.hum(150 * Math.min(4, Math.max(.5, v)), .035), v >= (a[j]?.at ?? 1e400) && (ge(a[j].text), C.value?.burst(.7, .45, 30 + j * 30), E.tick(3 + j++ * 2, .14), i("feel", "success"));
+			let v = dv(g.side, g.price, l.value);
+			M = Math.min(M, v), E.hum(150 * Math.min(4, Math.max(.5, v)), .035), v >= (a[j]?.at ?? 1e400) && (he(a[j].text), C.value?.burst(.7, .45, 30 + j * 30), E.tick(3 + j++ * 2, .14), i("feel", "success"));
 			let y = g.side === "down" ? l.value / g.price > 1.3 : v < .4;
-			(d.value || v > 1.4 || y) && e > M && (M = e + (y ? 420 : 750), E.heartbeat(), i("feel", "light"));
+			(d.value || v > 1.4 || y) && e > N && (N = e + (y ? 420 : 750), E.heartbeat(), i("feel", "light"));
 		}
-		function Te(e) {
-			I = requestAnimationFrame(Te);
+		function we(e) {
+			I = requestAnimationFrame(we);
 			let t = Math.min(100, Math.max(0, e - ie));
-			ie = e, we(e, t);
+			ie = e, Ce(e, t);
 			let n = S.value, r = n?.getContext("2d");
 			if (!n || !r) return;
 			let i = Math.min(2, window.devicePixelRatio || 1), a = Math.round(n.clientWidth * i), s = Math.round(n.clientHeight * i);
@@ -6186,45 +5632,45 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 				tick: A,
 				price: l.value,
 				trades: o.value?.trades ?? [],
-				mine: z.value,
-				roi: B.value,
+				mine: B.value,
+				roi: V.value,
 				time: e
 			});
 		}
-		function Ee() {
+		function Te() {
 			let e = o.value, t = e && performance.now() + D >= e.nextAt;
-			performance.now() - ae >= (t ? 200 : u.value === "closed" ? 1e3 : 350) && xe();
+			performance.now() - ae >= (t ? 200 : u.value === "closed" ? 1e3 : 350) && be();
 		}
-		function et() {
-			document.hidden ? (E.hush(), _.value = void 0) : xe();
+		function Ee() {
+			document.hidden ? (E.hush(), _.value = void 0) : be();
 		}
 		return po(() => {
-			xe(), I = requestAnimationFrame(Te), re = window.setInterval(Ee, 60), document.addEventListener("visibilitychange", et);
+			be(), I = requestAnimationFrame(we), re = window.setInterval(Te, 60), document.addEventListener("visibilitychange", Ee);
 		}), go(() => {
 			cancelAnimationFrame(I), clearInterval(re);
 			for (let e of [
+				te,
 				ne,
-				P,
 				F
 			]) clearTimeout(e);
-			document.removeEventListener("visibilitychange", et), E.close();
-		}), (e, t) => (J(), Y("div", l2, [
+			document.removeEventListener("visibilitychange", Ee), E.close();
+		}), (e, t) => (J(), Y("div", bv, [
 			Z(mg, {
 				sound: K(E),
-				game: K(xy),
+				game: K(av),
 				"how-to": n
 			}, {
 				default: ea(() => [es(e.$slots, "header", {}, () => [t[3] ||= X("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Shack Street", -1)])]),
 				_: 3
 			}, 8, ["sound", "game"]),
 			Z(_h, { keys: "↑ to buy, ↓ to short, Space to close" }),
-			X("ul", u2, [me.value.length ? $("", !0) : (J(), Y("li", d2, "Nobody's in yet")), (J(!0), Y(q, null, Eo(me.value, (e) => (J(), Y("li", {
+			X("ul", xv, [me.value.length ? $("", !0) : (J(), Y("li", Sv, "Nobody's in yet")), (J(!0), Y(q, null, Eo(me.value, (e) => (J(), Y("li", {
 				key: e.id,
-				class: R(["shrink-0 rounded-xl border-[3px] border-black px-2 text-center text-xs leading-tight font-bold tabular-nums", [le(e) > e.amount ? "bg-greeny" : "bg-reddy", e.closedAt !== void 0 && "opacity-50"]])
+				class: z(["shrink-0 rounded-xl border-[3px] border-black px-2 text-center text-xs leading-tight font-bold tabular-nums", [ce(e) > e.amount ? "bg-greeny" : "bg-reddy", e.closedAt !== void 0 && "opacity-50"]])
 			}, [
-				Q(H(e.mine ? "You" : e.name), 1),
+				Q(U(e.mine ? "You" : e.name), 1),
 				t[4] ||= X("br", null, null, -1),
-				Q(" " + H(e.side === "up" ? "▲" : "▼") + " " + H(pe(le(e) - e.amount)), 1)
+				Q(" " + U(e.side === "up" ? "▲" : "▼") + " " + U(pe(ce(e) - e.amount)), 1)
 			], 2))), 128))]),
 			X("div", {
 				ref_key: "box",
@@ -6238,71 +5684,71 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 					role: "img",
 					"aria-label": "Price chart"
 				}, null, 512),
-				o.value ? (J(), Y("div", f2, [
-					X("div", p2, [X("div", {
-						class: R(["h-full origin-left", d.value ? "bg-reddy" : "bg-yellowy"]),
+				o.value ? (J(), Y("div", Cv, [
+					X("div", wv, [X("div", {
+						class: z(["h-full origin-left", d.value ? "bg-reddy" : "bg-yellowy"]),
 						style: L({
-							transform: `scaleX(${u.value === "open" ? f.value * 1e3 / K(Cy) : 0})`,
+							transform: `scaleX(${u.value === "open" ? f.value * 1e3 / K(sv) : 0})`,
 							transition: "transform 1s linear"
 						})
 					}, null, 6)]),
-					X("div", m2, [
+					X("div", Tv, [
 						X("p", {
-							class: R(["min-w-14 rounded-full border-[3px] border-black px-3 text-center text-lg font-black tabular-nums", V.value > 0 ? "bg-greeny" : V.value < 0 ? "bg-reddy" : "invisible"]),
+							class: z(["min-w-14 rounded-full border-[3px] border-black px-3 text-center text-lg font-black tabular-nums", ue.value > 0 ? "bg-greeny" : ue.value < 0 ? "bg-reddy" : "invisible"]),
 							"aria-label": "Up or down so far"
-						}, H(pe(V.value)), 3),
-						X("div", h2, [X("p", g2, H(fe.value.name), 1), X("p", _2, H(fe.value.ticker) + " " + H(l.value.toFixed(1)), 1)]),
+						}, U(pe(ue.value)), 3),
+						X("div", Ev, [X("p", ey, U(fe.value.name), 1), X("p", ty, U(fe.value.ticker) + " " + U(l.value.toFixed(1)), 1)]),
 						X("p", {
-							class: R(["min-w-14 rounded-full border-[3px] border-black px-3 text-center text-lg font-black tabular-nums", de.value > 0 ? "bg-greeny" : de.value < 0 ? "bg-reddy" : "bg-white"]),
+							class: z(["min-w-14 rounded-full border-[3px] border-black px-3 text-center text-lg font-black tabular-nums", de.value > 0 ? "bg-greeny" : de.value < 0 ? "bg-reddy" : "bg-white"]),
 							"aria-label": "Change today"
-						}, H(pe(de.value)) + "% ", 3)
+						}, U(pe(de.value)) + "% ", 3)
 					]),
 					y.value && u.value === "open" ? ta((J(), Y("p", {
 						key: y.value.key,
-						class: R(["mx-2 rounded-xl border-[3px] border-black px-2 py-0.5 text-center text-sm leading-tight font-black", y.value.up ? "bg-greeny" : "bg-reddy"]),
+						class: z(["mx-2 rounded-xl border-[3px] border-black px-2 py-0.5 text-center text-sm leading-tight font-black", y.value.up ? "bg-greeny" : "bg-reddy"]),
 						"aria-live": "polite"
-					}, [Q(H(y.value.text) + "! ", 1)], 2)), [[K(vm), y.value.key]]) : $("", !0)
+					}, [Q(U(y.value.text) + "! ", 1)], 2)), [[K(vm), y.value.key]]) : $("", !0)
 				])) : $("", !0),
 				v.value ? (J(), Y("p", {
 					key: v.value.key,
-					class: R(["pointer-events-none absolute inset-x-0 z-30 text-center", u.value === "closed" ? "top-1/2" : "top-[42%]"]),
+					class: z(["pointer-events-none absolute inset-x-0 z-30 text-center", u.value === "closed" ? "top-1/2" : "top-[42%]"]),
 					"aria-live": "polite"
-				}, [ta((J(), Y("span", v2, [Q(H(v.value.text), 1)])), [[K(vm), v.value.key]])], 2)) : $("", !0),
+				}, [ta((J(), Y("span", ny, [Q(U(v.value.text), 1)])), [[K(vm), v.value.key]])], 2)) : $("", !0),
 				u.value === "open" ? ta((J(), Y("p", {
 					key: 2,
-					class: R(["pointer-events-none absolute bottom-2 left-2 rounded-full border-[3px] border-black px-3 text-sm font-black tabular-nums", d.value ? "bg-reddy" : "bg-white"])
-				}, [Q(H(d.value ? `Rush hour! ${f.value}` : `Closes in ${f.value}`), 1)], 2)), [[K(vm), d.value ? f.value : 0]]) : $("", !0),
+					class: z(["pointer-events-none absolute bottom-2 left-2 rounded-full border-[3px] border-black px-3 text-sm font-black tabular-nums", d.value ? "bg-reddy" : "bg-white"])
+				}, [Q(U(d.value ? `Rush hour! ${f.value}` : `Closes in ${f.value}`), 1)], 2)), [[K(vm), d.value ? f.value : 0]]) : $("", !0),
 				Z(ym, {
 					ref_key: "confetti",
 					ref: C
 				}, null, 512),
-				u.value === "closed" && o.value ? (J(), Y("div", y2, [X("div", b2, [t[5] ||= X("h2", { class: "font-tusker-7600 text-2xl uppercase" }, "Closing bell!", -1), X("ol", x2, [(J(!0), Y(q, null, Eo(he.value, (e) => (J(), Y("li", {
+				u.value === "closed" && o.value ? (J(), Y("div", ry, [X("div", iy, [t[5] ||= X("h2", { class: "font-tusker-7600 text-2xl uppercase" }, "Closing bell!", -1), X("ol", ay, [(J(!0), Y(q, null, Eo(H.value, (e) => (J(), Y("li", {
 					key: e.name,
-					class: R(["flex justify-between rounded-lg border-2 border-black px-2 text-sm font-black", e.mine ? "bg-yellowy" : "bg-white"])
-				}, [X("span", S2, H(e.place) + ". " + H(e.name), 1), X("span", { class: R(["tabular-nums", e.profit > 0 ? "text-emerald-700" : "text-red-700"]) }, H(pe(e.profit)), 3)], 2))), 128)), he.value.length ? $("", !0) : (J(), Y("li", C2, "Nobody traded today."))])])])) : $("", !0)
+					class: z(["flex justify-between rounded-lg border-2 border-black px-2 text-sm font-black", e.mine ? "bg-yellowy" : "bg-white"])
+				}, [X("span", oy, U(e.place) + ". " + U(e.name), 1), X("span", { class: z(["tabular-nums", e.profit > 0 ? "text-emerald-700" : "text-red-700"]) }, U(pe(e.profit)), 3)], 2))), 128)), H.value.length ? $("", !0) : (J(), Y("li", sy, "Nobody traded today."))])])])) : $("", !0)
 			], 512),
-			X("div", w2, [Z(xm, { text: b.value }, null, 8, ["text"]), z.value && u.value === "open" ? (J(), Y("button", {
+			X("div", cy, [Z(xm, { text: b.value }, null, 8, ["text"]), B.value && u.value === "open" ? (J(), Y("button", {
 				key: 0,
 				type: "button",
-				class: R(["min-h-0 w-full flex-1 touch-none rounded-2xl border-[3px] border-black font-tusker-7600 uppercase shadow-cartoon active:translate-y-0.5", ue.value > z.value.amount ? "bg-greeny" : "bg-reddy"]),
+				class: z(["min-h-0 w-full flex-1 touch-none rounded-2xl border-[3px] border-black font-tusker-7600 uppercase shadow-cartoon active:translate-y-0.5", le.value > B.value.amount ? "bg-greeny" : "bg-reddy"]),
 				disabled: p.value || m.value,
-				onPointerdown: xp(Ce, ["prevent"]),
+				onPointerdown: xp(Se, ["prevent"]),
 				"data-key": "Space",
-				onClick: Ce
+				onClick: Se
 			}, [
-				X("span", E2, H(p.value ? "Closing…" : z.value.side === "up" ? "Sell for" : "Close short for") + " " + H(ue.value), 1),
-				X("span", e4, H(B.value), 1),
-				X("span", t4, H(pe(ue.value - z.value.amount)) + " on " + H(z.value.amount) + H(z.value.target ? ` · Auto +${z.value.target}%` : ""), 1)
-			], 42, T2)) : o.value ? (J(), Y(q, { key: 1 }, [
-				u.value === "closed" ? (J(), Y("p", n4, "Opens in " + H(f.value) + ". Get in early?", 1)) : (J(), Y("p", r4, " Up or down? Getting out costs " + H(K(wy) * 100) + "%. Shorts end by themselves if the price climbs " + H(Math.round((K(Ty) - 1) * 100)) + "%. ", 1)),
+				X("span", uy, U(p.value ? "Closing…" : B.value.side === "up" ? "Sell for" : "Close short for") + " " + U(le.value), 1),
+				X("span", dy, U(V.value), 1),
+				X("span", fy, U(pe(le.value - B.value.amount)) + " on " + U(B.value.amount) + U(B.value.target ? ` · Auto +${B.value.target}%` : ""), 1)
+			], 42, ly)) : o.value ? (J(), Y(q, { key: 1 }, [
+				u.value === "closed" ? (J(), Y("p", py, "Opens in " + U(f.value) + ". Get in early?", 1)) : (J(), Y("p", my, " Up or down? Getting out costs " + U(K(cv) * 100) + "%. Shorts end by themselves if the price climbs " + U(Math.round((K(lv) - 1) * 100)) + "%. ", 1)),
 				Z(mm, {
 					modelValue: s.value,
 					"onUpdate:modelValue": t[0] ||= (e) => s.value = e,
 					auto: c.value,
 					"onUpdate:auto": [t[1] ||= (e) => c.value = e, t[2] ||= (e) => i("feel", "light")],
-					bets: K(Sy),
+					bets: K(ov),
 					disabled: p.value,
-					autos: K(Ey),
+					autos: K(uv),
 					"auto-text": (e) => `+${e}%`,
 					"auto-label": "Close by itself at"
 				}, null, 8, [
@@ -6313,7 +5759,7 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 					"autos",
 					"auto-text"
 				]),
-				X("div", i4, [(J(), Y(q, null, Eo([{
+				X("div", hy, [(J(), Y(q, null, Eo([{
 					side: "up",
 					name: "Buy",
 					hint: "Wins if it goes up",
@@ -6326,25 +5772,1735 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 				}], (e) => X("button", {
 					key: e.side,
 					type: "button",
-					class: R(["rounded-2xl border-[3px] border-black shadow-cartoon active:translate-y-0.5 disabled:opacity-50", [e.color, _.value && _.value !== e.side && "opacity-40"]]),
+					class: z(["rounded-2xl border-[3px] border-black shadow-cartoon active:translate-y-0.5 disabled:opacity-50", [e.color, _.value && _.value !== e.side && "opacity-40"]]),
 					"aria-pressed": _.value === e.side,
 					disabled: u.value === "open" && (p.value || m.value),
 					"data-key": e.side === "up" ? "ArrowUp" : "ArrowDown",
-					onClick: (t) => u.value === "open" ? Se(e.side) : function(e) {
+					onClick: (t) => u.value === "open" ? xe(e.side) : function(e) {
 						E.unlock(), _.value = _.value === e ? void 0 : e, E.tone(330, _.value ? 620 : 220, .1), i("feel", "light");
 					}(e.side)
-				}, [X("span", o4, H(e.name) + " " + H(e.side === "up" ? "▲" : "▼"), 1), X("span", s4, H(_.value === e.side ? `In for ${s.value}! Tap to cancel` : e.hint), 1)], 10, a4)), 64))])
-			], 64)) : b.value ? $("", !0) : (J(), Y("p", c4, "Loading…"))])
+				}, [X("span", _y, U(e.name) + " " + U(e.side === "up" ? "▲" : "▼"), 1), X("span", vy, U(_.value === e.side ? `In for ${s.value}! Tap to cancel` : e.hint), 1)], 10, gy)), 64))])
+			], 64)) : b.value ? $("", !0) : (J(), Y("p", yy, "Loading…"))])
 		]));
 	}
-}), u4 = {
+}), xy = {
+	id: "nullo-crash",
+	title: "Nullo Crash",
+	route: "/nullo-crash"
+}, Sy = [
+	10,
+	20,
+	50,
+	100
+], Cy = [
+	"🔥",
+	"😱",
+	"🐔"
+], wy = 15e-5, Ty = (e) => wy * Math.max(0, e);
+function Ey(e) {
+	return Math.min(50, Math.floor(Math.exp(Ty(e)) * 100 + 1e-9) / 100);
+}
+var e2 = (e) => Math.log(e) / wy, t2 = 3;
+function n2(e, t, n, r, i, a = t2) {
+	let o = document.createElement("canvas");
+	o.width = Math.ceil(n * a), o.height = Math.ceil(r * a);
+	let s = o.getContext("2d");
+	return s.scale(a, a), s.translate(-e, -t), s.lineJoin = s.lineCap = "round", s.strokeStyle = "#000", i(s), {
+		el: o,
+		x: e,
+		y: t,
+		w: n,
+		h: r
+	};
+}
+function r2(e, t, n = 0, r = 0, i = 1) {
+	e.drawImage(t.el, n + t.x * i, r + t.y * i, t.w * i, t.h * i);
+}
+function i2(e, t, n, r = 0) {
+	e.beginPath();
+	for (let [t, r] of n) e.lineTo(t, r);
+	e.closePath(), e.fillStyle = t, e.fill(), r && (e.lineWidth = r, e.stroke());
+}
+function a2(e, t, n, ...r) {
+	e.save(), e.strokeStyle = t, e.lineWidth = n;
+	for (let t of r) {
+		e.beginPath();
+		for (let [n, r] of t) e.lineTo(n, r);
+		e.stroke();
+	}
+	e.restore();
+}
+function o2(e, t, n, r, i, a = 0) {
+	e.beginPath(), e.arc(n, r, i, 0, Math.PI * 2), e.fillStyle = t, e.fill(), a && (e.lineWidth = a, e.stroke());
+}
+function s2(e, t, n, r, i, ...a) {
+	let o = e.createLinearGradient(t, n, r, i);
+	return a.forEach((e, t) => o.addColorStop(t / (a.length - 1), e)), o;
+}
+var c2 = (e) => {
+	let t = Math.sin(e * 127.1 + 11.7) * 43758.5453;
+	return t - Math.floor(t);
+}, l2 = () => n2(-164, -205, 314, 220, (e) => {
+	e.fillStyle = "#1d1a2e", e.fillRect(-122, -30, 248, 31);
+	for (let t of [
+		-118,
+		-64,
+		-10,
+		40,
+		82,
+		122
+	]) e.fillStyle = "#8a5630", e.lineWidth = 2.5, e.fillRect(t - 4, -30, 8, 32), e.strokeRect(t - 4, -30, 8, 32);
+	e.save(), e.translate(0, -26);
+	let t = (t, n, r, i) => {
+		e.fillStyle = s2(e, 0, n, 0, n + i, "#fff3b0", "#ffb93b"), e.fillRect(t, n, r, i), e.lineWidth = 3, e.strokeRect(t, n, r, i), a2(e, "#000", 2, [[t + r / 2, n], [t + r / 2, n + i]], [[t, n + i / 2], [t + r, n + i / 2]]);
+	};
+	a2(e, "#000", 11, [[60, -110], [60, -150]]), a2(e, "#8d95a5", 6, [[60, -110], [60, -150]]), i2(e, "#6b7384", [
+		[47, -151],
+		[60, -163],
+		[73, -151]
+	], 3);
+	let n = s2(e, 0, -80, 0, 0, "#8a4a2c", "#b06a3a");
+	i2(e, n, [
+		[-24, -80],
+		[128, -80],
+		[128, 0],
+		[-24, 0]
+	], 3), a2(e, "#00000055", 2, [[-24, -20], [127, -20]], [[-24, -40], [127, -40]], [[-24, -60], [127, -60]]), i2(e, s2(e, 0, -124, 0, -72, "#59405f", "#3d2b4a"), [
+		[-50, -124],
+		[124, -124],
+		[138, -72],
+		[-14, -72]
+	], 3.5), a2(e, "#00000066", 2, [[-34, -107], [128, -107]], [[-16, -90], [133, -90]]);
+	let r = (e, t) => [e + (t + 124) * .2, t];
+	for (let t = 6; t < 100; t += 25) i2(e, s2(e, t, -118, t + 24, -79, "#4f8fe0", "#1c3f8c"), [
+		r(t, -118),
+		r(t + 23, -118),
+		r(t + 23, -79),
+		r(t, -79)
+	], 2.4), a2(e, "#a9cdf5", 1, ...[1, 2].map((e) => [r(t + 23 * e / 3, -117), r(t + 23 * e / 3, -80)]), ...[
+		1,
+		2,
+		3
+	].map((e) => [r(t + 1, -118 + 39 * e / 4), r(t + 22, -118 + 39 * e / 4)]));
+	t(26, -56, 32, 28), t(80, -56, 32, 28), i2(e, n, [
+		[-120, -78],
+		[-66, -128],
+		[-12, -78],
+		[-12, -8],
+		[-120, -8]
+	], 3), a2(e, "#00000055", 2, [[-119, -28], [-13, -28]], [[-119, -50], [-13, -50]], [[-119, -72], [-13, -72]], [[-96, -95], [-36, -95]]), a2(e, "#000", 17, [
+		[-134, -73],
+		[-66, -137],
+		[2, -73]
+	]), a2(e, "#59405f", 10.5, [
+		[-134, -73],
+		[-66, -137],
+		[2, -73]
+	]), e.fillStyle = "#5fd0b4", e.fillRect(-79, -62, 26, 54), e.lineWidth = 3, e.strokeRect(-79, -62, 26, 54), o2(e, "#ffe927", -59, -34, 2.6, 1.5), t(-113, -62, 24, 24), t(-43, -62, 24, 24), e.restore();
+	let i = 4.5;
+	for (let [t, n] of [[-126, -1], [0, 1]]) {
+		let r = (r, i) => i2(e, i, [
+			[t, -29 - r],
+			[t + n * 34, 6 - r],
+			[t + n * 27, 6 - r],
+			[t, -22 - r]
+		], 1.4), a = [
+			1,
+			2,
+			3
+		].map((e) => ({
+			from: t + n * (10 * e - 9),
+			to: t + n * (10 * e + 3),
+			y: -35 + e * 10.2
+		}));
+		r(i, "#7a4a28");
+		for (let { from: t, to: n, y: r } of a) i2(e, "#d9a064", [
+			[t, r],
+			[n, r],
+			[n, r - i],
+			[t, r - i]
+		], 1.2);
+		r(0, "#a5672f");
+		for (let { from: t, to: n, y: r } of a) i2(e, "#f2c78d", [
+			[t, r - .5],
+			[n, r - .5],
+			[n, r + 2.6],
+			[t, r + 2.6]
+		], 1.2);
+	}
+	i2(e, "#c98a4f", [
+		[-128, -35],
+		[2, -35],
+		[2, -25],
+		[-128, -25]
+	], 3);
+}), u2 = {
+	x: -96,
+	y: 22,
+	pipe: {
+		x: -84,
+		y: -62
+	}
+}, d2 = () => n2(-145, -75, 290, 150, (e) => {
+	let t = "#8a5630";
+	for (let n of [
+		-34,
+		20,
+		74,
+		124
+	]) e.fillStyle = t, e.lineWidth = 2.5, e.fillRect(n - 4, 50, 8, 15), e.strokeRect(n - 4, 50, 8, 15);
+	i2(e, "#c98a4f", [
+		[-38, 12],
+		[124, 12],
+		[136, 48],
+		[-46, 48]
+	], 3), a2(e, "#00000045", 1.6, [[-40, 20], [126, 20]], [[-42, 28], [129, 28]], [[-44, 38], [132, 38]]), i2(e, t, [
+		[-46, 48],
+		[136, 48],
+		[136, 56],
+		[-46, 56]
+	], 3);
+	let n = (t, n, r) => {
+		e.fillStyle = r ? "#a86c39" : "#b97a42", e.lineWidth = 2.2, r ? (e.fillRect(t - 7, n - 26, 14, 20), e.strokeRect(t - 7, n - 26, 14, 20), a2(e, "#000", 1.6, [[t - 2.3, n - 25], [t - 2.3, n - 7]], [[t + 2.3, n - 25], [t + 2.3, n - 7]])) : (a2(e, "#000", 3.6, [[t - 7, n - 8], [t - 8, n + 4]], [[t + 7, n - 8], [t + 8, n + 4]]), e.fillRect(t - 9, n - 27, 18, 19), e.strokeRect(t - 9, n - 27, 18, 19), a2(e, "#000", 1.6, [[t - 3, n - 26], [t - 3, n - 9]], [[t + 3, n - 26], [t + 3, n - 9]]));
+	};
+	for (let e of [
+		-4,
+		26,
+		56,
+		86
+	]) n(e, 22, !0);
+	for (let t of [-18, 104]) a2(e, "#000", 7, [[t, 18], [t, 37]]);
+	for (let n of [-18, 104]) a2(e, t, 3, [[n, 18], [n, 37]]);
+	i2(e, "#e0a565", [
+		[-22, 8],
+		[108, 8],
+		[116, 20],
+		[-30, 20]
+	], 2.6), a2(e, "#00000040", 1.5, [[-26, 14], [112, 14]]), i2(e, t, [
+		[-30, 20],
+		[116, 20],
+		[116, 24],
+		[-30, 24]
+	], 2.2);
+	for (let e of [
+		6,
+		43,
+		80
+	]) n(e, 44, !1);
+	let { x: r, y: i, pipe: a } = u2;
+	a2(e, "#000", 10, [[a.x, i], [a.x, a.y]]), a2(e, "#8d95a5", 5.5, [[a.x, i], [a.x, a.y]]), i2(e, "#6b7384", [
+		[a.x - 11, a.y],
+		[a.x, a.y - 10],
+		[a.x + 11, a.y]
+	], 2.5);
+	let [o, s, c] = [
+		40,
+		13,
+		34
+	];
+	e.beginPath(), e.moveTo(r - o, i), e.lineTo(r - o + 2, i + c), e.quadraticCurveTo(r, i + c + s * 1.7, r + o - 2, i + c), e.lineTo(r + o, i), e.closePath(), e.fillStyle = s2(e, r - o, 0, r + o, 0, "#8f4f26", "#d9914f", "#e0a05c", "#8a4a24"), e.fill(), e.lineWidth = 3, e.stroke();
+	for (let t = -3; t <= 3; t++) {
+		let n = r + Math.sin(t * .42) * o, a = s * Math.cos(t * .42);
+		a2(e, "#4a230c", 1.8, [[n, i + a], [n, i + c + a * .8]]);
+	}
+	for (let [t, n] of [["#000", 6.5], ["#9aa4b5", 3.2]]) e.strokeStyle = t, e.lineWidth = n, e.beginPath(), e.moveTo(r - o + 1, i + 17), e.quadraticCurveTo(r, i + 17 + s * 1.8, r + o - 1, i + 17), e.stroke();
+	e.strokeStyle = "#000", e.beginPath(), e.ellipse(r, i, o, s, 0, 0, Math.PI * 2), e.fillStyle = "#e0a565", e.fill(), e.lineWidth = 3, e.stroke(), e.beginPath(), e.ellipse(r, i + 1, o - 7, s - 4, 0, 0, Math.PI * 2), e.fillStyle = "#5cc4d8", e.fill(), e.lineWidth = 2, e.stroke(), a2(e, "#d9fbff", 2, [[r - 18, i], [r - 6, i + 2]], [[r + 6, i - 1], [r + 17, i + 1]]);
+}), f2 = (e, t, n) => n2(0, -t - 14, e, t + 34, (r) => {
+	i2(r, "#6d6785", [
+		[-5, -t],
+		[e + 5, -t],
+		[e + 5, 4],
+		[-5, 4]
+	]);
+	let i = [];
+	for (let r = 0; r * 7 < t + 8; r++) {
+		let a = (5 + Math.min(1, r * 7 / t) * 9) * (n ? 1.5 : 1);
+		for (let n = -1; n * a * 2.1 < e + 30; n++) {
+			let e = r * 97 + n;
+			i.push({
+				x: n * a * 2.1 + c2(e) * a * 1.6,
+				y: -t + r * 7 + c2(e + 7) * 5,
+				r: a * (.62 + c2(e + 3) * .6),
+				tint: Math.floor(c2(e + 5) * 4)
+			});
+		}
+	}
+	for (let { x: e, y: t, r: n, tint: a } of i) {
+		let i = Array.from({ length: 8 }, (r, i) => {
+			let a = i / 8 * Math.PI * 2 + .3, o = n * (.84 + c2(i + e) * .3);
+			return [e + Math.cos(a) * o * 1.15, t + Math.sin(a) * o * .72];
+		});
+		i2(r, [
+			"#8d87a2",
+			"#a59db3",
+			"#77718f",
+			"#bcafb8"
+		][a], i, n > 8 ? 2.2 : 1.5), a2(r, "#ffffff55", n * .16, [[e - n * .55, t - n * .28], [e + n * .1, t - n * .42]]);
+	}
+}, 2);
+function p2(e, t, n, r, i, a) {
+	let o = r * .4;
+	e.fillStyle = i, e.fillRect(t - r * .03, n - r * .12, r * .06, r * .14);
+	for (let s = 0; s < 4; s++) {
+		let c = n - r + s * r * .19, l = o * (.42 + s * .2) / 2 + 2, u = c + r * .33;
+		i2(e, i, [
+			[t, c],
+			[t + l, u],
+			[t + l * .4, u - r * .03],
+			[t, u + r * .015],
+			[t - l * .4, u - r * .03],
+			[t - l, u]
+		]), a && i2(e, a, [
+			[t, c + 3],
+			[t - l * .86, u - 2],
+			[t - l * .4, u - r * .045]
+		]);
+	}
+}
+var m2 = (e, t, n, r, i, a) => n2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
+	for (let s = -1; s * n < e + n; s++) p2(o, s * n + c2(s + a) * n * .6, 3, t * (.62 + c2(s * 3 + a) * .55), r, i);
+}, 2), h2 = (e, t, n, r, i) => n2(0, -t, e, t + 4, (a) => {
+	for (let o = 0; o * 130 < e + 260; o++) {
+		let e = o * 130 - 60 + c2(o + i) * 60, s = t * (.5 + c2(o * 5 + i) * .46), c = s * 1.35;
+		i2(a, n, [
+			[e - c, 4],
+			[e, -s],
+			[e + c, 4]
+		]), i2(a, r, [
+			[e - c * .22, -s * .78],
+			[e, -s],
+			[e + c * .22, -s * .78],
+			[e + c * .09, -s * .71],
+			[e, -s * .8],
+			[e - c * .1, -s * .7]
+		]);
+	}
+}, 2), g2 = (e, t, n) => n2(-110, -62, 220, 92, (r) => {
+	let i = Array.from({ length: 9 }, (e, t) => {
+		let r = t / 8;
+		return [
+			-84 + r * 168,
+			-Math.sin(r * Math.PI) * 20 + c2(t + n) * 8,
+			15 + Math.sin(r * Math.PI) * 18 + c2(t * 2 + n) * 5
+		];
+	});
+	for (let [e, n, a] of i) o2(r, t, e, n + 4, a);
+	for (let [t, n, a] of i) o2(r, e, t - 1, n - 3, a * .9);
+}, 2), _2 = 42, v2 = 88, y2 = {
+	half: 66,
+	top: -4,
+	bottom: 94
+}, b2 = [
+	{
+		x: 0,
+		y: 112,
+		size: 1
+	},
+	{
+		x: -68,
+		y: 92,
+		size: .62
+	},
+	{
+		x: 68,
+		y: 92,
+		size: .62
+	}
+], x2 = () => n2(-y2.half, y2.top, y2.half * 2, y2.bottom - y2.top, (e) => {
+	let t = () => {
+		e.beginPath(), e.moveTo(-62, 0), e.quadraticCurveTo(0, 17, 62, 0), e.quadraticCurveTo(62, 50, _2, v2), e.quadraticCurveTo(0, 97, -42, v2), e.quadraticCurveTo(-62, 50, -62, 0), e.closePath();
+	};
+	t(), e.fillStyle = s2(e, -62, 0, 62, 0, "#8f4f26", "#d9914f", "#e8a662", "#b86c35", "#7c4220"), e.fill(), e.save(), e.clip();
+	for (let t = -3; t <= 3; t++) a2(e, "#4a230c", 2, [
+		[t * 17.5, 0],
+		[t * 17, 45],
+		[t * 12, 100]
+	]);
+	for (let t = 0; t < 16; t++) {
+		let n = (c2(t) - .5) * 110, r = 14 + c2(t + 40) * 70;
+		a2(e, "#4a230c55", 1.2, [[n, r], [n * .98, r + 9 + c2(t + 9) * 9]]);
+	}
+	for (let t of [21, 74]) for (let [n, r] of [
+		["#000", 13],
+		["#9aa4b5", 8],
+		["#dfe6f0", 2]
+	]) e.strokeStyle = n, e.lineWidth = r, e.beginPath(), e.moveTo(-70, t - (r === 2 ? 2 : 0)), e.quadraticCurveTo(0, t + 15 - (r === 2 ? 2 : 0), 70, t - (r === 2 ? 2 : 0)), e.stroke();
+	e.restore(), e.save(), e.translate(0, 53), e.rotate(-.045), e.fillStyle = "#ffe927", e.lineWidth = 3, e.beginPath(), e.roundRect(-42, -13, 84, 26, 3), e.fill(), e.stroke(), e.fillStyle = "#000", e.font = "25px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("BRAND", 0, 9.5, 66), e.fillStyle = "#c9d0dc";
+	for (let t of [-1, 1]) e.save(), e.translate(t * 40, -t * 12), e.rotate(.75), e.fillRect(-8, -3, 16, 6), e.restore();
+	e.restore(), t(), e.lineWidth = 3.5, e.stroke();
+}), S2 = () => n2(-66, -14, 132, 30, (e) => {
+	e.beginPath(), e.ellipse(0, 0, 62, 11, 0, 0, Math.PI * 2), e.fillStyle = "#3a1c0c", e.fill(), e.lineWidth = 3.5, e.stroke();
+}), C2 = () => n2(-4, -4, 62, 84, (e) => {
+	i2(e, s2(e, 0, 0, 50, 0, "#ff6161", "#c93444"), [
+		[0, 0],
+		[38, 34],
+		[52, 76],
+		[30, 66],
+		[0, 56]
+	], 3.5), a2(e, "#00000040", 2.5, [[9, 12], [9, 56]], [[19, 22], [19, 60]], [[29, 31], [29, 64]]);
+}), w2 = () => n2(-18, -34, 36, 74, (e) => {
+	e.fillStyle = "#6b7384", e.lineWidth = 3, e.fillRect(-7, -31, 14, 10), e.strokeRect(-7, -31, 14, 10), e.fillRect(-8, 24, 16, 13), e.strokeRect(-8, 24, 16, 13), e.fillStyle = s2(e, -15, 0, 15, 0, "#cfd6e2", "#ffffff", "#a9b3c4"), e.beginPath(), e.roundRect(-15, -23, 30, 50, 12), e.fill(), e.stroke(), e.fillStyle = "#ff6161", e.fillRect(-13.5, -3, 27, 9), e.lineWidth = 2, e.strokeRect(-13.5, -3, 27, 9);
+}), T2 = () => n2(-26, -4, 52, 30, (e) => {
+	i2(e, s2(e, -20, 0, 20, 0, "#59606f", "#c3cad6", "#454b58"), [
+		[-13, 0],
+		[13, 0],
+		[22, 22],
+		[-22, 22]
+	], 3.5), a2(e, "#00000060", 2, [[-16, 9], [16, 9]]);
+}), E2 = (e) => n2(-y2.half, y2.top, y2.half * 2, 50, (t) => {
+	let n = [
+		[-60, 26],
+		[-50, 40],
+		[-43, 31],
+		[-30, 43],
+		[-20, 34],
+		[-8, 46],
+		[3, 36],
+		[15, 45],
+		[25, 33],
+		[37, 42],
+		[46, 30],
+		[54, 38],
+		[60, 24]
+	];
+	t.save(), t.beginPath(), t.moveTo(-70, -10);
+	for (let [e, r] of n) t.lineTo(e, r);
+	t.lineTo(70, -10), t.closePath(), t.clip(), r2(t, e), t.restore(), a2(t, "#000", 3, n);
+}), e4 = (e, t = 88) => n2(-t - 4, -t * .86, t * 2 + 8, t * .98, (n) => {
+	let r = t * .8, i = e.length, a = (e) => -t + e * 2 * t / i;
+	for (let o = 0; o < i; o++) {
+		let [i, s] = [a(o), a(o + 1)];
+		n.beginPath(), n.moveTo(i, 0), n.quadraticCurveTo(i * 1.02, -r * .86, 0, -r), n.quadraticCurveTo(s * 1.02, -r * .86, s, 0), n.quadraticCurveTo((i + s) / 2, -t * .13, i, 0), n.fillStyle = e[o], n.fill(), n.lineWidth = t > 50 ? 3 : 2.5, n.stroke();
+	}
+}), t4 = [
+	[
+		-.38,
+		-.34,
+		.2
+	],
+	[
+		.25,
+		-.5,
+		.12
+	],
+	[
+		.4,
+		.08,
+		.23
+	],
+	[
+		-.1,
+		.22,
+		.13
+	],
+	[
+		-.52,
+		.27,
+		.11
+	],
+	[
+		.1,
+		.62,
+		.17
+	],
+	[
+		-.3,
+		.68,
+		.08
+	],
+	[
+		.66,
+		-.28,
+		.08
+	],
+	[
+		-.2,
+		-.925,
+		.028
+	],
+	[
+		.07,
+		-.95,
+		.02
+	],
+	[
+		.24,
+		-.9,
+		.034
+	],
+	[
+		-.07,
+		-.88,
+		.036
+	],
+	[
+		-.36,
+		-.86,
+		.034
+	],
+	[
+		.15,
+		-.83,
+		.024
+	],
+	[
+		.4,
+		-.82,
+		.03
+	]
+];
+function n4(e, t, n, r) {
+	e.save(), e.translate(t, n);
+	let i = e.createRadialGradient(-r * .4, -r * .45, r * .1, 0, 0, r);
+	i.addColorStop(0, "#fffbe8"), i.addColorStop(.6, "#dcdeea"), i.addColorStop(1, "#a3a6c4"), e.strokeStyle = "#000", o2(e, "#dcdeea", 0, 0, r, Math.min(4, r * .12) * 2), e.fillStyle = i, e.fill();
+	for (let [t, n, i] of t4) {
+		let a = Math.max(.3, 1 - Math.hypot(t, n) * .75);
+		for (let [o, s, c] of [[
+			"#8c8fae",
+			1,
+			0
+		], [
+			"#bcbfd3",
+			.84,
+			.14
+		]]) e.beginPath(), e.ellipse(t * r, (n + i * c * a) * r, i * r * s, i * r * s * a, 0, 0, Math.PI * 2), e.fillStyle = o, e.fill();
+	}
+	e.restore();
+}
+var r4 = () => n2(-46, -46, 92, 92, (e) => {
+	o2(e, "#3f8fd8", 0, 0, 40), e.save(), e.clip();
+	for (let [t, n, r, i] of [
+		[
+			-16,
+			-14,
+			17,
+			13
+		],
+		[
+			-6,
+			14,
+			9,
+			15
+		],
+		[
+			22,
+			-6,
+			12,
+			19
+		],
+		[
+			2,
+			-36,
+			20,
+			6
+		]
+	]) e.beginPath(), e.ellipse(t, n, r, i, .4, 0, Math.PI * 2), e.fillStyle = "#5fd0b4", e.fill();
+	e.fillStyle = "#ffffffcc", e.fillRect(-34, -4, 30, 5), e.fillRect(4, 20, 28, 5), o2(e, "#06102e55", 26, 22, 44), e.restore(), e.lineWidth = 3, e.beginPath(), e.arc(0, 0, 40, 0, Math.PI * 2), e.stroke();
+}), i4 = () => n2(-95, -45, 190, 90, (e) => {
+	a2(e, "#000", 9, [[-82, 0], [82, 0]]), a2(e, "#c3cad6", 4, [[-82, 0], [82, 0]]);
+	for (let t of [
+		-84,
+		-52,
+		32,
+		64
+	]) e.fillStyle = "#2f57b0", e.lineWidth = 3, e.fillRect(t, -36, 20, 72), e.strokeRect(t, -36, 20, 72), a2(e, "#8fb4ff", 1.5, [[t + 10, -35], [t + 10, 35]], [[t, -12], [t + 20, -12]], [[t, 12], [t + 20, 12]]);
+	e.fillStyle = s2(e, 0, -14, 0, 14, "#fff", "#aab3c4"), e.beginPath(), e.roundRect(-25, -14, 50, 28, 10), e.fill(), e.lineWidth = 3, e.stroke();
+	for (let t of [
+		-13,
+		0,
+		13
+	]) o2(e, "#ffd75e", t, 0, 3.6, 1.8);
+}, 2), a4 = (e) => n2(-34, -34, 68, 68, (t) => {
+	let n = Array.from({ length: 9 }, (t, n) => {
+		let r = n / 9 * Math.PI * 2, i = 21 + c2(n + e) * 10;
+		return [Math.cos(r) * i, Math.sin(r) * i * .85];
+	});
+	i2(t, s2(t, -20, -20, 20, 24, "#b39a94", "#5f4a5c"), n, 3), o2(t, "#00000033", -7, -5, 6), o2(t, "#00000033", 9, 7, 4);
+}, 2), o4 = () => n2(-24, -150, 200, 176, (e) => {
+	e.fillStyle = s2(e, 0, 0, 150, -126, "#8fe3ffee", "#8fe3ff00"), e.beginPath(), e.moveTo(-9, -14), e.lineTo(160, -146), e.lineTo(14, 10), e.fill(), o2(e, "#e8fbff", 0, 0, 15, 3), o2(e, "#9fd8ef", 4, 4, 6);
+}, 2), s4 = () => n2(-8, -134, 92, 140, (e) => {
+	a2(e, "#000", 8, [[0, 2], [0, -126]]), a2(e, "#dfe6f0", 3.5, [[0, 2], [0, -126]]), e.beginPath(), e.moveTo(2, -126), e.quadraticCurveTo(24, -136, 42, -126), e.quadraticCurveTo(60, -117, 78, -125), e.lineTo(78, -80), e.quadraticCurveTo(60, -72, 42, -81), e.quadraticCurveTo(24, -91, 2, -81), e.closePath(), e.fillStyle = "#ff9cdd", e.fill(), e.lineWidth = 3, e.stroke(), e.fillStyle = "#000", e.font = "20px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("NULLOS", 40, -96, 62);
+}), c4 = () => n2(-95, -110, 190, 225, (e) => {
+	let t = s2(e, -60, 0, 60, 0, "#ffe27a", "#fff6c9", "#ffc233", "#d98a14");
+	for (let t of [-1, 1]) for (let [n, r] of [["#000", 17], ["#ffc233", 10]]) e.strokeStyle = n, e.lineWidth = r, e.beginPath(), e.moveTo(t * 52, -78), e.bezierCurveTo(t * 100, -84, t * 92, -14, t * 34, -8), e.stroke();
+	e.strokeStyle = "#000", e.beginPath(), e.moveTo(-60, -98), e.lineTo(60, -98), e.bezierCurveTo(58, -20, 40, 18, 11, 24), e.lineTo(13, 58), e.lineTo(-13, 58), e.lineTo(-11, 24), e.bezierCurveTo(-40, 18, -58, -20, -60, -98), e.closePath(), e.fillStyle = t, e.fill(), e.lineWidth = 4, e.stroke(), i2(e, t, [
+		[-34, 58],
+		[34, 58],
+		[42, 82],
+		[-42, 82]
+	], 4), i2(e, "#4a230c", [
+		[-50, 82],
+		[50, 82],
+		[54, 108],
+		[-54, 108]
+	], 4), e.fillStyle = "#000", e.font = "50px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("50x", 0, -28, 84);
+}, 2), l4 = () => n2(-75, -36, 150, 66, (e) => {
+	i2(e, "#c93444", [
+		[44, -8],
+		[66, -34],
+		[72, -32],
+		[66, -2]
+	], 3), e.beginPath(), e.moveTo(-70, 2), e.quadraticCurveTo(-62, -13, -38, -13), e.lineTo(50, -11), e.quadraticCurveTo(70, -8, 70, -3), e.quadraticCurveTo(50, 12, 20, 13), e.lineTo(-44, 13), e.quadraticCurveTo(-64, 12, -70, 2), e.fillStyle = "#eef2f8", e.fill(), e.lineWidth = 3, e.stroke();
+	for (let t = 0; t < 8; t++) o2(e, "#ffd75e", -40 + t * 11, -3, 3, 1.5);
+	i2(e, "#9aa4b5", [
+		[-14, 4],
+		[14, 4],
+		[36, 26],
+		[22, 26]
+	], 3);
+}, 2), u4 = (e) => n2(-24, -20, 48, 38, (t) => {
+	t.beginPath(), t.ellipse(4, 0, 13, 5.5, 0, 0, Math.PI * 2), t.fillStyle = "#6b4a35", t.fill(), a2(t, "#1c1720", 4, [[-7, -1], [-18, -4]]), o2(t, "#1c1720", -19, -4, 3.2), o2(t, "#fff", -17, -2.6, 1.4), i2(t, "#3f2c26", e ? [
+		[-3, -1],
+		[12, -18],
+		[10, 0]
+	] : [
+		[-3, 0],
+		[13, 15],
+		[10, -1]
+	]);
+}, 2), d4 = () => n2(0, 0, 4, 128, (e) => {
+	e.fillStyle = s2(e, 0, 0, 0, 128, "#c891f300", "#c891f355", "#5fd0b4aa", "#8affc9ee", "#8affc900"), e.fillRect(0, 0, 4, 128);
+}, 1), f4 = (e) => 900 * e + 1400 * e * e, p4 = (e) => f4(Math.log(e)), m4 = [
+	[
+		0,
+		[
+			31,
+			37,
+			96
+		],
+		[
+			150,
+			74,
+			140
+		],
+		[
+			255,
+			158,
+			84
+		]
+	],
+	[
+		.18,
+		[
+			28,
+			32,
+			90
+		],
+		[
+			112,
+			64,
+			146
+		],
+		[
+			244,
+			130,
+			104
+		]
+	],
+	[
+		.42,
+		[
+			22,
+			27,
+			80
+		],
+		[
+			62,
+			58,
+			138
+		],
+		[
+			160,
+			92,
+			158
+		]
+	],
+	[
+		.7,
+		[
+			15,
+			20,
+			64
+		],
+		[
+			35,
+			50,
+			116
+		],
+		[
+			66,
+			96,
+			164
+		]
+	],
+	[
+		1.1,
+		[
+			9,
+			13,
+			46
+		],
+		[
+			18,
+			34,
+			82
+		],
+		[
+			30,
+			78,
+			124
+		]
+	],
+	[
+		1.6,
+		[
+			6,
+			8,
+			30
+		],
+		[
+			12,
+			18,
+			54
+		],
+		[
+			20,
+			44,
+			88
+		]
+	],
+	[
+		2.3,
+		[
+			10,
+			6,
+			32
+		],
+		[
+			22,
+			12,
+			56
+		],
+		[
+			38,
+			18,
+			78
+		]
+	],
+	[
+		3.9,
+		[
+			24,
+			8,
+			44
+		],
+		[
+			52,
+			16,
+			78
+		],
+		[
+			96,
+			30,
+			100
+		]
+	]
+], h4 = [
+	"#ff9cdd",
+	"#5fd0b4",
+	"#ffe927",
+	"#70acfe",
+	"#ffffff",
+	"#ffa24b"
+], g4 = [
+	"#ff6161",
+	"#ffe927",
+	"#5fd0b4",
+	"#70acfe",
+	"#ff9cdd"
+], _4 = {
+	w: 428,
+	h: 500,
+	scale: .3,
+	x: -68,
+	y: -130,
+	lamp: {
+		x: -11.5,
+		y: -118
+	}
+}, v4 = (e) => Math.min(1, Math.max(0, e)), y4 = (e, t, n) => {
+	let r = v4((e - t) / (n - t));
+	return r * r * (3 - 2 * r);
+}, b4 = (e, t) => (e % t + t) % t, x4 = (e) => {
+	let t = Math.sin(e * 91.7 + 3.1) * 24634.6345;
+	return t - Math.floor(t);
+}, S4 = (e) => e[Math.floor(Math.random() * e.length)], C4 = (e, t) => e + Math.random() * (t - e);
+function w4(e) {
+	let t = 0;
+	for (; t < m4.length - 2 && e > m4[t + 1][0];) t++;
+	let [n, r] = [m4[t], m4[t + 1]], i = v4((e - n[0]) / (r[0] - n[0]));
+	return [
+		1,
+		2,
+		3
+	].map((e) => `rgb(${n[e].map((t, n) => Math.round(t + (r[e][n] - t) * i)).join()})`);
+}
+var T4 = (e) => e > 2.3 ? [
+	"#a34bff",
+	"#ff9cdd",
+	"#fff"
+] : e > 1.6 ? [
+	"#ff3d7f",
+	"#ff9a4b",
+	"#fff6c9"
+] : [
+	"#ff5a2e",
+	"#ffb02e",
+	"#fff6b0"
+];
+function E4(e) {
+	let t = {
+		shack: l2(),
+		hull: x2(),
+		tub: S2(),
+		fin: C2(),
+		tank: w2(),
+		nozzle: T2(),
+		chute: e4([
+			"#ff6161",
+			"#fff4d6",
+			"#5fd0b4",
+			"#ffe927",
+			"#70acfe",
+			"#ff9cdd"
+		]),
+		small: g4.map((e) => e4([
+			e,
+			"#fff",
+			e,
+			"#fff"
+		], 30)),
+		clouds: [[g2("#ffd9c2", "#c9779b", 1), g2("#ffcdbd", "#b56c9c", 5)], [g2("#c3c6ee", "#6a68ad", 9), g2("#aeb4e6", "#5a5ba4", 14)]],
+		earth: r4(),
+		station: i4(),
+		rocks: [
+			a4(1),
+			a4(12),
+			a4(23)
+		],
+		comet: o4(),
+		trophy: c4(),
+		flag: s4(),
+		plane: l4(),
+		geese: [u4(!0), u4(!1)],
+		curtain: d4(),
+		yard: d2()
+	}, n = E2(t.hull), r = document.createElement("canvas"), i, a, o = 0, s = 0, c = 0, l = 0, u = 9, d = 0, f = 0, p = 0, m = 0, h = 1, g = {
+		x: 0,
+		y: 0
+	}, _ = 0, v = 0, y = [], b = [], x = [], S = 0, C = (e, t) => {
+		y.length > 420 && y.shift(), y.push({
+			kind: e,
+			x: g.x,
+			y: g.y,
+			vx: 0,
+			vy: 0,
+			age: 0,
+			life: 1,
+			size: 6,
+			color: "#fff",
+			gravity: 0,
+			...t
+		});
+	};
+	function w(e, t, n, r) {
+		for (let i = 0; i < t; i++) {
+			let t = Math.random() * Math.PI * 2, i = n * C4(.25, 1);
+			C(e, {
+				vx: Math.cos(t) * i,
+				vy: Math.sin(t) * i,
+				...r()
+			});
+		}
+	}
+	function T(e, t, n) {
+		y = y.filter((e) => (e.age += t) < e.life);
+		for (let e of y) {
+			e.vy += e.gravity * t;
+			let r = Math.exp(-t * (e.kind === "paper" ? 1.6 : 1.9));
+			e.vx *= r, e.kind !== "spark" && (e.vy *= r), e.x += e.vx * t, e.y += e.vy * t + (e.kind === "paper" ? 0 : n), e.kind === "smoke" && e.y > _ - 6 && (e.y = _ - 6);
+		}
+		let r = y.filter((e) => e.kind === "smoke"), i = (e) => {
+			let t = e.age / e.life;
+			return e.size * (.45 + .75 * Math.sqrt(t)) * (1 - y4(t, .55, 1));
+		};
+		e.fillStyle = "#000";
+		for (let t of r) {
+			let n = i(t);
+			n < 1 || (e.beginPath(), e.arc(t.x, t.y, n + 2.5, 0, Math.PI * 2), e.fill());
+		}
+		for (let t of r) {
+			let n = i(t);
+			n < 1 || (e.fillStyle = t.color, e.beginPath(), e.arc(t.x, t.y, n, 0, Math.PI * 2), e.fill());
+		}
+		for (let t of y) {
+			let n = t.age / t.life;
+			t.kind !== "smoke" && (e.globalAlpha = 1 - y4(n, .6, 1), e.fillStyle = t.color, t.kind === "spark" ? (e.beginPath(), e.arc(t.x, t.y, t.size * (1 - n * .6), 0, Math.PI * 2), e.fill()) : (e.save(), e.translate(t.x, t.y), e.rotate(t.age * 6 + t.size), e.scale(1, Math.cos(t.age * 9 + t.size)), e.fillRect(-t.size * .7, -t.size * .45, t.size * 1.4, t.size * .9), e.restore()));
+		}
+		e.globalAlpha = 1;
+	}
+	function E(e, t, n, r, i, a) {
+		e.save(), e.translate(t, n), e.rotate(r), e.globalCompositeOperation = "lighter";
+		for (let [t, n] of [[.3, .2], [.17, .34]]) {
+			let r = e.createLinearGradient(0, 0, i, 0);
+			r.addColorStop(0, `rgba(255,244,196,${n * a})`), r.addColorStop(.35, `rgba(255,238,170,${n * a * .55})`), r.addColorStop(1, "rgba(255,238,170,0)"), e.fillStyle = r, e.beginPath(), e.moveTo(0, 0), e.arc(0, 0, i, -t, t), e.closePath(), e.fill();
+		}
+		e.restore();
+	}
+	function D(e, t, n, r, i, a) {
+		if (a <= 0) return;
+		let o = e.createRadialGradient(t, n, 0, t, n, r);
+		o.addColorStop(0, `rgba(${i},${a})`), o.addColorStop(1, `rgba(${i},0)`), e.save(), e.globalCompositeOperation = "lighter", e.fillStyle = o, e.fillRect(t - r, n - r, r * 2, r * 2), e.restore();
+	}
+	function O(t, n, r, i, a, o, s) {
+		let c = (e) => [n[0] + (r[0] - n[0]) * e, n[1] + (r[1] - n[1]) * e + Math.sin(e * Math.PI) * i];
+		t.strokeStyle = "#000", t.lineWidth = 2, t.beginPath();
+		for (let e = 0; e <= 14; e++) t.lineTo(...c(e / 14));
+		t.stroke();
+		for (let n = 0; n < a; n++) {
+			let [r, i] = c((n + .5) / a), l = e || (Math.floor(o / 420) + n) % 3 != 0;
+			t.fillStyle = g4[n % g4.length], t.globalAlpha = l ? 1 : .45, t.beginPath(), t.arc(r, i + s, s, 0, Math.PI * 2), t.fill(), t.globalAlpha = 1, t.lineWidth = 1.5, t.stroke();
+		}
+	}
+	function k(t, n, r, i, a, o, s) {
+		let c = T4(o);
+		t.save(), t.translate(n, r), t.scale(i, i), [
+			1,
+			.68,
+			.36
+		].forEach((r, i) => {
+			let o = 19 * (.35 + r * .65), l = a * r + (e ? 0 : Math.sin(s / 31 + i * 2 + n) * 7 * r), u = e ? 0 : Math.sin(s / 47 + n) * 5;
+			t.beginPath(), t.moveTo(-o * .8, 0), t.bezierCurveTo(-o * 1.35, a * .35 * r, -o * .5, a * .6 * r, u, l), t.bezierCurveTo(o * .5, a * .6 * r, o * 1.35, a * .35 * r, o * .8, 0), t.closePath(), t.fillStyle = c[i], t.fill(), i || (t.lineWidth = 3, t.strokeStyle = "#000", t.stroke());
+		}), t.restore();
+	}
+	function A(e) {
+		a ? r2(e, a, _4.x, _4.y, _4.scale) : (e.lineWidth = 3, e.strokeStyle = "#000", e.fillStyle = "#2b3d6b", e.beginPath(), e.ellipse(0, 0, 54, 62, 0, Math.PI, 0), e.fill(), e.stroke(), e.fillStyle = "#e0a57c", e.beginPath(), e.arc(-14, -88, 30, 0, Math.PI * 2), e.fill(), e.stroke(), e.fillStyle = "#1c1720", e.fillRect(-45, -114, 62, 9), e.strokeRect(-32, -92, 16, 11), e.strokeRect(-10, -92, 16, 11), e.beginPath(), e.arc(-13, -76, 9, .2, Math.PI - .2), e.stroke());
+	}
+	function j(e, t) {
+		let { x: n, y: r } = _4.lamp;
+		D(e, n, r, 15 + t * 5, "255,246,205", .9);
+	}
+	return {
+		dress(e) {
+			a = function(e, t, n) {
+				let r = document.createElement("canvas");
+				return r.width = t, r.height = n, r.getContext("2d").drawImage(e, 0, 0, t, n), {
+					el: r,
+					x: 0,
+					y: 0,
+					w: t,
+					h: n
+				};
+			}(e, _4.w, _4.h);
+		},
+		reset() {
+			s = c = l = f = p = d = m = 0, u = 9, y = [], b = [], x = [], S = 0;
+		},
+		jump(e, t, n = !1) {
+			x.push({
+				age: 0,
+				side: S % 2 ? 1 : -1,
+				lane: Math.floor(S / 2) % 3,
+				name: e,
+				won: t,
+				mine: n
+			}), S++;
+		},
+		liftoff() {
+			c = 14, d = 1, l = .35;
+		},
+		milestone() {
+			c = Math.max(c, 7), d = 1, w("paper", 26, 420, () => ({
+				color: S4(h4),
+				life: 1,
+				size: C4(5, 9),
+				gravity: 160
+			}));
+		},
+		win() {
+			l = .35, w("paper", 90, 760, () => ({
+				color: S4(h4),
+				life: C4(1.3, 2.2),
+				size: C4(6, 11),
+				gravity: 320
+			}));
+		},
+		crash() {
+			v = g.x, c = 26, l = 1, u = 0, w("spark", 54, 640, () => ({
+				color: S4([
+					"#ff6161",
+					"#ffa24b",
+					"#ffe927",
+					"#fff"
+				]),
+				life: C4(.4, .9),
+				size: C4(3, 7),
+				gravity: 500
+			})), w("smoke", 30, 330, () => ({
+				color: S4([
+					"#fff6e0",
+					"#ffcf8a",
+					"#c9b7d6",
+					"#8d85a8"
+				]),
+				life: C4(.8, 1.7),
+				size: C4(20, 42) * h,
+				gravity: -40
+			}));
+			let e = (e, t, n) => b.push({
+				x: e * h,
+				y: t * h,
+				vx: e * C4(4, 7) + C4(-60, 60),
+				vy: C4(-420, -120) + t,
+				turn: 0,
+				spin: C4(-9, 9),
+				draw: n
+			});
+			for (let n = 0; n < 7; n++) {
+				let r = 108 / 7, i = -54 + n * r;
+				e(i + r / 2, 58, (e) => {
+					e.save(), e.beginPath(), e.rect(-7.714285714285714, -28, r, 58), e.clip(), r2(e, t.hull, -(i + r / 2), -58), e.restore(), e.lineWidth = 3, e.strokeStyle = "#000", e.strokeRect(-7.714285714285714, -28, r, 54);
+				});
+			}
+			for (let n of [-1, 1]) e(n * 70, 56, (e) => r2(e, t.tank)), e(n * 50, 50, (e) => {
+				e.scale(n, 1), r2(e, t.fin, -26, -40);
+			});
+			e(0, 100, (e) => r2(e, t.nozzle, 0, -10));
+		},
+		draw(a, y, S, w) {
+			let { phase: ee, climb: M, time: N, wait: P } = w, te = Math.min(.05, Math.max(0, (N - o) / 1e3));
+			o = N;
+			let ne = ee === "flying", F = ee === "crashed", I = ee === "top", re = v4(M / 2.6);
+			(ne || I) && (s += (1 - s) * (1 - Math.exp(-te * 1.7))), F && (f += te), I && (p += te), c *= Math.exp(-te * 5), l = Math.max(0, l - te * 3.2), d *= Math.exp(-te * 2.4), u += te;
+			let L = F ? 130 * f * f * Math.min(1, 1.6 / Math.max(f, .01)) : 0, ie = Math.max(0, f4(M) - L), ae = Math.max(-60, Math.min(140, ie - m));
+			m = ie;
+			let oe = Math.max(120, S - w.top - w.bottom), R = y >= 700, z = R ? 96 : Math.max(24, Math.min(50, (oe - 290) * .35)), se = R ? y / 2 + 90 : y * .62;
+			h = Math.max(.5, Math.min(R ? 1.5 : 1.12, oe / 335)), _ = S - w.bottom - z + ie;
+			let B = S - w.bottom - z - 123 * h, ce = w.top + (oe - 335 * h) / 2 + 150 * h, le = B + (Math.min(B, ce) - B) * s, V = I ? 1 - y4(p, 0, .9) : 1, ue = e ? 0 : V * (ne || I ? Math.sin(N / 520) * (5 + re * 13) * s : 0), de = F ? Math.max(0, 1 - (f / .38 - 1) ** 2) * 62 - y4(f, .3, 1.1) * 60 - Math.max(0, f - .4) * 24 : 0, fe = I ? (1 - V) * 24 * h : e ? 0 : ne ? Math.sin(N / 300) * 6 * s : 0, pe = ee === "ground" ? y4(3 - P, 0, 3) : 0, me = e ? 0 : c + (ne ? .8 + re * 2.4 : 0) + pe * 1.6;
+			g = {
+				x: se + (y / 2 - se) * s + ue,
+				y: Math.min(le + fe - de * h, F ? _ - 30 * h : 1e400)
+			}, i && i.w === y || (i = {
+				w: y,
+				far: h2(y + 40, R ? 210 : 130, "#5b3f86", "#f7b3a4", 2),
+				trees: m2(y + 40, R ? 120 : 84, 34, "#33285f", void 0, 4),
+				near: m2(y + 40, R ? 190 : 118, 46, "#15233f", "#1f4354", 8),
+				shore: f2(y + 40, R ? 146 : 76, R)
+			}), a.save();
+			let [H, U, he] = w4(M), ge = S - w.bottom * .75, _e = a.createLinearGradient(0, 0, 0, ge);
+			_e.addColorStop(0, H), _e.addColorStop(.55, U), _e.addColorStop(1, he), a.fillStyle = _e, a.fillRect(0, 0, y, S);
+			let ve = e ? 1 : 1 + d * .045;
+			a.translate(y / 2, g.y), a.scale(ve, ve), a.translate(-y / 2 + (Math.random() - .5) * me, -g.y + (Math.random() - .5) * me), a.lineJoin = a.lineCap = "round";
+			let ye = y4(M, .1, 1.1);
+			a.fillStyle = "#fff";
+			let be = R ? 170 : 90, W = ne ? v4((M - 1.4) / 2) : 0;
+			for (let t = 0; t < be; t++) {
+				let n = .03 + t % 3 * .035, r = b4(x4(t) * S + ie * n, S + 20) - 10, i = 1 - y4(r, ge * .35, ge * .8), o = e ? 1 : .72 + .28 * Math.sin(N / 260 + t * 1.7);
+				a.globalAlpha = Math.max(ye, i * .55) * o * (.45 + t % 3 * .27);
+				let s = 1.2 + t % 3 * .75;
+				a.fillRect(x4(t + 500) * y, r, s, s * (1 + (e ? 0 : t % 3 * W * 7)));
+			}
+			a.globalAlpha = 1, M < 1 && D(a, y * .76, ge - 70 + ie * .2, y * .5 + 90, "255,170,90", .5 * (1 - y4(M, 0, .8)));
+			let xe = y4(M, .62, 1.05) * (1 - y4(M, 1.65, 2.1));
+			if (xe > .01) {
+				let [n, i] = [Math.ceil(y / 5), Math.ceil(S / 5)];
+				(r.width !== n || r.height !== i) && (r.width = n, r.height = i);
+				let o = r.getContext("2d");
+				o.globalCompositeOperation = "source-over", o.clearRect(0, 0, n, i), o.globalCompositeOperation = "lighter";
+				let s = e ? 0 : N / 1e3;
+				for (let e = 0; e < 3; e++) for (let r = 0; r < n; r++) {
+					let n = r * 5, i = Math.sin(n / (95 + e * 34) + s * (.5 + e * .13) + e * 2) * 34 + Math.sin(n / 37 - s * .8 + e) * 9, a = S * (.24 + e * .05) + Math.sin(n / 21 + s * 1.6 + e * 4) * 26, c = S * (.05 + e * .13) + i + (M - .9) * 130;
+					o.globalAlpha = xe * (.5 + .35 * Math.sin(n / 58 + s * .9 + e * 3)) * .75, o.drawImage(t.curtain.el, r, c / 5, 1, a / 5);
+				}
+				a.save(), a.globalCompositeOperation = "lighter", a.drawImage(r, -20, -20, y + 40, S + 40), a.restore();
+			}
+			let Se = (e, t, n, r, i, o = 0) => {
+				let s = g.y + o + (ie - p4(e)) * t;
+				if (!(s + (n.y + n.h) * i < -20 || s + n.y * i > S + 20)) return r2(a, n, r, s, i), s;
+			}, Ce = I ? y4(p, 0, .95) : 0, we = ce + 136 * h;
+			if (M > 1.75) {
+				let e = v4((M - 1.75) / 1.55), t = y4(M, 3.3, 3.9), n = Math.max(y * 1.05, 520), r = 15 * ((y * .27 + 20) / 15) ** e, i = (e, n) => e + (n - e) * t;
+				a.globalAlpha = y4(M, 1.75, 1.95);
+				let [o, s, c] = [
+					i(y * .79, y / 2),
+					i(w.top + oe * .2, we + n),
+					r * (n / r) ** t
+				];
+				D(a, o, s, c * 1.5, "210,220,255", .22), n4(a, o, s, c), a.globalAlpha = 1;
+			}
+			let Te = y4(M, 3.45, 3.85);
+			Te > 0 && (a.globalAlpha = Te, r2(a, t.earth, y * .17, w.top + oe * .12, h), a.globalAlpha = 1);
+			let Ee = R ? 1.5 : .95;
+			Se(10, .3, t.station, y * .22, Ee, -70);
+			for (let e = 0; e < 16; e++) {
+				let n = e % 2 ? .02 + x4(e + 40) * .24 : .76 + x4(e + 40) * .24;
+				Se(17 + x4(e + 20) * 7, .24 + x4(e) * .12, t.rocks[e % 3], n * y, Ee * (.45 + x4(e + 60) * .7));
+			}
+			Se(31, .3, t.comet, y * .16, Ee, -30);
+			let et = y4(M, .95, 1.5) * (1 - y4(M, 1.7, 2.5));
+			if (et > 0) {
+				let e = y * 1.5 + 300, t = S - w.bottom + 110 - et * 130 + e;
+				for (let [n, r] of [
+					[30, "#3f9dff22"],
+					[16, "#6fc0ff44"],
+					[6, "#bfe6ffaa"]
+				]) a.fillStyle = r, a.beginPath(), a.arc(y / 2, t, e + n, 0, Math.PI * 2), a.fill();
+				let n = a.createLinearGradient(0, t - e, 0, t - e + 230);
+				n.addColorStop(0, "#3f8fd8"), n.addColorStop(1, "#0f2a5e"), a.fillStyle = n, a.beginPath(), a.arc(y / 2, t, e, 0, Math.PI * 2), a.fill();
+				for (let n = 0; n < 46; n++) {
+					let r = -Math.PI / 2 + (x4(n + 70) - .5) * (y / e) * 1.1, i = e - 12 - x4(n + 170) * 120;
+					a.fillStyle = "#ffd98a", a.globalAlpha = .35 + x4(n + 270) * .6, a.fillRect(y / 2 + Math.cos(r) * i, t + Math.sin(r) * i, 2.4, 2.4);
+				}
+				a.globalAlpha = 1;
+			}
+			ie < 5e3 && (r2(a, i.far, -20, ge - 44 + ie * .22), a.fillStyle = "#5b3f86", a.fillRect(-20, ge - 42 + ie * .22, y + 40, S), r2(a, i.trees, -20, ge - 22 + ie * .42), a.fillStyle = "#33285f", a.fillRect(-20, ge - 20 + ie * .42, y + 40, S));
+			let tt = .55 + ye * .45, nt = {
+				x: g.x + _4.lamp.x * h,
+				y: g.y + _4.lamp.y * h
+			}, rt = -1.02 + (e ? 0 : Math.sin(N / 900) * .2 + Math.sin(N / 370) * .05), it = (n) => {
+				for (let r = 0; r < 26; r++) {
+					if ((r % 4 == 0 && r > 7) !== n || r % 8 < 3 && r < 8) continue;
+					let i = r > 7, o = i ? 1.5 + x4(r) * .42 : 1.1 + r * .045, s = n ? 1.3 : (i ? .85 : .6) + x4(r + 60) * .3, c = t.clouds[+(o > 1.45)][r % 2];
+					a.globalAlpha = n ? .93 : .8;
+					let l = n ? (r % 8 ? y + 40 : -40) + (x4(r + 30) - .5) * 60 : x4(r + 30) * (y + 120) - 60, u = e ? 0 : Math.sin(N / 4e3 + r) * 12;
+					Se(o, s, c, l + u, (n ? 1.5 : .75 + x4(r + 90) * .5) * (R ? 1.7 : 1));
+				}
+				a.globalAlpha = 1;
+			};
+			it(!1);
+			let at = e ? 0 : Math.floor(N / 170) % 2;
+			for (let n = -3; n <= 3; n++) {
+				let r = y * 1.02 - N / 26 % (y * 1.5) * !e + Math.abs(n) * 25 - (e ? y * .7 : 0);
+				Se(1.24, .75, t.geese[(at + Math.abs(n)) % 2], r, .8, n * 15 - 70);
+			}
+			if (Se(2.35, .6, t.plane, y * .2 + (e ? 0 : Math.sin(N / 2600) * 20), R ? 1.4 : .9), E(a, nt.x, nt.y, rt, Math.max(y, S) * .72, tt), !e) {
+				a.fillStyle = "#fffbe0";
+				for (let e = 0; e < 70; e++) {
+					let t = b4(x4(e + 900) * y + Math.sin(N / 1300 + e) * 14, y), n = b4(x4(e + 990) * S + ie * (.7 + e % 4 * .18) + N * .012, S), r = Math.abs(Math.atan2(n - nt.y, t - nt.x) - rt);
+					if (r > .27) continue;
+					let i = Math.hypot(t - nt.x, n - nt.y) / (S * .7);
+					a.globalAlpha = v4((.27 - r) * 7) * v4(1.05 - i) * tt, a.beginPath(), a.arc(t, n, 1.1 + e % 3 * .7, 0, Math.PI * 2), a.fill();
+				}
+				a.globalAlpha = 1;
+			}
+			let ot = R ? 1.25 : Math.min(.62, y / 390 * .62), st = _ - 88 * ot - (R ? 16 : 8), ct = _ + (R ? 34 : 20);
+			if (st < S + 240) {
+				r2(a, i.near, -20, st + 2), a.fillStyle = "#2f6b52", a.beginPath(), a.moveTo(-40, st - 6), a.quadraticCurveTo(y * .5, st - 14, y + 40, st - 2), a.lineTo(y + 40, ct), a.lineTo(-40, ct), a.fill(), a.lineWidth = 3, a.strokeStyle = "#000", a.stroke(), r2(a, i.shore, -20, ct);
+				let n = a.createLinearGradient(0, ct, 0, ct + 190);
+				n.addColorStop(0, "#d9788f"), n.addColorStop(.35, "#7a4a92"), n.addColorStop(1, "#262a68"), a.fillStyle = n;
+				let r = (t) => ct + Math.sin(t / 23) * 3 + (e ? 0 : Math.sin(N / 700 + t / 41) * 2.2);
+				a.beginPath();
+				for (let e = -40; e <= y + 40; e += 10) a.lineTo(e, r(e));
+				a.lineTo(y + 40, S + 600), a.lineTo(-40, S + 600), a.fill(), a.strokeStyle = "#ffe9dc", a.lineWidth = 3, a.beginPath();
+				for (let e = -40; e <= y + 40; e += 10) a.lineTo(e, r(e));
+				a.stroke(), a.lineWidth = 2;
+				for (let t = 0; t < y / 15; t++) {
+					let n = ct + 11 + x4(t + 611) * 150, r = x4(t + 640) * y + (e ? 0 : Math.sin(N / 1100 + t) * 7);
+					a.globalAlpha = .25 + x4(t + 670) * .35, a.beginPath(), a.moveTo(r, n), a.lineTo(r + 10 + x4(t) * 18, n), a.stroke();
+				}
+				a.globalAlpha = 1;
+				let o = R ? y / 2 - 300 : 160 * ot;
+				D(a, o - 40 * ot, st - 40 * ot, 130 * ot, "255,190,90", .35), r2(a, t.shack, o, st, ot), r2(a, t.yard, o, st, ot);
+				let s = (t, n, r, i, s) => {
+					for (let c = 0; c < 4; c++) {
+						let l = e ? c / 4 : (N / 2600 + c / 4) % 1;
+						a.globalAlpha = s * (1 - l), a.fillStyle = "#f3e4ef", a.beginPath(), a.arc(o + (t + Math.sin(l * 5 + c) * 6 + l * 12) * ot, st + (n - l * r) * ot, (i + l * i * 2.2) * ot, 0, Math.PI * 2), a.fill();
+					}
+					a.globalAlpha = 1;
+				};
+				s(60, -194, 62, 5, .42), s(u2.pipe.x, u2.pipe.y - 14, 58, 5, .5), s(u2.x - 12, u2.y - 4, 26, 6, .34), s(u2.x + 14, u2.y - 2, 22, 5, .3), a.strokeStyle = "#000", a.lineWidth = 3, a.fillStyle = "#c98a4f";
+				let c = 86 * h;
+				for (let e of [-1, 1]) a.beginPath(), a.arc(se + e * c * .62, _ + 4, 9 * h, 0, Math.PI * 2), a.fill(), a.stroke();
+				a.fillRect(se - c, _ - 10 * h, c * 2, 9 * h), a.strokeRect(se - c, _ - 10 * h, c * 2, 9 * h);
+			}
+			if (ne && !e && M > .12) {
+				a.strokeStyle = "#fff", a.lineWidth = 2.5;
+				for (let e = 0; e < (R ? 26 : 14); e++) {
+					let t = x4(e + 300) * y;
+					if (Math.abs(t - g.x) < 78 * h) continue;
+					a.globalAlpha = Math.min(.5, re * .75) * (.35 + e % 4 * .2);
+					let n = 24 + re * 150, r = b4(x4(e + 400) * S + ie * 1.9, S + n * 2) - n;
+					a.beginPath(), a.moveTo(t, r), a.lineTo(t, r + n), a.stroke();
+				}
+				a.globalAlpha = 1;
+			}
+			let lt = ne || I && p < .92 || pe > .05;
+			if (lt && !e) {
+				let e = pe ? pe * 26 : 34;
+				for (let t of b2) {
+					if (Math.random() > te * e * (t.size === 1 ? 1.4 : 1)) continue;
+					let n = I || g.y + (t.y + 24) * h > _ - 60;
+					C("smoke", {
+						x: g.x + t.x * h,
+						y: g.y + (t.y + (n ? 14 : 62)) * h,
+						vx: n ? S4([-1, 1]) * C4(90, 330) : C4(-34, 34),
+						vy: n ? C4(-24, 6) : C4(140, 300),
+						life: n ? C4(.9, 1.8) : C4(.45, .9),
+						size: (n ? C4(18, 34) : C4(9, 19)) * h,
+						color: S4(I ? [
+							"#eceef6",
+							"#c3c6da",
+							"#a3a6c4"
+						] : n ? [
+							"#fff3e2",
+							"#ffdcb8",
+							"#e3c4d4"
+						] : M > 1.3 ? ["#b9b4e0", "#8d8ac2"] : ["#ffe6cf", "#e0bfd4"])
+					});
+				}
+			}
+			if (T(a, te, ae * .55), Ce > .98) {
+				let n = e ? 1 : v4((p - .95) / .3), r = n * (1 + Math.sin(n * Math.PI) * .25), i = Math.min(y / 2 - 44 * h, 138 * h);
+				r2(a, t.trophy, y / 2 - i, we + 12 * h - 60 * h * r, .55 * h * r), r2(a, t.flag, y / 2 + 94 * h, we + 8 * h, .85 * h * r);
+			}
+			if (lt && D(a, g.x, g.y + 150 * h, (120 + re * 60) * h, "255,140,60", .3 * (pe || 1)), a.save(), a.translate(g.x, g.y), a.scale(h, h), a.strokeStyle = "#000", F) {
+				let r = e ? 1 : v4((f - .3) / .35), i = r < 1 ? r * (1 + Math.sin(r * Math.PI) * .3) : 1 + Math.sin(f * 5) * .015;
+				a.rotate(e ? 0 : Math.sin(f * 2.7) * .15 * v4(f * 2));
+				let o = -150 - 18 * r;
+				if (r > 0) {
+					a.lineWidth = 2, a.beginPath();
+					for (let e of [
+						-1,
+						-.36,
+						.36,
+						1
+					]) a.moveTo(e * 86 * i, o), a.lineTo(Math.sign(e) * 56, 4);
+					a.stroke(), a.save(), a.translate(0, o), a.scale(i, r), r2(a, t.chute), a.restore();
+				}
+				r2(a, t.tub), A(a), r2(a, n), j(a, tt);
+			} else {
+				a.rotate(ue * .006 + (e ? 0 : pe * Math.sin(N / 28) * .012));
+				let n = e ? 0 : d * .05;
+				if (a.scale(1 - n, 1 + n), lt) {
+					let e = pe ? 10 + pe * 26 : I ? 12 + 60 * V : 46 + re * 62 + d * 40;
+					for (let t of b2) k(a, t.x, t.y, t.size, e / (t.size === 1 ? 1 : .8), M, N);
+				}
+				r2(a, t.nozzle, 0, 90);
+				for (let e of [-1, 1]) a.save(), a.scale(e, 1), r2(a, t.fin, 40, 30), r2(a, t.tank, 68, 54), a.restore();
+				r2(a, t.tub), A(a), r2(a, t.hull), O(a, [-61, 1], [61, 1], 16, 9, N, 3.6), j(a, tt);
+			}
+			if (a.restore(), b.length) {
+				a.save();
+				for (let e of b) {
+					e.vy += 1150 * te, e.x += e.vx * te, e.y += e.vy * te + ae * .8, e.turn += e.spin * te;
+					let t = v + e.x, n = le + e.y;
+					n > _ - 12 && (n = _ - 12, e.y = n - le, e.vy *= -.36, e.vx *= .7, e.spin *= .5), a.save(), a.translate(t, n), a.rotate(e.turn), a.scale(h, h), e.draw(a), a.restore();
+				}
+				a.restore();
+			}
+			if (u < .42) {
+				let e = u / .42;
+				a.save(), a.translate(v, le + 40 * h), a.rotate(.2 - e * .25);
+				let t = (70 + Math.sqrt(e) * 125) * h;
+				for (let [n, r] of [
+					[1, "#ff6161"],
+					[.74, "#ffa24b"],
+					[.48, "#ffe927"],
+					[.25, "#fff"]
+				]) {
+					a.globalAlpha = 1 - y4(e, .55, 1), a.beginPath();
+					for (let e = 0; e < 26; e++) {
+						let r = e / 26 * Math.PI * 2, i = t * n * (e % 2 ? .62 : .88 + x4(e) * .3);
+						a.lineTo(Math.cos(r) * i, Math.sin(r) * i);
+					}
+					a.closePath(), a.fillStyle = r, a.fill(), n === 1 && (a.lineWidth = 4, a.strokeStyle = "#000", a.stroke());
+				}
+				a.restore();
+			}
+			x = x.filter((e) => (e.age += te) < (e.mine ? 3.4 : 2.7));
+			for (let n of x) {
+				let r = n.mine ? 1.35 : 1, i = Math.max(112 * h, (y / 2 - 40 * r) * (.8 + n.lane * .1)), o = y / 2 + n.side * Math.min(i, y / 2 - 34 * r, 300) * (1 - Math.exp(-n.age * 3.2)), s = g.y - 40 - n.lane * 74 * h + (n.age - .25) * (n.mine ? 44 : 62) - Math.exp(-n.age * 5) * 40, c = e ? 0 : Math.sin(n.age * 3.4 + n.lane) * .13;
+				a.save(), a.translate(o, s), a.rotate(c), a.scale(r, r), a.globalAlpha = v4((n.mine ? 3.4 : 2.7) - n.age), a.strokeStyle = "#000", a.lineWidth = 2, a.beginPath();
+				for (let e of [
+					-28,
+					-10,
+					10,
+					28
+				]) a.moveTo(e, -22), a.lineTo(0, 2);
+				a.stroke(), r2(a, t.small[(n.lane * 2 + +(n.side > 0)) % t.small.length], 0, -22), a.textAlign = "center", a.lineWidth = 4.5, a.fillStyle = "#fff", a.font = "900 13px -apple-system, sans-serif", a.strokeText(n.name, 0, 14), a.fillText(n.name, 0, 14), a.fillStyle = "#ffe927", a.font = "900 17px -apple-system, sans-serif", a.strokeText(n.won, 0, 32), a.fillText(n.won, 0, 32), a.restore();
+			}
+			it(!0), a.restore(), l > 0 && !e && (a.fillStyle = `rgba(255,250,230,${l * .75})`, a.fillRect(0, 0, y, S));
+		}
+	};
+}
+// new-games/nullo-crash/StatIcon.vue?vue&type=script&setup=true&lang.ts
+var e3 = {
+	key: 0,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	class: "shrink-0",
+	"aria-hidden": "true"
+}, t3 = {
+	key: 1,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": "2.75",
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round",
+	class: "shrink-0",
+	"aria-hidden": "true"
+}, n3 = ["d"], r3 = /* @__PURE__ */ wa({
+	__name: "StatIcon",
+	props: { name: {} },
+	setup(e) {
+		let t = {
+			trophy: "M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6",
+			crown: "M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5zM5 21h14",
+			rocket: "M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.600-1.100 5 0 5 0M12 15v5s3-.6 4-2c1.100-1.600 0-5 0-5M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1z"
+		};
+		return (n, r) => e.name === "coin" ? (J(), Y("svg", e3, [...r[0] ||= [
+			X("circle", {
+				cx: "12",
+				cy: "12",
+				r: "10",
+				fill: "#ffa24b",
+				stroke: "#000",
+				"stroke-width": "2"
+			}, null, -1),
+			X("circle", {
+				cx: "12",
+				cy: "12",
+				r: "7",
+				stroke: "#c2580a",
+				"stroke-width": "1.2"
+			}, null, -1),
+			X("path", {
+				d: "M15.3 9.3 A4.2 4.2 0 1 0 16.2 12.6 H12.6",
+				stroke: "#000",
+				"stroke-width": "2.4",
+				"stroke-linecap": "round",
+				"stroke-linejoin": "round"
+			}, null, -1)
+		]])) : (J(), Y("svg", t3, [X("path", { d: t[e.name] }, null, 8, n3)]));
+	}
+}), i3 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, a3 = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black py-1.5 text-center text-black", o3 = "flex items-center gap-1 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] max-[359px]:text-lg", s3 = "text-[11px] leading-tight font-bold text-black/60", c3 = /* @__PURE__ */ wa({
+	__name: "StatBoxes",
+	props: {
+		coins: {},
+		best: {},
+		place: {},
+		of: {}
+	},
+	emits: ["club"],
+	setup(e) {
+		return (t, n) => (J(), Y("div", i3, [
+			X("div", { class: z([a3, "bg-yellowy"]) }, [ta((J(), Y("span", { class: z(o3) }, [Z(r3, {
+				name: "coin",
+				class: "size-5"
+			}), Q(U(e.coins.toLocaleString("en-CA")), 1)])), [[K(vm), e.coins]]), X("span", { class: z(s3) }, "your coins")]),
+			X("div", { class: z([a3, "bg-white"]) }, [ta((J(), Y("span", { class: z(o3) }, [Z(r3, {
+				name: "trophy",
+				class: "size-5"
+			}), Q(U(e.best || "–"), 1)])), [[K(vm), e.best]]), X("span", { class: z(s3) }, "best jump")]),
+			X("button", {
+				type: "button",
+				class: z([a3, "bg-white active:translate-y-0.5"]),
+				"aria-label": "The club: this week, and big wins",
+				onClick: n[0] ||= (e) => t.$emit("club")
+			}, [X("span", { class: z(o3) }, [Z(r3, {
+				name: "crown",
+				class: "size-5"
+			}), Q(U(e.place ? `#${e.place}` : "–"), 1)]), X("span", { class: z(s3) }, U(e.place ? `of ${e.of} this week` : "this week"), 1)])
+		]));
+	}
+}), l3 = { class: "overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black" }, u3 = {
+	class: "pointer-events-none absolute inset-0 overflow-hidden",
+	"aria-hidden": "true"
+}, d3 = { class: "text-4xl leading-none" }, f3 = { class: "rounded-full border-2 border-black bg-white px-1.5 text-xs font-black" }, p3 = { class: "text-white [paint-order:stroke_fill] [-webkit-text-stroke:6px_#000] max-lg:[@media(max-height:760px)]:flex max-lg:[@media(max-height:760px)]:items-center max-lg:[@media(max-height:760px)]:justify-center max-lg:[@media(max-height:760px)]:gap-2" }, m3 = {
+	key: 0,
+	class: "mt-2 flex justify-center gap-1 max-lg:[@media(max-height:860px)]:hidden",
+	"aria-label": "Last flights"
+}, h3 = {
+	key: 2,
+	class: "mt-4 lg:mt-8"
+}, g3 = { class: "inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black shadow-cartoon" }, _3 = { class: "inline-block rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-[0.12em] font-tusker-7600 text-3xl leading-[1.25] uppercase shadow-cartoon max-lg:[@media(max-height:640px)]:text-xl" }, v3 = {
+	key: 0,
+	class: "mx-auto rounded-full px-3 py-0.5 text-sm font-bold max-lg:bg-black/45 max-lg:text-white lg:text-black/60"
+}, y3 = { class: "relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:row-start-4 lg:px-4" }, b3 = {
+	key: 0,
+	class: "absolute right-3 bottom-full mb-14 flex flex-col gap-1.5 lg:static lg:mb-2 lg:flex-row lg:justify-center",
+	role: "group",
+	"aria-label": "React to the flight"
+}, x3 = ["aria-label", "onClick"], S3 = { class: "mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-2.5 max-lg:shadow-cartoon lg:h-52" }, C3 = ["disabled"], w3 = { class: "block pt-[0.12em] text-2xl leading-[1.15]" }, T3 = { class: "flex items-center justify-center gap-2 pt-[0.12em] text-6xl leading-[1.1] tabular-nums" }, E3 = { class: "pt-[0.12em] font-tusker-7600 text-[2rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.7rem]" }, e6 = {
+	key: 0,
+	class: "truncate font-bold"
+}, t6 = { class: "font-tusker-7600 text-2xl leading-none font-normal uppercase tabular-nums" }, n6 = {
+	key: 1,
+	class: "font-tusker-7600 text-2xl leading-none uppercase"
+}, r6 = {
+	key: 2,
+	class: "font-bold"
+}, i6 = ["disabled"], a6 = { class: "flex items-center justify-center gap-2 pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] uppercase" }, o6 = { class: "text-xs font-bold" }, s6 = {
+	key: 3,
+	class: "font-bold"
+}, c6 = "nullo-crash-brand", l6 = /* @__PURE__ */ wa({
+	__name: "NulloCrashPage",
+	props: {
+		api: {},
+		brand: {}
+	},
+	emits: ["feel"],
+	setup(e, { emit: t }) {
+		let n = [
+			"Bet before takeoff. Everyone rides the same flight.",
+			"The higher Brand flies, the more your bet is worth. The Moon is at 50x.",
+			"Bail out before his rocket blows up, or lose your bet."
+		], r = e, i = t, a = [
+			1.5,
+			2,
+			3,
+			5,
+			7.5,
+			10,
+			15,
+			20,
+			30,
+			40
+		], o = {
+			1.5: "Into the clouds!",
+			2: "Double!",
+			3: "Northern lights!",
+			5: "Outer space!",
+			10: "Space station!",
+			20: "Asteroids!",
+			30: "Comet!",
+			40: "Almost there!"
+		}, s = /* @__PURE__ */ G(), c = /* @__PURE__ */ G("loading"), l = /* @__PURE__ */ G(Sy[0]), u = /* @__PURE__ */ G(1), d = /* @__PURE__ */ G(0), f = /* @__PURE__ */ G(0), p = /* @__PURE__ */ G(0), m = /* @__PURE__ */ G(!1), h = /* @__PURE__ */ G(0), g = /* @__PURE__ */ G(!1), _ = /* @__PURE__ */ G([]), v = /* @__PURE__ */ G(), y = /* @__PURE__ */ G(""), b = /* @__PURE__ */ G(), x = /* @__PURE__ */ G(), S = /* @__PURE__ */ G(), C = /* @__PURE__ */ G(), w = /* @__PURE__ */ G(), T = /* @__PURE__ */ G(0), E = /* @__PURE__ */ G(!1), D = /* @__PURE__ */ G(0), O = window.matchMedia("(prefers-reduced-motion: reduce)").matches, k = sm(), A = E4(O), j = gg(), ee = 0, M = 0, N = 1e400, P = 0, te = 0, ne = 0, F = 1, I = 0, re = 0, ie = 0, ae = 0, oe = 0, R = 0, se = 0, B = 0, ce = -1e400, le, V = 0, ue = 0, de = 0, fe = !1, pe = 0, me = !1, H = Tu(() => s.value?.players.find((e) => e.mine)), he = Tu(() => [...s.value?.players ?? []].sort((e, t) => Number(t.mine) - Number(e.mine))), ge = Tu(() => c.value === "flying" && !!H.value && H.value.cashedAt === void 0), _e = Tu(() => c.value === "flying" || c.value === "crashed"), ve = Tu(() => s.value?.crashedAt === 50), ye = Tu(() => k?.records[xy.title]?.text ?? ""), be = Tu(() => (k?.data?.week.findIndex((e) => e.mine) ?? -1) + 1), W = Tu(() => c.value === "crashed" ? ve.value ? "bg-gold" : "bg-reddy" : u.value >= 10 ? "bg-pinky" : u.value >= 5 ? "bg-orangey" : u.value >= 2 ? "bg-yellowy" : "bg-white"), xe = Tu(() => O ? 1 : 1 + Math.min(.2, Math.log(u.value) * .13) + p.value * .22);
+		function Se(e) {
+			v.value = {
+				key: ++se,
+				text: e
+			}, clearTimeout(R), R = window.setTimeout(() => v.value = void 0, 1300);
+		}
+		function Ce(e, t) {
+			_.value = [..._.value, {
+				key: ++B,
+				emoji: e,
+				name: t,
+				left: 8 + Math.random() * 55
+			}].slice(-12);
+		}
+		let we = { mounted(e, { value: t }) {
+			let n = O ? 0 : -e.parentElement.clientHeight * .6, r = e.animate([
+				{
+					transform: `scale(${O ? 1 : .4})`,
+					opacity: 0
+				},
+				{
+					transform: `translateY(${n * .15}px) scale(1.15)`,
+					opacity: 1,
+					offset: .12
+				},
+				{
+					transform: `translateY(${n * .75}px)`,
+					opacity: 1,
+					offset: .75
+				},
+				{
+					transform: `translateY(${n}px)`,
+					opacity: 0
+				}
+			], {
+				duration: 2400,
+				easing: "linear",
+				fill: "both"
+			});
+			r.onfinish = () => _.value = _.value.filter((e) => e.key !== t);
+		} };
+		function Te(e) {
+			let t = performance.now();
+			t - ce < 500 || (ce = t, j.unlock(), j.tone(520, 900, .08, .06), i("feel", "light"), Ce(e, "You"), r.api.cheer(e).catch(() => {}));
+		}
+		function Ee() {
+			j.hush(), j.tone(150, 28, .9, .34, "sawtooth"), j.tone(75, 24, 1.1, .3, "square");
+			for (let e = 0; e < 5; e++) j.tone(420 - e * 40, 160, .06, .07, "square", .12 + e * .09);
+			j.tone(240, 620, .16, .1, "triangle", .36);
+		}
+		function et() {
+			E.value = !1, localStorage.removeItem(`nullos.games.seen.${c6}`), D.value++;
+		}
+		function tt() {
+			g.value = !0, clearTimeout(oe), oe = window.setTimeout(() => g.value = !1, 900);
+		}
+		function nt(e, t) {
+			let n = s.value;
+			if (n && e.serverNow < n.serverNow) return;
+			let r = performance.now();
+			N *= 1.05, r - t <= N && (N = r - t, M = e.serverNow - (t + r) / 2, !n || Math.abs(M - ee) > 1e3) && (ee = M), s.value = e;
+			for (let { id: t, emoji: n, name: r, mine: i } of e.cheers) le === void 0 || i || t <= le || (Ce(n, r), j.tone(420, 700, .06, .03));
+			le = Math.max(le ?? 0, ...e.cheers.map((e) => e.id));
+			let o = n?.round !== e.round;
+			if (o) {
+				A.reset(), y.value = "";
+				let t = Ey(r + ee - e.startAt);
+				te = a.filter((e) => e <= t).length;
+			}
+			if (n && !o && e.players.forEach((e, t) => {
+				e.mine || e.cashedAt === void 0 || n.players[t]?.cashedAt !== void 0 || (A.jump(e.name, `+${e.won}`), j.tone(700, 1e3, .1, .06));
+			}), e.crashedAt !== void 0 && (o || n?.crashedAt === void 0) && (ne = r, F = o ? e.crashedAt : u.value, P = Math.log(e.crashedAt), n && !document.hidden)) {
+				if (e.crashedAt === 50 ? (A.win(), j.win(!0)) : (A.crash(), Ee()), tt(), v.value = void 0, H.value?.cashedAt !== void 0 && e.crashedAt < 50) {
+					let t = e2(e.crashedAt) - e2(H.value.cashedAt);
+					t < 1e3 && (Se(`${(Math.max(10, t) / 1e3).toFixed(2)}s to spare!`), A.win(), j.win()), i("feel", "light");
+				} else H.value && H.value.cashedAt === void 0 && (j.tone(320, 35, .7, .16, "sawtooth", .25), i("feel", "error"));
+			}
+			H.value?.cashedAt !== void 0 && re !== e.round && (re = e.round, I = r, tt(), p.value = 1, A.jump("You", `+${H.value.won}`, !0), A.win(), j.win(H.value.cashedAt >= 5), i("feel", "success"), k?.refresh());
+		}
+		async function rt() {
+			if (!(fe || document.hidden)) {
+				fe = !0, pe = performance.now();
+				try {
+					let e = performance.now();
+					nt(await r.api.state(), e), me && (y.value = ""), me = !1;
+				} catch (e) {
+					me = !0, y.value = e.message;
+				} finally {
+					fe = !1;
+				}
+			}
+		}
+		async function it(e) {
+			if (!m.value && s.value) {
+				j.unlock(), m.value = !0, y.value = "", me = !1, i("feel", "light");
+				try {
+					let t = performance.now();
+					nt(await e(s.value.round), t);
+				} catch (e) {
+					y.value = e.message;
+				} finally {
+					m.value = !1, k?.refresh();
+				}
+			}
+		}
+		function at() {
+			if (!g.value) {
+				if (!h.value && (y.value = k?.refuse(l.value) ?? "", y.value)) return i("feel", "error");
+				if (j.unlock(), c.value === "betting") {
+					let e = l.value;
+					it((t) => r.api.bet(t, e));
+				} else h.value = h.value ? 0 : l.value, j.tone(330, h.value ? 620 : 220, .1), i("feel", "light");
+			}
+		}
+		function ot(e) {
+			l.value = e, h.value &&= e;
+		}
+		function st() {
+			ge.value && it((e) => r.api.cashOut(e));
+		}
+		function ct(e, t) {
+			let n = s.value;
+			if (!n) return;
+			ee += Math.max(-t * .05, Math.min(t * .05, M - ee));
+			let l = e + ee - n.startAt;
+			if (n.crashedAt !== void 0) c.value = "crashed", u.value = F + (n.crashedAt - F) * Math.min(1, Math.max(0, (e - ne) / 220));
+			else if (l < 0) {
+				if (c.value = "betting", h.value && !H.value && !m.value) {
+					let e = h.value;
+					h.value = 0, it((t) => r.api.bet(t, e));
+				}
+				u.value = 1, P = 0, d.value = Math.ceil(-l / 1e3), l > -3e3 && j.crowd((1 + l / 3e3) * .07), d.value !== ae && (ae = d.value) <= 3 && (j.tone(440, 440, .12, .14), H.value && i("feel", "light"));
+			} else if (c.value === "betting" && (ae = 0, Se("Liftoff!"), A.liftoff(), j.tone(120, 880, .5, .16), j.tone(60, 34, .9, .3, "sawtooth")), c.value = "flying", P = Ty(l), u.value = Ey(l), j.hum(110 * Math.exp(P * .6), .05 + Math.min(.05, P * .02)), j.crowd(.08 + Math.min(.05, P * .02)), ge.value && e > ie && (ie = e + Math.max(300, 950 - P * 260), j.heartbeat(), i("feel", "light")), u.value >= (a[te] ?? 1e400)) {
+				p.value = 1;
+				let e = o[a[te]];
+				e && Se(e), A.milestone(), j.tick(3 + te++, .12), ge.value && i("feel", "light");
+			}
+			H.value?.won !== void 0 && (f.value = Math.round(H.value.won * (1 - (1 - Math.min(1, Math.max(0, e - I) / 700)) ** 3)));
+		}
+		function lt(e) {
+			ue = requestAnimationFrame(lt);
+			let t = Math.min(100, Math.max(0, e - V));
+			V = e, p.value = p.value < .01 ? 0 : p.value * Math.exp(-t / 130), ct(e, t);
+			let n = b.value, r = n?.getContext("2d");
+			if (!n || !r) return;
+			let i = Math.min(2, window.devicePixelRatio || 1), a = Math.round(n.clientWidth * i), o = Math.round(n.clientHeight * i);
+			(n.width !== a || n.height !== o) && (n.width = a, n.height = o), r.setTransform(i, 0, 0, i, 0, 0);
+			let l = c.value === "crashed" ? ve.value ? "top" : "crashed" : c.value === "flying" ? "flying" : "ground", u = window.innerWidth >= 1024, d = !u && n.clientHeight <= 640, f = u ? 24 : (S.value?.offsetHeight ?? 0) - (C.value?.offsetHeight ?? 0) + 6;
+			T.value = u || _e.value ? f : (S.value?.offsetHeight ?? 0) + 2;
+			let m = f + (u ? 130 : d ? 72 : 116), h = u ? 0 : (x.value?.offsetHeight ?? 0) - (w.value?.offsetTop ?? 0), g = s.value ? (s.value.startAt - e - ee) / 1e3 : 9;
+			A.draw(r, n.clientWidth, n.clientHeight, {
+				phase: l,
+				climb: P,
+				time: e,
+				wait: g,
+				top: m,
+				bottom: h
+			});
+		}
+		function ut() {
+			performance.now() - pe >= (c.value === "flying" ? 240 : c.value === "crashed" ? 400 : 1e3) && rt();
+		}
+		function dt() {
+			document.hidden ? (j.hush(), h.value = 0) : rt();
+		}
+		return po(() => {
+			if (r.brand) {
+				let e = new Image();
+				e.onload = () => A.dress(e), e.src = r.brand;
+			}
+			rt(), ue = requestAnimationFrame(lt), de = window.setInterval(ut, 60), document.addEventListener("visibilitychange", dt);
+		}), go(() => {
+			cancelAnimationFrame(ue), clearInterval(de), clearTimeout(oe), clearTimeout(R), document.removeEventListener("visibilitychange", dt), j.close();
+		}), (e, t) => (J(), Y("div", {
+			ref_key: "root",
+			ref: x,
+			class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col overflow-hidden bg-[#1f2560] lg:bg-white lg:pb-[env(safe-area-inset-bottom)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
+		}, [
+			X("div", {
+				ref_key: "bar",
+				ref: S,
+				class: "relative z-40 lg:col-start-2 lg:row-start-1 lg:bg-white"
+			}, [(J(), Sl(mg, {
+				key: D.value,
+				class: "max-lg:[&_h1]:text-white [&>.h-11]:hidden",
+				sound: K(j),
+				game: {
+					...K(xy),
+					id: c6
+				},
+				"how-to": n,
+				quiet: _e.value
+			}, {
+				default: ea(() => [es(e.$slots, "header", {}, () => [t[2] ||= X("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Nullo Crash", -1)])]),
+				_: 3
+			}, 8, [
+				"sound",
+				"game",
+				"quiet"
+			])), X("div", {
+				ref_key: "boxes",
+				ref: C,
+				class: z(["transition-opacity duration-300", _e.value && "max-lg:pointer-events-none max-lg:opacity-0"])
+			}, [K(k)?.data ? (J(), Sl(c3, {
+				key: 0,
+				coins: K(k).coins,
+				best: ye.value,
+				place: be.value,
+				of: K(k).data.week.length,
+				onClub: t[0] ||= (e) => E.value = !0
+			}, null, 8, [
+				"coins",
+				"best",
+				"place",
+				"of"
+			])) : $("", !0)], 2)], 512),
+			E.value && K(k) ? (J(), Sl(bh, {
+				key: 0,
+				club: K(k),
+				onClose: t[1] ||= (e) => E.value = !1,
+				onHowTo: et
+			}, null, 8, ["club"])) : $("", !0),
+			Z(_h, { keys: "Space to bet and to bail out" }),
+			X("div", l3, [
+				X("canvas", {
+					ref_key: "canvas",
+					ref: b,
+					class: "absolute inset-0 block h-full w-full",
+					role: "img",
+					"aria-label": "Brand in a homemade rocket, with his headlamp on"
+				}, null, 512),
+				X("div", u3, [(J(!0), Y(q, null, Eo(_.value, (e) => ta((J(), Y("span", {
+					key: e.key,
+					class: "absolute bottom-[36%] flex flex-col items-center lg:bottom-10",
+					style: L({ left: `${e.left}%` })
+				}, [X("span", d3, U(e.emoji), 1), X("span", f3, U(e.name), 1)], 4)), [[we, e.key]])), 128))]),
+				X("div", {
+					class: "pointer-events-none absolute inset-x-0 text-center",
+					style: L({ top: `${T.value}px` })
+				}, [
+					c.value === "betting" ? (J(), Y(q, { key: 0 }, [X("div", p3, [t[3] ||= X("p", { class: "pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase" }, "Takeoff in", -1), ta((J(), Y("p", { class: z(["pt-[0.1em] font-tusker-7600 text-7xl leading-none lg:text-8xl max-lg:[@media(max-height:760px)]:text-4xl", d.value <= 3 && "text-yellowy"]) }, [Q(U(d.value), 1)], 2)), [[K(vm), d.value]])]), s.value?.history.length ? (J(), Y("ol", m3, [(J(!0), Y(q, null, Eo(s.value.history.slice(0, 5), (e, t) => (J(), Y("li", {
+						key: t,
+						class: z(["rounded-full border-2 border-black px-1.5 text-xs font-black", e >= 10 ? "bg-pinky" : e >= 2 ? "bg-greeny" : "bg-white"])
+					}, U(e.toFixed(2)) + "x ", 3))), 128))])) : $("", !0)], 64)) : c.value === "loading" ? $("", !0) : (J(), Y("span", {
+						key: 1,
+						"data-multiplier": "",
+						class: z(["inline-block min-w-40 origin-top rounded-2xl border-[3px] border-black px-4 pt-[0.12em] font-tusker-7600 text-5xl leading-[1.15] tabular-nums shadow-cartoon transition-colors duration-300 will-change-transform lg:text-7xl", W.value]),
+						style: L({ transform: `scale(${xe.value})` })
+					}, U(u.value.toFixed(2)) + "x", 7)),
+					c.value === "crashed" && !v.value ? (J(), Y("p", h3, [ta((J(), Y("span", g3, [Q(U(ve.value ? "Brand landed on the Moon!" : "Kaboom! Brand is fine."), 1)])), [[K(vm), s.value?.round]])])) : $("", !0),
+					v.value ? (J(), Y("p", {
+						key: v.value.key,
+						class: "mt-6 max-lg:[@media(max-height:640px)]:mt-4 lg:mt-10",
+						"aria-live": "polite"
+					}, [ta((J(), Y("span", _3, [Q(U(v.value.text), 1)])), [[K(vm), v.value.key]])])) : $("", !0)
+				], 4)
+			]),
+			X("ul", {
+				ref_key: "riders",
+				ref: w,
+				class: "relative z-10 flex h-13 shrink-0 items-center gap-1.5 overflow-x-auto px-2 pb-1 max-lg:mt-auto lg:col-start-2 lg:row-start-2 lg:pb-2",
+				"aria-label": "Who's in"
+			}, [he.value.length ? $("", !0) : (J(), Y("li", v3, "Nobody's in yet")), (J(!0), Y(q, null, Eo(he.value, (e, n) => ta((J(), Y("li", {
+				key: n,
+				class: z(["shrink-0 rounded-xl border-[3px] border-black px-2 text-center text-xs leading-tight font-bold transition-colors", e.cashedAt === void 0 ? c.value === "crashed" ? "bg-reddy" : e.mine ? "bg-yellowy" : "bg-white" : "bg-greeny"])
+			}, [
+				Q(U(e.mine ? "You" : e.name), 1),
+				t[4] ||= X("br", null, null, -1),
+				Q(" " + U(e.cashedAt === void 0 ? c.value === "crashed" ? `-${e.bet}` : e.bet : `${e.cashedAt.toFixed(2)}x +${e.won}`), 1)
+			], 2)), [[K(vm), e.cashedAt]])), 128))], 512),
+			X("div", y3, [
+				Z(xm, { text: y.value }, null, 8, ["text"]),
+				c.value === "loading" ? $("", !0) : (J(), Y("div", b3, [(J(!0), Y(q, null, Eo(K(Cy), (e) => (J(), Y("button", {
+					key: e,
+					type: "button",
+					class: "size-11 rounded-full border-[3px] border-black bg-white text-xl leading-none active:scale-90",
+					"aria-label": `React ${e}`,
+					onClick: (t) => Te(e)
+				}, U(e), 9, x3))), 128))])),
+				X("div", S3, [ge.value ? (J(), Y("button", {
+					key: 0,
+					type: "button",
+					class: z(["min-h-0 w-full flex-1 touch-none rounded-2xl border-[3px] border-black font-tusker-7600 uppercase shadow-cartoon transition-colors duration-300 active:translate-y-0.5", u.value >= 10 ? "bg-pinky" : u.value >= 5 ? "bg-orangey" : u.value >= 2 ? "bg-yellowy" : "bg-greeny"]),
+					disabled: m.value,
+					"data-key": "Space",
+					onPointerdown: xp(st, ["prevent"]),
+					onClick: st
+				}, [X("span", w3, U(m.value ? "Jumping…" : "Bail out"), 1), ta((J(), Y("span", T3, [Z(r3, {
+					name: "coin",
+					class: "size-11"
+				}), Q(U(Math.floor(H.value.bet * u.value + 1e-9)), 1)])), [[K(vm), Math.floor(u.value)]])], 42, C3)) : H.value && c.value === "betting" ? (J(), Y(q, { key: 1 }, [ta((J(), Y("p", E3, [Q("You're in for " + U(H.value.bet) + "!", 1)])), [[K(vm), H.value.bet]]), t[5] ||= X("p", { class: "font-bold" }, "Hold on tight, and bail out in time.", -1)], 64)) : c.value === "loading" ? y.value ? $("", !0) : (J(), Y("p", s6, "Loading…")) : (J(), Y(q, { key: 2 }, [
+					H.value?.cashedAt === void 0 ? H.value ? (J(), Y("p", n6, "You lost " + U(H.value.bet), 1)) : (J(), Y("p", r6, U(c.value === "betting" ? "Get in before takeoff!" : "Get in on the next flight!"), 1)) : (J(), Y("p", e6, [X("b", t6, "+" + U(f.value), 1), Q(" at " + U(H.value.cashedAt.toFixed(2)) + "x. " + U(c.value === "crashed" ? ve.value ? "All the way up!" : `It went to ${s.value?.crashedAt?.toFixed(2)}x.` : "How far will it go?"), 1)])),
+					Z(mm, {
+						"model-value": l.value,
+						bets: K(Sy),
+						disabled: m.value || g.value,
+						"onUpdate:modelValue": ot
+					}, null, 8, [
+						"model-value",
+						"bets",
+						"disabled"
+					]),
+					X("button", {
+						type: "button",
+						class: z(["h-18 w-full shrink-0 rounded-2xl border-[3px] border-black shadow-cartoon active:translate-y-0.5 disabled:opacity-50", h.value ? "bg-yellowy" : "bg-greeny"]),
+						disabled: m.value || g.value,
+						"data-key": "Space",
+						onClick: at
+					}, [X("span", a6, [Z(r3, {
+						name: "rocket",
+						class: "size-6"
+					}), Q(U(h.value ? `In for ${h.value}` : `Bet ${l.value}`), 1)]), X("span", o6, U(h.value ? "Next flight. Tap to cancel" : c.value === "betting" ? "On this flight" : "On the next flight"), 1)], 10, i6)
+				], 64))])
+			])
+		], 512));
+	}
+}), u6 = {
 	id: "split-the-g",
 	title: "Split the G",
 	route: "/split-the-g"
-}, d4 = 88.7, f4 = 1e3, p4 = 84, m4 = 7e3, h4 = 180, g4 = 500, _4 = (e, t, n) => {
+}, d6 = 88.7, f6 = 1e3, p6 = 84, m6 = 7e3, h6 = 180, g6 = 500, _6 = (e, t, n) => {
 	let r = Math.max(0, Math.min(1, (n - e) / (t - e)));
 	return r * r * (3 - 2 * r);
-}, v4 = [
+}, v6 = [
 	{
 		name: "Tulip",
 		base: 2.7,
@@ -6430,7 +7586,7 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 			1
 		]
 	}
-], y4 = 577, b4 = 75, x4 = 15 / b4, S4 = (e) => Math.max(.03, Math.tan(e * Math.PI / 180)), C4 = v4.map(function({ name: e, base: t, cone: n = 0, belly: r = [
+], y6 = 577, b6 = 75, x6 = 15 / b6, S6 = (e) => Math.max(.03, Math.tan(e * Math.PI / 180)), C6 = v6.map(function({ name: e, base: t, cone: n = 0, belly: r = [
 	0,
 	0,
 	1
@@ -6443,7 +7599,7 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 	0,
 	1
 ] }) {
-	let o = (e) => t + n * e + r[0] * _4(r[1], r[2], e) + i[0] * _4(i[1], i[2], e) + a[0] * Math.exp(-(((e - a[1]) / a[2]) ** 2)), s = Array.from({ length: b4 }, (e, t) => (t + .5) / b4), c = Math.sqrt(y4 / s.reduce((e, t) => e + Math.PI * o(t) ** 2 * x4, 0)), l = (e) => c * o(Math.max(0, Math.min(1, e / 15))), u = s.map((e) => c * o(e)), d = u.reduce((e, t) => [...e, e.at(-1) + Math.PI * t * t * x4], [0]), f = l(15);
+	let o = (e) => t + n * e + r[0] * _6(r[1], r[2], e) + i[0] * _6(i[1], i[2], e) + a[0] * Math.exp(-(((e - a[1]) / a[2]) ** 2)), s = Array.from({ length: b6 }, (e, t) => (t + .5) / b6), c = Math.sqrt(y6 / s.reduce((e, t) => e + Math.PI * o(t) ** 2 * x6, 0)), l = (e) => c * o(Math.max(0, Math.min(1, e / 15))), u = s.map((e) => c * o(e)), d = u.reduce((e, t) => [...e, e.at(-1) + Math.PI * t * t * x6], [0]), f = l(15);
 	return {
 		name: e,
 		radiusAt: l,
@@ -6464,44 +7620,44 @@ var l2 = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,
 			f
 		],
 		volumeOf(e) {
-			let t = Math.max(0, Math.min(b4, e / 100 * b4)), n = Math.min(74, Math.floor(t));
+			let t = Math.max(0, Math.min(b6, e / 100 * b6)), n = Math.min(74, Math.floor(t));
 			return d[n] + (d[n + 1] - d[n]) * (t - n);
 		},
 		levelOf(e) {
 			let t = 0;
 			for (; t < 74 && d[t + 1] < e;) t++;
-			return 100 * (t + (e - d[t]) / (d[t + 1] - d[t])) / b4;
+			return 100 * (t + (e - d[t]) / (d[t + 1] - d[t])) / b6;
 		},
 		surfaceOf(e, t, n = 7.5) {
-			let r = S4(t), i = n;
+			let r = S6(t), i = n;
 			for (let t = 0; t < 12; t++) {
 				let t = 0, n = 0;
-				for (let e = 0; e < b4; e++) {
-					let a = u[e], o = ((e + .5) * x4 - i) / r;
+				for (let e = 0; e < b6; e++) {
+					let a = u[e], o = ((e + .5) * x6 - i) / r;
 					if (o >= a) continue;
 					if (o <= -a) {
-						t += Math.PI * a * a * x4;
+						t += Math.PI * a * a * x6;
 						continue;
 					}
 					let s = Math.sqrt(a * a - o * o);
-					t += (a * a * Math.acos(o / a) - o * s) * x4, n += 2 * s / r * x4;
+					t += (a * a * Math.acos(o / a) - o * s) * x6, n += 2 * s / r * x6;
 				}
 				let a = Math.max(-2, Math.min(2, (e - t) / Math.max(4, n)));
 				if (i += a, Math.abs(a) < 1e-4) break;
 			}
 			return i;
 		},
-		headOf: (e, t) => 10 * (e + f * S4(t) - 15) * Math.cos(t * Math.PI / 180)
+		headOf: (e, t) => 10 * (e + f * S6(t) - 15) * Math.cos(t * Math.PI / 180)
 	};
-}), w4 = (e = 0) => C4[(e % C4.length + C4.length) % C4.length];
-function T4(e, t = 0) {
+}), w6 = (e = 0) => C6[(e % C6.length + C6.length) % C6.length];
+function T6(e, t = 0) {
 	let n = e >>> 0, r = () => {
 		n = n + 0x6d2b79f5 >>> 0;
 		let e = n;
 		return e = Math.imul(e ^ e >>> 15, e | 1), (((e ^= e + Math.imul(e ^ e >>> 7, e | 61)) ^ e >>> 14) >>> 0) / 2 ** 32;
 	};
 	return {
-		shape: w4(t),
+		shape: w6(t),
 		grip: .82 + r() * .4,
 		thirst: .85 + r() * .35,
 		rhythm: 6.3 + r() * 2.1,
@@ -6510,12 +7666,12 @@ function T4(e, t = 0) {
 		swayRhythm: 2 + r() * 2
 	};
 }
-var E4 = (e) => ({
+var E6 = (e) => ({
 	ticks: 0,
-	beer: e.volumeOf(d4),
-	level: d4,
-	middle: d4 / 100 * 15,
-	foam: 15 * (1 - d4 / 100),
+	beer: e.volumeOf(d6),
+	level: d6,
+	middle: d6 / 100 * 15,
+	foam: 15 * (1 - d6 / 100),
 	angle: 0,
 	flow: 0,
 	drank: 0,
@@ -6523,20 +7679,20 @@ var E4 = (e) => ({
 	breath: 0,
 	dry: 0,
 	over: !1
-}), e3 = (e, t) => Math.min(p4, t / f4 * 80 * e.grip);
-function t3(e, t, n) {
+}), eb = (e, t) => Math.min(p6, t / f6 * 80 * e.grip);
+function tb(e, t, n) {
 	if (t.over) return;
 	let { shape: r } = e, i = .02, a = ++t.ticks * i;
-	t.letGo === void 0 ? n === 0 && t.drank > 0 && (t.letGo = 0) : t.letGo += 20, t.letGo === void 0 ? t.angle += (e3(e, n) - t.angle) * (1 - Math.exp(-.125)) : t.letGo > h4 && (t.angle *= Math.exp(-.02 / .3));
+	t.letGo === void 0 ? n === 0 && t.drank > 0 && (t.letGo = 0) : t.letGo += 20, t.letGo === void 0 ? t.angle += (eb(e, n) - t.angle) * (1 - Math.exp(-.125)) : t.letGo > h6 && (t.angle *= Math.exp(-.02 / .3));
 	let o = t.drank > 0 ? e.sway * Math.sin(e.swayRhythm * a + e.phase) : 0, s = Math.max(0, t.angle + o);
 	t.middle = r.surfaceOf(t.beer, s, t.middle);
 	let c = r.headOf(t.middle, s), l = c > 0 ? 1.8 * c ** 1.5 * e.thirst * (.75 + .25 * Math.sin(e.rhythm * a)) : 0;
-	t.flow = Math.min(t.beer / i, l), t.beer -= t.flow * i, t.drank += t.flow * i, t.level = r.levelOf(t.beer), t.foam = Math.max(.5, t.foam - t.flow * i * .003), t.shirt += Math.max(0, t.flow - 60) * i, t.drank > 0 && (t.breath += 20, t.dry = t.flow > 0 ? 0 : t.dry + 20, t.breath >= 7e3 || t.dry >= g4) && (t.letGo ??= 0), t.over = t.letGo !== void 0 && t.letGo > h4 && t.flow === 0;
+	t.flow = Math.min(t.beer / i, l), t.beer -= t.flow * i, t.drank += t.flow * i, t.level = r.levelOf(t.beer), t.foam = Math.max(.5, t.foam - t.flow * i * .003), t.shirt += Math.max(0, t.flow - 60) * i, t.drank > 0 && (t.breath += 20, t.dry = t.flow > 0 ? 0 : t.dry + 20, t.breath >= 7e3 || t.dry >= g6) && (t.letGo ??= 0), t.over = t.letGo !== void 0 && t.letGo > h6 && t.flow === 0;
 }
-var n3 = (e, t) => t ? e.breath >= 7e3 ? "breath" : "dry" : "you", r3 = 360, i3 = 470, a3 = 310, o3 = 100 / 15, s3 = 9, c3 = "#f3b98a", l3 = "#fff1cf", u3 = "#21100a", d3 = (e, t, n) => e + (t - e) * n, f3 = (e) => {
+var nb = (e, t) => t ? e.breath >= 7e3 ? "breath" : "dry" : "you", rb = 360, ib = 470, ab = 310, ob = 100 / 15, sb = 9, cb = "#f3b98a", lb = "#fff1cf", ub = "#21100a", db = (e, t, n) => e + (t - e) * n, fb = (e) => {
 	let t = Math.sin(e * 127.1) * 43758.5453;
 	return t - Math.floor(t);
-}, p3 = (() => {
+}, pb = (() => {
 	let e = 100 / 330, t = [[19, 23]], n = (e, n, r, i) => {
 		for (let a = 0; a <= 10; a++) {
 			let o = a / 10, s = 1 - o;
@@ -6545,7 +7701,7 @@ var n3 = (e, t) => t ? e.breath >= 7e3 ? "breath" : "dry" : "you", r3 = 360, i3 
 	};
 	return n([19, 27], [19, 52], [-19, 52], [-19, 27]), n([-19, -27], [-19, -52], [19, -52], [19, -27]), t.push([19, -7.5], [-1, -7.5]), t.map(([t, n]) => [t * e, n * e]);
 })();
-function m3(e) {
+function mb(e) {
 	let t = [...e].sort((e, t) => e[0] - t[0] || e[1] - t[1]), n = (e) => {
 		let t = [];
 		for (let n of e) {
@@ -6560,19 +7716,19 @@ function m3(e) {
 	};
 	return [...n(t), ...n(t.reverse())];
 }
-function h3(e, t) {
+function hb(e, t) {
 	e.beginPath();
 	for (let [n, r] of t) e.lineTo(n, r);
 	e.closePath();
 }
-function g3(e, t, n, r, i, a) {
+function gb(e, t, n, r, i, a) {
 	let o = e.createLinearGradient(0, 0, 0, n);
 	o.addColorStop(0, "#3a1430"), o.addColorStop(.55, "#7a3022"), o.addColorStop(1, "#3b1a12"), e.fillStyle = o, e.fillRect(0, 0, t, n);
 	let s = n * .42 + i * 90 * r, c = Math.ceil(t / r / 62) + 2;
 	for (let [n, i] of [-120, -40].entries()) {
 		e.fillStyle = "#00000038", e.fillRect(0, s + i * r, t, 9 * r);
 		for (let t = 0; t < c * 2; t++) {
-			let a = f3(t + n * 50), o = (t * 31 + a * 8) * r, c = (30 + a * 22) * r;
+			let a = fb(t + n * 50), o = (t * 31 + a * 8) * r, c = (30 + a * 22) * r;
 			e.fillStyle = [
 				"#5fd0b430",
 				"#ffc23338",
@@ -6582,7 +7738,7 @@ function g3(e, t, n, r, i, a) {
 		}
 	}
 	for (let t = 0; t < c * 3; t++) {
-		let n = f3(t + 200), i = t * 27 * r + n * 20 * r, o = s + (-200 + f3(t + 300) * 190) * r, c = (9 + n * 17) * r;
+		let n = fb(t + 200), i = t * 27 * r + n * 20 * r, o = s + (-200 + fb(t + 300) * 190) * r, c = (9 + n * 17) * r;
 		e.globalAlpha = .16 + .1 * Math.sin(a / 900 + t * 2), e.fillStyle = [
 			"#ffe927",
 			"#ffc233",
@@ -6593,23 +7749,23 @@ function g3(e, t, n, r, i, a) {
 	}
 	e.globalAlpha = 1, e.fillStyle = "#5c2c17", e.fillRect(0, s + 90 * r, t, n * 2), e.fillStyle = "#ffffff18", e.fillRect(0, s + 90 * r, t, 7 * r);
 }
-function _3(e, t) {
-	let n = (e) => t.shape.radiusAt(e / o3) * o3, r = t.shape.lip * o3, { width: i, height: a, level: o, middle: s, raise: c, time: l } = t, u = Math.min(i / r3, a / i3), d = t.angle * Math.PI / 180, [f, p, m] = [
+function _b(e, t) {
+	let n = (e) => t.shape.radiusAt(e / ob) * ob, r = t.shape.lip * ob, { width: i, height: a, level: o, middle: s, raise: c, time: l } = t, u = Math.min(i / rb, a / ib), d = t.angle * Math.PI / 180, [f, p, m] = [
 		Math.cos(d),
 		Math.sin(d),
 		Math.tan(d)
-	], h = t.calm ? 0 : t.dizzy ** 2, g = d3(.4, .42 - .12 * Math.min(1, t.angle / 60), c), [_, v] = [Math.cos(g), Math.sin(g)], y = d3(-12, -44, c) + (t.calm ? 0 : Math.sin(l / 900) * d3(1.2, .3, c)), b = d3(112, 30, c), x = (e, t) => Math.max(6, t * _ - e * v), S = (e, t, o = 0) => {
-		let s = n(t) + o, c = s * Math.cos(e) - r, l = y + (t - 100) * f - c * p, d = b - (t - 100) * p - c * f, m = a3 * u / x(l, d);
+	], h = t.calm ? 0 : t.dizzy ** 2, g = db(.4, .42 - .12 * Math.min(1, t.angle / 60), c), [_, v] = [Math.cos(g), Math.sin(g)], y = db(-12, -44, c) + (t.calm ? 0 : Math.sin(l / 900) * db(1.2, .3, c)), b = db(112, 30, c), x = (e, t) => Math.max(6, t * _ - e * v), S = (e, t, o = 0) => {
+		let s = n(t) + o, c = s * Math.cos(e) - r, l = y + (t - 100) * f - c * p, d = b - (t - 100) * p - c * f, m = ab * u / x(l, d);
 		return [i / 2 + s * Math.sin(e) * m, a / 2 - (l * _ + d * v) * m];
 	}, C = (e, t) => {
 		let i = n(t) * Math.cos(e) - r;
-		return a3 * u / x(y + (t - 100) * f - i * p, b - (t - 100) * p - i * f);
+		return ab * u / x(y + (t - 100) * f - i * p, b - (t - 100) * p - i * f);
 	}, w = Array.from({ length: 48 }, (e, t) => t / 48 * Math.PI * 2), T = (e, t) => {
 		let r = t;
 		for (let i = 0; i < 5; i++) r = Math.max(0, Math.min(100, t + n(r) * Math.cos(e) * m));
 		return r;
-	}, E = (e, t = 0) => w.map((n) => S(n, e(n), t)), D = E(() => 100), O = E(() => 0), k = Math.min(s3, o * .6) * d3(1, .3, c);
-	e.save(), h && (e.translate(i / 2, a / 2), e.rotate(Math.sin(l / 420) * .035 * h), e.scale(1 + .06 * h, 1 + .06 * h), e.translate(-i / 2, -a / 2)), g3(e, i, a, u, d3(0, -.2, c) + c * Math.min(1, t.angle / 60), l), e.lineJoin = e.lineCap = "round";
+	}, E = (e, t = 0) => w.map((n) => S(n, e(n), t)), D = E(() => 100), O = E(() => 0), k = Math.min(sb, o * .6) * db(1, .3, c);
+	e.save(), h && (e.translate(i / 2, a / 2), e.rotate(Math.sin(l / 420) * .035 * h), e.scale(1 + .06 * h, 1 + .06 * h), e.translate(-i / 2, -a / 2)), gb(e, i, a, u, db(0, -.2, c) + c * Math.min(1, t.angle / 60), l), e.lineJoin = e.lineCap = "round";
 	let A = (t, n, r) => {
 		for (let [i, a] of [[n + 8 * u, "#000"], [n, r]]) {
 			e.strokeStyle = a, e.lineWidth = i, e.beginPath();
@@ -6617,7 +7773,7 @@ function _3(e, t) {
 			e.stroke();
 		}
 	}, j = S(Math.PI / 2, 36, 6);
-	A([[i / 2 + 215 * u, a + 60 * u], [j[0] + 14 * u, j[1] + 12 * u]], C(Math.PI / 2, 36) * 24, c3);
+	A([[i / 2 + 215 * u, a + 60 * u], [j[0] + 14 * u, j[1] + 12 * u]], C(Math.PI / 2, 36) * 24, cb);
 	for (let e of [
 		22,
 		32,
@@ -6629,10 +7785,10 @@ function _3(e, t) {
 		2.3,
 		2.7,
 		3.05 + e % 4 * .08
-	].map((t) => S(t, e, 4)), C(2.4, e) * 8.5, c3);
-	let ee = m3([...D, ...O]);
-	h3(e, ee), e.fillStyle = "#dcebff66", e.fill();
-	let te = (t) => {
+	].map((t) => S(t, e, 4)), C(2.4, e) * 8.5, cb);
+	let ee = mb([...D, ...O]);
+	hb(e, ee), e.fillStyle = "#dcebff66", e.fill();
+	let M = (t) => {
 		let r = ([e, r]) => {
 			let i = e / n(62);
 			return S(t > 0 ? i : Math.PI - i, 62 + r);
@@ -6647,9 +7803,9 @@ function _3(e, t) {
 			0
 		]]) {
 			e.fillStyle = e.strokeStyle = n, e.lineWidth = 1;
-			for (let n = 1; n < p3.length; n++) {
-				let [a, o] = [p3[n - 1], p3[n]], s = Math.hypot(o[0] - a[0], o[1] - a[1]) || 1, [c, l] = [(o[0] - a[0]) / s, (o[1] - a[1]) / s], u = n === 1 ? i : .5, d = n === p3.length - 1 ? i : n === p3.length - 2 ? t / 2 : .5, f = t / 2;
-				h3(e, [
+			for (let n = 1; n < pb.length; n++) {
+				let [a, o] = [pb[n - 1], pb[n]], s = Math.hypot(o[0] - a[0], o[1] - a[1]) || 1, [c, l] = [(o[0] - a[0]) / s, (o[1] - a[1]) / s], u = n === 1 ? i : .5, d = n === pb.length - 1 ? i : n === pb.length - 2 ? t / 2 : .5, f = t / 2;
+				hb(e, [
 					r([a[0] - c * u - l * f, a[1] - l * u + c * f]),
 					r([o[0] + c * d - l * f, o[1] + l * d + c * f]),
 					r([o[0] + c * d + l * f, o[1] + l * d - c * f]),
@@ -6657,36 +7813,36 @@ function _3(e, t) {
 				]), e.fill(), e.stroke();
 			}
 		}
-	}, M = b * f + y * p > 0;
-	M || te(-1), e.fillStyle = l3;
+	}, N = b * f + y * p > 0;
+	N || M(-1), e.fillStyle = lb;
 	for (let t = 0; t < 46; t++) {
-		let n = Math.PI + (f3(t) - .5) * 2.6, r = 98 - f3(t + 70) * 66, i = r - T(n, s + k);
+		let n = Math.PI + (fb(t) - .5) * 2.6, r = 98 - fb(t + 70) * 66, i = r - T(n, s + k);
 		if (i < 0) continue;
-		let a = (1.6 + f3(t + 140) * 3.4) * Math.max(.45, 1 - i / 130), [o, l] = S(n, r - Math.min(5, i * .12)), u = C(n, r);
-		e.globalAlpha = .88, e.beginPath(), e.ellipse(o, l, a * u, a * u * d3(1, .7, c), 0, 0, Math.PI * 2), e.fill();
+		let a = (1.6 + fb(t + 140) * 3.4) * Math.max(.45, 1 - i / 130), [o, l] = S(n, r - Math.min(5, i * .12)), u = C(n, r);
+		e.globalAlpha = .88, e.beginPath(), e.ellipse(o, l, a * u, a * u * db(1, .7, c), 0, 0, Math.PI * 2), e.fill();
 	}
 	e.globalAlpha = 1;
-	let N = E((e) => T(e, s + k));
+	let P = E((e) => T(e, s + k));
 	if (o > 0) {
-		h3(e, m3([...E((e) => T(e, s)), ...O])), e.fillStyle = u3, e.fill(), h3(e, m3([...E((e) => T(e, s)), ...N])), e.fillStyle = l3, e.fill(), h3(e, N), e.fillStyle = "#ffe9b8", e.fill(), e.save(), e.clip();
+		hb(e, mb([...E((e) => T(e, s)), ...O])), e.fillStyle = ub, e.fill(), hb(e, mb([...E((e) => T(e, s)), ...P])), e.fillStyle = lb, e.fill(), hb(e, P), e.fillStyle = "#ffe9b8", e.fill(), e.save(), e.clip();
 		let n = C(Math.PI / 2, o);
 		for (let t = 0; t < 30; t++) {
-			let r = f3(t + 400) * Math.PI * 2, i = Math.sqrt(f3(t + 500)), [a, o] = [S(r, T(r, s + k)), S(r + Math.PI, T(r + Math.PI, s + k))], c = .5 - i / 2;
-			e.fillStyle = t % 3 ? "#fff8e4" : "#e9c98f", e.beginPath(), e.ellipse(d3(a[0], o[0], c), d3(a[1], o[1], c), (1 + f3(t) * 2) * n, (.4 + f3(t) * .8) * n, 0, 0, Math.PI * 2), e.fill();
+			let r = fb(t + 400) * Math.PI * 2, i = Math.sqrt(fb(t + 500)), [a, o] = [S(r, T(r, s + k)), S(r + Math.PI, T(r + Math.PI, s + k))], c = .5 - i / 2;
+			e.fillStyle = t % 3 ? "#fff8e4" : "#e9c98f", e.beginPath(), e.ellipse(db(a[0], o[0], c), db(a[1], o[1], c), (1 + fb(t) * 2) * n, (.4 + fb(t) * .8) * n, 0, 0, Math.PI * 2), e.fill();
 		}
 		if (t.flow > 0) {
 			let n = S(0, 100);
-			e.fillStyle = u3, e.beginPath(), e.ellipse(n[0], n[1], (26 + 40 * t.flow + Math.sin(l / 60) * 3) * u, (16 + 62 * t.flow) * u, 0, 0, Math.PI * 2), e.fill();
+			e.fillStyle = ub, e.beginPath(), e.ellipse(n[0], n[1], (26 + 40 * t.flow + Math.sin(l / 60) * 3) * u, (16 + 62 * t.flow) * u, 0, 0, Math.PI * 2), e.fill();
 		}
 		e.restore();
 	}
-	if (M) {
-		te(1), A([
+	if (N) {
+		M(1), A([
 			1.5,
 			1.15,
 			.8,
 			.5
-		].map((e) => S(e, 40 + (1.5 - e) * 8, 4)), C(.6, 45) * 9.5, c3), e.strokeStyle = "#ffffff70", e.lineWidth = 5 * u, e.beginPath();
+		].map((e) => S(e, 40 + (1.5 - e) * 8, 4)), C(.6, 45) * 9.5, cb), e.strokeStyle = "#ffffff70", e.lineWidth = 5 * u, e.beginPath();
 		for (let t of [
 			90,
 			70,
@@ -6694,26 +7850,26 @@ function _3(e, t) {
 		]) e.lineTo(...S(-.95, t));
 		e.stroke();
 	}
-	e.strokeStyle = "#000", e.lineWidth = 4 * u, h3(e, ee), e.stroke();
-	for (let [t, n] of [[d3(8, 13, c), "#000"], [d3(3, 6, c), "#eef6ff"]]) e.strokeStyle = n, e.lineWidth = t * u, h3(e, D), e.stroke();
+	e.strokeStyle = "#000", e.lineWidth = 4 * u, hb(e, ee), e.stroke();
+	for (let [t, n] of [[db(8, 13, c), "#000"], [db(3, 6, c), "#eef6ff"]]) e.strokeStyle = n, e.lineWidth = t * u, hb(e, D), e.stroke();
 	if (t.spill > 0) for (let n of [-1, 1]) {
 		let r = S(n * .55, 100), i = (7 + 16 * t.spill) * u;
-		e.fillStyle = u3, e.beginPath(), e.moveTo(r[0] - i / 2, r[1]), e.quadraticCurveTo(r[0] + n * 14 * u, (r[1] + a) / 2 + Math.sin(l / 50) * 4, r[0] + n * 20 * u - i, a + 20), e.lineTo(r[0] + n * 20 * u + i, a + 20), e.quadraticCurveTo(r[0] + n * 22 * u, (r[1] + a) / 2, r[0] + i / 2, r[1]), e.fill();
+		e.fillStyle = ub, e.beginPath(), e.moveTo(r[0] - i / 2, r[1]), e.quadraticCurveTo(r[0] + n * 14 * u, (r[1] + a) / 2 + Math.sin(l / 50) * 4, r[0] + n * 20 * u - i, a + 20), e.lineTo(r[0] + n * 20 * u + i, a + 20), e.quadraticCurveTo(r[0] + n * 22 * u, (r[1] + a) / 2, r[0] + i / 2, r[1]), e.fill();
 	}
 	e.restore();
-	let ne = .25 * c + .65 * t.dizzy ** 2, P = e.createRadialGradient(i / 2, a / 2, Math.min(i, a) * d3(.5, .22, t.dizzy), i / 2, a / 2, Math.hypot(i, a) * .56);
-	P.addColorStop(0, "#0000"), P.addColorStop(1, `rgba(0,0,0,${ne})`), e.fillStyle = P, e.fillRect(0, 0, i, a);
+	let te = .25 * c + .65 * t.dizzy ** 2, ne = e.createRadialGradient(i / 2, a / 2, Math.min(i, a) * db(.5, .22, t.dizzy), i / 2, a / 2, Math.hypot(i, a) * .56);
+	ne.addColorStop(0, "#0000"), ne.addColorStop(1, `rgba(0,0,0,${te})`), e.fillStyle = ne, e.fillRect(0, 0, i, a);
 }
-var v3 = 440, y3 = 180, b3 = (e) => v3 - e / 100 * 330, x3 = b3(62);
-function S3(e, t) {
-	let n = Array.from({ length: 41 }, (e, n) => [t.radiusAt(n / 40 * 15) * 330 / 15, b3(n * 2.5)]);
+var vb = 440, yb = 180, bb = (e) => vb - e / 100 * 330, xb = bb(62);
+function Sb(e, t) {
+	let n = Array.from({ length: 41 }, (e, n) => [t.radiusAt(n / 40 * 15) * 330 / 15, bb(n * 2.5)]);
 	e.beginPath();
-	for (let [t, r] of n) e.lineTo(y3 - t, r);
-	for (let [t, r] of n.reverse()) e.lineTo(y3 + t, r);
+	for (let [t, r] of n) e.lineTo(yb - t, r);
+	for (let [t, r] of n.reverse()) e.lineTo(yb + t, r);
 	e.closePath();
 }
-function C3(e, t, n, r = 0) {
-	let [i, a] = [r + 22, 432], o = (e) => x3 + (b3(e.level) - x3) * n, s = (e) => Math.max(i, Math.min(a, e)), c = [...t].sort((e, t) => t.level - e.level);
+function Cb(e, t, n, r = 0) {
+	let [i, a] = [r + 22, 432], o = (e) => xb + (bb(e.level) - xb) * n, s = (e) => Math.max(i, Math.min(a, e)), c = [...t].sort((e, t) => t.level - e.level);
 	e.lineJoin = e.lineCap = "round", e.textAlign = "center", e.textBaseline = "middle";
 	for (let t of [-1, 1]) {
 		let n = c.filter((e, n) => n % 2 == (t < 0 ? 0 : 1)), r = n.map((e) => s(o(e)));
@@ -6743,20 +7899,20 @@ function C3(e, t, n, r = 0) {
 	}
 	e.globalAlpha = 1;
 }
-function w3(e, t) {
-	let { level: n, stir: r, reveal: i, time: a } = t, o = b3(n), s = Math.min(30, n * .6), c = (e) => o + Math.sin(e / 13 + a / 70) * 2.6 * r + Math.sin(e / 29 - a / 110) * 2 * r, l = () => {
+function wb(e, t) {
+	let { level: n, stir: r, reveal: i, time: a } = t, o = bb(n), s = Math.min(30, n * .6), c = (e) => o + Math.sin(e / 13 + a / 70) * 2.6 * r + Math.sin(e / 29 - a / 110) * 2 * r, l = () => {
 		e.beginPath();
 		for (let t = 60; t <= 300; t += 6) e.lineTo(t, c(t));
 	};
-	if (e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000", e.fillStyle = "#c98a4b", e.fillRect(-3600, v3, 7560, 470), e.lineWidth = 5, e.beginPath(), e.moveTo(-3600, v3), e.lineTo(3960, v3), e.stroke(), S3(e, t.shape), e.fillStyle = "#ffffffb0", e.fill(), e.save(), e.clip(), n > 0) {
-		e.fillStyle = "#fff1cf", e.fillRect(0, o - s, 360, s + 6), e.fillStyle = "#21100a", l(), e.lineTo(300, v3), e.lineTo(60, v3), e.fill(), e.fillStyle = "#b98a5a";
+	if (e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000", e.fillStyle = "#c98a4b", e.fillRect(-3600, vb, 7560, 470), e.lineWidth = 5, e.beginPath(), e.moveTo(-3600, vb), e.lineTo(3960, vb), e.stroke(), Sb(e, t.shape), e.fillStyle = "#ffffffb0", e.fill(), e.save(), e.clip(), n > 0) {
+		e.fillStyle = "#fff1cf", e.fillRect(0, o - s, 360, s + 6), e.fillStyle = "#21100a", l(), e.lineTo(300, vb), e.lineTo(60, vb), e.fill(), e.fillStyle = "#b98a5a";
 		for (let t = 0; t < 26; t++) {
-			let n = v3 - (t * 47 + a * (.02 + t % 5 * .006)) % 330;
+			let n = vb - (t * 47 + a * (.02 + t % 5 * .006)) % 330;
 			n < o + 5 || (e.beginPath(), e.arc(95 + t * 61 % 170, n, 1 + t % 3 * .6, 0, Math.PI * 2), e.fill());
 		}
 	}
 	e.restore();
-	let u = x3, d = u + 7.5;
+	let u = xb, d = u + 7.5;
 	e.save(), e.lineCap = "butt", e.lineJoin = "miter";
 	for (let [t, n, r] of [[
 		27,
@@ -6767,19 +7923,19 @@ function w3(e, t) {
 		"#ffc233",
 		0
 	]]) e.strokeStyle = n, e.lineWidth = t, e.beginPath(), e.moveTo(199, u - 23 + r), e.lineTo(199, u - 27), e.bezierCurveTo(199, u - 52, 161, u - 52, 161, u - 27), e.lineTo(161, u + 27), e.bezierCurveTo(161, u + 52, 199, u + 52, 199, u + 27), e.lineTo(199, d), e.lineTo(179 - r, d), e.stroke();
-	e.restore(), n > 0 && (e.save(), S3(e, t.shape), e.clip(), e.strokeStyle = "#fff1cf", e.lineWidth = 3, l(), e.stroke(), e.restore()), e.strokeStyle = "#ffffffa0", e.lineWidth = 7, e.beginPath(), e.moveTo(98, 138), e.quadraticCurveTo(96, 220, 114, 285), e.stroke(), e.strokeStyle = "#000", e.lineWidth = 5, S3(e, t.shape), e.stroke(), i && T3(e);
+	e.restore(), n > 0 && (e.save(), Sb(e, t.shape), e.clip(), e.strokeStyle = "#fff1cf", e.lineWidth = 3, l(), e.stroke(), e.restore()), e.strokeStyle = "#ffffffa0", e.lineWidth = 7, e.beginPath(), e.moveTo(98, 138), e.quadraticCurveTo(96, 220, 114, 285), e.stroke(), e.strokeStyle = "#000", e.lineWidth = 5, Sb(e, t.shape), e.stroke(), i && Tb(e);
 }
-function T3(e) {
-	e.strokeStyle = "#ff6161", e.lineWidth = 2, e.setLineDash([7, 6]), e.beginPath(), e.moveTo(55, x3), e.lineTo(305, x3), e.stroke(), e.setLineDash([]);
+function Tb(e) {
+	e.strokeStyle = "#ff6161", e.lineWidth = 2, e.setLineDash([7, 6]), e.beginPath(), e.moveTo(55, xb), e.lineTo(305, xb), e.stroke(), e.setLineDash([]);
 }
 // new-games/split-the-g/StatIcon.vue?vue&type=script&setup=true&lang.ts
-var E3 = {
+var Eb = {
 	key: 0,
 	viewBox: "0 0 24 24",
 	fill: "none",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, e6 = {
+}, e8 = {
 	key: 1,
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -6789,7 +7945,7 @@ var E3 = {
 	"stroke-linejoin": "round",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, t6 = ["d"], n6 = /* @__PURE__ */ wa({
+}, t8 = ["d"], n8 = /* @__PURE__ */ wa({
 	__name: "StatIcon",
 	props: { name: {} },
 	setup(e) {
@@ -6799,7 +7955,7 @@ var E3 = {
 			play: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
 			again: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"
 		};
-		return (n, r) => e.name === "coin" ? (J(), Y("svg", E3, [...r[0] ||= [
+		return (n, r) => e.name === "coin" ? (J(), Y("svg", Eb, [...r[0] ||= [
 			X("circle", {
 				cx: "12",
 				cy: "12",
@@ -6822,9 +7978,9 @@ var E3 = {
 				"stroke-linecap": "round",
 				"stroke-linejoin": "round"
 			}, null, -1)
-		]])) : (J(), Y("svg", e6, [X("path", { d: t[e.name] }, null, 8, t6)]));
+		]])) : (J(), Y("svg", e8, [X("path", { d: t[e.name] }, null, 8, t8)]));
 	}
-}), r6 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, i6 = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black py-1.5 text-center text-black", a6 = "flex items-center gap-1 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] max-[359px]:text-lg", o6 = "text-[11px] leading-tight font-bold text-black/60", s6 = /* @__PURE__ */ wa({
+}), r8 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, i8 = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black py-1.5 text-center text-black", a8 = "flex items-center gap-1 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] max-[359px]:text-lg", o8 = "text-[11px] leading-tight font-bold text-black/60", s8 = /* @__PURE__ */ wa({
 	__name: "StatBoxes",
 	props: {
 		pot: {},
@@ -6834,28 +7990,28 @@ var E3 = {
 	},
 	emits: ["club"],
 	setup(e) {
-		return (t, n) => (J(), Y("div", r6, [
-			X("div", { class: R([i6, "bg-yellowy"]) }, [ta((J(), Y("span", { class: R(a6) }, [Z(n6, {
+		return (t, n) => (J(), Y("div", r8, [
+			X("div", { class: z([i8, "bg-yellowy"]) }, [ta((J(), Y("span", { class: z(a8) }, [Z(n8, {
 				name: "coin",
 				class: "size-5"
-			}), Q(H(e.pot.toLocaleString("en-CA")), 1)])), [[K(vm), e.pot]]), X("span", { class: R(o6) }, "jackpot today")]),
-			X("div", { class: R([i6, "bg-white"]) }, [X("span", { class: R(a6) }, [Z(n6, {
+			}), Q(U(e.pot.toLocaleString("en-CA")), 1)])), [[K(vm), e.pot]]), X("span", { class: z(o8) }, "jackpot today")]),
+			X("div", { class: z([i8, "bg-white"]) }, [X("span", { class: z(a8) }, [Z(n8, {
 				name: "trophy",
 				class: "size-5"
-			}), Q(H(e.best ? `${Math.floor(e.best * 10) / 10}%` : "–"), 1)]), X("span", { class: R(o6) }, "best ever")]),
+			}), Q(U(e.best ? `${Math.floor(e.best * 10) / 10}%` : "–"), 1)]), X("span", { class: z(o8) }, "best ever")]),
 			X("button", {
 				type: "button",
-				class: R([i6, "bg-white active:translate-y-0.5"]),
+				class: z([i8, "bg-white active:translate-y-0.5"]),
 				"aria-label": "The club: this week, and big wins",
 				onClick: n[0] ||= (e) => t.$emit("club")
-			}, [X("span", { class: R(a6) }, [Z(n6, {
+			}, [X("span", { class: z(a8) }, [Z(n8, {
 				name: "crown",
 				class: "size-5"
-			}), Q(H(e.place ? `#${e.place}` : e.poured), 1)]), X("span", { class: R(o6) }, H(e.place ? `of ${e.poured} today` : "drank today"), 1)])
+			}), Q(U(e.place ? `#${e.place}` : e.poured), 1)]), X("span", { class: z(o8) }, U(e.place ? `of ${e.poured} today` : "drank today"), 1)])
 		]));
 	}
-}), c6 = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}", l6 = "\nprecision highp float;\nuniform vec2 size;\nuniform vec3 eye, right, up, ahead;\nuniform vec4 lens; // zoom, spread, cm per pixel, y of the middle\nuniform vec4 beer; // middle, lean, foam, cos\nuniform vec4 mood; // flow, lace, stir, dizzy\nuniform vec3 world; // sin, cos, seconds\nuniform float spin, hand, drift, near, spill, rock;\n/* Seen from outside, thick glass bends the light so the beer seems to fill it to its edge. From inside, it's where it is. */\nfloat swell;\nuniform vec4 bones[22]; // four fingers of 4 (knuckle to tip), thumb of 4, wrist, elbow\nuniform vec4 ball; // everything but the sleeve fits in it\nuniform sampler2D pub, label;\n\nfloat hash(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }\nfloat noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }\nfloat cloud(vec2 p){ return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.2; }\n/* Around the glass. The front and the back are alike, so it has no seam. */\nfloat turnOf(vec3 p){ return abs(atan(p.z,-p.x)); }\n/* The line of the glass: see \"Line\" in sim.ts. */\nuniform vec4 line[3]; uniform float widest;\nfloat inside(float y){ float t=clamp(y/15.,0.,1.),k=(t-line[2].y)/line[2].z;\n  return line[0].x+line[0].y*t+line[0].z*smoothstep(line[0].w,line[1].x,t)+line[1].y*smoothstep(line[1].z,line[1].w,t)+line[2].x*exp(-k*k); }\nvec3 toWorld(vec3 d){ return vec3(d.x,d.y*world.y-d.z*world.x,-d.y*world.x-d.z*world.y); }\nvec3 room(vec3 d){ vec3 w=normalize(toWorld(d)); return pow(texture2D(pub,vec2(atan(w.x,w.z)/6.28318+.5,asin(clamp(w.y,-1.,1.))/3.14159+.5)).rgb,vec3(2.2)); }\n\nfloat shell(vec3 p){ float r=length(p.xz); float foot=inside(p.y)+.2-.25*smoothstep(-.6,-1.1,p.y);\n  return max((r-foot)*.94,max(-1.1-p.y,p.y-15.)); }\nfloat above(vec3 p){ return p.y-(beer.x+p.z*beer.y+p.x*rock); }\nfloat drink(vec3 p){ return max(max((length(p.xz)-inside(p.y)-swell)*.94,(above(p)-beer.z)*beer.w),-p.y); }\n\nfloat bone(vec3 p,vec4 a,vec4 b){ vec3 ab=b.xyz-a.xyz; float t=clamp(dot(p-a.xyz,ab)/dot(ab,ab),0.,1.); return length(p-a.xyz-ab*t)-mix(a.w,b.w,t); }\nfloat melt(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }\n/* Slimmer between the joints, fuller at the tip */\nfloat finger(vec3 p,vec4 a,vec4 b,vec4 c,vec4 d){ return melt(melt(bone(p,a,b),bone(p,b,c),.22),bone(p,c,d),.16); }\nvec4 four(vec3 p){ return vec4(finger(p,bones[0],bones[1],bones[2],bones[3]),finger(p,bones[4],bones[5],bones[6],bones[7]),finger(p,bones[8],bones[9],bones[10],bones[11]),finger(p,bones[12],bones[13],bones[14],bones[15])); }\nfloat thumb(vec3 p){ return melt(melt(bone(p,bones[16],bones[17]),bone(p,bones[17],bones[18]),.5),bone(p,bones[18],bones[19]),.2); }\nfloat glass(vec3 p){ return max(length(p.xz)-inside(p.y)-.2,-1.1-p.y); }\nfloat hands(vec3 p){\n  vec4 f=four(p);\n  // Side by side, with a fold between them\n  float d=melt(melt(f.x,f.y,.12),melt(f.z,f.w,.12),.12);\n  // The back of the hand, from the wrist to each knuckle\n  vec4 w=vec4(bones[20].xyz,bones[20].w*.86);\n  float palm=melt(melt(bone(p,w,bones[0]),bone(p,w,bones[4]),.5),melt(bone(p,w,bones[8]),bone(p,w,bones[12]),.5),.5);\n  palm=melt(palm,bone(p,bones[20],bones[21]),.5);\n  d=melt(d,palm,.35);\n  // The ball of the thumb, and the web of skin up to the index finger\n  vec4 web=vec4(mix(bones[0].xyz,bones[17].xyz,.35),.5);\n  d=melt(d,melt(thumb(p),bone(p,web,vec4(bones[17].xyz,.72)),1.),1.);\n  // Soft where it presses on the glass\n  return d<.4?max(d,-glass(p)):d; }\nfloat sleeve(vec3 p){ vec3 ab=bones[21].xyz-bones[20].xyz; float l=length(ab); vec3 u=ab/l; float t=dot(p-bones[20].xyz,u);\n  float r=length(p-bones[20].xyz-u*t);\n  float cuff=smoothstep(3.6,3.3,t);\n  float wide=mix(1.95+.05*t+(.1*sin(t*1.15+p.x*.7+1.)+.05*sin(t*2.3-p.z*1.1+p.x*.5))*smoothstep(3.6,5.,t),2.02+.05*sin((t-1.7)*1.9),cuff);\n  return max((r-wide)*.85,1.7-t); }\nfloat arm(vec3 p){ float b=length(p-ball.xyz)-ball.w; return min(b<-ball.w*.35&&dot(p-bones[20].xyz,bones[21].xyz-bones[20].xyz)<0.?9.:sleeve(p),b>.25?b:hands(p)); }\nvec3 slopeOf(vec3 p){ vec2 e=vec2(.025,-.025);\n  return normalize(e.xyy*arm(p+e.xyy)+e.yyx*arm(p+e.yyx)+e.yxy*arm(p+e.yxy)+e.xxx*arm(p+e.xxx)); }\n\nconst vec3 LAMP=vec3(-.45,.75,.5);\n\n/* A nail on the last joint: x is how much of it is nail, y is its edge */\nvec2 nailOn(vec3 p,vec4 a,vec4 b,vec3 out2){ vec3 along=normalize(b.xyz-a.xyz); out2=normalize(out2-along*dot(out2,along)); vec3 side=cross(along,out2);\n  vec3 q=p-b.xyz; float x=dot(q,side)/(b.w*.6),y=(dot(q,along)-b.w*.16)/(b.w*.74); float k=pow(pow(abs(x),2.6)+pow(abs(y),2.6),1./2.6);\n  float faces=smoothstep(.25,.45,dot(q,out2)/b.w); return vec2(smoothstep(1.,.93,k),smoothstep(1.16,1.02,k)*smoothstep(.86,.98,k))*faces; }\n\nvec3 cloth(vec3 p,vec3 n,vec3 d,vec3 l){\n  vec3 u=normalize(bones[21].xyz-bones[20].xyz); vec3 q=p-bones[20].xyz; float t=dot(q,u);\n  vec3 across=normalize(cross(u,vec3(0.,0.,1.))); float a=atan(dot(q,across),dot(q,cross(u,across)));\n  float cuff=smoothstep(3.6,3.45,t);\n  // Ribs on the cuff, knitted rows above it\n  float ribs=.5+.5*cos(a*34.); float knit=.5+.5*cos(a*46.+sin(t*15.)*1.1); knit=mix(knit,noise(vec2(a*20.,t*9.)),.4);\n  float lit=max(0.,dot(n,l)*.62+.38); lit*=lit;\n  vec3 c=vec3(.016,.058,.044)*mix(.6+.6*knit,.45+.8*ribs,cuff);\n  c*=1.-.6*smoothstep(.3,.0,abs(t-3.55));\n  return c*(lit*2.5+.3)+vec3(.05,.08,.065)*pow(1.-max(0.,dot(n,-d)),3.)*.7; }\n\nvec3 skin(vec3 p,vec3 d){\n  vec3 n=slopeOf(p); vec3 l=normalize(LAMP);\n  float bodyD=hands(p);\n  float cover=sleeve(p);\n  if(cover<bodyD) return cloth(p,n,d,l);\n  vec4 f=four(p); float th=thumb(p);\n  // Pores and fine lines\n  vec2 grain=vec2(p.x+p.z*.7,p.y+p.z*.4);\n  n=normalize(n+(vec3(noise(grain*11.),noise(grain*11.+40.),noise(grain*11.+80.))-.5)*.09);\n  // Folds across the joints\n  float folds=0.,red=0.;\n  for(int i=0;i<5;i++){\n    vec4 a=i==0?bones[1]:i==1?bones[5]:i==2?bones[9]:i==3?bones[13]:bones[18];\n    vec4 b=i==0?bones[2]:i==1?bones[6]:i==2?bones[10]:i==3?bones[14]:bones[19];\n    vec4 z=i==0?bones[0]:i==1?bones[4]:i==2?bones[8]:i==3?bones[12]:bones[17];\n    vec3 u=normalize(b.xyz-z.xyz); vec3 q=p-a.xyz; float t=dot(q,u)/a.w; float close=smoothstep(1.7,1.,length(q)/a.w); if(close<=0.) continue;\n    vec3 away=normalize(vec3(a.x,i==4?3.:0.,a.z)); float back=smoothstep(-.1,.5,dot(q,away)/a.w);\n    float wob=(noise(grain*4.+float(i)*9.)-.5)*.16;\n    float line1=smoothstep(.055,.0,abs(t+wob))+.7*smoothstep(.045,.0,abs(t-.24+wob*1.3))+.7*smoothstep(.045,.0,abs(t+.24+wob*.7));\n    folds+=line1*close*back; red+=smoothstep(1.5,.4,length(q)/a.w)*back; }\n  float lit=dot(n,l); float soft=max(0.,lit*.62+.38); soft*=soft;\n  // Light goes a little way into skin: shadows start out red\n  vec3 light=vec3(soft)+vec3(.2,.045,.02)*smoothstep(-.35,.1,lit)*smoothstep(.6,.1,lit);\n  float tone=cloud(grain*.9),spots=noise(grain*3.1+5.);\n  vec3 c=mix(vec3(.56,.29,.185),vec3(.68,.39,.265),tone);\n  c=mix(c,vec3(.64,.25,.175),.3*spots+.32*min(1.,red));\n  // Tips have more blood in them\n  float tips=min(min(length(p-bones[3].xyz)-bones[3].w,length(p-bones[7].xyz)-bones[7].w),min(length(p-bones[11].xyz)-bones[11].w,length(p-bones[19].xyz)-bones[19].w));\n  c=mix(c,vec3(.7,.27,.2),.38*smoothstep(.55,0.,tips));\n  c*=1.-.3*min(1.,folds);\n  // Dark between the fingers, under the thumb, by the glass and in the cuff\n  float a1=min(min(f.x,f.y),min(f.z,f.w)); vec4 g=f-a1; float next=min(min(max(g.x,g.y),max(g.y,g.z)),max(g.z,g.w));\n  float shade=mix(.34,1.,smoothstep(0.,.34,next+max(0.,a1)*1.6));\n  shade*=mix(.5,1.,smoothstep(.0,.5,abs(th-a1)+max(0.,min(th,a1))*2.));\n  shade*=.5+.5*smoothstep(0.,.75,glass(p));\n  shade*=.45+.55*smoothstep(0.,.55,cover);\n  // The nail of the thumb. Those of the fingers are behind the glass, facing away\n  vec2 nail=nailOn(p,bones[18],bones[19],normalize(vec3(bones[19].x,0.,bones[19].z))+vec3(0.,.75,.1));\n  c=mix(c,vec3(.74,.42,.335),nail.x); c=mix(c,vec3(.5,.2,.15),.5*nail.y);\n  vec3 h=normalize(l-d); float nh=max(0.,dot(n,h));\n  vec3 col=c*(light*1.7+vec3(.15,.12,.12))*shade;\n  col+=vec3(.4,.13,.06)*pow(1.-max(0.,dot(n,-d)),3.)*.3*shade;\n  // Skin shines a little, twice: wide and narrow\n  col+=vec3(1.,.87,.74)*(pow(nh,9.)*.045+pow(nh,42.)*.06)*shade*(.6+.8*spots);\n  return col+vec3(1.,.94,.86)*(pow(nh,70.)*.4+pow(1.-max(0.,dot(n,-d)),4.)*.12)*nail.x;\n}\n\n/** Small round bubbles: how far to the middle of the closest one. */\nfloat bubble(vec2 p){ vec2 i=floor(p),f=fract(p); float d=1.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec2 o=vec2(float(x),float(y)); vec2 c=o+vec2(hash(i+o),hash(i+o+31.))-f; d=min(d,dot(c,c)); } return sqrt(d); }\nvec3 head(vec3 p,bool top){\n  vec2 q=top?p.xz-vec2(0.,drift):vec2(turnOf(p)*3.8,p.y);\n  float fine=noise(q*17.)*.5+noise(q*34.)*.5, soft=cloud(q*1.3);\n  vec3 c=mix(vec3(.86,.66,.4),vec3(1.,.86,.62),soft*.6+.4);\n  c*=.93+.1*fine;\n  float size=noise(q*1.7+9.);\n  float big=bubble(q*4.5),tiny=bubble(q*15.);\n  float rare=step(.86,hash(floor(q*1.9)));\n  c*=1.-.11*smoothstep(.42,.05,tiny)*(.4+size);\n  c*=1.-.2*smoothstep(.2,.1,big)*smoothstep(.55,.8,size)+.1*smoothstep(.1,.04,big)*rare;\n  return c;\n}\n\nvec3 stout(vec3 p,vec3 n,vec3 d,float h){\n  float edge=pow(1.-abs(dot(n,d)),3.);\n  vec3 c=vec3(.0065,.0028,.002)+vec3(.16,.022,.006)*edge*.55;\n  // Nitrogen settling: pale waves that sink along the glass\n  float a=turnOf(p);\n  float wave=cloud(vec2(a*9.,p.y*.5+world.z*1.3))*.6+noise(vec2(a*34.,p.y*.9+world.z*2.4))*.4;\n  c+=vec3(.11,.055,.024)*mood.z*smoothstep(.3,.85,wave)*(.15+.85*smoothstep(-11.,0.,h));\n  // The line under the head is a little soft, as in a real pint\n  float soft=h+.05*(noise(vec2(a*26.,2.))-.5);\n  return mix(c,vec3(.2,.1,.045),smoothstep(-.2,0.,soft)*.8);\n}\n\n/** Foam left on the glass, in rings and flecks. */\nfloat lace(vec3 p){\n  float h=above(p)-beer.z; if(h<0.||p.y>14.7||p.y<0.) return 0.;\n  float a=turnOf(p);\n  // Torn, grainy patches with holes: nearly whole where the beer stood between two swallows, only flecks in between\n  float w=p.y+(cloud(vec2(a*1.7,2.))-.5)*1.3;\n  float stood=max(smoothstep(.35,.9,noise(vec2(w*1.3+2.,4.))),smoothstep(1.6,0.,h)*.8);\n  float torn=cloud(vec2(a*8.,p.y*2.3)+cloud(vec2(a*4.,p.y)+7.)*.8)*.6+noise(vec2(a*37.,p.y*10.))*.24+noise(vec2(a*83.,p.y*22.)+3.)*.16;\n  float edge=.66-.2*stood;\n  float web=smoothstep(edge,edge+.07,torn)*(.62+.38*smoothstep(edge+.03,edge+.2,torn));\n  // What runs back down, in thin streaks\n  float film=.02+.09*pow(noise(vec2(a*24.,p.y*.35)),3.);\n  float crest=h+.22*(cloud(vec2(a*7.,3.))-.5)+.08*noise(vec2(a*30.,5.));\n  return clamp(clamp(web*.9+film,0.,.9)*mix(1.,.6,smoothstep(1.,8.,h))*smoothstep(14.7,13.4,p.y)+.95*smoothstep(.2,.02,crest),0.,.97)*mood.y;\n}\nvec4 print(vec3 p){\n  float a=atan(p.x,p.z)-spin; vec2 uv=vec2((a*4.+1.2)/8.,(p.y-7.1)/5.);\n  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) return vec4(0.);\n  return texture2D(label,uv);\n}\n\n/** The bar top, when the glass stands on it. */\nvec3 wood(vec3 p){\n  vec2 q=vec2(p.x*.16,p.y*1.5+cloud(vec2(p.x*.07,p.y*.4))*3.);\n  vec3 c=mix(vec3(.13,.045,.016),vec3(.3,.12,.045),cloud(q*vec2(1.,2.6)));\n  c*=.45+.65*exp((p.y+1.1)*.28);\n  return c*(1.-.7*exp(-abs(p.y+1.1)*1.5)*smoothstep(4.6,2.,abs(p.x)));\n}\n\n/** Where you look through the rim: x and z there, and y is how far. */\nvec3 onRim(vec3 o,vec3 d){ float t=(15.-o.y)/d.y; return vec3(o.x+d.x*t,t,o.z+d.z*t); }\n/** What you can't swallow runs over the rim at the corners of your mouth. out0 is how far past the rim, in cm. */\nvec3 over(vec3 col,vec3 p,float a,float out0){\n  float s=world.z,at=abs(a)-1.12;\n  float wob=(noise(vec2(out0*1.3-s*7.,a*3.))-.5)*.16+(noise(vec2(out0*3.1-s*11.,a*7.))-.5)*.07;\n  float wide=(.1+.3*spill)*(1.+.12*max(0.,out0))*smoothstep(-.5-1.6*spill,.1,out0);\n  float reach0=.5+7.*spill;\n  float m=(wide-.05-abs(at+wob))*line[2].w; m=min(m,(reach0-out0)*.6);\n  if(m<=-.12) return col;\n  // Thin at its edges, where the light comes through\n  float deep=smoothstep(0.,.45,m);\n  vec3 c=mix(vec3(.3,.115,.03),vec3(.02,.008,.004),deep);\n  // Foam that comes along, torn into streaks\n  float streak=noise(vec2(a*26.,out0*1.4-s*9.))*.6+noise(vec2(a*60.,out0*3.-s*14.))*.4;\n  float foam=smoothstep(.6,.8,streak+.55*(1.-smoothstep(-.9,.5,out0))-.1*deep);\n  c=mix(c,vec3(.72,.56,.36),foam*.62);\n  // Wet: it shines where it bends\n  float bend=noise(vec2(a*14.+wob*8.,out0*2.2-s*8.));\n  c+=vec3(1.,.8,.55)*(smoothstep(.72,.86,bend)*.4*deep+(1.-smoothstep(.05,.16,abs(m-.14)))*.12);\n  return mix(col,c,smoothstep(-.12,.1,m)*mix(.8,.97,deep)); }\n\nvoid main(){\n  vec2 s=gl_FragCoord.xy-size*.5;\n  if(mood.w>0.){ float k=sin(world.z*2.4)*.035*mood.w; s=mat2(cos(k),-sin(k),sin(k),cos(k))*s*(1.-.06*mood.w); }\n  vec3 ro=eye, rd=ahead*lens.x+(right*s.x+up*(s.y-lens.w))*lens.y;\n  vec3 look=rd;\n  bool side=lens.z>0.;\n  if(side){ ro+=right*s.x*lens.z+up*(s.y*lens.z+lens.w); look=ahead*30.+right*s.x*lens.z+up*(s.y*lens.z*.8+3.); }\n  rd=normalize(rd); look=normalize(look);\n\n  float tHand=1e3;\n  float tGlass=1e3;\n  { float b=dot(ro.xz,rd.xz),a=dot(rd.xz,rd.xz)+1e-6,c=dot(ro.xz,ro.xz)-widest; float k=b*b-a*c;\n    if(k>0.){ float t=max(0.,(-b-sqrt(k))/a),end=(-b+sqrt(k))/a;\n      for(int i=0;i<90;i++){ float d=shell(ro+rd*t); if(d<.006||(i==89&&d<.05)){tGlass=t;break;} t+=max(d,.004); if(t>end+.5) break; } } }\n\n  // Through the glass, to the beer\n  vec3 p=ro+rd*tGlass,q=p; float t=tGlass+.03; bool wet=false,opening=p.y>14.97;\n  swell=opening?0.:.13;\n  if(tGlass<999.){ for(int i=0;i<64;i++){ q=ro+rd*t; float d=drink(q); if(d<.008){wet=true;break;}\n    float e=opening?(inside(q.y)-length(q.xz))*.94:-shell(q); if(e<.004&&i>2) break; t+=max(.02,min(d,max(e,.02)+.02)); } q=ro+rd*t; }\n\n  // The hand, in front of the glass or behind it. Nobody sees it behind beer\n  if(hand>.5){\n    // Most of the picture can't touch it: skip that\n    vec3 m=ro-ball.xyz; float b=dot(m,rd),k=b*b-dot(m,m)+(ball.w+.05)*(ball.w+.05);\n    vec3 u=normalize(bones[21].xyz-bones[20].xyz),o=ro-bones[20].xyz; float du=dot(rd,u),ou=dot(o,u);\n    float A=1.-du*du+1e-5,B=dot(o,rd)-ou*du,C=dot(o,o)-ou*ou-9.; float K=B*B-A*C;\n    float from=1e3,to=0.;\n    if(k>0.){ from=-b-sqrt(k); to=-b+sqrt(k); }\n    if(K>0.){ float t0=(-B-sqrt(K))/A,t1=(-B+sqrt(K))/A; from=min(from,t0); to=max(to,t1); }\n    float k0=max(.5,from); to=min(to,wet?tGlass:75.);\n    for(int i=0;i<72;i++){ if(k0>to) break; float d=arm(ro+rd*k0); if(d<.01||(i==71&&d<.12)){tHand=k0;break;} k0+=d*.95; } }\n\n  vec3 back=room(look);\n  if(side&&ro.y+rd.y*20.<-1.1) back=wood(ro);\n  vec3 col;\n  if(tHand<tGlass) col=skin(ro+rd*tHand,rd);\n  else if(tGlass>999.) { col=back;\n    if(tHand<999.) col=skin(ro+rd*tHand,rd); }\n  else {\n    float r=length(p.xz);\n    float bend=(inside(p.y+.05)-inside(p.y-.05))*10.;\n    vec3 n=normalize(vec3(p.x/r,-bend,p.z/r));\n    bool rim=opening&&r>inside(15.)-.03;\n    float facing=opening?1.:abs(dot(n,rd));\n    vec4 ink=vec4(0.); float cling=0.;\n    if(!opening){ ink=print(p); cling=lace(p); }\n\n    if(wet){\n      float h=above(q); bool brim=opening&&t<tGlass+.05; bool top=brim||((h-beer.z)*beer.w>(length(q.xz)-inside(q.y))*.94-.004&&dot(rd,vec3(0.,beer.w,-beer.w*beer.y))<0.);\n      vec3 m=top?normalize(vec3(0.,1.,-beer.y)):normalize(vec3(q.x,0.,q.z));\n      if(!brim) h=top?beer.z:h;\n      if(!top&&h<0.) col=stout(q,m,rd,h);\n      else {\n        float lit=.66+.5*max(0.,dot(m,normalize(LAMP)));\n        float wall=length(q.xz)-inside(q.y);\n        col=head(q,top)*lit;\n        // Round, so it turns away from the light at the sides, and a little darker where the beer starts\n        if(side) col*=(.38+.62*smoothstep(0.,.95,facing))*(.86+.14*smoothstep(0.,.45,h));\n        if(top){\n          // It climbs a little against the glass, and lies in its shadow\n          col*=.8+.2*smoothstep(0.,-1.1,wall); col*=mix(.93,1.06,cloud(q.xz*.8-vec2(0.,drift*.8)));\n          // At your lips it gets thin, and the beer shows through\n          float lip=length(vec2(q.x*.55,q.z-line[2].w)); float thin=smoothstep(1.5,.2,lip+(cloud((q.xz-vec2(0.,drift))*3.)-.5)*1.1)*min(1.,mood.x*2.);\n          col=mix(col,vec3(.27,.13,.055),thin*.6); }\n        else col=mix(col,vec3(.45,.27,.13),smoothstep(.12,0.,h)*.6);\n      }\n    } else {\n      vec3 bent=normalize(rd-(opening?vec3(0.):n*.3*pow(1.-facing,2.)));\n      col=side?(q.y<-.0?mix(wood(ro),vec3(.02,.01,.008),.6):room(normalize(look-n*.35*pow(1.-facing,2.)))):room(bent);\n      if(tHand<999.) col=skin(ro+rd*tHand,rd)*.88;\n      col*=vec3(.9,.93,.92);\n      // The far wall, seen from inside\n      vec3 w=vec3(q.x,0.,q.z)/max(.1,length(q.xz));\n      if(q.y>0.){ float film=lace(q); float f=pow(1.-abs(dot(w,rd)),4.);\n        col=mix(col,col*.72+vec3(.05),f*.7);\n        vec4 behind=print(q); col=mix(col,vec3(.12,.1,.08),behind.a*.75);\n        col=mix(col,vec3(.8,.66,.45)*(.6+.25*max(0.,dot(-w,LAMP))),film);\n        col+=room(reflect(rd,-w))*(.03+.4*f); }\n    }\n\n    if(opening&&!rim){ }\n    else if(rim){ float shine=pow(noise(p.xz*.9+4.),2.); float e=min(1.,abs(r-inside(15.)-.09)/.1); col=col*mix(.75,.4,e)+vec3(.75,.78,.76)*(1.-e)*(.12+shine*.9)+room(reflect(rd,vec3(0.,1.,0.)))*.35; }\n    else {\n      col=mix(col,vec3(.86,.7,.46)*.75,cling);\n      float light=.45+.6*max(0.,dot(n,normalize(LAMP)));\n      col=mix(col,ink.rgb*light,ink.a);\n      float fresnel=.035+.75*pow(1.-facing,4.5);\n      vec3 mirror=room(side?reflect(look,n):reflect(rd,n));\n      col=col*(1.-fresnel*.8)+mirror*fresnel*1.3;\n      // Windows and lamps along the glass\n      float a=atan(n.x,n.z);\n      float strip=smoothstep(.09,.03,abs(a+.95+p.y*.004))*smoothstep(2.,5.,p.y)*smoothstep(14.6,12.5,p.y);\n      float thin=smoothstep(.035,.01,abs(a-1.08))*smoothstep(3.,6.,p.y)*smoothstep(14.,11.,p.y);\n      col+=vec3(1.,.93,.82)*(strip*.2+thin*.16);\n      if(p.y<0.) col=mix(col,vec3(.05,.03,.02)+mirror*.9,.55)+vec3(.25)*smoothstep(.12,.0,abs(p.y+.55))*(1.-facing);\n      col*=1.-.5*smoothstep(.32,.05,facing);\n    }\n  }\n  if(!side){\n    // The rim again, as a line that never gets thinner than a pixel: from far, it would fall apart into dashes\n    float lip=line[2].w+.09; vec3 h0=onRim(ro,rd),h1=onRim(ro,rd+right/lens.x),h2=onRim(ro,rd+up/lens.x);\n    float r0=length(h0.xz); float per=length(vec2(length(h1.xz)-r0,length(h2.xz)-r0))+1e-5;\n    if(h0.y>0.&&h1.y>0.&&h2.y>0.&&r0<20.){\n      float wide=max(.7,.1/per),off=abs(r0-lip)/per; float a0=atan(h0.x,h0.z);\n      float line0=(1.-smoothstep(wide-.5,wide+.6,off))*(1.-smoothstep(1.2,2.6,wide))\n        // Not past the sides, where a coarse picture would smear it\n        *step(abs(h0.x),lip+.1+h0.y/lens.x);\n      col=mix(col,vec3(.3,.29,.27)+vec3(.5,.47,.42)*pow(noise(h0.xz*.9+4.),2.),line0*.8);\n      if(spill>0.) col=over(col,h0,a0,r0-line[2].w);\n    }\n  }\n  // Your own face keeps the light off what's right under it\n  col*=1.-near*.55*smoothstep(-.28,-.56,s.y/size.y);\n  vec2 v=(gl_FragCoord.xy-size*.5)/size; float far=dot(v,v);\n  col*=1.-smoothstep(.12,.62,far)*(.45+.5*mood.w);\n  col*=1.-.55*mood.w*smoothstep(.02,.3,far);\n  col=col*1.25/(1.+col*.32);\n  col=pow(max(col,0.),vec3(1./2.2));\n  gl_FragColor=vec4(col+(hash(gl_FragCoord.xy+world.z)-.5)*.018,1.);\n}";
-function u6() {
+}), c8 = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}", l8 = "\nprecision highp float;\nuniform vec2 size;\nuniform vec3 eye, right, up, ahead;\nuniform vec4 lens; // zoom, spread, cm per pixel, y of the middle\nuniform vec4 beer; // middle, lean, foam, cos\nuniform vec4 mood; // flow, lace, stir, dizzy\nuniform vec3 world; // sin, cos, seconds\nuniform float spin, hand, drift, near, spill, rock;\n/* Seen from outside, thick glass bends the light so the beer seems to fill it to its edge. From inside, it's where it is. */\nfloat swell;\nuniform vec4 bones[22]; // four fingers of 4 (knuckle to tip), thumb of 4, wrist, elbow\nuniform vec4 ball; // everything but the sleeve fits in it\nuniform sampler2D pub, label;\n\nfloat hash(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }\nfloat noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }\nfloat cloud(vec2 p){ return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.2; }\n/* Around the glass. The front and the back are alike, so it has no seam. */\nfloat turnOf(vec3 p){ return abs(atan(p.z,-p.x)); }\n/* The line of the glass: see \"Line\" in sim.ts. */\nuniform vec4 line[3]; uniform float widest;\nfloat inside(float y){ float t=clamp(y/15.,0.,1.),k=(t-line[2].y)/line[2].z;\n  return line[0].x+line[0].y*t+line[0].z*smoothstep(line[0].w,line[1].x,t)+line[1].y*smoothstep(line[1].z,line[1].w,t)+line[2].x*exp(-k*k); }\nvec3 toWorld(vec3 d){ return vec3(d.x,d.y*world.y-d.z*world.x,-d.y*world.x-d.z*world.y); }\nvec3 room(vec3 d){ vec3 w=normalize(toWorld(d)); return pow(texture2D(pub,vec2(atan(w.x,w.z)/6.28318+.5,asin(clamp(w.y,-1.,1.))/3.14159+.5)).rgb,vec3(2.2)); }\n\nfloat shell(vec3 p){ float r=length(p.xz); float foot=inside(p.y)+.2-.25*smoothstep(-.6,-1.1,p.y);\n  return max((r-foot)*.94,max(-1.1-p.y,p.y-15.)); }\nfloat above(vec3 p){ return p.y-(beer.x+p.z*beer.y+p.x*rock); }\nfloat drink(vec3 p){ return max(max((length(p.xz)-inside(p.y)-swell)*.94,(above(p)-beer.z)*beer.w),-p.y); }\n\nfloat bone(vec3 p,vec4 a,vec4 b){ vec3 ab=b.xyz-a.xyz; float t=clamp(dot(p-a.xyz,ab)/dot(ab,ab),0.,1.); return length(p-a.xyz-ab*t)-mix(a.w,b.w,t); }\nfloat melt(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }\n/* Slimmer between the joints, fuller at the tip */\nfloat finger(vec3 p,vec4 a,vec4 b,vec4 c,vec4 d){ return melt(melt(bone(p,a,b),bone(p,b,c),.22),bone(p,c,d),.16); }\nvec4 four(vec3 p){ return vec4(finger(p,bones[0],bones[1],bones[2],bones[3]),finger(p,bones[4],bones[5],bones[6],bones[7]),finger(p,bones[8],bones[9],bones[10],bones[11]),finger(p,bones[12],bones[13],bones[14],bones[15])); }\nfloat thumb(vec3 p){ return melt(melt(bone(p,bones[16],bones[17]),bone(p,bones[17],bones[18]),.5),bone(p,bones[18],bones[19]),.2); }\nfloat glass(vec3 p){ return max(length(p.xz)-inside(p.y)-.2,-1.1-p.y); }\nfloat hands(vec3 p){\n  vec4 f=four(p);\n  // Side by side, with a fold between them\n  float d=melt(melt(f.x,f.y,.12),melt(f.z,f.w,.12),.12);\n  // The back of the hand, from the wrist to each knuckle\n  vec4 w=vec4(bones[20].xyz,bones[20].w*.86);\n  float palm=melt(melt(bone(p,w,bones[0]),bone(p,w,bones[4]),.5),melt(bone(p,w,bones[8]),bone(p,w,bones[12]),.5),.5);\n  palm=melt(palm,bone(p,bones[20],bones[21]),.5);\n  d=melt(d,palm,.35);\n  // The ball of the thumb, and the web of skin up to the index finger\n  vec4 web=vec4(mix(bones[0].xyz,bones[17].xyz,.35),.5);\n  d=melt(d,melt(thumb(p),bone(p,web,vec4(bones[17].xyz,.72)),1.),1.);\n  // Soft where it presses on the glass\n  return d<.4?max(d,-glass(p)):d; }\nfloat sleeve(vec3 p){ vec3 ab=bones[21].xyz-bones[20].xyz; float l=length(ab); vec3 u=ab/l; float t=dot(p-bones[20].xyz,u);\n  float r=length(p-bones[20].xyz-u*t);\n  float cuff=smoothstep(3.6,3.3,t);\n  float wide=mix(1.95+.05*t+(.1*sin(t*1.15+p.x*.7+1.)+.05*sin(t*2.3-p.z*1.1+p.x*.5))*smoothstep(3.6,5.,t),2.02+.05*sin((t-1.7)*1.9),cuff);\n  return max((r-wide)*.85,1.7-t); }\nfloat arm(vec3 p){ float b=length(p-ball.xyz)-ball.w; return min(b<-ball.w*.35&&dot(p-bones[20].xyz,bones[21].xyz-bones[20].xyz)<0.?9.:sleeve(p),b>.25?b:hands(p)); }\nvec3 slopeOf(vec3 p){ vec2 e=vec2(.025,-.025);\n  return normalize(e.xyy*arm(p+e.xyy)+e.yyx*arm(p+e.yyx)+e.yxy*arm(p+e.yxy)+e.xxx*arm(p+e.xxx)); }\n\nconst vec3 LAMP=vec3(-.45,.75,.5);\n\n/* A nail on the last joint: x is how much of it is nail, y is its edge */\nvec2 nailOn(vec3 p,vec4 a,vec4 b,vec3 out2){ vec3 along=normalize(b.xyz-a.xyz); out2=normalize(out2-along*dot(out2,along)); vec3 side=cross(along,out2);\n  vec3 q=p-b.xyz; float x=dot(q,side)/(b.w*.6),y=(dot(q,along)-b.w*.16)/(b.w*.74); float k=pow(pow(abs(x),2.6)+pow(abs(y),2.6),1./2.6);\n  float faces=smoothstep(.25,.45,dot(q,out2)/b.w); return vec2(smoothstep(1.,.93,k),smoothstep(1.16,1.02,k)*smoothstep(.86,.98,k))*faces; }\n\nvec3 cloth(vec3 p,vec3 n,vec3 d,vec3 l){\n  vec3 u=normalize(bones[21].xyz-bones[20].xyz); vec3 q=p-bones[20].xyz; float t=dot(q,u);\n  vec3 across=normalize(cross(u,vec3(0.,0.,1.))); float a=atan(dot(q,across),dot(q,cross(u,across)));\n  float cuff=smoothstep(3.6,3.45,t);\n  // Ribs on the cuff, knitted rows above it\n  float ribs=.5+.5*cos(a*34.); float knit=.5+.5*cos(a*46.+sin(t*15.)*1.1); knit=mix(knit,noise(vec2(a*20.,t*9.)),.4);\n  float lit=max(0.,dot(n,l)*.62+.38); lit*=lit;\n  vec3 c=vec3(.016,.058,.044)*mix(.6+.6*knit,.45+.8*ribs,cuff);\n  c*=1.-.6*smoothstep(.3,.0,abs(t-3.55));\n  return c*(lit*2.5+.3)+vec3(.05,.08,.065)*pow(1.-max(0.,dot(n,-d)),3.)*.7; }\n\nvec3 skin(vec3 p,vec3 d){\n  vec3 n=slopeOf(p); vec3 l=normalize(LAMP);\n  float bodyD=hands(p);\n  float cover=sleeve(p);\n  if(cover<bodyD) return cloth(p,n,d,l);\n  vec4 f=four(p); float th=thumb(p);\n  // Pores and fine lines\n  vec2 grain=vec2(p.x+p.z*.7,p.y+p.z*.4);\n  n=normalize(n+(vec3(noise(grain*11.),noise(grain*11.+40.),noise(grain*11.+80.))-.5)*.09);\n  // Folds across the joints\n  float folds=0.,red=0.;\n  for(int i=0;i<5;i++){\n    vec4 a=i==0?bones[1]:i==1?bones[5]:i==2?bones[9]:i==3?bones[13]:bones[18];\n    vec4 b=i==0?bones[2]:i==1?bones[6]:i==2?bones[10]:i==3?bones[14]:bones[19];\n    vec4 z=i==0?bones[0]:i==1?bones[4]:i==2?bones[8]:i==3?bones[12]:bones[17];\n    vec3 u=normalize(b.xyz-z.xyz); vec3 q=p-a.xyz; float t=dot(q,u)/a.w; float close=smoothstep(1.7,1.,length(q)/a.w); if(close<=0.) continue;\n    vec3 away=normalize(vec3(a.x,i==4?3.:0.,a.z)); float back=smoothstep(-.1,.5,dot(q,away)/a.w);\n    float wob=(noise(grain*4.+float(i)*9.)-.5)*.16;\n    float line1=smoothstep(.055,.0,abs(t+wob))+.7*smoothstep(.045,.0,abs(t-.24+wob*1.3))+.7*smoothstep(.045,.0,abs(t+.24+wob*.7));\n    folds+=line1*close*back; red+=smoothstep(1.5,.4,length(q)/a.w)*back; }\n  float lit=dot(n,l); float soft=max(0.,lit*.62+.38); soft*=soft;\n  // Light goes a little way into skin: shadows start out red\n  vec3 light=vec3(soft)+vec3(.2,.045,.02)*smoothstep(-.35,.1,lit)*smoothstep(.6,.1,lit);\n  float tone=cloud(grain*.9),spots=noise(grain*3.1+5.);\n  vec3 c=mix(vec3(.56,.29,.185),vec3(.68,.39,.265),tone);\n  c=mix(c,vec3(.64,.25,.175),.3*spots+.32*min(1.,red));\n  // Tips have more blood in them\n  float tips=min(min(length(p-bones[3].xyz)-bones[3].w,length(p-bones[7].xyz)-bones[7].w),min(length(p-bones[11].xyz)-bones[11].w,length(p-bones[19].xyz)-bones[19].w));\n  c=mix(c,vec3(.7,.27,.2),.38*smoothstep(.55,0.,tips));\n  c*=1.-.3*min(1.,folds);\n  // Dark between the fingers, under the thumb, by the glass and in the cuff\n  float a1=min(min(f.x,f.y),min(f.z,f.w)); vec4 g=f-a1; float next=min(min(max(g.x,g.y),max(g.y,g.z)),max(g.z,g.w));\n  float shade=mix(.34,1.,smoothstep(0.,.34,next+max(0.,a1)*1.6));\n  shade*=mix(.5,1.,smoothstep(.0,.5,abs(th-a1)+max(0.,min(th,a1))*2.));\n  shade*=.5+.5*smoothstep(0.,.75,glass(p));\n  shade*=.45+.55*smoothstep(0.,.55,cover);\n  // The nail of the thumb. Those of the fingers are behind the glass, facing away\n  vec2 nail=nailOn(p,bones[18],bones[19],normalize(vec3(bones[19].x,0.,bones[19].z))+vec3(0.,.75,.1));\n  c=mix(c,vec3(.74,.42,.335),nail.x); c=mix(c,vec3(.5,.2,.15),.5*nail.y);\n  vec3 h=normalize(l-d); float nh=max(0.,dot(n,h));\n  vec3 col=c*(light*1.7+vec3(.15,.12,.12))*shade;\n  col+=vec3(.4,.13,.06)*pow(1.-max(0.,dot(n,-d)),3.)*.3*shade;\n  // Skin shines a little, twice: wide and narrow\n  col+=vec3(1.,.87,.74)*(pow(nh,9.)*.045+pow(nh,42.)*.06)*shade*(.6+.8*spots);\n  return col+vec3(1.,.94,.86)*(pow(nh,70.)*.4+pow(1.-max(0.,dot(n,-d)),4.)*.12)*nail.x;\n}\n\n/** Small round bubbles: how far to the middle of the closest one. */\nfloat bubble(vec2 p){ vec2 i=floor(p),f=fract(p); float d=1.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec2 o=vec2(float(x),float(y)); vec2 c=o+vec2(hash(i+o),hash(i+o+31.))-f; d=min(d,dot(c,c)); } return sqrt(d); }\nvec3 head(vec3 p,bool top){\n  vec2 q=top?p.xz-vec2(0.,drift):vec2(turnOf(p)*3.8,p.y);\n  float fine=noise(q*17.)*.5+noise(q*34.)*.5, soft=cloud(q*1.3);\n  vec3 c=mix(vec3(.86,.66,.4),vec3(1.,.86,.62),soft*.6+.4);\n  c*=.93+.1*fine;\n  float size=noise(q*1.7+9.);\n  float big=bubble(q*4.5),tiny=bubble(q*15.);\n  float rare=step(.86,hash(floor(q*1.9)));\n  c*=1.-.11*smoothstep(.42,.05,tiny)*(.4+size);\n  c*=1.-.2*smoothstep(.2,.1,big)*smoothstep(.55,.8,size)+.1*smoothstep(.1,.04,big)*rare;\n  return c;\n}\n\nvec3 stout(vec3 p,vec3 n,vec3 d,float h){\n  float edge=pow(1.-abs(dot(n,d)),3.);\n  vec3 c=vec3(.0065,.0028,.002)+vec3(.16,.022,.006)*edge*.55;\n  // Nitrogen settling: pale waves that sink along the glass\n  float a=turnOf(p);\n  float wave=cloud(vec2(a*9.,p.y*.5+world.z*1.3))*.6+noise(vec2(a*34.,p.y*.9+world.z*2.4))*.4;\n  c+=vec3(.11,.055,.024)*mood.z*smoothstep(.3,.85,wave)*(.15+.85*smoothstep(-11.,0.,h));\n  // The line under the head is a little soft, as in a real pint\n  float soft=h+.05*(noise(vec2(a*26.,2.))-.5);\n  return mix(c,vec3(.2,.1,.045),smoothstep(-.2,0.,soft)*.8);\n}\n\n/** Foam left on the glass, in rings and flecks. */\nfloat lace(vec3 p){\n  float h=above(p)-beer.z; if(h<0.||p.y>14.7||p.y<0.) return 0.;\n  float a=turnOf(p);\n  // Torn, grainy patches with holes: nearly whole where the beer stood between two swallows, only flecks in between\n  float w=p.y+(cloud(vec2(a*1.7,2.))-.5)*1.3;\n  float stood=max(smoothstep(.35,.9,noise(vec2(w*1.3+2.,4.))),smoothstep(1.6,0.,h)*.8);\n  float torn=cloud(vec2(a*8.,p.y*2.3)+cloud(vec2(a*4.,p.y)+7.)*.8)*.6+noise(vec2(a*37.,p.y*10.))*.24+noise(vec2(a*83.,p.y*22.)+3.)*.16;\n  float edge=.66-.2*stood;\n  float web=smoothstep(edge,edge+.07,torn)*(.62+.38*smoothstep(edge+.03,edge+.2,torn));\n  // What runs back down, in thin streaks\n  float film=.02+.09*pow(noise(vec2(a*24.,p.y*.35)),3.);\n  float crest=h+.22*(cloud(vec2(a*7.,3.))-.5)+.08*noise(vec2(a*30.,5.));\n  return clamp(clamp(web*.9+film,0.,.9)*mix(1.,.6,smoothstep(1.,8.,h))*smoothstep(14.7,13.4,p.y)+.95*smoothstep(.2,.02,crest),0.,.97)*mood.y;\n}\nvec4 print(vec3 p){\n  float a=atan(p.x,p.z)-spin; vec2 uv=vec2((a*4.+1.2)/8.,(p.y-7.1)/5.);\n  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) return vec4(0.);\n  return texture2D(label,uv);\n}\n\n/** The bar top, when the glass stands on it. */\nvec3 wood(vec3 p){\n  vec2 q=vec2(p.x*.16,p.y*1.5+cloud(vec2(p.x*.07,p.y*.4))*3.);\n  vec3 c=mix(vec3(.13,.045,.016),vec3(.3,.12,.045),cloud(q*vec2(1.,2.6)));\n  c*=.45+.65*exp((p.y+1.1)*.28);\n  return c*(1.-.7*exp(-abs(p.y+1.1)*1.5)*smoothstep(4.6,2.,abs(p.x)));\n}\n\n/** Where you look through the rim: x and z there, and y is how far. */\nvec3 onRim(vec3 o,vec3 d){ float t=(15.-o.y)/d.y; return vec3(o.x+d.x*t,t,o.z+d.z*t); }\n/** What you can't swallow runs over the rim at the corners of your mouth. out0 is how far past the rim, in cm. */\nvec3 over(vec3 col,vec3 p,float a,float out0){\n  float s=world.z,at=abs(a)-1.12;\n  float wob=(noise(vec2(out0*1.3-s*7.,a*3.))-.5)*.16+(noise(vec2(out0*3.1-s*11.,a*7.))-.5)*.07;\n  float wide=(.1+.3*spill)*(1.+.12*max(0.,out0))*smoothstep(-.5-1.6*spill,.1,out0);\n  float reach0=.5+7.*spill;\n  float m=(wide-.05-abs(at+wob))*line[2].w; m=min(m,(reach0-out0)*.6);\n  if(m<=-.12) return col;\n  // Thin at its edges, where the light comes through\n  float deep=smoothstep(0.,.45,m);\n  vec3 c=mix(vec3(.3,.115,.03),vec3(.02,.008,.004),deep);\n  // Foam that comes along, torn into streaks\n  float streak=noise(vec2(a*26.,out0*1.4-s*9.))*.6+noise(vec2(a*60.,out0*3.-s*14.))*.4;\n  float foam=smoothstep(.6,.8,streak+.55*(1.-smoothstep(-.9,.5,out0))-.1*deep);\n  c=mix(c,vec3(.72,.56,.36),foam*.62);\n  // Wet: it shines where it bends\n  float bend=noise(vec2(a*14.+wob*8.,out0*2.2-s*8.));\n  c+=vec3(1.,.8,.55)*(smoothstep(.72,.86,bend)*.4*deep+(1.-smoothstep(.05,.16,abs(m-.14)))*.12);\n  return mix(col,c,smoothstep(-.12,.1,m)*mix(.8,.97,deep)); }\n\nvoid main(){\n  vec2 s=gl_FragCoord.xy-size*.5;\n  if(mood.w>0.){ float k=sin(world.z*2.4)*.035*mood.w; s=mat2(cos(k),-sin(k),sin(k),cos(k))*s*(1.-.06*mood.w); }\n  vec3 ro=eye, rd=ahead*lens.x+(right*s.x+up*(s.y-lens.w))*lens.y;\n  vec3 look=rd;\n  bool side=lens.z>0.;\n  if(side){ ro+=right*s.x*lens.z+up*(s.y*lens.z+lens.w); look=ahead*30.+right*s.x*lens.z+up*(s.y*lens.z*.8+3.); }\n  rd=normalize(rd); look=normalize(look);\n\n  float tHand=1e3;\n  float tGlass=1e3;\n  { float b=dot(ro.xz,rd.xz),a=dot(rd.xz,rd.xz)+1e-6,c=dot(ro.xz,ro.xz)-widest; float k=b*b-a*c;\n    if(k>0.){ float t=max(0.,(-b-sqrt(k))/a),end=(-b+sqrt(k))/a;\n      for(int i=0;i<90;i++){ float d=shell(ro+rd*t); if(d<.006||(i==89&&d<.05)){tGlass=t;break;} t+=max(d,.004); if(t>end+.5) break; } } }\n\n  // Through the glass, to the beer\n  vec3 p=ro+rd*tGlass,q=p; float t=tGlass+.03; bool wet=false,opening=p.y>14.97;\n  swell=opening?0.:.13;\n  if(tGlass<999.){ for(int i=0;i<64;i++){ q=ro+rd*t; float d=drink(q); if(d<.008){wet=true;break;}\n    float e=opening?(inside(q.y)-length(q.xz))*.94:-shell(q); if(e<.004&&i>2) break; t+=max(.02,min(d,max(e,.02)+.02)); } q=ro+rd*t; }\n\n  // The hand, in front of the glass or behind it. Nobody sees it behind beer\n  if(hand>.5){\n    // Most of the picture can't touch it: skip that\n    vec3 m=ro-ball.xyz; float b=dot(m,rd),k=b*b-dot(m,m)+(ball.w+.05)*(ball.w+.05);\n    vec3 u=normalize(bones[21].xyz-bones[20].xyz),o=ro-bones[20].xyz; float du=dot(rd,u),ou=dot(o,u);\n    float A=1.-du*du+1e-5,B=dot(o,rd)-ou*du,C=dot(o,o)-ou*ou-9.; float K=B*B-A*C;\n    float from=1e3,to=0.;\n    if(k>0.){ from=-b-sqrt(k); to=-b+sqrt(k); }\n    if(K>0.){ float t0=(-B-sqrt(K))/A,t1=(-B+sqrt(K))/A; from=min(from,t0); to=max(to,t1); }\n    float k0=max(.5,from); to=min(to,wet?tGlass:75.);\n    for(int i=0;i<72;i++){ if(k0>to) break; float d=arm(ro+rd*k0); if(d<.01||(i==71&&d<.12)){tHand=k0;break;} k0+=d*.95; } }\n\n  vec3 back=room(look);\n  if(side&&ro.y+rd.y*20.<-1.1) back=wood(ro);\n  vec3 col;\n  if(tHand<tGlass) col=skin(ro+rd*tHand,rd);\n  else if(tGlass>999.) { col=back;\n    if(tHand<999.) col=skin(ro+rd*tHand,rd); }\n  else {\n    float r=length(p.xz);\n    float bend=(inside(p.y+.05)-inside(p.y-.05))*10.;\n    vec3 n=normalize(vec3(p.x/r,-bend,p.z/r));\n    bool rim=opening&&r>inside(15.)-.03;\n    float facing=opening?1.:abs(dot(n,rd));\n    vec4 ink=vec4(0.); float cling=0.;\n    if(!opening){ ink=print(p); cling=lace(p); }\n\n    if(wet){\n      float h=above(q); bool brim=opening&&t<tGlass+.05; bool top=brim||((h-beer.z)*beer.w>(length(q.xz)-inside(q.y))*.94-.004&&dot(rd,vec3(0.,beer.w,-beer.w*beer.y))<0.);\n      vec3 m=top?normalize(vec3(0.,1.,-beer.y)):normalize(vec3(q.x,0.,q.z));\n      if(!brim) h=top?beer.z:h;\n      if(!top&&h<0.) col=stout(q,m,rd,h);\n      else {\n        float lit=.66+.5*max(0.,dot(m,normalize(LAMP)));\n        float wall=length(q.xz)-inside(q.y);\n        col=head(q,top)*lit;\n        // Round, so it turns away from the light at the sides, and a little darker where the beer starts\n        if(side) col*=(.38+.62*smoothstep(0.,.95,facing))*(.86+.14*smoothstep(0.,.45,h));\n        if(top){\n          // It climbs a little against the glass, and lies in its shadow\n          col*=.8+.2*smoothstep(0.,-1.1,wall); col*=mix(.93,1.06,cloud(q.xz*.8-vec2(0.,drift*.8)));\n          // At your lips it gets thin, and the beer shows through\n          float lip=length(vec2(q.x*.55,q.z-line[2].w)); float thin=smoothstep(1.5,.2,lip+(cloud((q.xz-vec2(0.,drift))*3.)-.5)*1.1)*min(1.,mood.x*2.);\n          col=mix(col,vec3(.27,.13,.055),thin*.6); }\n        else col=mix(col,vec3(.45,.27,.13),smoothstep(.12,0.,h)*.6);\n      }\n    } else {\n      vec3 bent=normalize(rd-(opening?vec3(0.):n*.3*pow(1.-facing,2.)));\n      col=side?(q.y<-.0?mix(wood(ro),vec3(.02,.01,.008),.6):room(normalize(look-n*.35*pow(1.-facing,2.)))):room(bent);\n      if(tHand<999.) col=skin(ro+rd*tHand,rd)*.88;\n      col*=vec3(.9,.93,.92);\n      // The far wall, seen from inside\n      vec3 w=vec3(q.x,0.,q.z)/max(.1,length(q.xz));\n      if(q.y>0.){ float film=lace(q); float f=pow(1.-abs(dot(w,rd)),4.);\n        col=mix(col,col*.72+vec3(.05),f*.7);\n        vec4 behind=print(q); col=mix(col,vec3(.12,.1,.08),behind.a*.75);\n        col=mix(col,vec3(.8,.66,.45)*(.6+.25*max(0.,dot(-w,LAMP))),film);\n        col+=room(reflect(rd,-w))*(.03+.4*f); }\n    }\n\n    if(opening&&!rim){ }\n    else if(rim){ float shine=pow(noise(p.xz*.9+4.),2.); float e=min(1.,abs(r-inside(15.)-.09)/.1); col=col*mix(.75,.4,e)+vec3(.75,.78,.76)*(1.-e)*(.12+shine*.9)+room(reflect(rd,vec3(0.,1.,0.)))*.35; }\n    else {\n      col=mix(col,vec3(.86,.7,.46)*.75,cling);\n      float light=.45+.6*max(0.,dot(n,normalize(LAMP)));\n      col=mix(col,ink.rgb*light,ink.a);\n      float fresnel=.035+.75*pow(1.-facing,4.5);\n      vec3 mirror=room(side?reflect(look,n):reflect(rd,n));\n      col=col*(1.-fresnel*.8)+mirror*fresnel*1.3;\n      // Windows and lamps along the glass\n      float a=atan(n.x,n.z);\n      float strip=smoothstep(.09,.03,abs(a+.95+p.y*.004))*smoothstep(2.,5.,p.y)*smoothstep(14.6,12.5,p.y);\n      float thin=smoothstep(.035,.01,abs(a-1.08))*smoothstep(3.,6.,p.y)*smoothstep(14.,11.,p.y);\n      col+=vec3(1.,.93,.82)*(strip*.2+thin*.16);\n      if(p.y<0.) col=mix(col,vec3(.05,.03,.02)+mirror*.9,.55)+vec3(.25)*smoothstep(.12,.0,abs(p.y+.55))*(1.-facing);\n      col*=1.-.5*smoothstep(.32,.05,facing);\n    }\n  }\n  if(!side){\n    // The rim again, as a line that never gets thinner than a pixel: from far, it would fall apart into dashes\n    float lip=line[2].w+.09; vec3 h0=onRim(ro,rd),h1=onRim(ro,rd+right/lens.x),h2=onRim(ro,rd+up/lens.x);\n    float r0=length(h0.xz); float per=length(vec2(length(h1.xz)-r0,length(h2.xz)-r0))+1e-5;\n    if(h0.y>0.&&h1.y>0.&&h2.y>0.&&r0<20.){\n      float wide=max(.7,.1/per),off=abs(r0-lip)/per; float a0=atan(h0.x,h0.z);\n      float line0=(1.-smoothstep(wide-.5,wide+.6,off))*(1.-smoothstep(1.2,2.6,wide))\n        // Not past the sides, where a coarse picture would smear it\n        *step(abs(h0.x),lip+.1+h0.y/lens.x);\n      col=mix(col,vec3(.3,.29,.27)+vec3(.5,.47,.42)*pow(noise(h0.xz*.9+4.),2.),line0*.8);\n      if(spill>0.) col=over(col,h0,a0,r0-line[2].w);\n    }\n  }\n  // Your own face keeps the light off what's right under it\n  col*=1.-near*.55*smoothstep(-.28,-.56,s.y/size.y);\n  vec2 v=(gl_FragCoord.xy-size*.5)/size; float far=dot(v,v);\n  col*=1.-smoothstep(.12,.62,far)*(.45+.5*mood.w);\n  col*=1.-.55*mood.w*smoothstep(.02,.3,far);\n  col=col*1.25/(1.+col*.32);\n  col=pow(max(col,0.),vec3(1./2.2));\n  gl_FragColor=vec4(col+(hash(gl_FragCoord.xy+world.z)-.5)*.018,1.);\n}";
+function u8() {
 	let e = document.createElement("canvas");
 	e.width = 256, e.height = 128;
 	let t = e.getContext("2d"), n = 7, r = () => (n = n * 16807 % 0x7fffffff) / 0x7fffffff, i = (e, n, r, i, a) => {
@@ -6916,7 +8072,7 @@ function u6() {
 	}
 	return o;
 }
-function d6(e) {
+function d8(e) {
 	let t = (...t) => {
 		e.beginPath();
 		for (let [n, r] of t) e.lineTo(n, r);
@@ -6952,7 +8108,7 @@ function d6(e) {
 		e.beginPath(), e.ellipse(t * 157, -96, 4.6, 11, -t * .08, 0, Math.PI * 2), e.fill();
 	}
 }
-function f6() {
+function f8() {
 	let e = document.createElement("canvas");
 	e.width = 1024, e.height = 640;
 	let t = e.getContext("2d"), n = e.height - (9.3 - 7.1) * 128, [r, i] = [153.6, n + 96], a = "#c8922f";
@@ -6966,10 +8122,10 @@ function f6() {
 	let u = "OONNESS", d = 1024 - r - o * 1.35 - 20;
 	t.save(), t.translate(r + o * 1.35, i - 192 * .05), t.scale(Math.min(1, d / t.measureText(u).width), 1), t.fillText(u, 0, 0), t.restore();
 	let [f, p] = [r + 396.8, n - 130.56];
-	return t.save(), t.translate(f, p), t.scale(1.08, 1.08), t.fillStyle = t.strokeStyle = "#d9ab4a", d6(t), t.restore(), t.font = `600 ${192 * .2}px Georgia, "Times New Roman", serif`, t.textAlign = "center", t.fillStyle = a, t.fillText("EST. AT THE SHACK", f, i + 65.28), e;
+	return t.save(), t.translate(f, p), t.scale(1.08, 1.08), t.fillStyle = t.strokeStyle = "#d9ab4a", d8(t), t.restore(), t.font = `600 ${192 * .2}px Georgia, "Times New Roman", serif`, t.textAlign = "center", t.fillStyle = a, t.fillText("EST. AT THE SHACK", f, i + 65.28), e;
 }
-var p6 = (e, t, n) => e + (t - e) * n;
-function m6(e) {
+var p8 = (e, t, n) => e + (t - e) * n;
+function m8(e) {
 	let t = e.getContext("webgl", {
 		antialias: !1,
 		alpha: !1,
@@ -6977,7 +8133,7 @@ function m6(e) {
 	});
 	if (!t || !t.getShaderPrecisionFormat(t.FRAGMENT_SHADER, t.HIGH_FLOAT)?.precision) return;
 	let n = t.createProgram(), r = t.getExtension("KHR_parallel_shader_compile");
-	for (let [e, r] of [[t.VERTEX_SHADER, c6], [t.FRAGMENT_SHADER, l6]]) {
+	for (let [e, r] of [[t.VERTEX_SHADER, c8], [t.FRAGMENT_SHADER, l8]]) {
 		let i = t.createShader(e);
 		t.shaderSource(i, r), t.compileShader(i), t.attachShader(n, i);
 	}
@@ -7001,7 +8157,7 @@ function m6(e) {
 			-1,
 			3
 		]), e.STATIC_DRAW), e.enableVertexAttribArray(0), e.vertexAttribPointer(0, 2, e.FLOAT, !1, 0, 0);
-		for (let [t, [r, i]] of [["pub", u6()], ["label", f6()]].entries()) {
+		for (let [t, [r, i]] of [["pub", u8()], ["label", f8()]].entries()) {
 			e.activeTexture(e.TEXTURE0 + t), e.bindTexture(e.TEXTURE_2D, e.createTexture()), e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !0), e.texImage2D(e.TEXTURE_2D, 0, e.RGBA, e.RGBA, e.UNSIGNED_BYTE, i);
 			for (let [t, n] of [
 				[e.TEXTURE_MIN_FILTER, e.LINEAR],
@@ -7076,11 +8232,11 @@ function m6(e) {
 				let e = r.side.size * s;
 				c("eye", 0, 0, 30), c("right", 1, 0, 0), c("up", 0, 1, 0), c("ahead", 0, 0, -1), c("lens", 1, 0, 1 / e, 9.3 + (r.side.y * s - h / 2) / e);
 			} else {
-				let e = r.calm ? 0 : Math.sin(r.time / 900) * p6(.12, .04, r.raise), a = p6(-1.1, -6.3, r.raise) + e, o = p6(12.6, 3.6, r.raise), u = b([
+				let e = r.calm ? 0 : Math.sin(r.time / 900) * p8(.12, .04, r.raise), a = p8(-1.1, -6.3, r.raise) + e, o = p8(12.6, 3.6, r.raise), u = b([
 					0,
 					-a,
 					-o
-				]), d = p6(.36, .38 - .08 * Math.min(1, r.angle / 60), r.raise);
+				]), d = p8(.36, .38 - .08 * Math.min(1, r.angle / 60), r.raise);
 				c("eye", u[0], u[1] + 15, u[2] + i), c("right", 1, 0, 0), c("up", ...b([
 					0,
 					Math.cos(d),
@@ -7091,7 +8247,7 @@ function m6(e) {
 					Math.cos(d)
 				]));
 				let f = r.height - r.top - r.bottom, p = Math.max(.75, Math.min(1.45, f * s * .88 / (280 * x))), m = (r.height / 2 - r.top - f / 2) * s + (r.top || r.bottom ? 42 * x * p : 0);
-				c("lens", 310 * x * p6(p, 1, r.raise), 1, 0, m * (1 - r.raise));
+				c("lens", 310 * x * p8(p, 1, r.raise), 1, 0, m * (1 - r.raise));
 				let h = b([
 					13,
 					-22,
@@ -7099,7 +8255,7 @@ function m6(e) {
 				]), g = l(r.shape, r.calm ? 1 : r.grip), _ = g[20];
 				g.push([
 					h[0] + 2,
-					h[1] + p6(4, 6, r.raise),
+					h[1] + p8(4, 6, r.raise),
 					h[2] + i,
 					2.2
 				]), t.uniform4fv(t.getUniformLocation(n, "bones"), g.flat());
@@ -7121,47 +8277,47 @@ function m6(e) {
 	};
 }
 // new-games/split-the-g/SplitTheGPage.vue?vue&type=script&setup=true&lang.ts
-var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey" }, g6 = ["aria-label"], _6 = {
+var h8 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey" }, g8 = ["aria-label"], _8 = {
 	key: 0,
 	class: "pointer-events-none absolute inset-x-0 bottom-20 mx-auto lg:bottom-3 w-fit rounded-full border-[3px] border-black bg-yellowy px-4 py-1 font-black shadow-cartoon"
-}, v6 = {
+}, v8 = {
 	key: 0,
 	class: "font-tusker-7600 text-6xl tabular-nums"
-}, y6 = { class: "pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]" }, b6 = { class: "text-sm font-bold" }, x6 = { class: "flex items-center justify-center gap-1 text-sm font-bold text-black/60 [@media(max-height:600px)]:hidden" }, S6 = ["aria-pressed", "onClick"], C6 = { class: "w-6 text-center font-tusker-7600 text-lg leading-none" }, w6 = { class: "min-w-0 flex-1 truncate" }, T6 = {
+}, y8 = { class: "pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]" }, b8 = { class: "text-sm font-bold" }, x8 = { class: "flex items-center justify-center gap-1 text-sm font-bold text-black/60 [@media(max-height:600px)]:hidden" }, S8 = ["aria-pressed", "onClick"], C8 = { class: "w-6 text-center font-tusker-7600 text-lg leading-none" }, w8 = { class: "min-w-0 flex-1 truncate" }, T8 = {
 	key: 0,
 	class: "font-black text-emerald-700 tabular-nums"
-}, E6 = { class: "w-16 text-right tabular-nums" }, eb = {
+}, E8 = { class: "w-16 text-right tabular-nums" }, ex = {
 	key: 0,
 	class: "mt-2 flex gap-2"
-}, tb = ["value"], nb = ["value"], rb = {
+}, tx = ["value"], nx = ["value"], rx = {
 	key: 1,
 	class: "mt-1.5 text-sm font-bold tabular-nums"
-}, ib = { class: "text-sm font-bold" }, ab = {
+}, ix = { class: "text-sm font-bold" }, ax = {
 	key: 0,
 	class: "mt-2 flex items-center justify-center gap-2 text-sm font-black"
-}, ob = ["value", "disabled"], sb = ["value"], cb = {
+}, ox = ["value", "disabled"], sx = ["value"], cx = {
 	key: 1,
 	class: "mt-1 text-sm font-bold text-black/60"
-}, lb = {
+}, lx = {
 	key: 2,
 	class: "truncate text-sm font-bold text-black/60"
-}, ub = {
+}, ux = {
 	key: 3,
 	class: "truncate text-sm font-bold text-black/60"
-}, db = {
+}, dx = {
 	key: 3,
 	class: "font-bold"
-}, fb = {
+}, fx = {
 	key: 4,
 	class: "font-bold"
-}, pb = {
+}, px = {
 	key: 5,
 	class: "font-tusker-7600 text-4xl uppercase [paint-order:stroke_fill] max-lg:[-webkit-text-stroke:6px_#000]"
-}, mb = {
+}, mx = {
 	key: 7,
 	role: "alert",
 	class: "rounded-xl bg-white px-3 py-1 font-bold text-red-700"
-}, hb = ["disabled"], gb = { class: "pt-[0.12em]" }, _b = "split-the-g-pov", vb = /* @__PURE__ */ wa({
+}, hx = ["disabled"], gx = { class: "pt-[0.12em]" }, _x = "split-the-g-pov", vx = /* @__PURE__ */ wa({
 	__name: "SplitTheGPage",
 	props: { api: {} },
 	emits: ["feel"],
@@ -7173,56 +8329,56 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		], r = e, i = t, a = { mounted(e, { value: t }) {
 			let n = e.parentElement;
 			t && (n.scrollTop = e.offsetTop - n.offsetTop - n.clientHeight / 2);
-		} }, o = /* @__PURE__ */ G("loading"), s = /* @__PURE__ */ G(""), c = /* @__PURE__ */ G(), l = Tu(() => c.value?.board.find((e) => e.mine)), u = Tu(() => (c.value?.board.findIndex((e) => e.mine) ?? -1) + 1), d = /* @__PURE__ */ G(""), f = /* @__PURE__ */ G(), p = /* @__PURE__ */ G(), m = /* @__PURE__ */ G(), h = /* @__PURE__ */ G(0), g = /* @__PURE__ */ G(!1), _ = /* @__PURE__ */ G(), v = sm(), y = (e) => v?.data && c.value.board[e].score > 0 ? tm(v.data.pot, e + 1) : 0, b = Tu(() => Math.max(v?.records[u4.title]?.best ?? 0, g.value ? l.value?.score ?? 0 : 0)), x = /* @__PURE__ */ G(!1), S = /* @__PURE__ */ G(0);
+		} }, o = /* @__PURE__ */ G("loading"), s = /* @__PURE__ */ G(""), c = /* @__PURE__ */ G(), l = Tu(() => c.value?.board.find((e) => e.mine)), u = Tu(() => (c.value?.board.findIndex((e) => e.mine) ?? -1) + 1), d = /* @__PURE__ */ G(""), f = /* @__PURE__ */ G(), p = /* @__PURE__ */ G(), m = /* @__PURE__ */ G(), h = /* @__PURE__ */ G(0), g = /* @__PURE__ */ G(!1), _ = /* @__PURE__ */ G(), v = sm(), y = (e) => v?.data && c.value.board[e].score > 0 ? tm(v.data.pot, e + 1) : 0, b = Tu(() => Math.max(v?.records[u6.title]?.best ?? 0, g.value ? l.value?.score ?? 0 : 0)), x = /* @__PURE__ */ G(!1), S = /* @__PURE__ */ G(0);
 		function C() {
-			x.value = !1, localStorage.removeItem(`nullos.games.seen.${_b}`), S.value++;
+			x.value = !1, localStorage.removeItem(`nullos.games.seen.${_x}`), S.value++;
 		}
-		let w = Tu(() => v?.data?.jackpot?.shares.map((e) => `${e.mine ? "You" : e.name} +${e.won}`).join(", ")), T = hm(), E = gg(), D = 0, O = 0, k = 0, A = 0, j = 0, ee = !1, te = 0, M = 0, N = 1, ne = 0, P, F = /* @__PURE__ */ function(e) {
+		let w = Tu(() => v?.data?.jackpot?.shares.map((e) => `${e.mine ? "You" : e.name} +${e.won}`).join(", ")), T = hm(), E = gg(), D = 0, O = 0, k = 0, A = 0, j = 0, ee = !1, M = 0, N = 0, P = 1, te = 0, ne, F = /* @__PURE__ */ function(e) {
 			return gr(e, !0);
-		}(w4(0)), I = /* @__PURE__ */ G();
+		}(w6(0)), I = /* @__PURE__ */ G();
 		function re(e) {
 			let t = e.target;
-			I.value = Number(t.value), o.value === "ready" && (F.value = w4(I.value)), t.blur();
+			I.value = Number(t.value), o.value === "ready" && (F.value = w6(I.value)), t.blur();
 		}
-		let L = E4(F.value), ie = [], ae = 0, oe = 0, se = /* @__PURE__ */ G(!1), ce = 0, z = 0, le = /* @__PURE__ */ new Set(), ue = 0, B = 0, V = 0, de = 0, fe = /* @__PURE__ */ G(1), pe = 0, me = /* @__PURE__ */ G("you"), he = 0, ge = {
+		let L = E6(F.value), ie = [], ae = 0, oe = 0, R = /* @__PURE__ */ G(!1), se = 0, B = 0, ce = /* @__PURE__ */ new Set(), le = 0, V = 0, ue = 0, de = 0, fe = /* @__PURE__ */ G(1), pe = 0, me = /* @__PURE__ */ G("you"), H = 0, he = {
 			you: "Ahhh…",
 			breath: "Out of breath!",
 			dry: "It stopped running: one gulp only"
-		}, _e = 0, ve = /* @__PURE__ */ G(), ye = /* @__PURE__ */ G(), be = {
+		}, ge = 0, _e = /* @__PURE__ */ G(), ve = /* @__PURE__ */ G(), ye = {
 			top: 0,
 			bottom: 0
-		}, xe = Tu(() => [
+		}, be = Tu(() => [
 			"waiting",
 			"drinking",
 			"saving"
-		].includes(o.value)), U = Tu(() => [
+		].includes(o.value)), W = Tu(() => [
 			"ready",
 			"starting",
 			"done",
 			"unsaved"
-		].includes(o.value)), Se, Ce = /* @__PURE__ */ G(!1), we = /* @__PURE__ */ G(!1), Te = /* @__PURE__ */ G(), Ee = /* @__PURE__ */ G(0);
-		function et() {
-			Se = Te.value && m6(Te.value), Ce.value = !!Se;
+		].includes(o.value)), xe, Se = /* @__PURE__ */ G(!1), Ce = /* @__PURE__ */ G(!1), we = /* @__PURE__ */ G(), Te = /* @__PURE__ */ G(0);
+		function Ee() {
+			xe = we.value && m8(we.value), Se.value = !!xe;
 		}
-		let tt = 0, nt = Tu(() => {
+		let et = 0, tt = Tu(() => {
 			let e = l.value;
 			return e ? e.score >= 99 ? "Split it!" : e.score >= 95 ? "So close!" : e.score >= 80 ? "Not bad" : e.offBy > 0 ? "Too scared" : "Too greedy" : "";
-		}), rt = Tu(() => {
+		}), nt = Tu(() => {
 			let e = l.value;
 			if (!e) return "";
 			let t = Math.abs(e.offBy / 100 * 15 * 10);
 			return t < .05 ? "Right through the middle." : `${t.toFixed(1)} mm ${e.offBy > 0 ? "above" : "below"} the middle of the G`;
-		}), it = (e) => `${e}${e === 1 ? "st" : e === 2 ? "nd" : e === 3 ? "rd" : "th"}`;
-		function at(e) {
+		}), rt = (e) => `${e}${e === 1 ? "st" : e === 2 ? "nd" : e === 3 ? "rd" : "th"}`;
+		function it(e) {
 			let t = c.value && c.value.day !== e.day;
 			c.value = e, [
 				"loading",
 				"ready",
 				"saving",
 				"done"
-			].includes(o.value) && (F.value = w4(o.value === "ready" ? I.value ?? e.shape : e.shape)), e.redo && (I.value === void 0 || o.value === "saving") && (I.value = (e.shape + +!!e.board.some((e) => e.mine)) % C4.length), A = performance.now() + e.resetsAt - e.serverNow, (o.value === "loading" || o.value === "done" && (t || !l.value)) && (l.value ? (de = 62 + l.value.offBy, h.value = l.value.score, g.value = !0, k = 1e400, o.value = "done") : (st(), g.value = !1, o.value = "ready"));
+			].includes(o.value) && (F.value = w6(o.value === "ready" ? I.value ?? e.shape : e.shape)), e.redo && (I.value === void 0 || o.value === "saving") && (I.value = (e.shape + +!!e.board.some((e) => e.mine)) % C6.length), A = performance.now() + e.resetsAt - e.serverNow, (o.value === "loading" || o.value === "done" && (t || !l.value)) && (l.value ? (de = 62 + l.value.offBy, h.value = l.value.score, g.value = !0, k = 1e400, o.value = "done") : (ot(), g.value = !1, o.value = "ready"));
 		}
-		async function ot() {
+		async function at() {
 			if (!(ee || document.hidden || ![
 				"loading",
 				"ready",
@@ -7235,7 +8391,7 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 						"loading",
 						"ready",
 						"done"
-					].includes(o.value) && at(e), o.value !== "ready" && (s.value = "");
+					].includes(o.value) && it(e), o.value !== "ready" && (s.value = "");
 				} catch (e) {
 					c.value || (s.value = e.message);
 				} finally {
@@ -7243,117 +8399,117 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				}
 			}
 		}
-		function st() {
-			L = E4(F.value), ie = [], de = d4, ce = V = 0, se.value = !1, le.clear(), fe.value = 1, pe = 0, me.value = "you";
+		function ot() {
+			L = E6(F.value), ie = [], de = d6, se = ue = 0, R.value = !1, ce.clear(), fe.value = 1, pe = 0, me.value = "you";
 		}
-		async function ct() {
+		async function st() {
 			if (o.value === "ready" || o.value === "done" && g.value && c.value?.redo) {
 				E.unlock(), o.value = "starting", s.value = "";
 				try {
 					let e = await r.api.start(c.value?.redo ? I.value : void 0);
-					P = {
+					ne = {
 						id: e.id,
-						glass: T4(e.seed, e.shape)
-					}, F.value = P.glass.shape, st(), g.value = !1, o.value = "waiting";
+						glass: T6(e.seed, e.shape)
+					}, F.value = ne.glass.shape, ot(), g.value = !1, o.value = "waiting";
 				} catch (e) {
 					s.value = e.message, o.value = "ready";
 				}
 			}
 		}
-		let lt = () => Math.max(240, Math.min(340, (p.value?.clientHeight ?? 0) * .75));
+		let ct = () => Math.max(240, Math.min(340, (p.value?.clientHeight ?? 0) * .75));
+		function lt(e) {
+			!R.value && ["waiting", "drinking"].includes(o.value) && L.letGo === void 0 && (e && (p.value?.setPointerCapture(e.pointerId), B = e.clientY), R.value = !0, se = 0, o.value === "waiting" && (ae = performance.now()), o.value = "drinking", i("feel", "light"));
+		}
 		function ut(e) {
-			!se.value && ["waiting", "drinking"].includes(o.value) && L.letGo === void 0 && (e && (p.value?.setPointerCapture(e.pointerId), z = e.clientY), se.value = !0, ce = 0, o.value === "waiting" && (ae = performance.now()), o.value = "drinking", i("feel", "light"));
+			if (!R.value || ce.has("Space")) return;
+			let t = ct();
+			B = Math.max(B, e.clientY), B = Math.min(B, e.clientY + t), se = (B - e.clientY) / t * f6;
 		}
-		function dt(e) {
-			if (!se.value || le.has("Space")) return;
-			let t = lt();
-			z = Math.max(z, e.clientY), z = Math.min(z, e.clientY + t), ce = (z - e.clientY) / t * f4;
+		function dt() {
+			R.value && (R.value = !1, L.drank ? (E.tone(500, 240, .1, .1), i("feel", "light")) : (ot(), o.value = "waiting"));
 		}
-		function ft() {
-			se.value && (se.value = !1, L.drank ? (E.tone(500, 240, .1, .1), i("feel", "light")) : (st(), o.value = "waiting"));
-		}
-		let pt = [
+		let ft = [
 			"Space",
 			"ArrowUp",
 			"ArrowDown"
 		];
-		function mt(e) {
-			pt.includes(e.code) && ["waiting", "drinking"].includes(o.value) && (e.type !== "keydown" || !e.target.closest?.("button, a, [role=dialog]") || se.value) && (e.preventDefault(), e.type === "keyup" ? (le.delete(e.code), e.code === "Space" && ft()) : e.repeat || (le.add(e.code), e.code === "Space" && ut()));
+		function pt(e) {
+			ft.includes(e.code) && ["waiting", "drinking"].includes(o.value) && (e.type !== "keydown" || !e.target.closest?.("button, a, [role=dialog]") || R.value) && (e.preventDefault(), e.type === "keyup" ? (ce.delete(e.code), e.code === "Space" && dt()) : e.repeat || (ce.add(e.code), e.code === "Space" && lt()));
 		}
-		function ht(e) {
+		function mt(e) {
 			for (e - ae > 300 && (ae = e - 300); e - ae >= 20 && !L.over;) {
-				ae += 20, le.has("Space") && (ce = Math.max(0, Math.min(f4, ce + (Number(le.has("ArrowUp")) - Number(le.has("ArrowDown"))) * 8)));
-				let e = se.value && ie.length < 1500 ? Math.max(1, Math.min(f4, Math.round(ce))) : 0;
+				ae += 20, ce.has("Space") && (se = Math.max(0, Math.min(f6, se + (Number(ce.has("ArrowUp")) - Number(ce.has("ArrowDown"))) * 8)));
+				let e = R.value && ie.length < 1500 ? Math.max(1, Math.min(f6, Math.round(se))) : 0;
 				ie.length < 1500 && ie.push(e);
 				let t = L.letGo === void 0;
-				t3(P.glass, L, e), t && L.letGo !== void 0 && (me.value = n3(L, e > 0));
+				tb(ne.glass, L, e), t && L.letGo !== void 0 && (me.value = nb(L, e > 0));
 			}
-			de = L.level, fe.value = Math.max(0, 1 - L.breath / m4), L.letGo !== void 0 && se.value && (se.value = !1, i("feel", "error"), E.tone(300, 120, .3, .15)), L.flow > 60 && e > he && (he = e + 150, E.tone(330, 130, .09, .07, "triangle"), i("feel", "light")), !L.drank && ie.length > 750 && (st(), o.value = "waiting"), L.flow > 0 && L.breath > V * 2e3 * Math.PI / P.glass.rhythm && (V++, E.tone(210, 95, .13, .2, "sine"), i("feel", "light")), fe.value < .5 && e > M && !L.over && (M = e + 260 + fe.value * 700, E.heartbeat()), L.over && (oe = e, E.tone(150, 60, .12, .25, "square", .75), gt());
+			de = L.level, fe.value = Math.max(0, 1 - L.breath / m6), L.letGo !== void 0 && R.value && (R.value = !1, i("feel", "error"), E.tone(300, 120, .3, .15)), L.flow > 60 && e > H && (H = e + 150, E.tone(330, 130, .09, .07, "triangle"), i("feel", "light")), !L.drank && ie.length > 750 && (ot(), o.value = "waiting"), L.flow > 0 && L.breath > ue * 2e3 * Math.PI / ne.glass.rhythm && (ue++, E.tone(210, 95, .13, .2, "sine"), i("feel", "light")), fe.value < .5 && e > N && !L.over && (N = e + 260 + fe.value * 700, E.heartbeat()), L.over && (oe = e, E.tone(150, 60, .12, .25, "square", .75), ht());
 		}
-		async function gt() {
-			if (P) {
+		async function ht() {
+			if (ne) {
 				o.value = "saving", s.value = "";
 				try {
-					let e = await r.api.finish(P.id, ie), t = oe + 1100 - performance.now();
-					if (t > 0 && await new Promise((e) => setTimeout(e, t)), at(e), !l.value) {
-						P = void 0, st(), o.value = "ready";
+					let e = await r.api.finish(ne.id, ie), t = oe + 1100 - performance.now();
+					if (t > 0 && await new Promise((e) => setTimeout(e, t)), it(e), !l.value) {
+						ne = void 0, ot(), o.value = "ready";
 						return;
 					}
-					h.value = te = 0, g.value = !1, D = performance.now(), o.value = "done";
+					h.value = M = 0, g.value = !1, D = performance.now(), o.value = "done";
 				} catch (e) {
 					s.value = e.message, o.value = "unsaved";
 				}
 			}
 		}
-		function _t() {
-			P = void 0, o.value = "loading", s.value = "", ot();
+		function gt() {
+			ne = void 0, o.value = "loading", s.value = "", at();
 		}
-		function vt() {
+		function _t() {
 			let { score: e } = l.value;
 			g.value = !0, h.value = e, O = performance.now(), k = 0, e >= 95 ? (m.value?.burst(.5, .5, e >= 99 ? 240 : 120), gm(p.value, e >= 99 ? 14 : 7), E.win(e >= 99)) : e >= 80 ? (m.value?.burst(.5, .5, 30), E.tone(523, 784, .25, .14)) : E.lose(), i("feel", e >= 80 ? "success" : "error");
 		}
-		function yt() {
-			document.hidden ? ft() : ot();
+		function vt() {
+			document.hidden ? dt() : at();
 		}
-		function bt(e) {
-			if (tt = requestAnimationFrame(bt), c.value && o.value === "done") {
+		function yt(e) {
+			if (et = requestAnimationFrame(yt), c.value && o.value === "done") {
 				let t = Math.max(0, Math.ceil((A - e) / 1e3)), n = (e) => String(e).padStart(2, "0");
 				d.value = `${n(Math.floor(t / 3600))}:${n(Math.floor(t / 60) % 60)}:${n(t % 60)}`;
 			}
-			e - j > (e > A ? 2e3 : 1e4) && ot();
+			e - j > (e > A ? 2e3 : 1e4) && at();
 			let t = c.value?.board ?? [];
-			if (g.value && k < t.length && e > O + 500 + k * 160 && E.tick(k++ + 2, .08), o.value === "drinking" && P && ht(e), o.value === "done" && !g.value) {
+			if (g.value && k < t.length && e > O + 500 + k * 160 && E.tick(k++ + 2, .08), o.value === "drinking" && ne && mt(e), o.value === "done" && !g.value) {
 				let t = Math.min(1, (e - D) / 900);
-				h.value = l.value.score * (1 - (1 - t) ** 3), h.value > te * 8 && E.tick(te++, .07), t === 1 && vt();
+				h.value = l.value.score * (1 - (1 - t) ** 3), h.value > M * 8 && E.tick(M++, .07), t === 1 && _t();
 			}
-			let n = Math.max(6, ...t.filter((e) => e.score > 0).map((e) => Math.abs(e.offBy))), r = o.value === "done" && g.value && e > O + 400 ? Math.min(2, Math.max(1, 50 / n)) : o.value === "done" && !T ? 2 : 1, i = Math.min(100, e - ne);
-			ne = e, N += (r - N) * (1 - Math.exp(-i / 160));
+			let n = Math.max(6, ...t.filter((e) => e.score > 0).map((e) => Math.abs(e.offBy))), r = o.value === "done" && g.value && e > O + 400 ? Math.min(2, Math.max(1, 50 / n)) : o.value === "done" && !T ? 2 : 1, i = Math.min(100, e - te);
+			te = e, P += (r - P) * (1 - Math.exp(-i / 160));
 			let a = o.value === "drinking" && !L.over ? L.angle : 0;
-			ue += (a - ue) * (1 - Math.exp(-i / (L.over ? 170 : 40))), B += (Number(o.value === "drinking" && a > 4) - B) * (1 - Math.exp(-i / 150));
+			le += (a - le) * (1 - Math.exp(-i / (L.over ? 170 : 40))), V += (Number(o.value === "drinking" && a > 4) - V) * (1 - Math.exp(-i / 150));
 			let s = f.value, u = s?.getContext("2d");
 			if (!s || !u) return;
 			let p = Math.min(2, window.devicePixelRatio || 1), m = Math.round(s.clientWidth * p), v = Math.round(s.clientHeight * p);
 			(s.width !== m || s.height !== v) && (s.width = m, s.height = v);
-			let y = !window.matchMedia("(min-width: 64rem)").matches, b = be.bottom ? 1 - Math.exp(-i / 120) : 1;
-			be.top += ((y ? ve.value?.offsetHeight ?? 0 : 0) - be.top) * b, be.bottom += ((y ? ye.value?.offsetHeight ?? 0 : 0) - be.bottom) * b;
-			let x = v - be.bottom * p, S = Math.min(m / 360, x / 470);
-			u.setTransform(1, 0, 0, 1, 0, 0), u.clearRect(0, 0, m, v), Se?.lost() && (Se = void 0, Ce.value = !1, ++Ee.value < 6 && pi(et));
-			let C = o.value === "loading" ? d4 : de;
-			_e = F.value.surfaceOf(F.value.volumeOf(C), ue, _e || 7.5);
+			let y = !window.matchMedia("(min-width: 64rem)").matches, b = ye.bottom ? 1 - Math.exp(-i / 120) : 1;
+			ye.top += ((y ? _e.value?.offsetHeight ?? 0 : 0) - ye.top) * b, ye.bottom += ((y ? ve.value?.offsetHeight ?? 0 : 0) - ye.bottom) * b;
+			let x = v - ye.bottom * p, S = Math.min(m / 360, x / 470);
+			u.setTransform(1, 0, 0, 1, 0, 0), u.clearRect(0, 0, m, v), xe?.lost() && (xe = void 0, Se.value = !1, ++Te.value < 6 && pi(Ee));
+			let C = o.value === "loading" ? d6 : de;
+			ge = F.value.surfaceOf(F.value.volumeOf(C), le, ge || 7.5);
 			let w = o.value === "drinking" ? L.flow - 60 : 0;
 			pe += ((w > 0 ? Math.min(1, .3 + w / 120) : 0) - pe) * (1 - Math.exp(-i / 70));
-			let ee = pe > .02 ? pe : 0, M = (e - D) / 1e3, I = o.value === "done" && !T && M < 1.3 ? .13 * Math.exp(-M * 2.4) * Math.sin(M * 13) * (1 - M / 1.3) : 0, re = Se?.check();
-			if (re === "failed" && (Se = void 0, Ce.value = !1), we.value = re === "preparing", Se?.draw({
+			let ee = pe > .02 ? pe : 0, N = (e - D) / 1e3, I = o.value === "done" && !T && N < 1.3 ? .13 * Math.exp(-N * 2.4) * Math.sin(N * 13) * (1 - N / 1.3) : 0, re = xe?.check();
+			if (re === "failed" && (xe = void 0, Se.value = !1), Ce.value = re === "preparing", xe?.draw({
 				shape: F.value,
 				width: s.clientWidth,
 				height: s.clientHeight,
-				top: be.top,
-				bottom: be.bottom,
-				middle: o.value === "done" ? de / 100 * 15 : _e,
+				top: ye.top,
+				bottom: ye.bottom,
+				middle: o.value === "done" ? de / 100 * 15 : ge,
 				foam: o.value === "done" ? 1.1 : L.foam,
-				angle: ue,
-				raise: B,
-				grip: B,
+				angle: le,
+				raise: V,
+				grip: V,
 				spill: ee,
 				rock: I,
 				flow: Math.min(1, L.flow / 60),
@@ -7364,19 +8520,19 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				time: e,
 				calm: T,
 				side: o.value === "done" ? {
-					size: S / p * 22 * N,
-					y: x / p - (470 - x3) * (S / p)
+					size: S / p * 22 * P,
+					y: x / p - (470 - xb) * (S / p)
 				} : void 0
-			}), Se && o.value !== "done") return;
+			}), xe && o.value !== "done") return;
 			if (o.value !== "done") {
-				_3(u, {
+				_b(u, {
 					shape: F.value,
 					width: m,
 					height: v,
 					level: C,
-					middle: _e / 15 * 100,
-					angle: ue,
-					raise: B,
+					middle: ge / 15 * 100,
+					angle: le,
+					raise: V,
 					flow: Math.min(1, L.flow / 60),
 					spill: ee,
 					dizzy: o.value === "drinking" ? 1 - fe.value : 0,
@@ -7385,7 +8541,7 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				});
 				return;
 			}
-			if (u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), u.translate(180, x3), u.scale(N, N), u.translate(-180, -x3), Se ? g.value && T3(u) : w3(u, {
+			if (u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), u.translate(180, xb), u.scale(P, P), u.translate(-180, -xb), xe ? g.value && Tb(u) : wb(u, {
 				shape: F.value,
 				level: de,
 				stir: Math.exp(-(e - D) / 260),
@@ -7396,30 +8552,30 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				...e,
 				place: t + 1
 			})).filter((e) => e.place <= 16 || e.mine);
-			u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), C3(u, ie.reverse().slice(0, k).map((e) => ({
+			u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), Cb(u, ie.reverse().slice(0, k).map((e) => ({
 				name: e.mine ? "You" : e.name,
 				level: 62 + e.offBy,
 				mine: e.mine,
 				place: e.place,
 				dim: _.value !== void 0 && _.value !== e.place - 1
-			})), N, Math.max(0, (be.top * p - (x - 470 * S)) / S));
+			})), P, Math.max(0, (ye.top * p - (x - 470 * S)) / S));
 		}
 		return po(() => {
-			et(), ot(), tt = requestAnimationFrame(bt), document.addEventListener("visibilitychange", yt), document.addEventListener("keydown", mt), document.addEventListener("keyup", mt);
+			Ee(), at(), et = requestAnimationFrame(yt), document.addEventListener("visibilitychange", vt), document.addEventListener("keydown", pt), document.addEventListener("keyup", pt);
 		}), go(() => {
-			cancelAnimationFrame(tt), document.removeEventListener("visibilitychange", yt), document.removeEventListener("keydown", mt), document.removeEventListener("keyup", mt), E.close(), Se?.close();
-		}), (e, t) => (J(), Y("div", h6, [
+			cancelAnimationFrame(et), document.removeEventListener("visibilitychange", vt), document.removeEventListener("keydown", pt), document.removeEventListener("keyup", pt), E.close(), xe?.close();
+		}), (e, t) => (J(), Y("div", h8, [
 			X("div", {
 				ref_key: "bar",
-				ref: ve,
-				class: R(["relative z-50 transition-opacity duration-300 lg:col-start-2 lg:row-start-1 lg:bg-white", xe.value && "max-lg:pointer-events-none max-lg:opacity-0"])
+				ref: _e,
+				class: z(["relative z-50 transition-opacity duration-300 lg:col-start-2 lg:row-start-1 lg:bg-white", be.value && "max-lg:pointer-events-none max-lg:opacity-0"])
 			}, [(J(), Sl(mg, {
 				key: S.value,
 				class: "max-lg:[&_h1]:text-white [&>.h-11]:hidden",
 				sound: K(E),
 				game: {
-					...K(u4),
-					id: _b
+					...K(u6),
+					id: _x
 				},
 				"how-to": n,
 				quiet: o.value !== "ready" && !(o.value === "done" && g.value)
@@ -7430,7 +8586,7 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				"sound",
 				"game",
 				"quiet"
-			])), K(v)?.data ? (J(), Sl(s6, {
+			])), K(v)?.data ? (J(), Sl(s8, {
 				key: 0,
 				pot: K(v).data.pot,
 				best: b.value,
@@ -7454,26 +8610,26 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				ref_key: "stage",
 				ref: p,
 				class: "touch-none overflow-hidden select-none max-lg:absolute max-lg:inset-0 lg:relative lg:min-h-0 lg:col-start-1 lg:row-span-full lg:row-start-1 lg:border-y-0 lg:border-r-[3px] lg:border-black",
-				onPointerdown: t[2] ||= xp((e) => ut(e), ["prevent"]),
-				onPointermove: dt,
-				onPointerup: t[3] ||= (e) => ft(),
-				onPointercancel: t[4] ||= (e) => ft()
+				onPointerdown: t[2] ||= xp((e) => lt(e), ["prevent"]),
+				onPointermove: ut,
+				onPointerup: t[3] ||= (e) => dt(),
+				onPointercancel: t[4] ||= (e) => dt()
 			}, [
 				ta((J(), Y("canvas", {
-					key: Ee.value,
+					key: Te.value,
 					ref_key: "realCanvas",
-					ref: Te,
+					ref: we,
 					class: "absolute inset-0 block h-full w-full",
 					"aria-hidden": "true"
-				})), [[rf, Ce.value]]),
+				})), [[rf, Se.value]]),
 				X("canvas", {
 					ref_key: "canvas",
 					ref: f,
 					class: "absolute inset-0 block h-full w-full",
 					role: "img",
 					"aria-label": o.value === "done" ? "A pint glass with a G on it" : "A pint in your hand, seen through your own eyes"
-				}, null, 8, g6),
-				o.value === "waiting" ? (J(), Y("p", _6, " Hold, and slide up to drink ")) : $("", !0),
+				}, null, 8, g8),
+				o.value === "waiting" ? (J(), Y("p", _8, " Hold, and slide up to drink ")) : $("", !0),
 				Z(ym, {
 					ref_key: "confetti",
 					ref: m
@@ -7481,103 +8637,103 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			], 544),
 			X("div", {
 				ref_key: "panel",
-				ref: ye,
-				class: R(["relative z-10 flex shrink-0 items-center justify-center px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:h-72 lg:bg-white", [!U.value && "max-lg:bg-linear-to-t max-lg:from-black/80 max-lg:to-transparent max-lg:pt-10 max-lg:text-white", xe.value && "pointer-events-none max-lg:min-h-24"]])
+				ref: ve,
+				class: z(["relative z-10 flex shrink-0 items-center justify-center px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:h-72 lg:bg-white", [!W.value && "max-lg:bg-linear-to-t max-lg:from-black/80 max-lg:to-transparent max-lg:pt-10 max-lg:text-white", be.value && "pointer-events-none max-lg:min-h-24"]])
 			}, [X("div", {
-				class: R(["w-full max-w-sm", U.value && "max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-3 max-lg:shadow-cartoon"]),
+				class: z(["w-full max-w-sm", W.value && "max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-3 max-lg:shadow-cartoon"]),
 				"aria-live": "polite"
 			}, [
-				o.value === "done" && l.value && !g.value ? (J(), Y("p", v6, H(h.value.toFixed(2)) + "%", 1)) : o.value === "done" && l.value ? (J(), Y(q, { key: 1 }, [
-					ta((J(), Y("h2", y6, [Q(H(nt.value) + " " + H(l.value.score.toFixed(2)) + "%", 1)])), [[K(vm), nt.value]]),
-					X("p", b6, H(rt.value) + H(rt.value.endsWith(".") ? "" : ".") + " " + H(l.value.shirt > 4 ? `${l.value.shirt} ml on your shirt.` : "") + " " + H(u.value === 1 && l.value.score ? "You're in the lead!" : `${it(u.value)} of ${c.value.board.length} so far.`) + " " + H(y(u.value - 1) ? `Worth ${y(u.value - 1)} coins if it holds.` : ""), 1),
-					X("p", x6, [Z(n6, {
+				o.value === "done" && l.value && !g.value ? (J(), Y("p", v8, U(h.value.toFixed(2)) + "%", 1)) : o.value === "done" && l.value ? (J(), Y(q, { key: 1 }, [
+					ta((J(), Y("h2", y8, [Q(U(tt.value) + " " + U(l.value.score.toFixed(2)) + "%", 1)])), [[K(vm), tt.value]]),
+					X("p", b8, U(nt.value) + U(nt.value.endsWith(".") ? "" : ".") + " " + U(l.value.shirt > 4 ? `${l.value.shirt} ml on your shirt.` : "") + " " + U(u.value === 1 && l.value.score ? "You're in the lead!" : `${rt(u.value)} of ${c.value.board.length} so far.`) + " " + U(y(u.value - 1) ? `Worth ${y(u.value - 1)} coins if it holds.` : ""), 1),
+					X("p", x8, [Z(n8, {
 						name: "trophy",
 						class: "size-4"
-					}), Q("Best ever: " + H(b.value.toFixed(2)) + "%" + H(b.value && l.value.score >= b.value ? " (new!)" : ""), 1)]),
-					X("ol", { class: R(["mt-2 [@media(max-height:600px)]:hidden touch-pan-y overflow-y-auto overscroll-contain rounded-xl border-[3px] border-black text-left", c.value.redo ? "max-h-14 [@media(min-height:700px)]:max-h-29" : "max-h-28 [@media(min-height:700px)]:max-h-39"]) }, [(J(!0), Y(q, null, Eo(c.value.board, (e, t) => ta((J(), Y("li", {
+					}), Q("Best ever: " + U(b.value.toFixed(2)) + "%" + U(b.value && l.value.score >= b.value ? " (new!)" : ""), 1)]),
+					X("ol", { class: z(["mt-2 [@media(max-height:600px)]:hidden touch-pan-y overflow-y-auto overscroll-contain rounded-xl border-[3px] border-black text-left", c.value.redo ? "max-h-14 [@media(min-height:700px)]:max-h-29" : "max-h-28 [@media(min-height:700px)]:max-h-39"]) }, [(J(!0), Y(q, null, Eo(c.value.board, (e, t) => ta((J(), Y("li", {
 						key: t,
 						class: "border-t border-black/10 first:border-t-0"
 					}, [X("button", {
 						type: "button",
-						class: R(["flex min-h-9 w-full items-center gap-2 px-3 text-left text-sm font-bold", e.mine ? "bg-yellowy" : _.value === t && "bg-black/10"]),
+						class: z(["flex min-h-9 w-full items-center gap-2 px-3 text-left text-sm font-bold", e.mine ? "bg-yellowy" : _.value === t && "bg-black/10"]),
 						"aria-pressed": _.value === t,
 						onClick: (e) => _.value = _.value === t ? void 0 : t
 					}, [
-						X("span", C6, H([
+						X("span", C8, U([
 							"🥇",
 							"🥈",
 							"🥉"
 						][t] ?? t + 1), 1),
-						X("span", w6, H(e.mine ? "You" : e.name), 1),
-						y(t) ? (J(), Y("span", T6, "+" + H(y(t)), 1)) : $("", !0),
-						X("span", E6, H(e.score.toFixed(2)) + "%", 1)
-					], 10, S6)])), [[a, e.mine]])), 128))], 2),
-					c.value.redo ? (J(), Y("div", eb, [X("select", {
+						X("span", w8, U(e.mine ? "You" : e.name), 1),
+						y(t) ? (J(), Y("span", T8, "+" + U(y(t)), 1)) : $("", !0),
+						X("span", E8, U(e.score.toFixed(2)) + "%", 1)
+					], 10, S8)])), [[a, e.mine]])), 128))], 2),
+					c.value.redo ? (J(), Y("div", ex, [X("select", {
 						value: I.value,
 						"aria-label": "Glass, for testing",
 						class: "min-h-11 w-32 max-[359px]:w-24 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-2 text-base font-black",
 						onChange: re
-					}, [(J(!0), Y(q, null, Eo(K(C4), (e, t) => (J(), Y("option", {
+					}, [(J(!0), Y(q, null, Eo(K(C6), (e, t) => (J(), Y("option", {
 						key: e.name,
 						value: t
-					}, H(e.name), 9, nb))), 128))], 40, tb), X("button", {
+					}, U(e.name), 9, nx))), 128))], 40, tx), X("button", {
 						type: "button",
 						class: "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-[3px] border-black bg-greeny font-black whitespace-nowrap shadow-cartoon max-[359px]:text-sm active:translate-y-0.5",
 						"data-key": "Space",
-						onClick: ct
-					}, [Z(n6, {
+						onClick: st
+					}, [Z(n8, {
 						name: "again",
 						class: "size-5"
-					}), t[6] ||= Q("Drink another ", -1)])])) : (J(), Y("p", rb, "Next pint in " + H(d.value), 1))
+					}), t[6] ||= Q("Drink another ", -1)])])) : (J(), Y("p", rx, "Next pint in " + U(d.value), 1))
 				], 64)) : o.value === "ready" || o.value === "starting" ? (J(), Y(q, { key: 2 }, [
 					t[8] ||= X("h2", { class: "pt-[0.12em] font-tusker-7600 text-4xl leading-[1.15] uppercase" }, "Split the G", -1),
-					X("p", ib, H(c.value?.redo ? "" : `Today's glass: ${F.value.name}. `) + "Get the black line across the middle of the G, in one go. " + H(K(v)?.data ? "The 3 closest share the jackpot at midnight." : "A last mouthful goes down after you stop."), 1),
-					c.value?.redo ? (J(), Y("label", ab, [t[7] ||= Q(" Glass (testing) ", -1), X("select", {
+					X("p", ix, U(c.value?.redo ? "" : `Today's glass: ${F.value.name}. `) + "Get the black line across the middle of the G, in one go. " + U(K(v)?.data ? "The 3 closest share the jackpot at midnight." : "A last mouthful goes down after you stop."), 1),
+					c.value?.redo ? (J(), Y("label", ax, [t[7] ||= Q(" Glass (testing) ", -1), X("select", {
 						value: I.value,
 						disabled: o.value === "starting",
 						class: "min-h-11 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-3 text-base font-black text-black",
 						onChange: re
-					}, [(J(!0), Y(q, null, Eo(K(C4), (e, t) => (J(), Y("option", {
+					}, [(J(!0), Y(q, null, Eo(K(C6), (e, t) => (J(), Y("option", {
 						key: e.name,
 						value: t
-					}, H(e.name), 9, sb))), 128))], 40, ob)])) : (J(), Y("p", cb, H(c.value?.poured ? `${c.value.poured} drank theirs today. Drink yours to see where they landed.` : "Be the first to drink today."), 1)),
-					w.value && !c.value?.redo ? (J(), Y("p", lb, "Last time: " + H(w.value), 1)) : c.value?.champion && !c.value.redo ? (J(), Y("p", ub, " Yesterday's winner: " + H(c.value.champion.name) + ", " + H(c.value.champion.score.toFixed(2)) + "% ", 1)) : $("", !0)
-				], 64)) : o.value === "loading" && !s.value ? (J(), Y("p", db, "Loading…")) : o.value === "waiting" ? (J(), Y("p", fb, "Your glass: " + H(F.value.name) + ". Ready when you are.", 1)) : o.value === "drinking" && (se.value || me.value === "you") ? (J(), Y("p", pb, H(fe.value < .3 ? "Out of air…" : "Let go to stop"), 1)) : o.value === "drinking" || o.value === "saving" ? (J(), Y("p", {
+					}, U(e.name), 9, sx))), 128))], 40, ox)])) : (J(), Y("p", cx, U(c.value?.poured ? `${c.value.poured} drank theirs today. Drink yours to see where they landed.` : "Be the first to drink today."), 1)),
+					w.value && !c.value?.redo ? (J(), Y("p", lx, "Last time: " + U(w.value), 1)) : c.value?.champion && !c.value.redo ? (J(), Y("p", ux, " Yesterday's winner: " + U(c.value.champion.name) + ", " + U(c.value.champion.score.toFixed(2)) + "% ", 1)) : $("", !0)
+				], 64)) : o.value === "loading" && !s.value ? (J(), Y("p", dx, "Loading…")) : o.value === "waiting" ? (J(), Y("p", fx, "Your glass: " + U(F.value.name) + ". Ready when you are.", 1)) : o.value === "drinking" && (R.value || me.value === "you") ? (J(), Y("p", px, U(fe.value < .3 ? "Out of air…" : "Let go to stop"), 1)) : o.value === "drinking" || o.value === "saving" ? (J(), Y("p", {
 					key: 6,
-					class: R(me.value === "you" ? "font-bold" : "font-tusker-7600 text-3xl uppercase")
-				}, H(ge[me.value]), 3)) : $("", !0),
-				s.value ? (J(), Y("p", mb, H(s.value), 1)) : $("", !0),
+					class: z(me.value === "you" ? "font-bold" : "font-tusker-7600 text-3xl uppercase")
+				}, U(he[me.value]), 3)) : $("", !0),
+				s.value ? (J(), Y("p", mx, U(s.value), 1)) : $("", !0),
 				o.value === "ready" || o.value === "starting" ? (J(), Y("button", {
 					key: 8,
 					type: "button",
 					class: "mt-3 h-16 w-full rounded-2xl border-[3px] border-black flex items-center justify-center gap-2 bg-greeny font-tusker-7600 text-2xl whitespace-nowrap text-black max-[359px]:text-xl shadow-cartoon active:translate-y-0.5 disabled:opacity-60",
-					disabled: o.value === "starting" || we.value,
+					disabled: o.value === "starting" || Ce.value,
 					"data-key": "Space",
-					onClick: ct
-				}, [Z(n6, {
+					onClick: st
+				}, [Z(n8, {
 					name: "play",
 					class: "size-6"
-				}), X("span", gb, H(we.value ? "Pouring…" : "Grab today's pint"), 1)], 8, hb)) : o.value === "unsaved" ? (J(), Y("button", {
+				}), X("span", gx, U(Ce.value ? "Pouring…" : "Grab today's pint"), 1)], 8, hx)) : o.value === "unsaved" ? (J(), Y("button", {
 					key: 9,
 					type: "button",
 					class: "mt-3 w-full rounded-2xl border-[3px] border-black bg-yellowy px-4 py-2.5 text-lg font-black shadow-cartoon active:translate-y-0.5",
-					onClick: gt
+					onClick: ht
 				}, " Send my gulp again ")) : $("", !0),
 				o.value === "unsaved" ? (J(), Y("button", {
 					key: 10,
 					type: "button",
 					class: "mt-1 min-h-11 w-full font-black",
-					onClick: _t
+					onClick: gt
 				}, "Start over")) : $("", !0)
 			], 2)], 2)
 		]));
 	}
-}), yb = { class: "flex items-center gap-2 px-2 pt-[max(0.25rem,env(safe-area-inset-top))] pb-1.5" }, bb = { class: "min-w-0 flex-1 truncate pt-[0.12em] text-center font-tusker-7600 text-xl leading-[1.15] uppercase sm:text-2xl" }, xb = /* @__PURE__ */ wa({
+}), yx = { class: "flex items-center gap-2 px-2 pt-[max(0.25rem,env(safe-area-inset-top))] pb-1.5" }, bx = { class: "min-w-0 flex-1 truncate pt-[0.12em] text-center font-tusker-7600 text-xl leading-[1.15] uppercase sm:text-2xl" }, xx = /* @__PURE__ */ wa({
 	__name: "GameBar",
 	props: { title: {} },
 	emits: ["quit"],
 	setup(e) {
-		return (t, n) => (J(), Y("header", yb, [
+		return (t, n) => (J(), Y("header", yx, [
 			X("a", {
 				href: "/games",
 				"aria-label": "Quit, back to the games",
@@ -7593,20 +8749,20 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				"stroke-linejoin": "round",
 				"aria-hidden": "true"
 			}, [X("path", { d: "m12 19-7-7 7-7M19 12H5" })], -1), X("span", { class: "pt-[0.12em] leading-[1.15]" }, "Quit", -1)]]),
-			X("h1", bb, H(e.title), 1),
+			X("h1", bx, U(e.title), 1),
 			n[2] ||= X("span", { class: "w-11 shrink-0" }, null, -1)
 		]));
 	}
-}), Sb = {
+}), Sx = {
 	key: 1,
 	class: "flex h-svh flex-col"
-}, Cb = {
+}, Cx = {
 	key: 0,
 	class: "m-auto w-full max-w-sm p-4 text-center"
-}, wb = {
+}, wx = {
 	role: "alert",
 	class: "rounded-2xl border-[3px] border-black bg-bluey p-5 shadow-cartoon"
-}, Tb = { class: "font-tusker-7600 text-3xl uppercase" }, Eb = { class: "mt-1 font-bold" }, e8 = /* @__PURE__ */ wa({
+}, Tx = { class: "font-tusker-7600 text-3xl uppercase" }, Ex = { class: "mt-1 font-bold" }, e5 = /* @__PURE__ */ wa({
 	__name: "GameRoot",
 	props: {
 		page: { type: [Object, Function] },
@@ -7627,18 +8783,18 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		}
 		return i(), (t, a) => {
 			var o;
-			return n.value === "ready" ? (J(), Sl((o = e.page, g(o) ? wo(So, o, !1) || o : o || Co), ce(iu({ key: 0 }, e.pageProps)), {
-				header: ea(() => [Z(xb, {
+			return n.value === "ready" ? (J(), Sl((o = e.page, g(o) ? wo(So, o, !1) || o : o || Co), se(iu({ key: 0 }, e.pageProps)), {
+				header: ea(() => [Z(xx, {
 					title: e.title,
 					onQuit: a[0] ||= (e) => t.$emit("quit")
 				}, null, 8, ["title"])]),
 				_: 1
-			}, 16)) : (J(), Y("div", Sb, [Z(xb, {
+			}, 16)) : (J(), Y("div", Sx, [Z(xx, {
 				title: e.title,
 				onQuit: a[1] ||= (e) => t.$emit("quit")
-			}, null, 8, ["title"]), n.value === "failed" ? (J(), Y("div", Cb, [X("div", wb, [
-				X("h2", Tb, H(e.title) + " can't start", 1),
-				X("p", Eb, H(r.value), 1),
+			}, null, 8, ["title"]), n.value === "failed" ? (J(), Y("div", Cx, [X("div", wx, [
+				X("h2", Tx, U(e.title) + " can't start", 1),
+				X("p", Ex, U(r.value), 1),
 				X("button", {
 					type: "button",
 					class: "mt-4 min-h-14 w-full rounded-2xl border-[3px] border-black bg-yellowy text-xl font-black shadow-cartoon active:translate-y-0.5",
@@ -7647,14 +8803,14 @@ var h6 = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			])])) : $("", !0)]));
 		};
 	}
-}), t8 = "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-pan-x:initial;--tw-pan-y:initial;--tw-pinch-zoom:initial;--tw-space-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:\"\";--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%}}}@layer theme{:root,:host{--color-red-700:oklch(50.5% .213 27.518);--color-emerald-700:oklch(50.8% .118 165.612);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--font-weight-normal:400;--font-weight-bold:700;--font-weight-black:900;--leading-tight:1.25;--radius-sm:.25rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--ease-out:cubic-bezier(0, 0, .2, 1);--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--color-yellowy:#ffe927;--color-bluey:#70acfe;--color-greeny:#5fd0b4;--color-pinky:#ff9cdd;--color-orangey:#ffa24b;--color-purpley:#c891f3;--color-reddy:#ff6161;--color-gold:#ffc233;--font-tusker-7600:tusker-7600, Impact, sans-serif}}@layer base,components;@layer utilities{.pointer-events-none{pointer-events:none}.invisible{visibility:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.inset-x-0{inset-inline:0}.inset-x-2{inset-inline:calc(var(--spacing) * 2)}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.top-0{top:0}.top-1\\/2{top:50%}.top-1\\/3{top:33.3333%}.top-2{top:calc(var(--spacing) * 2)}.top-6{top:calc(var(--spacing) * 6)}.top-20{top:calc(var(--spacing) * 20)}.top-\\[38\\%\\]{top:38%}.top-\\[42\\%\\]{top:42%}.top-full{top:100%}.right-2{right:calc(var(--spacing) * 2)}.bottom-2{bottom:calc(var(--spacing) * 2)}.bottom-3{bottom:calc(var(--spacing) * 3)}.bottom-10{bottom:calc(var(--spacing) * 10)}.bottom-20{bottom:calc(var(--spacing) * 20)}.bottom-full{bottom:100%}.left-2{left:calc(var(--spacing) * 2)}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-start-2{grid-column-start:2}.row-start-3{grid-row-start:3}.m-auto{margin:auto}.mx-2{margin-inline:calc(var(--spacing) * 2)}.mx-3{margin-inline:calc(var(--spacing) * 3)}.mx-4{margin-inline:calc(var(--spacing) * 4)}.mx-auto{margin-inline:auto}.mt-1{margin-top:var(--spacing)}.mt-1\\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-auto{margin-top:auto}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.-ml-1{margin-left:calc(var(--spacing) * -1)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-11{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11)}.size-14{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}.h-2{height:calc(var(--spacing) * 2)}.h-3{height:calc(var(--spacing) * 3)}.h-9{height:calc(var(--spacing) * 9)}.h-11{height:calc(var(--spacing) * 11)}.h-13{height:calc(var(--spacing) * 13)}.h-14{height:calc(var(--spacing) * 14)}.h-16{height:calc(var(--spacing) * 16)}.h-20{height:calc(var(--spacing) * 20)}.h-28{height:calc(var(--spacing) * 28)}.h-52{height:calc(var(--spacing) * 52)}.h-56{height:calc(var(--spacing) * 56)}.h-60{height:calc(var(--spacing) * 60)}.h-\\[88svh\\]{height:88svh}.h-full{height:100%}.h-svh{height:100svh}.max-h-14{max-height:calc(var(--spacing) * 14)}.max-h-28{max-height:calc(var(--spacing) * 28)}.max-h-\\[88svh\\]{max-height:88svh}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-9{min-height:calc(var(--spacing) * 9)}.min-h-11{min-height:calc(var(--spacing) * 11)}.min-h-12{min-height:calc(var(--spacing) * 12)}.min-h-13{min-height:calc(var(--spacing) * 13)}.min-h-14{min-height:calc(var(--spacing) * 14)}.w-6{width:calc(var(--spacing) * 6)}.w-11{width:calc(var(--spacing) * 11)}.w-14{width:calc(var(--spacing) * 14)}.w-16{width:calc(var(--spacing) * 16)}.w-18{width:calc(var(--spacing) * 18)}.w-20{width:calc(var(--spacing) * 20)}.w-32{width:calc(var(--spacing) * 32)}.w-\\[22\\%\\]{width:22%}.w-fit{width:fit-content}.w-full{width:100%}.max-w-\\[92\\%\\]{max-width:92%}.max-w-md{max-width:var(--container-md)}.max-w-sm{max-width:var(--container-sm)}.max-w-xs{max-width:var(--container-xs)}.min-w-0{min-width:0}.min-w-11{min-width:calc(var(--spacing) * 11)}.min-w-14{min-width:calc(var(--spacing) * 14)}.min-w-40{min-width:calc(var(--spacing) * 40)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.table-fixed{table-layout:fixed}.origin-left{transform-origin:0}.-translate-y-1\\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-3{--tw-translate-y:calc(var(--spacing) * -3);translate:var(--tw-translate-x) var(--tw-translate-y)}.scale-50{--tw-scale-x:50%;--tw-scale-y:50%;--tw-scale-z:50%;scale:var(--tw-scale-x) var(--tw-scale-y)}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-pointer{cursor:pointer}.touch-pan-y{--tw-pan-y:pan-y;touch-action:var(--tw-pan-x, ) var(--tw-pan-y, ) var(--tw-pinch-zoom, )}.touch-manipulation{touch-action:manipulation}.touch-none{touch-action:none}.auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}:where(.space-y-0\\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing) * var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overscroll-contain{overscroll-behavior:contain}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-\\[0\\.875rem\\]{border-radius:.875rem}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.border-x-4{border-inline-style:var(--tw-border-style);border-inline-width:4px}.border-y-\\[3px\\]{border-block-style:var(--tw-border-style);border-block-width:3px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-t-2{border-top-style:var(--tw-border-style);border-top-width:2px}.border-t-\\[3px\\]{border-top-style:var(--tw-border-style);border-top-width:3px}.border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.border-\\[\\#8a4f2a\\]\\/25{border-color:oklab(48.9462% .0593914 .0733466/.25)}.border-black{border-color:var(--color-black)}.border-black\\/10{border-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.border-black\\/10{border-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-\\[\\#0d1b46\\]{background-color:#0d1b46}.bg-\\[\\#2f7d5b\\]{background-color:#2f7d5b}.bg-\\[\\#8a4f2a\\]{background-color:#8a4f2a}.bg-\\[\\#160a3d\\]{background-color:#160a3d}.bg-\\[\\#12082f\\]{background-color:#12082f}.bg-\\[\\#fff1cf\\]{background-color:#fff1cf}.bg-black{background-color:var(--color-black)}.bg-black\\/10{background-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.bg-black\\/10{background-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-black\\/40{background-color:#0006}@supports (color:color-mix(in lab, red, red)){.bg-black\\/40{background-color:color-mix(in oklab, var(--color-black) 40%, transparent)}}.bg-black\\/50{background-color:#00000080}@supports (color:color-mix(in lab, red, red)){.bg-black\\/50{background-color:color-mix(in oklab, var(--color-black) 50%, transparent)}}.bg-black\\/60{background-color:#0009}@supports (color:color-mix(in lab, red, red)){.bg-black\\/60{background-color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.bg-bluey{background-color:var(--color-bluey)}.bg-gold{background-color:var(--color-gold)}.bg-greeny{background-color:var(--color-greeny)}.bg-orangey{background-color:var(--color-orangey)}.bg-pinky{background-color:var(--color-pinky)}.bg-purpley{background-color:var(--color-purpley)}.bg-reddy{background-color:var(--color-reddy)}.bg-white{background-color:var(--color-white)}.bg-yellowy{background-color:var(--color-yellowy)}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-3{padding:calc(var(--spacing) * 3)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.px-1\\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.pt-1{padding-top:var(--spacing)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-\\[0\\.12em\\]{padding-top:.12em}.pt-\\[max\\(0\\.25rem\\,env\\(safe-area-inset-top\\)\\)\\]{padding-top:max(.25rem, env(safe-area-inset-top))}.pr-3{padding-right:calc(var(--spacing) * 3)}.pb-1{padding-bottom:var(--spacing)}.pb-1\\.5{padding-bottom:calc(var(--spacing) * 1.5)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-\\[calc\\(1rem\\+env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}.pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.pb-\\[max\\(0\\.75rem\\,env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:max(.75rem, env(safe-area-inset-bottom))}.pl-1{padding-left:var(--spacing)}.pl-3{padding-left:calc(var(--spacing) * 3)}.pl-4{padding-left:calc(var(--spacing) * 4)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.font-tusker-7600{font-family:var(--font-tusker-7600)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\\[1\\.7rem\\]{font-size:1.7rem}.text-\\[7rem\\]{font-size:7rem}.text-\\[9rem\\]{font-size:9rem}.text-\\[11px\\]{font-size:11px}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.leading-\\[1\\.15\\]{--tw-leading:1.15;line-height:1.15}.leading-none{--tw-leading:1;line-height:1}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.whitespace-nowrap{white-space:nowrap}.text-black{color:var(--color-black)}.text-black\\/60{color:#0009}@supports (color:color-mix(in lab, red, red)){.text-black\\/60{color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.text-emerald-700{color:var(--color-emerald-700)}.text-red-700{color:var(--color-red-700)}.text-white{color:var(--color-white)}.text-yellowy{color:var(--color-yellowy)}.uppercase{text-transform:uppercase}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-\\[2px_2px_0_0_\\#000\\]{--tw-shadow:2px 2px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-\\[\\#8a4f2a\\]{--tw-ring-color:#8a4f2a}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.blur{--tw-blur:blur(8px);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.filter{filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-200{--tw-duration:.2s;transition-duration:.2s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}.will-change-transform{will-change:transform}.select-none{-webkit-user-select:none;user-select:none}.\\[-webkit-tap-highlight-color\\:transparent\\]{-webkit-tap-highlight-color:transparent}.\\[-webkit-text-stroke\\:5px_\\#000\\]{-webkit-text-stroke:5px #000}.\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}.\\[-webkit-text-stroke\\:10px_\\#000\\]{-webkit-text-stroke:10px #000}.\\[-webkit-text-stroke\\:12px_\\#000\\]{-webkit-text-stroke:12px #000}.\\[-webkit-touch-callout\\:none\\]{-webkit-touch-callout:none}.\\[paint-order\\:stroke_fill\\]{paint-order:stroke fill}.ring-inset{--tw-ring-inset:inset}.after\\:absolute:after{content:var(--tw-content);position:absolute}.after\\:-inset-2:after{content:var(--tw-content);inset:calc(var(--spacing) * -2)}.after\\:inset-x-0:after{content:var(--tw-content);inset-inline:0}.after\\:-inset-y-2:after{content:var(--tw-content);inset-block:calc(var(--spacing) * -2)}.first\\:border-t-0:first-child{border-top-style:var(--tw-border-style);border-top-width:0}.active\\:translate-y-0\\.5:active{--tw-translate-y:calc(var(--spacing) * .5);translate:var(--tw-translate-x) var(--tw-translate-y)}.active\\:scale-90:active{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}.disabled\\:opacity-50:disabled{opacity:.5}.disabled\\:opacity-60:disabled{opacity:.6}@media not all and (width>=359px){.max-\\[359px\\]\\:w-24{width:calc(var(--spacing) * 24)}.max-\\[359px\\]\\:text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.max-\\[359px\\]\\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.max-\\[359px\\]\\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.max-\\[359px\\]\\:text-\\[1\\.35rem\\]{font-size:1.35rem}}@media not all and (width>=64rem){.max-lg\\:pointer-events-none{pointer-events:none}.max-lg\\:absolute{position:absolute}.max-lg\\:inset-0{inset:0}.max-lg\\:mt-auto{margin-top:auto}.max-lg\\:min-h-24{min-height:calc(var(--spacing) * 24)}.max-lg\\:rounded-\\[20px\\]{border-radius:20px}.max-lg\\:border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.max-lg\\:border-black{border-color:var(--color-black)}.max-lg\\:bg-white{background-color:var(--color-white)}.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top}@supports (background-image:linear-gradient(in lab, red, red)){.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top in oklab}}.max-lg\\:bg-linear-to-t{background-image:linear-gradient(var(--tw-gradient-stops))}.max-lg\\:from-black\\/80{--tw-gradient-from:#000c}@supports (color:color-mix(in lab, red, red)){.max-lg\\:from-black\\/80{--tw-gradient-from:color-mix(in oklab, var(--color-black) 80%, transparent)}}.max-lg\\:from-black\\/80{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:to-transparent{--tw-gradient-to:transparent;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:p-3{padding:calc(var(--spacing) * 3)}.max-lg\\:pt-10{padding-top:calc(var(--spacing) * 10)}.max-lg\\:text-white{color:var(--color-white)}.max-lg\\:opacity-0{opacity:0}.max-lg\\:shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.max-lg\\:\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}}@media (width>=40rem){.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}}@media (width>=64rem){.lg\\:relative{position:relative}.lg\\:bottom-3{bottom:calc(var(--spacing) * 3)}.lg\\:col-start-1{grid-column-start:1}.lg\\:col-start-2{grid-column-start:2}.lg\\:row-span-full{grid-row:1/-1}.lg\\:row-start-1{grid-row-start:1}.lg\\:row-start-2{grid-row-start:2}.lg\\:row-start-4{grid-row-start:4}.lg\\:block{display:block}.lg\\:grid{display:grid}.lg\\:hidden{display:none}.lg\\:h-72{height:calc(var(--spacing) * 72)}.lg\\:h-\\[80svh\\]{height:80svh}.lg\\:min-h-0{min-height:0}.lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_26rem\\]{grid-template-columns:minmax(0,1fr) 26rem}.lg\\:grid-rows-\\[auto_auto_minmax\\(0\\,1fr\\)_auto\\]{grid-template-rows:auto auto minmax(0,1fr) auto}.lg\\:items-center{align-items:center}.lg\\:rounded-b-3xl{border-bottom-right-radius:var(--radius-3xl);border-bottom-left-radius:var(--radius-3xl)}.lg\\:border-y-0{border-block-style:var(--tw-border-style);border-block-width:0}.lg\\:border-t-0{border-top-style:var(--tw-border-style);border-top-width:0}.lg\\:border-r-\\[3px\\]{border-right-style:var(--tw-border-style);border-right-width:3px}.lg\\:border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.lg\\:border-black{border-color:var(--color-black)}.lg\\:bg-white{background-color:var(--color-white)}.lg\\:pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.lg\\:text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}}.\\[\\&_button\\]\\:cursor-pointer button{cursor:pointer}@media not all and (width>=64rem){.max-lg\\:\\[\\&_h1\\]\\:text-white h1{color:var(--color-white)}}.\\[\\&\\>\\.h-11\\]\\:hidden>.h-11{display:none}@media (height<=600px){.\\[\\@media\\(max-height\\:600px\\)\\]\\:hidden{display:none}}@media (height>=700px){.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-39{height:calc(var(--spacing) * 39)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-72{height:calc(var(--spacing) * 72)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-29{max-height:calc(var(--spacing) * 29)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-39{max-height:calc(var(--spacing) * 39)}}}@property --tw-translate-x{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-y{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-z{syntax:\"*\";inherits:false;initial-value:0}@property --tw-scale-x{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-y{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-z{syntax:\"*\";inherits:false;initial-value:1}@property --tw-rotate-x{syntax:\"*\";inherits:false}@property --tw-rotate-y{syntax:\"*\";inherits:false}@property --tw-rotate-z{syntax:\"*\";inherits:false}@property --tw-skew-x{syntax:\"*\";inherits:false}@property --tw-skew-y{syntax:\"*\";inherits:false}@property --tw-pan-x{syntax:\"*\";inherits:false}@property --tw-pan-y{syntax:\"*\";inherits:false}@property --tw-pinch-zoom{syntax:\"*\";inherits:false}@property --tw-space-y-reverse{syntax:\"*\";inherits:false;initial-value:0}@property --tw-border-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-leading{syntax:\"*\";inherits:false}@property --tw-font-weight{syntax:\"*\";inherits:false}@property --tw-ordinal{syntax:\"*\";inherits:false}@property --tw-slashed-zero{syntax:\"*\";inherits:false}@property --tw-numeric-figure{syntax:\"*\";inherits:false}@property --tw-numeric-spacing{syntax:\"*\";inherits:false}@property --tw-numeric-fraction{syntax:\"*\";inherits:false}@property --tw-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:\"*\";inherits:false}@property --tw-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:\"*\";inherits:false}@property --tw-inset-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:\"*\";inherits:false}@property --tw-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:\"*\";inherits:false}@property --tw-inset-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:\"*\";inherits:false}@property --tw-ring-offset-width{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:\"*\";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-blur{syntax:\"*\";inherits:false}@property --tw-brightness{syntax:\"*\";inherits:false}@property --tw-contrast{syntax:\"*\";inherits:false}@property --tw-grayscale{syntax:\"*\";inherits:false}@property --tw-hue-rotate{syntax:\"*\";inherits:false}@property --tw-invert{syntax:\"*\";inherits:false}@property --tw-opacity{syntax:\"*\";inherits:false}@property --tw-saturate{syntax:\"*\";inherits:false}@property --tw-sepia{syntax:\"*\";inherits:false}@property --tw-drop-shadow{syntax:\"*\";inherits:false}@property --tw-drop-shadow-color{syntax:\"*\";inherits:false}@property --tw-drop-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:\"*\";inherits:false}@property --tw-duration{syntax:\"*\";inherits:false}@property --tw-ease{syntax:\"*\";inherits:false}@property --tw-content{syntax:\"*\";inherits:false;initial-value:\"\"}@property --tw-gradient-position{syntax:\"*\";inherits:false}@property --tw-gradient-from{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:\"*\";inherits:false}@property --tw-gradient-via-stops{syntax:\"*\";inherits:false}@property --tw-gradient-from-position{syntax:\"<length-percentage>\";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:\"<length-percentage>\";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:\"<length-percentage>\";inherits:false;initial-value:100%}", n8 = {
-	"split-the-g": vb,
-	"nullo-crash": ey,
+}), t5 = "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-pan-x:initial;--tw-pan-y:initial;--tw-pinch-zoom:initial;--tw-space-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:\"\";--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%}}}@layer theme{:root,:host{--color-red-700:oklch(50.5% .213 27.518);--color-emerald-700:oklch(50.8% .118 165.612);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--font-weight-normal:400;--font-weight-bold:700;--font-weight-black:900;--leading-tight:1.25;--radius-sm:.25rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--ease-out:cubic-bezier(0, 0, .2, 1);--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--color-yellowy:#ffe927;--color-bluey:#70acfe;--color-greeny:#5fd0b4;--color-pinky:#ff9cdd;--color-orangey:#ffa24b;--color-purpley:#c891f3;--color-reddy:#ff6161;--color-gold:#ffc233;--font-tusker-7600:tusker-7600, Impact, sans-serif}}@layer base,components;@layer utilities{.pointer-events-none{pointer-events:none}.invisible{visibility:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.inset-x-0{inset-inline:0}.inset-x-2{inset-inline:calc(var(--spacing) * 2)}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.top-0{top:0}.top-1\\/2{top:50%}.top-1\\/3{top:33.3333%}.top-2{top:calc(var(--spacing) * 2)}.top-6{top:calc(var(--spacing) * 6)}.top-20{top:calc(var(--spacing) * 20)}.top-\\[38\\%\\]{top:38%}.top-\\[42\\%\\]{top:42%}.top-full{top:100%}.right-2{right:calc(var(--spacing) * 2)}.right-3{right:calc(var(--spacing) * 3)}.bottom-2{bottom:calc(var(--spacing) * 2)}.bottom-3{bottom:calc(var(--spacing) * 3)}.bottom-10{bottom:calc(var(--spacing) * 10)}.bottom-20{bottom:calc(var(--spacing) * 20)}.bottom-\\[36\\%\\]{bottom:36%}.bottom-full{bottom:100%}.left-2{left:calc(var(--spacing) * 2)}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-start-2{grid-column-start:2}.row-start-3{grid-row-start:3}.m-auto{margin:auto}.mx-2{margin-inline:calc(var(--spacing) * 2)}.mx-3{margin-inline:calc(var(--spacing) * 3)}.mx-4{margin-inline:calc(var(--spacing) * 4)}.mx-auto{margin-inline:auto}.mt-1{margin-top:var(--spacing)}.mt-1\\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-auto{margin-top:auto}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-14{margin-bottom:calc(var(--spacing) * 14)}.-ml-1{margin-left:calc(var(--spacing) * -1)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.table{display:table}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-11{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11)}.size-14{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}.h-2{height:calc(var(--spacing) * 2)}.h-3{height:calc(var(--spacing) * 3)}.h-9{height:calc(var(--spacing) * 9)}.h-11{height:calc(var(--spacing) * 11)}.h-13{height:calc(var(--spacing) * 13)}.h-14{height:calc(var(--spacing) * 14)}.h-16{height:calc(var(--spacing) * 16)}.h-18{height:calc(var(--spacing) * 18)}.h-20{height:calc(var(--spacing) * 20)}.h-28{height:calc(var(--spacing) * 28)}.h-46{height:calc(var(--spacing) * 46)}.h-52{height:calc(var(--spacing) * 52)}.h-56{height:calc(var(--spacing) * 56)}.h-60{height:calc(var(--spacing) * 60)}.h-\\[88svh\\]{height:88svh}.h-full{height:100%}.h-svh{height:100svh}.max-h-14{max-height:calc(var(--spacing) * 14)}.max-h-28{max-height:calc(var(--spacing) * 28)}.max-h-\\[88svh\\]{max-height:88svh}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-9{min-height:calc(var(--spacing) * 9)}.min-h-11{min-height:calc(var(--spacing) * 11)}.min-h-12{min-height:calc(var(--spacing) * 12)}.min-h-13{min-height:calc(var(--spacing) * 13)}.min-h-14{min-height:calc(var(--spacing) * 14)}.w-6{width:calc(var(--spacing) * 6)}.w-11{width:calc(var(--spacing) * 11)}.w-14{width:calc(var(--spacing) * 14)}.w-16{width:calc(var(--spacing) * 16)}.w-18{width:calc(var(--spacing) * 18)}.w-20{width:calc(var(--spacing) * 20)}.w-32{width:calc(var(--spacing) * 32)}.w-\\[22\\%\\]{width:22%}.w-fit{width:fit-content}.w-full{width:100%}.max-w-\\[92\\%\\]{max-width:92%}.max-w-md{max-width:var(--container-md)}.max-w-sm{max-width:var(--container-sm)}.max-w-xs{max-width:var(--container-xs)}.min-w-0{min-width:0}.min-w-11{min-width:calc(var(--spacing) * 11)}.min-w-14{min-width:calc(var(--spacing) * 14)}.min-w-40{min-width:calc(var(--spacing) * 40)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.table-fixed{table-layout:fixed}.origin-left{transform-origin:0}.origin-top{transform-origin:top}.-translate-y-1\\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-3{--tw-translate-y:calc(var(--spacing) * -3);translate:var(--tw-translate-x) var(--tw-translate-y)}.scale-50{--tw-scale-x:50%;--tw-scale-y:50%;--tw-scale-z:50%;scale:var(--tw-scale-x) var(--tw-scale-y)}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-pointer{cursor:pointer}.touch-pan-y{--tw-pan-y:pan-y;touch-action:var(--tw-pan-x, ) var(--tw-pan-y, ) var(--tw-pinch-zoom, )}.touch-manipulation{touch-action:manipulation}.touch-none{touch-action:none}.auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}:where(.space-y-0\\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing) * var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overscroll-contain{overscroll-behavior:contain}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-\\[0\\.875rem\\]{border-radius:.875rem}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.border-x-4{border-inline-style:var(--tw-border-style);border-inline-width:4px}.border-y-\\[3px\\]{border-block-style:var(--tw-border-style);border-block-width:3px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-t-2{border-top-style:var(--tw-border-style);border-top-width:2px}.border-t-\\[3px\\]{border-top-style:var(--tw-border-style);border-top-width:3px}.border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.border-\\[\\#8a4f2a\\]\\/25{border-color:oklab(48.9462% .0593914 .0733466/.25)}.border-black{border-color:var(--color-black)}.border-black\\/10{border-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.border-black\\/10{border-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-\\[\\#0d1b46\\]{background-color:#0d1b46}.bg-\\[\\#1f2560\\]{background-color:#1f2560}.bg-\\[\\#2f7d5b\\]{background-color:#2f7d5b}.bg-\\[\\#8a4f2a\\]{background-color:#8a4f2a}.bg-\\[\\#160a3d\\]{background-color:#160a3d}.bg-\\[\\#12082f\\]{background-color:#12082f}.bg-\\[\\#fff1cf\\]{background-color:#fff1cf}.bg-black{background-color:var(--color-black)}.bg-black\\/10{background-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.bg-black\\/10{background-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-black\\/40{background-color:#0006}@supports (color:color-mix(in lab, red, red)){.bg-black\\/40{background-color:color-mix(in oklab, var(--color-black) 40%, transparent)}}.bg-black\\/50{background-color:#00000080}@supports (color:color-mix(in lab, red, red)){.bg-black\\/50{background-color:color-mix(in oklab, var(--color-black) 50%, transparent)}}.bg-black\\/60{background-color:#0009}@supports (color:color-mix(in lab, red, red)){.bg-black\\/60{background-color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.bg-bluey{background-color:var(--color-bluey)}.bg-gold{background-color:var(--color-gold)}.bg-greeny{background-color:var(--color-greeny)}.bg-orangey{background-color:var(--color-orangey)}.bg-pinky{background-color:var(--color-pinky)}.bg-purpley{background-color:var(--color-purpley)}.bg-reddy{background-color:var(--color-reddy)}.bg-white{background-color:var(--color-white)}.bg-yellowy{background-color:var(--color-yellowy)}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-3{padding:calc(var(--spacing) * 3)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.px-1\\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.pt-1{padding-top:var(--spacing)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-\\[0\\.1em\\]{padding-top:.1em}.pt-\\[0\\.12em\\]{padding-top:.12em}.pt-\\[max\\(0\\.25rem\\,env\\(safe-area-inset-top\\)\\)\\]{padding-top:max(.25rem, env(safe-area-inset-top))}.pr-3{padding-right:calc(var(--spacing) * 3)}.pb-1{padding-bottom:var(--spacing)}.pb-1\\.5{padding-bottom:calc(var(--spacing) * 1.5)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-\\[calc\\(1rem\\+env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}.pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.pb-\\[max\\(0\\.75rem\\,env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:max(.75rem, env(safe-area-inset-bottom))}.pl-1{padding-left:var(--spacing)}.pl-3{padding-left:calc(var(--spacing) * 3)}.pl-4{padding-left:calc(var(--spacing) * 4)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.font-tusker-7600{font-family:var(--font-tusker-7600)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\\[1\\.7rem\\]{font-size:1.7rem}.text-\\[2rem\\]{font-size:2rem}.text-\\[7rem\\]{font-size:7rem}.text-\\[9rem\\]{font-size:9rem}.text-\\[11px\\]{font-size:11px}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.leading-\\[1\\.1\\]{--tw-leading:1.1;line-height:1.1}.leading-\\[1\\.15\\]{--tw-leading:1.15;line-height:1.15}.leading-\\[1\\.25\\]{--tw-leading:1.25;line-height:1.25}.leading-none{--tw-leading:1;line-height:1}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.whitespace-nowrap{white-space:nowrap}.text-black{color:var(--color-black)}.text-black\\/60{color:#0009}@supports (color:color-mix(in lab, red, red)){.text-black\\/60{color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.text-emerald-700{color:var(--color-emerald-700)}.text-red-700{color:var(--color-red-700)}.text-white{color:var(--color-white)}.text-yellowy{color:var(--color-yellowy)}.uppercase{text-transform:uppercase}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-\\[2px_2px_0_0_\\#000\\]{--tw-shadow:2px 2px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-\\[\\#8a4f2a\\]{--tw-ring-color:#8a4f2a}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.blur{--tw-blur:blur(8px);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.filter{filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-200{--tw-duration:.2s;transition-duration:.2s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}.will-change-transform{will-change:transform}.select-none{-webkit-user-select:none;user-select:none}.\\[-webkit-tap-highlight-color\\:transparent\\]{-webkit-tap-highlight-color:transparent}.\\[-webkit-text-stroke\\:5px_\\#000\\]{-webkit-text-stroke:5px #000}.\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}.\\[-webkit-text-stroke\\:10px_\\#000\\]{-webkit-text-stroke:10px #000}.\\[-webkit-text-stroke\\:12px_\\#000\\]{-webkit-text-stroke:12px #000}.\\[-webkit-touch-callout\\:none\\]{-webkit-touch-callout:none}.\\[paint-order\\:stroke_fill\\]{paint-order:stroke fill}.ring-inset{--tw-ring-inset:inset}.after\\:absolute:after{content:var(--tw-content);position:absolute}.after\\:-inset-2:after{content:var(--tw-content);inset:calc(var(--spacing) * -2)}.after\\:inset-x-0:after{content:var(--tw-content);inset-inline:0}.after\\:-inset-y-2:after{content:var(--tw-content);inset-block:calc(var(--spacing) * -2)}.first\\:border-t-0:first-child{border-top-style:var(--tw-border-style);border-top-width:0}.active\\:translate-y-0\\.5:active{--tw-translate-y:calc(var(--spacing) * .5);translate:var(--tw-translate-x) var(--tw-translate-y)}.active\\:scale-90:active{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}.disabled\\:opacity-50:disabled{opacity:.5}.disabled\\:opacity-60:disabled{opacity:.6}@media not all and (width>=359px){.max-\\[359px\\]\\:w-24{width:calc(var(--spacing) * 24)}.max-\\[359px\\]\\:text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.max-\\[359px\\]\\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.max-\\[359px\\]\\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.max-\\[359px\\]\\:text-\\[1\\.7rem\\]{font-size:1.7rem}.max-\\[359px\\]\\:text-\\[1\\.35rem\\]{font-size:1.35rem}}@media not all and (width>=64rem){.max-lg\\:pointer-events-none{pointer-events:none}.max-lg\\:absolute{position:absolute}.max-lg\\:inset-0{inset:0}.max-lg\\:mt-auto{margin-top:auto}.max-lg\\:min-h-24{min-height:calc(var(--spacing) * 24)}.max-lg\\:rounded-\\[20px\\]{border-radius:20px}.max-lg\\:border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.max-lg\\:border-black{border-color:var(--color-black)}.max-lg\\:bg-black\\/45{background-color:#00000073}@supports (color:color-mix(in lab, red, red)){.max-lg\\:bg-black\\/45{background-color:color-mix(in oklab, var(--color-black) 45%, transparent)}}.max-lg\\:bg-white{background-color:var(--color-white)}.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top}@supports (background-image:linear-gradient(in lab, red, red)){.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top in oklab}}.max-lg\\:bg-linear-to-t{background-image:linear-gradient(var(--tw-gradient-stops))}.max-lg\\:from-black\\/80{--tw-gradient-from:#000c}@supports (color:color-mix(in lab, red, red)){.max-lg\\:from-black\\/80{--tw-gradient-from:color-mix(in oklab, var(--color-black) 80%, transparent)}}.max-lg\\:from-black\\/80{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:to-transparent{--tw-gradient-to:transparent;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:p-2\\.5{padding:calc(var(--spacing) * 2.5)}.max-lg\\:p-3{padding:calc(var(--spacing) * 3)}.max-lg\\:pt-10{padding-top:calc(var(--spacing) * 10)}.max-lg\\:text-white{color:var(--color-white)}.max-lg\\:opacity-0{opacity:0}.max-lg\\:shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.max-lg\\:\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}}@media (width>=40rem){.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}}@media (width>=64rem){.lg\\:relative{position:relative}.lg\\:static{position:static}.lg\\:bottom-3{bottom:calc(var(--spacing) * 3)}.lg\\:bottom-10{bottom:calc(var(--spacing) * 10)}.lg\\:col-start-1{grid-column-start:1}.lg\\:col-start-2{grid-column-start:2}.lg\\:row-span-full{grid-row:1/-1}.lg\\:row-start-1{grid-row-start:1}.lg\\:row-start-2{grid-row-start:2}.lg\\:row-start-4{grid-row-start:4}.lg\\:mt-8{margin-top:calc(var(--spacing) * 8)}.lg\\:mt-10{margin-top:calc(var(--spacing) * 10)}.lg\\:mb-2{margin-bottom:calc(var(--spacing) * 2)}.lg\\:block{display:block}.lg\\:grid{display:grid}.lg\\:hidden{display:none}.lg\\:h-52{height:calc(var(--spacing) * 52)}.lg\\:h-72{height:calc(var(--spacing) * 72)}.lg\\:h-\\[80svh\\]{height:80svh}.lg\\:min-h-0{min-height:0}.lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_26rem\\]{grid-template-columns:minmax(0,1fr) 26rem}.lg\\:grid-rows-\\[auto_auto_minmax\\(0\\,1fr\\)_auto\\]{grid-template-rows:auto auto minmax(0,1fr) auto}.lg\\:flex-row{flex-direction:row}.lg\\:items-center{align-items:center}.lg\\:justify-center{justify-content:center}.lg\\:rounded-b-3xl{border-bottom-right-radius:var(--radius-3xl);border-bottom-left-radius:var(--radius-3xl)}.lg\\:border-y-0{border-block-style:var(--tw-border-style);border-block-width:0}.lg\\:border-t-0{border-top-style:var(--tw-border-style);border-top-width:0}.lg\\:border-r-\\[3px\\]{border-right-style:var(--tw-border-style);border-right-width:3px}.lg\\:border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.lg\\:border-black{border-color:var(--color-black)}.lg\\:bg-white{background-color:var(--color-white)}.lg\\:px-4{padding-inline:calc(var(--spacing) * 4)}.lg\\:pb-2{padding-bottom:calc(var(--spacing) * 2)}.lg\\:pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.lg\\:text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.lg\\:text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}.lg\\:text-black\\/60{color:#0009}@supports (color:color-mix(in lab, red, red)){.lg\\:text-black\\/60{color:color-mix(in oklab, var(--color-black) 60%, transparent)}}}.\\[\\&_button\\]\\:cursor-pointer button{cursor:pointer}@media not all and (width>=64rem){.max-lg\\:\\[\\&_h1\\]\\:text-white h1{color:var(--color-white)}}.\\[\\&\\>\\.h-11\\]\\:hidden>.h-11{display:none}@media (height<=600px){.\\[\\@media\\(max-height\\:600px\\)\\]\\:hidden{display:none}}@media not all and (width>=64rem){@media (height<=640px){.max-lg\\:\\[\\@media\\(max-height\\:640px\\)\\]\\:mt-4{margin-top:calc(var(--spacing) * 4)}.max-lg\\:\\[\\@media\\(max-height\\:640px\\)\\]\\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}}@media (height<=760px){.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:flex{display:flex}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:items-center{align-items:center}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:justify-center{justify-content:center}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:gap-2{gap:calc(var(--spacing) * 2)}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}}@media (height<=860px){.max-lg\\:\\[\\@media\\(max-height\\:860px\\)\\]\\:hidden{display:none}}}@media (height>=700px){.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-39{height:calc(var(--spacing) * 39)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-72{height:calc(var(--spacing) * 72)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-29{max-height:calc(var(--spacing) * 29)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-39{max-height:calc(var(--spacing) * 39)}}}@property --tw-translate-x{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-y{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-z{syntax:\"*\";inherits:false;initial-value:0}@property --tw-scale-x{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-y{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-z{syntax:\"*\";inherits:false;initial-value:1}@property --tw-rotate-x{syntax:\"*\";inherits:false}@property --tw-rotate-y{syntax:\"*\";inherits:false}@property --tw-rotate-z{syntax:\"*\";inherits:false}@property --tw-skew-x{syntax:\"*\";inherits:false}@property --tw-skew-y{syntax:\"*\";inherits:false}@property --tw-pan-x{syntax:\"*\";inherits:false}@property --tw-pan-y{syntax:\"*\";inherits:false}@property --tw-pinch-zoom{syntax:\"*\";inherits:false}@property --tw-space-y-reverse{syntax:\"*\";inherits:false;initial-value:0}@property --tw-border-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-leading{syntax:\"*\";inherits:false}@property --tw-font-weight{syntax:\"*\";inherits:false}@property --tw-ordinal{syntax:\"*\";inherits:false}@property --tw-slashed-zero{syntax:\"*\";inherits:false}@property --tw-numeric-figure{syntax:\"*\";inherits:false}@property --tw-numeric-spacing{syntax:\"*\";inherits:false}@property --tw-numeric-fraction{syntax:\"*\";inherits:false}@property --tw-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:\"*\";inherits:false}@property --tw-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:\"*\";inherits:false}@property --tw-inset-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:\"*\";inherits:false}@property --tw-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:\"*\";inherits:false}@property --tw-inset-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:\"*\";inherits:false}@property --tw-ring-offset-width{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:\"*\";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-blur{syntax:\"*\";inherits:false}@property --tw-brightness{syntax:\"*\";inherits:false}@property --tw-contrast{syntax:\"*\";inherits:false}@property --tw-grayscale{syntax:\"*\";inherits:false}@property --tw-hue-rotate{syntax:\"*\";inherits:false}@property --tw-invert{syntax:\"*\";inherits:false}@property --tw-opacity{syntax:\"*\";inherits:false}@property --tw-saturate{syntax:\"*\";inherits:false}@property --tw-sepia{syntax:\"*\";inherits:false}@property --tw-drop-shadow{syntax:\"*\";inherits:false}@property --tw-drop-shadow-color{syntax:\"*\";inherits:false}@property --tw-drop-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:\"*\";inherits:false}@property --tw-duration{syntax:\"*\";inherits:false}@property --tw-ease{syntax:\"*\";inherits:false}@property --tw-content{syntax:\"*\";inherits:false;initial-value:\"\"}@property --tw-gradient-position{syntax:\"*\";inherits:false}@property --tw-gradient-from{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:\"*\";inherits:false}@property --tw-gradient-via-stops{syntax:\"*\";inherits:false}@property --tw-gradient-from-position{syntax:\"<length-percentage>\";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:\"<length-percentage>\";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:\"<length-percentage>\";inherits:false;initial-value:100%}", n5 = {
+	"split-the-g": vx,
+	"nullo-crash": l6,
 	"blow-the-shack": d0,
-	"shack-street": l4,
-	plinko: by
-}, r8 = "https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/profiles/Peep/Peep-avatar.webp";
-function i8(e) {
+	"shack-street": by,
+	plinko: iv
+}, r5 = "https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards/2022/brand.webp";
+function i5(e) {
 	return new Proxy({}, { get: (t, n) => typeof n == "string" && !n.startsWith("__") ? async (...t) => {
 		let r = await fetch("/api/new-games", {
 			method: "POST",
@@ -7673,23 +8829,23 @@ function i8(e) {
 		return i;
 	} : void 0 });
 }
-var a8 = "nullos.games.muted";
-function o8(e, t, { title: n, feel: r, quit: i, sound: a }) {
+var a5 = "nullos.games.muted";
+function o5(e, t, { title: n, feel: r, quit: i, sound: a }) {
 	let o = document.createElement("style");
-	o.textContent = t8, document.head.append(o), localStorage.setItem(a8, a.on ? "0" : "1");
-	let s = i8("club"), c = {
-		api: i8(t),
+	o.textContent = t5, document.head.append(o), localStorage.setItem(a5, a.on ? "0" : "1");
+	let s = i5("club"), c = {
+		api: i5(t),
 		onFeel: r,
-		...t === "nullo-crash" && { peep: r8 }
-	}, l = wp(() => Eu(e8, {
-		page: n8[t],
+		...t === "nullo-crash" && { brand: r5 }
+	}, l = wp(() => Eu(e5, {
+		page: n5[t],
 		pageProps: c,
 		title: n,
 		check: () => s.state(),
 		onQuit: i
 	}));
 	return l.provide(om, am(s)), l.mount(e), () => {
-		l.unmount(), o.remove(), a.on = localStorage.getItem(a8) !== "1";
+		l.unmount(), o.remove(), a.on = localStorage.getItem(a5) !== "1";
 	};
 }
-export { o8 as mount };
+export { o5 as mount };

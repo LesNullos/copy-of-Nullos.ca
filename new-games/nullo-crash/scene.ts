@@ -1,0 +1,898 @@
+import * as art from './art'
+
+export type Phase = 'ground' | 'flying' | 'crashed' | 'top'
+
+export interface View {
+  phase: Phase
+  /** Natural log of the exact multiplier. Never pass the rounded one: the world would move in steps. */
+  climb: number
+  /** Milliseconds, from any start. */
+  time: number
+  /** Seconds until takeoff. */
+  wait: number
+  /** How much of the top and the bottom is covered by text and buttons, in CSS pixels. The rocket stays clear of it. */
+  top: number
+  bottom: number
+}
+
+type Paint = CanvasRenderingContext2D
+type Color = readonly [number, number, number]
+interface Bit {
+  kind: 'smoke' | 'spark' | 'paper'
+  x: number
+  y: number
+  vx: number
+  vy: number
+  age: number
+  life: number
+  size: number
+  color: string
+  gravity: number
+}
+interface Piece {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  turn: number
+  spin: number
+  draw: (c: Paint) => void
+}
+interface Jumper {
+  age: number
+  side: number
+  lane: number
+  name: string
+  won: string
+  mine: boolean
+}
+
+/** Everything on screen follows the height only. It must never hint at when it blows up: the page doesn't know either. */
+const distance = (climb: number) => 900 * climb + 1400 * climb * climb
+const heightOf = (multiplier: number) => distance(Math.log(multiplier))
+
+/** From dusk to deep space: how high, then the colours at the top, the middle and the bottom. */
+const SKY: readonly [number, Color, Color, Color][] = [
+  [0, [31, 37, 96], [150, 74, 140], [255, 158, 84]],
+  [0.18, [28, 32, 90], [112, 64, 146], [244, 130, 104]],
+  [0.42, [22, 27, 80], [62, 58, 138], [160, 92, 158]],
+  [0.7, [15, 20, 64], [35, 50, 116], [66, 96, 164]],
+  [1.1, [9, 13, 46], [18, 34, 82], [30, 78, 124]],
+  [1.6, [6, 8, 30], [12, 18, 54], [20, 44, 88]],
+  [2.3, [10, 6, 32], [22, 12, 56], [38, 18, 78]],
+  [3.9, [24, 8, 44], [52, 16, 78], [96, 30, 100]],
+]
+const CONFETTI = ['#ff9cdd', '#5fd0b4', '#ffe927', '#70acfe', '#ffffff', '#ffa24b']
+const LAMPS = ['#ff6161', '#ffe927', '#5fd0b4', '#70acfe', '#ff9cdd']
+const PHOTO = { w: 428, h: 500, scale: 0.3, x: -68, y: -130, lamp: { x: -11.5, y: -118 } }
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v))
+const smooth = (v: number, from: number, to: number) => {
+  const t = clamp((v - from) / (to - from))
+  return t * t * (3 - 2 * t)
+}
+const wrap = (value: number, size: number) => ((value % size) + size) % size
+const fixed = (i: number) => {
+  const v = Math.sin(i * 91.7 + 3.1) * 24634.6345
+  return v - Math.floor(v)
+}
+const any = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]!
+const between = (a: number, b: number) => a + Math.random() * (b - a)
+
+function skyAt(climb: number) {
+  let i = 0
+  while (i < SKY.length - 2 && climb > SKY[i + 1]![0]) i++
+  const [a, b] = [SKY[i]!, SKY[i + 1]!]
+  const t = clamp((climb - a[0]) / (b[0] - a[0]))
+  return ([1, 2, 3] as const).map((n) => `rgb(${a[n].map((v, k) => Math.round(v + (b[n][k]! - v) * t)).join()})`) as [string, string, string]
+}
+/** The flame changes with the height, like the number does. */
+const flameAt = (climb: number) => (climb > 2.3 ? ['#a34bff', '#ff9cdd', '#fff'] : climb > 1.6 ? ['#ff3d7f', '#ff9a4b', '#fff6c9'] : ['#ff5a2e', '#ffb02e', '#fff6b0'])
+
+/** Brand holds the middle of the screen while the world rushes past, faster and faster. */
+export function createScene(calm: boolean) {
+  const once = {
+    shack: art.shack(),
+    hull: art.hull(),
+    tub: art.tub(),
+    fin: art.fin(),
+    tank: art.tank(),
+    nozzle: art.nozzle(),
+    chute: art.chute(['#ff6161', '#fff4d6', '#5fd0b4', '#ffe927', '#70acfe', '#ff9cdd']),
+    small: LAMPS.map((color) => art.chute([color, '#fff', color, '#fff'], 30)),
+    clouds: [
+      [art.cloud('#ffd9c2', '#c9779b', 1), art.cloud('#ffcdbd', '#b56c9c', 5)],
+      [art.cloud('#c3c6ee', '#6a68ad', 9), art.cloud('#aeb4e6', '#5a5ba4', 14)],
+    ],
+    earth: art.earth(),
+    station: art.station(),
+    rocks: [art.rock(1), art.rock(12), art.rock(23)],
+    comet: art.comet(),
+    trophy: art.trophy(),
+    flag: art.flag(),
+    plane: art.plane(),
+    geese: [art.goose(true), art.goose(false)],
+    curtain: art.curtain(),
+    yard: art.yard(),
+  }
+  const collar = art.collar(once.hull)
+  const sheet = document.createElement('canvas')
+  let wide: { w: number; far: art.Sprite; trees: art.Sprite; near: art.Sprite; shore: art.Sprite } | undefined
+  let brand: art.Sprite | undefined
+
+  let last = 0
+  let lift = 0
+  let shake = 0
+  let flash = 0
+  let bang = 9
+  let boost = 0
+  let broke = 0
+  let down = 0
+  let scroll = 0
+  let size = 1
+  let rocket = { x: 0, y: 0 }
+  let ground = 0
+  /** Where it blew up. */
+  let origin = 0
+  let bits: Bit[] = []
+  let pieces: Piece[] = []
+  let jumpers: Jumper[] = []
+  let jumped = 0
+
+  const add = (kind: Bit['kind'], more: Partial<Bit>) => {
+    if (bits.length > 420) bits.shift()
+    bits.push({ kind, x: rocket.x, y: rocket.y, vx: 0, vy: 0, age: 0, life: 1, size: 6, color: '#fff', gravity: 0, ...more })
+  }
+  function burst(kind: Bit['kind'], count: number, speed: number, more: () => Partial<Bit>) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2
+      const v = speed * between(0.25, 1)
+      add(kind, { vx: Math.cos(angle) * v, vy: Math.sin(angle) * v, ...more() })
+    }
+  }
+
+  function drawBits(c: Paint, dt: number, moved: number) {
+    bits = bits.filter((b) => (b.age += dt) < b.life)
+    for (const b of bits) {
+      b.vy += b.gravity * dt
+      const drag = Math.exp(-dt * (b.kind === 'paper' ? 1.6 : 1.9))
+      b.vx *= drag
+      if (b.kind !== 'spark') b.vy *= drag
+      b.x += b.vx * dt
+      b.y += b.vy * dt + (b.kind === 'paper' ? 0 : moved)
+      if (b.kind === 'smoke' && b.y > ground - 6) b.y = ground - 6
+    }
+    const smoke = bits.filter((b) => b.kind === 'smoke')
+    const round = (b: Bit) => {
+      const t = b.age / b.life
+      return b.size * (0.45 + 0.75 * Math.sqrt(t)) * (1 - smooth(t, 0.55, 1))
+    }
+    // All the edges first, so that a cloud of smoke has one outline
+    c.fillStyle = '#000'
+    for (const b of smoke) {
+      const r = round(b)
+      if (r < 1) continue
+      c.beginPath()
+      c.arc(b.x, b.y, r + 2.5, 0, Math.PI * 2)
+      c.fill()
+    }
+    for (const b of smoke) {
+      const r = round(b)
+      if (r < 1) continue
+      c.fillStyle = b.color
+      c.beginPath()
+      c.arc(b.x, b.y, r, 0, Math.PI * 2)
+      c.fill()
+    }
+    for (const b of bits) {
+      const t = b.age / b.life
+      if (b.kind === 'smoke') continue
+      c.globalAlpha = 1 - smooth(t, 0.6, 1)
+      c.fillStyle = b.color
+      if (b.kind === 'spark') {
+        c.beginPath()
+        c.arc(b.x, b.y, b.size * (1 - t * 0.6), 0, Math.PI * 2)
+        c.fill()
+      } else {
+        c.save()
+        c.translate(b.x, b.y)
+        c.rotate(b.age * 6 + b.size)
+        c.scale(1, Math.cos(b.age * 9 + b.size))
+        c.fillRect(-b.size * 0.7, -b.size * 0.45, b.size * 1.4, b.size * 0.9)
+        c.restore()
+      }
+    }
+    c.globalAlpha = 1
+  }
+
+  /** His lamp: the only light once it's dark. */
+  function beam(c: Paint, x: number, y: number, angle: number, long: number, power: number) {
+    c.save()
+    c.translate(x, y)
+    c.rotate(angle)
+    c.globalCompositeOperation = 'lighter'
+    for (const [spread, strength] of [[0.3, 0.2], [0.17, 0.34]] as const) {
+      const g = c.createLinearGradient(0, 0, long, 0)
+      g.addColorStop(0, `rgba(255,244,196,${strength * power})`)
+      g.addColorStop(0.35, `rgba(255,238,170,${strength * power * 0.55})`)
+      g.addColorStop(1, 'rgba(255,238,170,0)')
+      c.fillStyle = g
+      c.beginPath()
+      c.moveTo(0, 0)
+      c.arc(0, 0, long, -spread, spread)
+      c.closePath()
+      c.fill()
+    }
+    c.restore()
+  }
+  function glow(c: Paint, x: number, y: number, r: number, color: string, power: number) {
+    if (power <= 0) return
+    const g = c.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, `rgba(${color},${power})`)
+    g.addColorStop(1, `rgba(${color},0)`)
+    c.save()
+    c.globalCompositeOperation = 'lighter'
+    c.fillStyle = g
+    c.fillRect(x - r, y - r, r * 2, r * 2)
+    c.restore()
+  }
+
+  function bulbs(c: Paint, from: [number, number], to: [number, number], sag: number, count: number, time: number, r: number) {
+    const at = (t: number) => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t + Math.sin(t * Math.PI) * sag] as const
+    c.strokeStyle = '#000'
+    c.lineWidth = 2
+    c.beginPath()
+    for (let i = 0; i <= 14; i++) c.lineTo(...at(i / 14))
+    c.stroke()
+    for (let i = 0; i < count; i++) {
+      const [x, y] = at((i + 0.5) / count)
+      const on = calm || (Math.floor(time / 420) + i) % 3 !== 0
+      c.fillStyle = LAMPS[i % LAMPS.length]!
+      c.globalAlpha = on ? 1 : 0.45
+      c.beginPath()
+      c.arc(x, y + r, r, 0, Math.PI * 2)
+      c.fill()
+      c.globalAlpha = 1
+      c.lineWidth = 1.5
+      c.stroke()
+    }
+  }
+
+  function flame(c: Paint, x: number, y: number, scale: number, long: number, climb: number, time: number) {
+    const colors = flameAt(climb)
+    c.save()
+    c.translate(x, y)
+    c.scale(scale, scale)
+    ;[1, 0.68, 0.36].forEach((part, i) => {
+      const half = 19 * (0.35 + part * 0.65)
+      const tip = long * part + (calm ? 0 : Math.sin(time / 31 + i * 2 + x) * 7 * part)
+      const lean = calm ? 0 : Math.sin(time / 47 + x) * 5
+      c.beginPath()
+      c.moveTo(-half * 0.8, 0)
+      c.bezierCurveTo(-half * 1.35, long * 0.35 * part, -half * 0.5, long * 0.6 * part, lean, tip)
+      c.bezierCurveTo(half * 0.5, long * 0.6 * part, half * 1.35, long * 0.35 * part, half * 0.8, 0)
+      c.closePath()
+      c.fillStyle = colors[i]!
+      c.fill()
+      if (!i) {
+        c.lineWidth = 3
+        c.strokeStyle = '#000'
+        c.stroke()
+      }
+    })
+    c.restore()
+  }
+
+  /** Brand himself, leaning on the rim. */
+  function person(c: Paint) {
+    if (brand) {
+      art.stamp(c, brand, PHOTO.x, PHOTO.y, PHOTO.scale)
+      return
+    }
+    // Until his photo is there, or if it can't be loaded
+    c.lineWidth = 3
+    c.strokeStyle = '#000'
+    c.fillStyle = '#2b3d6b'
+    c.beginPath()
+    c.ellipse(0, 0, 54, 62, 0, Math.PI, 0)
+    c.fill()
+    c.stroke()
+    c.fillStyle = '#e0a57c'
+    c.beginPath()
+    c.arc(-14, -88, 30, 0, Math.PI * 2)
+    c.fill()
+    c.stroke()
+    c.fillStyle = '#1c1720'
+    c.fillRect(-45, -114, 62, 9)
+    c.strokeRect(-32, -92, 16, 11)
+    c.strokeRect(-10, -92, 16, 11)
+    c.beginPath()
+    c.arc(-13, -76, 9, 0.2, Math.PI - 0.2)
+    c.stroke()
+  }
+  function lamp(c: Paint, power: number) {
+    const { x, y } = PHOTO.lamp
+    glow(c, x, y, 15 + power * 5, '255,246,205', 0.9)
+  }
+
+  return {
+    /** His cut-out photo. */
+    dress(picture: HTMLImageElement) {
+      brand = art.photo(picture, PHOTO.w, PHOTO.h)
+    },
+    reset() {
+      lift = shake = flash = broke = down = boost = scroll = 0
+      bang = 9
+      bits = []
+      pieces = []
+      jumpers = []
+      jumped = 0
+    },
+    /** Someone got out in time: they float away with their winnings. */
+    jump(name: string, won: string, mine = false) {
+      jumpers.push({ age: 0, side: jumped % 2 ? 1 : -1, lane: Math.floor(jumped / 2) % 3, name, won, mine })
+      jumped++
+    },
+    liftoff() {
+      shake = 14
+      boost = 1
+      flash = 0.35
+    },
+    milestone() {
+      shake = Math.max(shake, 7)
+      boost = 1
+      burst('paper', 26, 420, () => ({ color: any(CONFETTI), life: 1, size: between(5, 9), gravity: 160 }))
+    },
+    win() {
+      flash = 0.35
+      burst('paper', 90, 760, () => ({ color: any(CONFETTI), life: between(1.3, 2.2), size: between(6, 11), gravity: 320 }))
+    },
+    crash() {
+      origin = rocket.x
+      shake = 26
+      flash = 1
+      bang = 0
+      burst('spark', 54, 640, () => ({ color: any(['#ff6161', '#ffa24b', '#ffe927', '#fff']), life: between(0.4, 0.9), size: between(3, 7), gravity: 500 }))
+      burst('smoke', 30, 330, () => ({ color: any(['#fff6e0', '#ffcf8a', '#c9b7d6', '#8d85a8']), life: between(0.8, 1.7), size: between(20, 42) * size, gravity: -40 }))
+      const throwOff = (x: number, y: number, draw: Piece['draw']) =>
+        pieces.push({ x: x * size, y: y * size, vx: x * between(4, 7) + between(-60, 60), vy: between(-420, -120) + y, turn: 0, spin: between(-9, 9), draw })
+      // The planks: strips of the tub itself
+      for (let i = 0; i < 7; i++) {
+        const w = 108 / 7
+        const left = -54 + i * w
+        throwOff(left + w / 2, 58, (c) => {
+          c.save()
+          c.beginPath()
+          c.rect(-w / 2, -28, w, 58)
+          c.clip()
+          art.stamp(c, once.hull, -(left + w / 2), -58)
+          c.restore()
+          c.lineWidth = 3
+          c.strokeStyle = '#000'
+          c.strokeRect(-w / 2, -28, w, 54)
+        })
+      }
+      for (const side of [-1, 1]) {
+        throwOff(side * 70, 56, (c) => art.stamp(c, once.tank))
+        throwOff(side * 50, 50, (c) => {
+          c.scale(side, 1)
+          art.stamp(c, once.fin, -26, -40)
+        })
+      }
+      throwOff(0, 100, (c) => art.stamp(c, once.nozzle, 0, -10))
+    },
+
+    draw(c: Paint, w: number, h: number, view: View) {
+      const { phase, climb, time, wait } = view
+      const dt = Math.min(0.05, Math.max(0, (time - last) / 1000))
+      last = time
+      const flying = phase === 'flying'
+      const fell = phase === 'crashed'
+      const top = phase === 'top'
+      const heat = clamp(climb / 2.6)
+
+      if (flying || top) lift += (1 - lift) * (1 - Math.exp(-dt * 1.7))
+      if (fell) broke += dt
+      if (top) down += dt
+      shake *= Math.exp(-dt * 5)
+      flash = Math.max(0, flash - dt * 3.2)
+      boost *= Math.exp(-dt * 2.4)
+      bang += dt
+
+      // How high the picture is: after the bang, it sinks a little
+      const sunk = fell ? 130 * broke * broke * Math.min(1, 1.6 / Math.max(broke, 0.01)) : 0
+      const high = Math.max(0, distance(climb) - sunk)
+      const moved = Math.max(-60, Math.min(140, high - scroll))
+      scroll = high
+
+      const free = Math.max(120, h - view.top - view.bottom)
+      const big = w >= 700
+      // The beach below the rocket, where there's space for it
+      const room = big ? 96 : Math.max(24, Math.min(50, (free - 290) * 0.35))
+      // It stands to the right of the Shack, and moves to the middle as it climbs
+      const pad = big ? w / 2 + 90 : w * 0.62
+      size = Math.max(0.5, Math.min(big ? 1.5 : 1.12, free / 335))
+      ground = h - view.bottom - room + high
+      const rest = h - view.bottom - room - 123 * size
+      const cruise = view.top + (free - 335 * size) / 2 + 150 * size
+      const still = rest + (Math.min(rest, cruise) - rest) * lift
+      const settle = top ? 1 - smooth(down, 0, 0.9) : 1
+      const sway = calm ? 0 : settle * (flying || top ? Math.sin(time / 520) * (5 + heat * 13) * lift : 0)
+      const pop = fell ? Math.max(0, 1 - (broke / 0.38 - 1) ** 2) * 62 - smooth(broke, 0.3, 1.1) * 60 - Math.max(0, broke - 0.4) * 24 : 0
+      const heave = top ? (1 - settle) * 24 * size : calm ? 0 : flying ? Math.sin(time / 300) * 6 * lift : 0
+      const eager = phase === 'ground' ? smooth(3 - wait, 0, 3) : 0
+      const rumble = calm ? 0 : shake + (flying ? 0.8 + heat * 2.4 : 0) + eager * 1.6
+      rocket = { x: pad + (w / 2 - pad) * lift + sway, y: Math.min(still + heave - pop * size, fell ? ground - 30 * size : Infinity) }
+
+      if (!wide || wide.w !== w) {
+        wide = {
+          w,
+          far: art.mountains(w + 40, big ? 210 : 130, '#5b3f86', '#f7b3a4', 2),
+          trees: art.forest(w + 40, big ? 120 : 84, 34, '#33285f', undefined, 4),
+          near: art.forest(w + 40, big ? 190 : 118, 46, '#15233f', '#1f4354', 8),
+          shore: art.shore(w + 40, big ? 146 : 76, big),
+        }
+      }
+
+      c.save()
+      const [skyTop, skyMid, skyLow] = skyAt(climb)
+      const horizon = h - view.bottom * 0.75
+      const sky = c.createLinearGradient(0, 0, 0, horizon)
+      sky.addColorStop(0, skyTop)
+      sky.addColorStop(0.55, skyMid)
+      sky.addColorStop(1, skyLow)
+      c.fillStyle = sky
+      c.fillRect(0, 0, w, h)
+      // Closer in with every push, and shaken with every bang
+      const zoom = calm ? 1 : 1 + boost * 0.045
+      c.translate(w / 2, rocket.y)
+      c.scale(zoom, zoom)
+      c.translate(-w / 2 + (Math.random() - 0.5) * rumble, -rocket.y + (Math.random() - 0.5) * rumble)
+      c.lineJoin = c.lineCap = 'round'
+
+      const night = smooth(climb, 0.1, 1.1)
+      // Stars: three depths
+      c.fillStyle = '#fff'
+      const stars = big ? 170 : 90
+      const pace = flying ? clamp((climb - 1.4) / 2) : 0
+      for (let i = 0; i < stars; i++) {
+        const deep = 0.03 + (i % 3) * 0.035
+        const y = wrap(fixed(i) * h + high * deep, h + 20) - 10
+        const above = 1 - smooth(y, horizon * 0.35, horizon * 0.8)
+        const twinkle = calm ? 1 : 0.72 + 0.28 * Math.sin(time / 260 + i * 1.7)
+        c.globalAlpha = Math.max(night, above * 0.55) * twinkle * (0.45 + (i % 3) * 0.27)
+        const s = 1.2 + (i % 3) * 0.75
+        c.fillRect(fixed(i + 500) * w, y, s, s * (1 + (calm ? 0 : pace * (i % 3) * 7)))
+      }
+      c.globalAlpha = 1
+
+      if (climb < 1) glow(c, w * 0.76, horizon - 70 + high * 0.2, w * 0.5 + 90, '255,170,90', 0.5 * (1 - smooth(climb, 0, 0.8)))
+
+      // The northern lights, from 2x to 6x
+      const lights = smooth(climb, 0.62, 1.05) * (1 - smooth(climb, 1.65, 2.1))
+      if (lights > 0.01) {
+        // Drawn small and stretched: soft, and quick
+        const [aw, ah] = [Math.ceil(w / 5), Math.ceil(h / 5)]
+        if (sheet.width !== aw || sheet.height !== ah) {
+          sheet.width = aw
+          sheet.height = ah
+        }
+        const a = sheet.getContext('2d')!
+        a.globalCompositeOperation = 'source-over'
+        a.clearRect(0, 0, aw, ah)
+        a.globalCompositeOperation = 'lighter'
+        const t = calm ? 0 : time / 1000
+        for (let band = 0; band < 3; band++) {
+          for (let i = 0; i < aw; i++) {
+            const x = i * 5
+            const wave = Math.sin(x / (95 + band * 34) + t * (0.5 + band * 0.13) + band * 2) * 34 + Math.sin(x / 37 - t * 0.8 + band) * 9
+            const tall = h * (0.24 + band * 0.05) + Math.sin(x / 21 + t * 1.6 + band * 4) * 26
+            const y = h * (0.05 + band * 0.13) + wave + (climb - 0.9) * 130
+            a.globalAlpha = lights * (0.5 + 0.35 * Math.sin(x / 58 + t * 0.9 + band * 3)) * 0.75
+            a.drawImage(once.curtain.el, i, y / 5, 1, tall / 5)
+          }
+        }
+        c.save()
+        c.globalCompositeOperation = 'lighter'
+        c.drawImage(sheet, -20, -20, w + 40, h + 40)
+        c.restore()
+      }
+
+      /** Something you pass at that height. It's level with Brand exactly then. */
+      const pass = (at: number, depth: number, s: art.Sprite, x: number, scale: number, offset = 0) => {
+        const y = rocket.y + offset + (high - heightOf(at)) * depth
+        if (y + (s.y + s.h) * scale < -20 || y + s.y * scale > h + 20) return
+        art.stamp(c, s, x, y, scale)
+        return y
+      }
+      // The Moon: a dot at 6x, then bigger and bigger. From 27x it slides under him, and at 50x he lands on it
+      const land = top ? smooth(down, 0, 0.95) : 0
+      const soil = cruise + 136 * size
+      if (climb > 1.75) {
+        const near = clamp((climb - 1.75) / 1.55)
+        const under = smooth(climb, 3.3, 3.9)
+        const full = Math.max(w * 1.05, 520)
+        const r = 15 * ((w * 0.27 + 20) / 15) ** near
+        const mix = (a: number, b: number) => a + (b - a) * under
+        c.globalAlpha = smooth(climb, 1.75, 1.95)
+        const [x, y, rr] = [mix(w * 0.79, w / 2), mix(view.top + free * 0.2, soil + full), r * (full / r) ** under]
+        glow(c, x, y, rr * 1.5, '210,220,255', 0.22)
+        art.moon(c, x, y, rr)
+        c.globalAlpha = 1
+      }
+      const home = smooth(climb, 3.45, 3.85)
+      if (home > 0) {
+        c.globalAlpha = home
+        art.stamp(c, once.earth, w * 0.17, view.top + free * 0.12, size)
+        c.globalAlpha = 1
+      }
+      const large = big ? 1.5 : 0.95
+      pass(10, 0.3, once.station, w * 0.22, large, -70)
+      for (let i = 0; i < 16; i++) {
+        const side = i % 2 ? 0.02 + fixed(i + 40) * 0.24 : 0.76 + fixed(i + 40) * 0.24
+        pass(17 + fixed(i + 20) * 7, 0.24 + fixed(i) * 0.12, once.rocks[i % 3]!, side * w, large * (0.45 + fixed(i + 60) * 0.7))
+      }
+      pass(31, 0.3, once.comet, w * 0.16, large, -30)
+
+      // The edge of the world, below
+      const earth = smooth(climb, 0.95, 1.5) * (1 - smooth(climb, 1.7, 2.5))
+      if (earth > 0) {
+        const r = w * 1.5 + 300
+        const y = h - view.bottom + 110 - earth * 130 + r
+        for (const [more, color] of [[30, '#3f9dff22'], [16, '#6fc0ff44'], [6, '#bfe6ffaa']] as const) {
+          c.fillStyle = color
+          c.beginPath()
+          c.arc(w / 2, y, r + more, 0, Math.PI * 2)
+          c.fill()
+        }
+        const sea = c.createLinearGradient(0, y - r, 0, y - r + 230)
+        sea.addColorStop(0, '#3f8fd8')
+        sea.addColorStop(1, '#0f2a5e')
+        c.fillStyle = sea
+        c.beginPath()
+        c.arc(w / 2, y, r, 0, Math.PI * 2)
+        c.fill()
+        // City lights
+        for (let i = 0; i < 46; i++) {
+          const a = -Math.PI / 2 + (fixed(i + 70) - 0.5) * (w / r) * 1.1
+          const d = r - 12 - fixed(i + 170) * 120
+          c.fillStyle = '#ffd98a'
+          c.globalAlpha = 0.35 + fixed(i + 270) * 0.6
+          c.fillRect(w / 2 + Math.cos(a) * d, y + Math.sin(a) * d, 2.4, 2.4)
+        }
+        c.globalAlpha = 1
+      }
+
+      if (high < 5000) {
+        art.stamp(c, wide.far, -20, horizon - 44 + high * 0.22)
+        c.fillStyle = '#5b3f86'
+        c.fillRect(-20, horizon - 42 + high * 0.22, w + 40, h)
+        art.stamp(c, wide.trees, -20, horizon - 22 + high * 0.42)
+        c.fillStyle = '#33285f'
+        c.fillRect(-20, horizon - 20 + high * 0.42, w + 40, h)
+      }
+
+      const power = 0.55 + night * 0.45
+      const lampAt = { x: rocket.x + PHOTO.lamp.x * size, y: rocket.y + PHOTO.lamp.y * size }
+      const aim = -1.02 + (calm ? 0 : Math.sin(time / 900) * 0.2 + Math.sin(time / 370) * 0.05)
+
+      // Clouds: a few on the way, and a whole blanket around 1.6x
+      const cloudy = (front: boolean) => {
+        for (let i = 0; i < 26; i++) {
+          if ((i % 4 === 0 && i > 7) !== front || i % 8 < 3 && i < 8) continue
+          const blanket = i > 7
+          const at = blanket ? 1.5 + fixed(i) * 0.42 : 1.1 + i * 0.045
+          const depth = front ? 1.3 : (blanket ? 0.85 : 0.6) + fixed(i + 60) * 0.3
+          const s = once.clouds[at > 1.45 ? 1 : 0]![i % 2]!
+          c.globalAlpha = front ? 0.93 : 0.8
+          // The near ones keep to the sides, so you never lose sight of him
+          const place = front ? (i % 8 ? w + 40 : -40) + (fixed(i + 30) - 0.5) * 60 : fixed(i + 30) * (w + 120) - 60
+          const drift = calm ? 0 : Math.sin(time / 4000 + i) * 12
+          pass(at, depth, s, place + drift, (front ? 1.5 : 0.75 + fixed(i + 90) * 0.5) * (big ? 1.7 : 1))
+        }
+        c.globalAlpha = 1
+      }
+      cloudy(false)
+
+      // Geese going south at 1.2x, a plane at 2.3x
+      const flap = calm ? 0 : Math.floor(time / 170) % 2
+      for (let i = -3; i <= 3; i++) {
+        const x = w * 1.02 - ((time / 26) % (w * 1.5)) * (calm ? 0 : 1) + Math.abs(i) * 25 - (calm ? w * 0.7 : 0)
+        pass(1.24, 0.75, once.geese[(flap + Math.abs(i)) % 2]!, x, 0.8, i * 15 - 70)
+      }
+      pass(2.35, 0.6, once.plane, w * 0.2 + (calm ? 0 : Math.sin(time / 2600) * 20), big ? 1.4 : 0.9)
+
+      beam(c, lampAt.x, lampAt.y, aim, Math.max(w, h) * 0.72, power)
+      // Dust and snow, only where the lamp shines
+      if (!calm) {
+        c.fillStyle = '#fffbe0'
+        for (let i = 0; i < 70; i++) {
+          const x = wrap(fixed(i + 900) * w + Math.sin(time / 1300 + i) * 14, w)
+          const y = wrap(fixed(i + 990) * h + high * (0.7 + (i % 4) * 0.18) + time * 0.012, h)
+          const off = Math.abs(Math.atan2(y - lampAt.y, x - lampAt.x) - aim)
+          if (off > 0.27) continue
+          const far = Math.hypot(x - lampAt.x, y - lampAt.y) / (h * 0.7)
+          c.globalAlpha = clamp((0.27 - off) * 7) * clamp(1.05 - far) * power
+          c.beginPath()
+          c.arc(x, y, 1.1 + (i % 3) * 0.7, 0, Math.PI * 2)
+          c.fill()
+        }
+        c.globalAlpha = 1
+      }
+
+      // Seen from the shore of the St. Lawrence: the Shack, its deck and spa, then the rocks, then the river
+      const s = big ? 1.25 : Math.min(0.62, (w / 390) * 0.62)
+      const back = ground - 88 * s - (big ? 16 : 8)
+      const water = ground + (big ? 34 : 20)
+      if (back < h + 240) {
+        art.stamp(c, wide.near, -20, back + 2)
+        c.fillStyle = '#2f6b52'
+        c.beginPath()
+        c.moveTo(-40, back - 6)
+        c.quadraticCurveTo(w * 0.5, back - 14, w + 40, back - 2)
+        c.lineTo(w + 40, water)
+        c.lineTo(-40, water)
+        c.fill()
+        c.lineWidth = 3
+        c.strokeStyle = '#000'
+        c.stroke()
+        art.stamp(c, wide.shore, -20, water)
+
+        const river = c.createLinearGradient(0, water, 0, water + 190)
+        river.addColorStop(0, '#d9788f')
+        river.addColorStop(0.35, '#7a4a92')
+        river.addColorStop(1, '#262a68')
+        c.fillStyle = river
+        const lap = (x: number) => water + Math.sin(x / 23) * 3 + (calm ? 0 : Math.sin(time / 700 + x / 41) * 2.2)
+        c.beginPath()
+        for (let x = -40; x <= w + 40; x += 10) c.lineTo(x, lap(x))
+        c.lineTo(w + 40, h + 600)
+        c.lineTo(-40, h + 600)
+        c.fill()
+        c.strokeStyle = '#ffe9dc'
+        c.lineWidth = 3
+        c.beginPath()
+        for (let x = -40; x <= w + 40; x += 10) c.lineTo(x, lap(x))
+        c.stroke()
+        c.lineWidth = 2
+        for (let i = 0; i < w / 15; i++) {
+          const y = water + 11 + fixed(i + 611) * 150
+          const x = fixed(i + 640) * w + (calm ? 0 : Math.sin(time / 1100 + i) * 7)
+          c.globalAlpha = 0.25 + fixed(i + 670) * 0.35
+          c.beginPath()
+          c.moveTo(x, y)
+          c.lineTo(x + 10 + fixed(i) * 18, y)
+          c.stroke()
+        }
+        c.globalAlpha = 1
+
+        const x = big ? w / 2 - 300 : 160 * s
+        glow(c, x - 40 * s, back - 40 * s, 130 * s, '255,190,90', 0.35)
+        art.stamp(c, once.shack, x, back, s)
+        art.stamp(c, once.yard, x, back, s)
+        /** Smoke or steam that rises and fades. */
+        const rise = (px: number, py: number, high: number, r: number, alpha: number) => {
+          for (let i = 0; i < 4; i++) {
+            const t = calm ? i / 4 : (time / 2600 + i / 4) % 1
+            c.globalAlpha = alpha * (1 - t)
+            c.fillStyle = '#f3e4ef'
+            c.beginPath()
+            c.arc(x + (px + Math.sin(t * 5 + i) * 6 + t * 12) * s, back + (py - t * high) * s, (r + t * r * 2.2) * s, 0, Math.PI * 2)
+            c.fill()
+          }
+          c.globalAlpha = 1
+        }
+        rise(60, -194, 62, 5, 0.42)
+        rise(art.SPA.pipe.x, art.SPA.pipe.y - 14, 58, 5, 0.5)
+        rise(art.SPA.x - 12, art.SPA.y - 4, 26, 6, 0.34)
+        rise(art.SPA.x + 14, art.SPA.y - 2, 22, 5, 0.3)
+
+        // Where it takes off: a pallet on two logs
+        c.strokeStyle = '#000'
+        c.lineWidth = 3
+        c.fillStyle = '#c98a4f'
+        const half = 86 * size
+        for (const side of [-1, 1]) {
+          c.beginPath()
+          c.arc(pad + side * half * 0.62, ground + 4, 9 * size, 0, Math.PI * 2)
+          c.fill()
+          c.stroke()
+        }
+        c.fillRect(pad - half, ground - 10 * size, half * 2, 9 * size)
+        c.strokeRect(pad - half, ground - 10 * size, half * 2, 9 * size)
+      }
+
+      if (flying && !calm && climb > 0.12) {
+        c.strokeStyle = '#fff'
+        c.lineWidth = 2.5
+        for (let i = 0; i < (big ? 26 : 14); i++) {
+          const x = fixed(i + 300) * w
+          if (Math.abs(x - rocket.x) < 78 * size) continue
+          c.globalAlpha = Math.min(0.5, heat * 0.75) * (0.35 + (i % 4) * 0.2)
+          const long = 24 + heat * 150
+          const y = wrap(fixed(i + 400) * h + high * 1.9, h + long * 2) - long
+          c.beginPath()
+          c.moveTo(x, y)
+          c.lineTo(x, y + long)
+          c.stroke()
+        }
+        c.globalAlpha = 1
+      }
+
+      // Smoke: first at the pad, then a trail
+      const burning = flying || (top && down < 0.92) || eager > 0.05
+      if (burning && !calm) {
+        const amount = eager ? eager * 26 : 34
+        for (const n of art.NOZZLES) {
+          if (Math.random() > dt * amount * (n.size === 1 ? 1.4 : 1)) continue
+          const low = top || rocket.y + (n.y + 24) * size > ground - 60
+          add('smoke', {
+            x: rocket.x + n.x * size,
+            y: rocket.y + (n.y + (low ? 14 : 62)) * size,
+            vx: low ? any([-1, 1]) * between(90, 330) : between(-34, 34),
+            vy: low ? between(-24, 6) : between(140, 300),
+            life: low ? between(0.9, 1.8) : between(0.45, 0.9),
+            size: (low ? between(18, 34) : between(9, 19)) * size,
+            color: any(top ? ['#eceef6', '#c3c6da', '#a3a6c4'] : low ? ['#fff3e2', '#ffdcb8', '#e3c4d4'] : climb > 1.3 ? ['#b9b4e0', '#8d8ac2'] : ['#ffe6cf', '#e0bfd4']),
+          })
+        }
+      }
+      drawBits(c, dt, moved * 0.55)
+
+      // On the Moon: a cup and a flag
+      if (land > 0.98) {
+        const up = calm ? 1 : clamp((down - 0.95) / 0.3)
+        const grow = up * (1 + Math.sin(up * Math.PI) * 0.25)
+        const far = Math.min(w / 2 - 44 * size, 138 * size)
+        art.stamp(c, once.trophy, w / 2 - far, soil + 12 * size - 60 * size * grow, 0.55 * size * grow)
+        art.stamp(c, once.flag, w / 2 + 94 * size, soil + 8 * size, 0.85 * size * grow)
+      }
+
+      if (burning) glow(c, rocket.x, rocket.y + 150 * size, (120 + heat * 60) * size, '255,140,60', 0.3 * (eager || 1))
+      c.save()
+      c.translate(rocket.x, rocket.y)
+      c.scale(size, size)
+      c.strokeStyle = '#000'
+      if (fell) {
+        const open = calm ? 1 : clamp((broke - 0.3) / 0.35)
+        const wide = open < 1 ? open * (1 + Math.sin(open * Math.PI) * 0.3) : 1 + Math.sin(broke * 5) * 0.015
+        c.rotate(calm ? 0 : Math.sin(broke * 2.7) * 0.15 * clamp(broke * 2))
+        const up = -150 - 18 * open
+        if (open > 0) {
+          c.lineWidth = 2
+          c.beginPath()
+          for (const at of [-1, -0.36, 0.36, 1]) {
+            c.moveTo(at * 86 * wide, up)
+            c.lineTo(Math.sign(at) * 56, 4)
+          }
+          c.stroke()
+          c.save()
+          c.translate(0, up)
+          c.scale(wide, open)
+          art.stamp(c, once.chute)
+          c.restore()
+        }
+        art.stamp(c, once.tub)
+        person(c)
+        art.stamp(c, collar)
+        lamp(c, power)
+      } else {
+        c.rotate(sway * 0.006 + (calm ? 0 : eager * Math.sin(time / 28) * 0.012))
+        const squash = calm ? 0 : boost * 0.05
+        c.scale(1 - squash, 1 + squash)
+        if (burning) {
+          const long = eager ? 10 + eager * 26 : top ? 12 + 60 * settle : 46 + heat * 62 + boost * 40
+          for (const n of art.NOZZLES) flame(c, n.x, n.y, n.size, long / (n.size === 1 ? 1 : 0.8), climb, time)
+        }
+        art.stamp(c, once.nozzle, 0, 90)
+        for (const side of [-1, 1]) {
+          c.save()
+          c.scale(side, 1)
+          art.stamp(c, once.fin, 40, 30)
+          art.stamp(c, once.tank, 68, 54)
+          c.restore()
+        }
+        art.stamp(c, once.tub)
+        person(c)
+        art.stamp(c, once.hull)
+        bulbs(c, [-61, 1], [61, 1], 16, 9, time, 3.6)
+        lamp(c, power)
+      }
+      c.restore()
+
+      if (pieces.length) {
+        c.save()
+        for (const p of pieces) {
+          p.vy += 1150 * dt
+          p.x += p.vx * dt
+          p.y += p.vy * dt + moved * 0.8
+          p.turn += p.spin * dt
+          const x = origin + p.x
+          let y = still + p.y
+          // Back on the ground, they bounce
+          if (y > ground - 12) {
+            y = ground - 12
+            p.y = y - still
+            p.vy *= -0.36
+            p.vx *= 0.7
+            p.spin *= 0.5
+          }
+          c.save()
+          c.translate(x, y)
+          c.rotate(p.turn)
+          c.scale(size, size)
+          p.draw(c)
+          c.restore()
+        }
+        c.restore()
+      }
+      if (bang < 0.42) {
+        const t = bang / 0.42
+        c.save()
+        c.translate(origin, still + 40 * size)
+        c.rotate(0.2 - t * 0.25)
+        const r = (70 + Math.sqrt(t) * 125) * size
+        for (const [part, color] of [[1, '#ff6161'], [0.74, '#ffa24b'], [0.48, '#ffe927'], [0.25, '#fff']] as const) {
+          c.globalAlpha = 1 - smooth(t, 0.55, 1)
+          c.beginPath()
+          for (let i = 0; i < 26; i++) {
+            const a = (i / 26) * Math.PI * 2
+            const far = r * part * (i % 2 ? 0.62 : 0.88 + fixed(i) * 0.3)
+            c.lineTo(Math.cos(a) * far, Math.sin(a) * far)
+          }
+          c.closePath()
+          c.fillStyle = color
+          c.fill()
+          if (part === 1) {
+            c.lineWidth = 4
+            c.strokeStyle = '#000'
+            c.stroke()
+          }
+        }
+        c.restore()
+      }
+
+      jumpers = jumpers.filter((j) => (j.age += dt) < (j.mine ? 3.4 : 2.7))
+      for (const j of jumpers) {
+        const s = j.mine ? 1.35 : 1
+        const reach = Math.max(112 * size, (w / 2 - 40 * s) * (0.8 + j.lane * 0.1))
+        const x = w / 2 + j.side * Math.min(reach, w / 2 - 34 * s, 300) * (1 - Math.exp(-j.age * 3.2))
+        const y = rocket.y - 40 - j.lane * 74 * size + (j.age - 0.25) * (j.mine ? 44 : 62) - Math.exp(-j.age * 5) * 40
+        const tilt = calm ? 0 : Math.sin(j.age * 3.4 + j.lane) * 0.13
+        c.save()
+        c.translate(x, y)
+        c.rotate(tilt)
+        c.scale(s, s)
+        c.globalAlpha = clamp((j.mine ? 3.4 : 2.7) - j.age)
+        c.strokeStyle = '#000'
+        c.lineWidth = 2
+        c.beginPath()
+        for (const at of [-28, -10, 10, 28]) {
+          c.moveTo(at, -22)
+          c.lineTo(0, 2)
+        }
+        c.stroke()
+        art.stamp(c, once.small[(j.lane * 2 + (j.side > 0 ? 1 : 0)) % once.small.length]!, 0, -22)
+        c.textAlign = 'center'
+        c.lineWidth = 4.5
+        c.fillStyle = '#fff'
+        c.font = '900 13px -apple-system, sans-serif'
+        c.strokeText(j.name, 0, 14)
+        c.fillText(j.name, 0, 14)
+        c.fillStyle = '#ffe927'
+        c.font = '900 17px -apple-system, sans-serif'
+        c.strokeText(j.won, 0, 32)
+        c.fillText(j.won, 0, 32)
+        c.restore()
+      }
+
+      cloudy(true)
+      c.restore()
+
+      if (flash > 0 && !calm) {
+        c.fillStyle = `rgba(255,250,230,${flash * 0.75})`
+        c.fillRect(0, 0, w, h)
+      }
+    },
+  }
+}

@@ -37,11 +37,18 @@ export const testFiles = {
 /** The site only looks for an account right away if someone was signed in the last time. */
 export const testPage = (html) => html.replace('<head>', `<head><script>localStorage.setItem('nullos.signedIn', '1')</script>`)
 
-/** Cards of the finished years: most of them, some twice, so the binder shows both found and missing ones. */
-async function someCards() {
-  const seasons = JSON.parse(await readFile(new URL('data/season.all.json', import.meta.url), 'utf8'))
-  const ids = seasons.flatMap(({ year, players }) => players.map((player) => `${year}-${player}`))
-  return Object.fromEntries(ids.filter((_, i) => i % 4 !== 3).map((id, i) => [id, i % 3 === 0 ? 2 : 1]))
+/** Every card there is, some twice so there are spares to trade or burn. Most special ones are only listed in the site's own code. */
+async function allCards() {
+  const read = (file) => readFile(new URL(file, import.meta.url), 'utf8')
+  const [seasons, packs, site] = await Promise.all([
+    read('data/season.all.json').then(JSON.parse),
+    read('data/packs.json').then(JSON.parse),
+    read('public/assets/index-BoLM1i0I.js'),
+  ])
+  const yearly = seasons.flatMap(({ year, players }) => players.map((player) => `${year}-${player}`))
+  const special = [...site.matchAll(/\{id:`([\w-]+)`,(?:sound:`[^`]*`,)?(?:title:`[^`]*`,)?year:/g)].map((match) => match[1])
+  const added = packs.cards.map((card) => card.id)
+  return Object.fromEntries([...yearly, ...special, ...added].map((id, i) => [id, i % 3 === 0 ? 2 : 1]))
 }
 
 /** What the server says to a signed-in player. Undefined for anything else: that's answered as usual. */
@@ -51,5 +58,5 @@ export async function testAnswer(method, name, query) {
   if (name !== 'collection') return
   if (query.has('leaders')) return { bird: [], jockey: [], slots: [], baccarat: [] }
   if (query.has('all')) return []
-  if (!query.size) return { name: TESTER.displayName, cards: await someCards(), coins: 1000, packs: 3, special: {}, opened: 20, claimed: ['first-pack', 'lore'], secrets: [], created: '2026-01-01T12:00:00Z' }
+  if (!query.size) return { name: TESTER.displayName, cards: await allCards(), coins: 1000, packs: 3, special: {}, opened: 20, claimed: ['first-pack', 'lore'], secrets: [], created: '2026-01-01T12:00:00Z' }
 }
