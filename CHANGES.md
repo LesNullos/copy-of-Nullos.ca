@@ -3,13 +3,37 @@
 This is the history, file by file. **To build these changes into the real site, start with [HANDOFF.md](HANDOFF.md).**
 
 The original is nullos.ca as it was on December 23, 2026. `original/checksums.json` has the fingerprint of each of its files, and
-`original/` has the untouched version of every file that was edited.
+`original/` has the untouched version of every file that was edited, except the voting page (see the end).
 
 - `npm run changes` lists every file in `public/` that is different, and complains about any that isn't written down here.
 - To undo an edit, copy the file back from `original/` to `public/`.
 - Before editing another original file, copy it to `original/` first, then add it here.
 
 ## Newest first
+
+### December 23, 2026: only Games is marked in the menu on the games page
+
+- Edited `assets/index-BoLM1i0I.js`: `games` is out of My Binder's pattern. Before, `/games` marked both My Binder and Games as the current page.
+- To undo it, put `games|` back after `shop|` in that pattern.
+
+### December 23, 2026: testing has its own command
+
+`npm run dev` is for testing, and `npm start` now works like the real site. Nothing in `public/` changed.
+
+- With `npm run dev`, Split the G can be played again and again, with the glass you choose. **With `npm start`, it's now one pint a day.**
+- With `npm run dev`, you're signed in as a test player, with sample cards and coins, so no page asks for a login. The new `testing.mjs`
+  stands in for Firebase, so no real account is used or made. What the real server does (opening packs, trades, and playing the four
+  original games) is still refused.
+- Testing saves in its own file, `.new-games.testing.json`.
+- Edited `server.mjs`, `package.json`, `.gitignore` and `new-games/server.ts`, where the `REDO` setting is gone. Rebuilt `new-games/built/server.mjs`.
+- To undo it: put those files back from Git, and delete `testing.mjs`.
+
+### December 23, 2026: a handoff you can pick from
+
+Only the documents: nothing on the site changed. To undo it, delete `screenshots/` and go back to the older `HANDOFF.md`, `README.md` and `CHANGES.md` in Git.
+
+- `HANDOFF.md`: each game can be taken alone, with its effort and what it needs. It has pictures, and the edits to the site's own code as before and after.
+- Added `screenshots/`, taken from this copy at the size of a phone. Split the G is shown without its testing buttons.
 
 ### December 23, 2026: Games in the menu
 
@@ -26,10 +50,10 @@ Split the G part of `server.ts`, and build.
 - As in real life: the glass holds a pint, beer that stays level when the glass tips, 3 or more swallows to get to the G,
   the black line counts and the foam doesn't, and the G is out of sight while you drink. The numbers are in `sim.ts`.
 - **Another glass every day**, the same for everyone: eight real pint shapes, in `LINES` in `sim.ts`. Each holds a pint, but the beer
-  drops at its own speed. While testing, you choose the glass.
+  drops at its own speed.
 - Your breath runs out, too fast ends up on your shirt, and every glass tips a bit differently.
 - The server plays the whole gulp again to score it.
-- **While testing, everyone can drink again and choose their glass.** Set `REDO` to `false` in `new-games/server.ts` and run `npm run build` for one a day.
+- While testing, with `npm run dev`, you can drink again and choose your glass.
 - When the rules change, raise `RULES` in `sim.ts`: older scores stay saved, but don't count.
 - New picture `new-games/split-the-g.webp`, and its button says Drink (`site-options.js`).
 

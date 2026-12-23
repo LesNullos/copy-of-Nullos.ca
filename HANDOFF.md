@@ -7,28 +7,46 @@ the site's **compiled** files. So don't copy anything from `public/` into the re
 source, the way that code already does things.** Names and code from the site quoted here come from the compiled files, and may look
 different in the source.
 
+## Pick what you like
+
+Every row can be taken or left. Nothing here is all or nothing.
+
+| # | Change | Effort | Needs |
+|---|---|---|---|
+| 1 | [The menu](#1-the-menu-awards-and-vote-out-games-in): Awards and Vote out, Games in | Tiny: one list of links | Nothing |
+| 2a | [Plinko](#the-games-one-by-one): drop balls down the pegs | Small: 1 server call | The shared part |
+| 2b | [Blow the Shack](#the-games-one-by-one): a slot machine with bonuses | Small: 1 server call | The shared part |
+| 2c | [Nullo Crash](#the-games-one-by-one): cash out before Peep falls | Large: 4 server calls, one live round for everyone | The shared part |
+| 2d | [Shack Street](#the-games-one-by-one): one stock everyone trades | Large: 3 server calls, one live market for everyone | The shared part |
+| 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint, once a day | Medium: 3 server calls, and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
+
+- **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
+  calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
+- **Large** is mostly about traffic: each open phone asks the server 3 to 4 more times a second. Work out what that costs first.
+- **The lightest way to get one game:** Split the G without coins. Leave out `app.provide(CLUB, …)`, and the page hides the coins and the
+  jackpot by itself. No payout after midnight, and questions 1, 2 and 4 under "Decide first" matter less or not at all.
+- **The jackpot** is paid out by Split the G only, and filled by Plinko and Blow the Shack.
+  - Without Split the G, nobody can win it, but it would still show at the top of every game. Then leave out `feedPot`, and
+    the Jackpot button in `games/shared/GameHeader.vue`.
+  - With Split the G but neither of the other two, it's the 500 coins the house adds, plus whatever wasn't won.
+- Each game was tried alone, with only `games/shared/` next to it: no type errors, and its tests pass.
+
+**Never bring over** the admin page without a password, or anything else under [Only for this copy](#only-for-this-copy-dont-bring-these-over).
+
 ## Prompt to start with
 
-> Read `HANDOFF.md` in the `copy-of-Nullos.ca` repository, then `games/CLAUDE.md` there. Compare them with how our site does things.
-> Before you write code, give me a plan for changes 1 to 3, one at a time, and ask me about everything under "Decide first". Don't
-> bring over anything listed under "Only for this copy".
+Put the numbers you want in the first line:
 
-## Overview
-
-| # | Change | For the real site? |
-|---|---|---|
-| 1 | The menu: Awards and Vote out, Games in | Yes |
-| 2 | Five new games, with their club and jackpot | Yes |
-| 3 | A new Split the G, where you drink the pint | Yes, instead of the one in change 2 |
-| – | Admin page without a password | **No, never** |
-| – | Everything else under "Only for this copy" | **No** |
+> I want these changes from the `copy-of-Nullos.ca` repository: **1, 2a, 3**. Read its `HANDOFF.md`, and `games/CLAUDE.md` if I picked a
+> game. Compare them with how our site does things. Before you write code, give me a plan for only those changes, one at a time, and
+> ask me the questions under "Decide first" that go with them. Don't bring over anything listed under "Only for this copy".
 
 ## Only for this copy: don't bring these over
 
 - **The admin page opens without a password** (`AdminPage-DOsPAWTE.js`). Only for looking around in the copy, which has no real admin
   data. On the real site, keep the password, and keep checking it on the server.
-- **Testing mode of Split the G**: endless replays and choosing the glass. It's `REDO = true` in `new-games/server.ts`. On the real
-  site, never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then hides both by itself.
+- **Testing mode**, `npm run dev`: a player who is already signed in, with sample cards and coins (`testing.mjs`), and Split the G with
+  endless replays and a choice of glass (`redo` in `new-games/server.ts`). `npm start` has none of it. On the real site, never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then hides both by itself.
 - **Guests with 1000 coins**, topped up every day, kept by cookie in `.new-games.json`. The real site has accounts and Goon Coins.
 - **The voting texts without the e-transfer email and password** (`VoteSteps-DfftCF9F.js`). They were only taken out because this
   repository is public.
@@ -38,6 +56,10 @@ different in the source.
 
 ## 1. The menu: Awards and Vote out, Games in
 
+| Before | After |
+|---|---|
+| <img src="screenshots/menu-before.webp" width="260" alt="The menu with Vote and Awards"> | <img src="screenshots/menu-after.webp" width="260" alt="The menu with Games, without Vote and Awards"> |
+
 Awards and Vote are seasonal. They should be easy to bring back when their season starts. Games is there for quick access.
 
 - **Where:** the list of links in the `NavMenu` component. In the original: Lobby, Vote, Leaderboard, Shacks, Nullos, Awards, Admin.
@@ -45,22 +67,66 @@ Awards and Vote are seasonal. They should be easy to bring back when their seaso
   `[...links].filter((link) => !hiddenFromMenu.includes(link.to))`. Do something as simple.
 - **Add:** Games, to `/games`, after My Binder, in `bg-pinky`, with the gamepad icon the bottom bar already uses. It's marked as the current
   page on `/games`. The menu is then: Lobby, My Binder, Games, Leaderboard, Shacks, Nullos, Admin.
+- **Change My Binder too:** it's a separate link with its own pattern, which includes `games`. Take `games` out of it, or both links are marked
+  as the current page on `/games`.
 - **Not changed:** the pages and their routes, `/awards/:slug` too, and the links to them on the home page.
-- **Done when:** Awards and Vote aren't in the menu but still open by their address, and Games is.
+- **Done when:** Awards and Vote aren't in the menu but still open by their address, Games is, and only Games is marked on `/games`.
 
-## 2. Five new games
+The whole edit, rewritten from the compiled code, so names will differ. My Binder isn't in this list: it's drawn after the first link.
 
-Split the G, Nullo Crash, Blow the Shack, Shack Street and Plinko.
+```diff
+  const links = computed(() => [
+    { to: '/', label: 'Lobby', icon: HomeIcon, color: 'bg-yellowy' },
++   { to: '/games', label: 'Games', icon: GamepadIcon, color: 'bg-pinky', match: /^\/games/ },
+    { to: '/vote', label: 'Vote', … },
+    …
+    { to: '/admin', label: 'Admin', … },
+- ])
++ ].filter((link) => !hiddenFromMenu.includes(link.to)))   // hiddenFromMenu = ['/vote', '/awards']
+
+  // My Binder is no longer the current page on /games
+- const binder = { to: '/binder', match: /^\/(binder|packs|trade|shop|games|slots|bk-bird|jockey)/ }
++ const binder = { to: '/binder', match: /^\/(binder|packs|trade|shop|slots|bk-bird|jockey)/ }
+```
+
+## 2. The new games
+
+Take the ones you like. What's in this part also goes for Split the G, which has [its own part](#3-split-the-g-where-you-drink-the-pint) below.
+
+### The games, one by one
+
+| 2a. Plinko | 2b. Blow the Shack | 2c. Nullo Crash | 2d. Shack Street |
+|---|---|---|---|
+| <img src="screenshots/plinko.webp" width="200" alt="Balls falling down the Plinko board"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Peep flying at 1.53x"> | <img src="screenshots/shack-street.webp" width="200" alt="A stock price falling"> |
+| Drop balls down the pegs, up to 12 at once. The edges pay 30x. | 5 reels, free spins, and a bonus you can buy. Up to 500x. | Everyone is on the same flight. Cash out before Peep falls. | Everyone trades the same stock. A new day every minute. |
+| [README](games/plinko/README.md) | [README](games/blow-the-shack/README.md) | [README](games/nullo-crash/README.md) | [README](games/shack-street/README.md) |
+
+### How to add them
 
 - **Source:** `games/`, an unchanged copy of [LesNullos/new-games](https://github.com/LesNullos/new-games) at commit `8b3dcd5`.
 - **Follow `games/CLAUDE.md`.** It has the steps, the rules for coins, the traps with Firestore, and the checks. `games/shared/README.md`
   covers the coins and the jackpot, and each game has its own README.
-- **An example of the server part:** `new-games/server.ts`, with its tests in `new-games/server.test.ts`. It connects all five games to one
+- **`playground/` isn't in this repository.** When those guides say to follow `playground/fakeServer.ts`, it's
+  [here](https://github.com/LesNullos/new-games/blob/8b3dcd5/playground/fakeServer.ts).
+- **Another example of the server part:** `new-games/server.ts`, with its tests in `new-games/server.test.ts`. It connects all five games to one
   bank. It keeps everything in memory and one file, so on the real site each call needs a database transaction instead.
-- **Routes:** `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/plinko`, with `meta: { fullscreen: true }`, like the
+- **Routes,** for the games you take: `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/plinko`, with `meta: { fullscreen: true }`, like the
   site's own games.
 - **Tiles on the games page,** after the original four and in the same style. The texts and colours are in `newGames` in
-  `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`.
+  `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`. [See all the tiles](screenshots/games-page.webp).
+
+The edits to the site's own code are only these, rewritten from the compiled code:
+
+```diff
+  // The routes, before the one that catches every other address. One per game:
++ { path: '/plinko', name: 'Plinko', component: () => import('…/YourPlinkoPage.vue'), meta: { fullscreen: true } },
+  { path: '/:pathMatch(.*)*', redirect: '/' },
+
+  <!-- The games page, after the Sleepy Karl Baccarat tile. One per game, built like the other tiles: -->
++ <RouterLink to="/plinko" class="tile group" aria-label="Play Plinko">…</RouterLink>
+```
+
+`YourPlinkoPage.vue` is a small page of your own that shows `PlinkoPage` with its `api`, its `header` and your haptics.
 
 What the copy adds around the games, and is worth doing too:
 
@@ -77,16 +143,21 @@ What the copy adds around the games, and is worth doing too:
 
 ## 3. Split the G, where you drink the pint
 
-This **replaces** `games/split-the-g/`, where you pour. Same route, same place in the jackpot, still one free try a day.
+| Before you drink | While you drink | The result |
+|---|---|---|
+| <img src="screenshots/split-the-g-1-start.webp" width="220" alt="A full pint held in a hand"> | <img src="screenshots/split-the-g-2-drinking.webp" width="220" alt="The foam seen from above while drinking"> | <img src="screenshots/split-the-g-3-result.webp" width="220" alt="Where the beer line landed against the G, and the ranking"> |
+
+This **replaces** `games/split-the-g/`, where you pour, so don't build that one first. Same route, same place in the jackpot, still
+one free try a day. It also needs what's under [How to add them](#how-to-add-them).
 
 You see a realistic pint through your own eyes. Hold and slide up to tip it, and let go when the black line will cross the middle of
 the G. You can't see the G while you drink. There's another glass shape every day, the same for everyone.
 
 **To bring it over**
 
-1. Copy `games/`, then replace its `split-the-g/` folder with `new-games/split-the-g/`.
+1. Copy `games/shared/`, unless it's already there from another game, and put `new-games/split-the-g/` next to it. Don't copy `games/split-the-g/`.
 2. In `SplitTheGPage.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
-3. Run the type check and the tests. This was tried in an empty project: no type errors, and all 50 tests pass.
+3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (26 alone, 50 with the other four games).
 
 **What's different from `games/split-the-g/README.md`** (the rest of it still applies)
 
@@ -116,18 +187,19 @@ the G. You can't see the G while you drink. There's another glass shape every da
 
 Questions for the owner of the site:
 
-1. **Cheating in Split the G.** The browser knows how the glass will behave, so someone technical could work out a perfect gulp. Reloading
+1. **Cheating in Split the G** (change 3)**.** The browser knows how the glass will behave, so someone technical could work out a perfect gulp. Reloading
    halfway also gives the same full glass again, which allows practice. The jackpot is real Goon Coins. Is that fine among friends? If not,
    a started pint could count as drunk, but then a lost connection costs the day's pint.
-2. **Coins.** The house adds 500 coins to every new jackpot, once a day at most (`POT_START`). Is that right for the real economy?
-3. **The glass says "GOONNESS"** with a small shack, instead of the logo of a real brand. Keep it?
-4. **A text in the shared folder still says "pour"**: `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink" along with change 3.
-5. **The Awards banner on the home page** is still there. Should it hide with the menu link?
+2. **Coins** (change 3)**.** The house adds 500 coins to every new jackpot, once a day at most (`POT_START`). Is that right for the real economy?
+3. **The glass says "GOONNESS"** (change 3) with a small shack, instead of the logo of a real brand. Keep it?
+4. **A text in the shared folder still says "pour"** (change 3): `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink"?
+5. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 
 ## Check for yourself
 
 ```sh
 npm start         # the copy, with every change, on http://localhost:3000
+npm run dev       # the same for testing: signed in, and Split the G as often as you like
 npm run changes   # every file that differs from the original site, and whether it's written down
 ```
 
