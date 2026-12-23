@@ -1,6 +1,6 @@
 // The parts of the picture that never change. Each is drawn once, and stamped from then on: that keeps slow phones smooth.
 
-type Paint = CanvasRenderingContext2D
+export type Paint = CanvasRenderingContext2D
 export interface Sprite {
   el: HTMLCanvasElement
   /** Where its own 0, 0 is. */
@@ -11,7 +11,7 @@ export interface Sprite {
 }
 
 const SHARP = 3
-function sprite(x: number, y: number, w: number, h: number, draw: (c: Paint) => void, sharp = SHARP): Sprite {
+export function sprite(x: number, y: number, w: number, h: number, draw: (c: Paint) => void, sharp = SHARP): Sprite {
   const el = document.createElement('canvas')
   el.width = Math.ceil(w * sharp)
   el.height = Math.ceil(h * sharp)
@@ -27,8 +27,8 @@ export function stamp(c: Paint, s: Sprite, x = 0, y = 0, scale = 1) {
   c.drawImage(s.el, x + s.x * scale, y + s.y * scale, s.w * scale, s.h * scale)
 }
 
-type Point = readonly [number, number]
-function shape(c: Paint, fill: string | CanvasGradient, points: readonly Point[], line = 0) {
+export type Point = readonly [number, number]
+export function shape(c: Paint, fill: string | CanvasGradient, points: readonly Point[], line = 0) {
   c.beginPath()
   for (const [x, y] of points) c.lineTo(x, y)
   c.closePath()
@@ -39,7 +39,7 @@ function shape(c: Paint, fill: string | CanvasGradient, points: readonly Point[]
     c.stroke()
   }
 }
-function lines(c: Paint, color: string, width: number, ...paths: Point[][]) {
+export function lines(c: Paint, color: string, width: number, ...paths: Point[][]) {
   c.save()
   c.strokeStyle = color
   c.lineWidth = width
@@ -50,7 +50,7 @@ function lines(c: Paint, color: string, width: number, ...paths: Point[][]) {
   }
   c.restore()
 }
-function dot(c: Paint, fill: string, x: number, y: number, r: number, line = 0) {
+export function dot(c: Paint, fill: string, x: number, y: number, r: number, line = 0) {
   c.beginPath()
   c.arc(x, y, r, 0, Math.PI * 2)
   c.fillStyle = fill
@@ -66,7 +66,7 @@ function ramp(c: Paint, x0: number, y0: number, x1: number, y1: number, ...color
   return g
 }
 /** The same numbers every time, so the forest looks the same on every phone. */
-const fixed = (i: number) => {
+export const fixed = (i: number) => {
   const v = Math.sin(i * 127.1 + 11.7) * 43758.5453
   return v - Math.floor(v)
 }

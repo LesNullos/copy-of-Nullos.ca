@@ -51,12 +51,21 @@ async function allCards() {
   return Object.fromEntries([...yearly, ...special, ...added].map((id, i) => [id, i % 3 === 0 ? 2 : 1]))
 }
 
+/** Made-up players and scores, so the leaderboards have something to show. */
+const sample = (i, scores) => ({ id: `sample-${i}`, name: `Player ${i}`, ...scores })
+const sampleLeaders = {
+  bird: [sample(1, { best: 42, today: 12, runs: 31 }), sample(2, { best: 27, today: 0, runs: 18 }), sample(3, { best: 9, today: 9, runs: 4 })],
+  jockey: [sample(2, { best: 118, today: 64, runs: 22 }), sample(1, { best: 90, today: 0, runs: 12 })],
+  slots: [sample(3, { net: 340, spins: 120 }), sample(1, { net: -80, spins: 45 })],
+  baccarat: [sample(1, { net: 150, spins: 30 }), sample(2, { net: -60, spins: 15 })],
+}
+
 /** What the server says to a signed-in player. Undefined for anything else: that's answered as usual. */
 export async function testAnswer(method, name, query) {
   if (method !== 'GET') return
   if (name === 'trades') return []
   if (name !== 'collection') return
-  if (query.has('leaders')) return { bird: [], jockey: [], slots: [], baccarat: [] }
+  if (query.has('leaders')) return sampleLeaders
   if (query.has('all')) return []
   if (!query.size) return { name: TESTER.displayName, cards: await allCards(), coins: 1000, packs: 3, special: {}, opened: 20, claimed: ['first-pack', 'lore'], secrets: [], created: '2026-01-01T12:00:00Z' }
 }

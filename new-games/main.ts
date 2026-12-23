@@ -22,6 +22,14 @@ const BRAND = `${CARDS}/2022/brand.webp`
 /** Peep, Jesse and Max, in the spa of Nullo Crash. */
 const SPA = ['2022/peep', 'alt/2022-jesse-0', '2024/max'].map((card) => `${CARDS}/${card}.webp`)
 
+/** The friends you pass on the way to the Moon, by their id in `nullo-crash/rules.ts`. */
+const CREW = Object.fromEntries(
+  Object.entries({
+    peep: '2023/peep', bk: 'alt/keo-bird', manef: '2022/manef', thomas: 'alt/2024-thomas-1', jesse: 'alt/2023-jesse-0',
+    karl: '2025/karl', max: '2025/max', charles: '2024/charles', sim: '2023/sim',
+  }).map(([id, card]) => [id, `${CARDS}/${card}.webp`]),
+)
+
 /** Sends every call of a game's `api` to the server. */
 function connect<Api extends object>(game: string): Api {
   return new Proxy({} as Api, {
@@ -64,7 +72,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createClub(club))
   app.mount(el)

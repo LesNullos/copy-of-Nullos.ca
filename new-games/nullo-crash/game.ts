@@ -36,6 +36,27 @@ export interface CrashState {
   history: number[]
   /** The ones from the last few seconds. */
   cheers: Cheer[]
+  /** How far the tank was pumped up for this flight, from 0 to 1. Only for show. */
+  fuel?: number
+  /** Who came down in the last few seconds. */
+  landings?: Landing[]
+}
+
+export interface Landing {
+  id: number
+  name: string
+  /** Measured from the middle of the Shack. */
+  x: number
+  points: number
+  mine: boolean
+}
+
+/** Your album, and this week's landings. */
+export interface CrewState {
+  /** How often you met each of `FRIENDS`, by id. */
+  met: Record<string, number>
+  /** Best first. */
+  week: { name: string; points: number; mine: boolean }[]
 }
 
 /** What the page needs from the server. Throw an Error with a readable message to refuse. */
@@ -47,4 +68,12 @@ export interface CrashApi {
   launch(): Promise<CrashState>
   /** `emoji` is one of `CHEERS`. Everyone sees it. */
   cheer(emoji: string): Promise<void>
+  // The minigames. Each one can be left out: the page then hides it
+  /** Taps on the rocket before takeoff, a few at a time. */
+  pump?(round: number, count: number): Promise<void>
+  /** Where you came down, after you bailed out of `round`. Needs `crew`. */
+  land?(round: number, x: number): Promise<CrewState>
+  /** You tapped the friend you flew past. Needs `crew`. */
+  meet?(round: number, friend: string): Promise<CrewState>
+  crew?(): Promise<CrewState>
 }

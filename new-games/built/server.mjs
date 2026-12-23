@@ -473,6 +473,94 @@ var BET_MS = 5e3;
 /** Time to see the result before the next round. */
 var SHOW_MS = 2500;
 var GROWTH = 15e-5;
+/** Who you meet on the way, and how high. They're there on every flight, so they say nothing about the bang. */
+var FRIENDS = [
+	{
+		id: "peep",
+		name: "Peep",
+		at: 1.5
+	},
+	{
+		id: "bk",
+		name: "BK",
+		at: 2
+	},
+	{
+		id: "manef",
+		name: "Manef",
+		at: 3
+	},
+	{
+		id: "thomas",
+		name: "Thomas",
+		at: 5
+	},
+	{
+		id: "jesse",
+		name: "Jesse",
+		at: 7
+	},
+	{
+		id: "karl",
+		name: "Karl",
+		at: 10
+	},
+	{
+		id: "max",
+		name: "Max",
+		at: 20
+	},
+	{
+		id: "charles",
+		name: "Charles",
+		at: 32
+	},
+	{
+		id: "sim",
+		name: "Sim",
+		at: 50
+	}
+];
+/** Taps on the rocket before takeoff: at most `each` by one player, `once` in one call, and `full` for a full tank, plus `more` for every extra pumper. */
+var PUMPS = {
+	each: 60,
+	once: 20,
+	full: 20,
+	more: 8
+};
+/** How full the tank is, from 0 to 1. */
+var tankOf = (pumps) => pumps.length ? Math.min(1, pumps.reduce((a, b) => a + b, 0) / (PUMPS.full + PUMPS.more * (pumps.length - 1))) : 0;
+/** What you can land on, from left to right: `to` is where it ends, measured from the middle of the Shack. */
+var SPOTS = [
+	{
+		to: -156,
+		points: 0,
+		text: "Stuck in a tree!"
+	},
+	{
+		to: -70,
+		points: 10,
+		text: "In the spa!"
+	},
+	{
+		to: 106,
+		points: 3,
+		text: "On the deck!"
+	},
+	{
+		to: 165,
+		points: 1,
+		text: "In the grass!"
+	},
+	{
+		to: 1e400,
+		points: 0,
+		text: "On the rocks!"
+	}
+];
+var spotAt = (x) => SPOTS.find((s) => x < s.to) ?? SPOTS[4];
+/** Points count more after a jump from higher up. */
+var bonusOf = (height) => height >= 10 ? 5 : height >= 5 ? 3 : height >= 2 ? 2 : 1;
 /** The exact, smooth height. Only for drawing: coins use `multiplierAt`. */
 var climbAt = (ms) => GROWTH * Math.max(0, ms);
 /** 1.00 at takeoff, 2x after about 5 seconds, 10x after about 15. */
@@ -480,6 +568,107 @@ function multiplierAt(ms) {
 	return Math.min(50, Math.floor(Math.exp(climbAt(ms)) * 100 + 1e-9) / 100);
 }
 var timeTo = (multiplier) => Math.log(multiplier) / GROWTH;
+// new-games/nullo-crash/air.ts
+var newAir = () => ({
+	week: "",
+	points: [],
+	met: {},
+	jumps: {},
+	taps: {
+		round: 0,
+		met: [],
+		pumps: {}
+	},
+	landings: []
+});
+/** Call before every request, with the Monday of this week. */
+function open$1(air, round, week) {
+	if (air.week !== week) Object.assign(air, {
+		week,
+		points: []
+	});
+	if (air.taps.round !== round.id) air.taps = {
+		round: round.id,
+		met: [],
+		pumps: {}
+	};
+}
+var add = (air, playerId, id) => {
+	const mine = air.met[playerId] ??= {};
+	mine[id] = (mine[id] ?? 0) + 1;
+};
+/** Before takeoff. `count` is how often they tapped since the last time. Too late does nothing. */
+function pump(air, round, playerId, roundId, count, now) {
+	if (!Number.isInteger(count) || count < 1) throw new Error("That is no number of taps.");
+	if (roundId !== round.id || now >= round.startAt) return;
+	air.taps.pumps[playerId] = Math.min(PUMPS.each, (air.taps.pumps[playerId] ?? 0) + Math.min(count, PUMPS.once));
+}
+/** Call once for every bet that is paid. Whoever reached the Moon meets the friend who lives there. */
+function out(air, roundId, playerId, height, now) {
+	if (height >= 50) for (const f of FRIENDS) f.at === 50 && add(air, playerId, f.id);
+	else air.jumps[playerId] = {
+		round: roundId,
+		at: now,
+		height
+	};
+}
+/** Where they came down, measured from the Shack. Once for every jump. */
+function land(air, playerId, name, roundId, x, now) {
+	if (!Number.isFinite(x)) throw new Error("That is no place to land.");
+	const jump = air.jumps[playerId];
+	if (!jump || jump.round !== roundId || now - jump.at < 3840) return;
+	delete air.jumps[playerId];
+	const points = spotAt(x).points * bonusOf(jump.height);
+	const mine = air.points.find((p) => p.playerId === playerId);
+	if (mine) mine.points += points;
+	else air.points.push({
+		playerId,
+		name,
+		points
+	});
+	const id = (air.landings.at(-1)?.id ?? 0) + 1;
+	air.landings = [...air.landings, {
+		id,
+		playerId,
+		name,
+		x: Math.round(Math.max(-250, Math.min(250, x))),
+		points,
+		at: now
+	}].slice(-20);
+}
+/** You have to be aboard at that height, and the flight has to be there. Being late by a moment is fine. */
+function meet(air, round, playerId, roundId, friend, now) {
+	const who = FRIENDS.find((f) => f.id === friend);
+	if (!who || who.at >= 50) throw new Error("Unknown friend.");
+	const bet = round.bets.find((b) => b.playerId === playerId);
+	if (!bet || roundId !== round.id || bet.cashedAt !== void 0 && bet.cashedAt < who.at) return;
+	const since = now - round.startAt - timeTo(who.at);
+	const end = round.startAt + timeTo(Math.min(50, round.crashAt));
+	if (round.crashAt <= who.at || since < -400 || since > 4300 || now > end + 600) return;
+	const key = `${playerId} ${friend}`;
+	if (air.taps.met.includes(key)) return;
+	air.taps.met.push(key);
+	add(air, playerId, friend);
+}
+/** Sent with every state, so it stays small. */
+var view$4 = (air, playerId, now) => ({
+	fuel: tankOf(Object.values(air.taps.pumps)),
+	landings: air.landings.filter((l) => now - l.at < 9e3).map(({ id, name, x, points, playerId: who }) => ({
+		id,
+		name,
+		x,
+		points,
+		mine: who === playerId
+	}))
+});
+var crew = (air, playerId) => ({
+	met: air.met[playerId] ?? {},
+	week: [...air.points].sort((a, b) => b.points - a.points).map(({ name, points, playerId: who }) => ({
+		name,
+		points,
+		mine: who === playerId
+	}))
+});
 // new-games/nullo-crash/server.ts
 /** Share of the bets that comes back to players over time. */
 var RETURN = .97;
@@ -1314,6 +1503,7 @@ function load(file, now) {
 		topUps: {},
 		pints: [],
 		paidBets: [],
+		air: newAir(),
 		drops: [],
 		spins: []
 	};
@@ -1328,6 +1518,14 @@ function load(file, now) {
 		throw new Error(`Can't read ${file}. Fix it, or delete it to start over.`, { cause: e });
 	}
 }
+/** The games by their address, and the names their records are kept under. */
+var TITLES = {
+	"split-the-g": "Split the G",
+	"nullo-crash": "Nullo Crash",
+	"blow-the-shack": "Blow the Shack",
+	"shack-street": "Shack Street",
+	plinko: "Plinko"
+};
 function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = false } = {}) {
 	const saved = load(file, clock());
 	const bank = saved.club;
@@ -1406,6 +1604,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			recordBet(bank, bet.playerId, "Nullo Crash", bet.amount, bet.won ?? 0);
 			if (bet.won === void 0) continue;
 			pay(bank, bet.playerId, bet.won);
+			out(saved.air, round.id, bet.playerId, bet.cashedAt, now);
 			brag(bet.playerId, "Nullo Crash", bet.amount, bet.won, 5);
 		}
 	}
@@ -1416,6 +1615,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		payBets(last, now);
 		if (round.id !== last?.id) saved.paidBets = [];
 		saved.round = round;
+		open$1(saved.air, round, weekOf(now));
 		return {
 			round,
 			now
@@ -1462,6 +1662,18 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				}
 			};
 		},
+		/** Who's best in each game, for the tiles of the games page. */
+		leaders: (me) => ({ all: () => Object.fromEntries(Object.entries(TITLES).map(([id, title]) => [id, bank.accounts.map((account) => ({
+			name: account.name,
+			mine: account.id === me.id,
+			best: 0,
+			text: "",
+			...account.records?.[title]
+		})).filter(({ best }) => best > 0).sort((a, b) => b.best - a.best).slice(0, 20).map(({ name, mine, text }) => ({
+			name,
+			mine,
+			text
+		}))])) }),
 		"split-the-g": (me) => {
 			const state = () => {
 				const { now, today, yesterday } = daysNow();
@@ -1484,8 +1696,12 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		"nullo-crash": (me) => {
 			const state = () => {
 				const { round, now } = roundNow();
-				return view$3(round, me.id, now);
+				return {
+					...view$3(round, me.id, now),
+					...view$4(saved.air, me.id, now)
+				};
 			};
+			const crew$1 = () => crew(saved.air, me.id);
 			return {
 				state,
 				bet(roundId, amount) {
@@ -1512,6 +1728,21 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				cheer(emoji) {
 					const { round, now } = roundNow();
 					cheer(round, me.id, me.name, emoji, now);
+				},
+				crew: crew$1,
+				pump(roundId, count) {
+					const { round, now } = roundNow();
+					pump(saved.air, round, me.id, roundId, count, now);
+				},
+				land(roundId, x) {
+					const { now } = roundNow();
+					land(saved.air, me.id, me.name, roundId, x, now);
+					return crew$1();
+				},
+				meet(roundId, friend) {
+					const { round, now } = roundNow();
+					meet(saved.air, round, me.id, roundId, friend, now);
+					return crew$1();
 				}
 			};
 		},

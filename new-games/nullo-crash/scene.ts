@@ -1,4 +1,6 @@
 import * as art from './art'
+import { friend } from './friends'
+import { climbAt, FRIENDS, MAX, MEET_MS, spotAt } from './rules'
 
 export type Phase = 'ground' | 'flying' | 'crashed' | 'top'
 
@@ -13,6 +15,24 @@ export interface View {
   /** How much of the top and the bottom is covered by text and buttons, in CSS pixels. The rocket stays clear of it. */
   top: number
   bottom: number
+  /** How full the tank was pumped, from 0 to 1. */
+  fuel?: number
+  /** You're aboard, so you can tap the friends you pass. */
+  aboard?: boolean
+  /** You're coming down: then this fills the picture instead of the flight. */
+  landing?: Landing
+}
+export interface Landing {
+  /** From 0 to 1, on the ground. Then `rest` counts the seconds. */
+  t: number
+  rest: number
+  /** In the units of `art.ts`, from the middle of the Shack. */
+  x: number
+  v: number
+  wind: number
+  /** What the points are multiplied by. */
+  bonus: number
+  others: readonly { id: number; name: string; x: number }[]
 }
 
 type Paint = CanvasRenderingContext2D
@@ -73,6 +93,15 @@ const BATHERS = [
   { cut: [90, 0, 510, 480], w: 33, x: -23, y: 2 },
   { cut: [185, 0, 440, 390], w: 32, x: 24, y: 2 },
 ] as const
+/** Where feet touch the ground around the Shack: x, then y. Up in the trees on the left, down on the rocks on the right. */
+const GROUND = [[-230, -46], [-160, -40], [-148, 14], [-72, 14], [-62, 44], [106, 46], [120, 60], [165, 74], [185, 108], [260, 112]] as const
+const groundAt = (x: number) => {
+  const i = Math.max(1, GROUND.findIndex(([gx]) => x < gx))
+  const [[ax, ay], [bx, by]] = [GROUND[i - 1]!, GROUND[i]!]
+  return ay + (by - ay) * Math.min(1, Math.max(0, (x - ax) / (bx - ax)))
+}
+/** Where the points hang in the air: x, y. */
+const SIGNS = [[-110, -76], [22, -14], [136, 20]] as const
 const PHOTO = { w: 428, h: 500, scale: 0.3, x: -68, y: -130, lamp: { x: -11.5, y: -118 } }
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -154,6 +183,12 @@ export function createScene(calm: boolean) {
   let pieces: Piece[] = []
   let jumpers: Jumper[] = []
   let jumped = 0
+  const friends = new Map<string, art.Sprite>()
+  /** The friend you're passing, where, and how big: for taps. */
+  let near: { id: string; x: number; y: number; r: number } | undefined
+  /** Friends you tapped on this flight, and how long ago. */
+  let caught: { id: string; age: number; x: number; y: number }[] = []
+  let pumped = 0
 
   const add = (kind: Bit['kind'], more: Partial<Bit>) => {
     if (bits.length > 420) bits.shift()
@@ -331,7 +366,140 @@ export function createScene(calm: boolean) {
     glow(c, x, y, 15 + power * 5, '255,246,205', 0.9)
   }
 
+  /** A small cartoon under a parachute, or standing where they came down. */
+  function swimmer(c: Paint, x: number, y: number, k: number, name: string, mine: boolean, pose: 'air' | 'spa' | 'stand', time: number, tilt = 0, open = 1) {
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    if (open > 0) {
+      c.save()
+      c.translate(0, -22)
+      c.rotate(tilt)
+      c.globalAlpha = Math.min(1, open * 1.6)
+      c.lineWidth = 1.6
+      c.beginPath()
+      for (const at of [-28, -10, 10, 28]) {
+        c.moveTo(at, -34 * open)
+        c.lineTo(0, 0)
+      }
+      c.stroke()
+      c.translate(0, -34 * open)
+      c.scale(1 + (1 - open) * 0.5, open)
+      art.stamp(c, once.small[mine ? 1 : 2 + (name.length % 3)]!)
+      c.restore()
+    }
+    c.save()
+    c.rotate(tilt * 0.6)
+    const wave = calm ? 0 : Math.sin(time / 130) * 3
+    if (pose !== 'spa') {
+      const kick = pose === 'air' && !calm ? Math.sin(time / 110) * 3 : 0
+      art.lines(c, '#000', 6.4, [[-3, -8], [-4 - kick, 0]], [[3, -8], [4 - kick, 0]])
+      art.lines(c, '#e0a57c', 3.2, [[-3, -8], [-4 - kick, 0]], [[3, -8], [4 - kick, 0]])
+    }
+    art.lines(c, '#000', 6, [[-5, -17], [-11, -27 + wave]], [[5, -17], [11, -27 - wave]])
+    art.lines(c, '#e0a57c', 3, [[-5, -17], [-11, -27 + wave]], [[5, -17], [11, -27 - wave]])
+    art.shape(c, mine ? '#ff6161' : '#70acfe', [[-6, -20], [6, -20], [5, -6], [-5, -6]], 2)
+    art.dot(c, '#e0a57c', 0, -26, 7, 2)
+    c.fillStyle = mine ? '#ffe927' : '#fff'
+    c.beginPath()
+    c.arc(0, -27, 7.2, Math.PI, 0)
+    c.fill()
+    c.stroke()
+    // Swimming goggles
+    art.lines(c, '#000', 2.2, [[-7, -26], [7, -26]])
+    for (const side of [-1, 1]) art.dot(c, '#9fe3ff', side * 2.9, -25.6, 2.4, 1.3)
+    c.restore()
+    c.font = '900 10px -apple-system, sans-serif'
+    c.textAlign = 'center'
+    c.lineWidth = 3.4
+    c.fillStyle = mine ? '#ffe927' : '#fff'
+    const below = pose === 'air' ? 13 : -40
+    c.strokeText(name, 0, below)
+    c.fillText(name, 0, below)
+    c.restore()
+  }
+
+  /** Drawn over the Shack: the points, whoever is there already, and you. */
+  function descent(c: Paint, drop: Landing, camp: number, back: number, s: number, from: number, time: number) {
+    const at = (x: number, y: number) => [camp + x * s, back + y * s] as const
+    const spot = spotAt(drop.x)
+    c.strokeStyle = '#000'
+    SIGNS.forEach(([sx, sy], i) => {
+      const points = [10, 3, 1][i]!
+      const hit = drop.rest > 0 && spot.points === points
+      if (drop.rest > 0 && !hit) return
+      const [x, y] = at(sx, sy - (hit ? Math.min(1, drop.rest * 1.4) * 34 : calm ? 0 : Math.sin(time / 260 + i) * 3))
+      const k = s * (hit ? 1.5 : i ? 0.9 : 1.15)
+      c.save()
+      c.translate(x, y)
+      c.scale(k, k)
+      c.font = '900 17px -apple-system, sans-serif'
+      const text = `+${points * drop.bonus}`
+      const half = c.measureText(text).width / 2 + 7
+      c.beginPath()
+      c.roundRect(-half, -12, half * 2, 24, 9)
+      c.fillStyle = i ? '#fff' : '#ffe927'
+      c.fill()
+      c.lineWidth = 2.6
+      c.stroke()
+      if (!hit) art.shape(c, '#000', [[-5, 13], [5, 13], [0, 20]])
+      c.textAlign = 'center'
+      c.textBaseline = 'middle'
+      c.fillStyle = '#000'
+      c.fillText(text, 0, 1)
+      c.restore()
+    })
+    const poseAt = (x: number) => (spotAt(x).points === 10 ? 'spa' : 'stand')
+    for (const other of drop.others) swimmer(c, ...at(other.x, groundAt(other.x)), s * 1.1, other.name, false, poseAt(other.x), time + other.id * 900, 0, 0)
+    const [x, floor] = at(drop.x, groundAt(drop.x))
+    const y = from + (floor - from) * drop.t
+    const down = drop.rest > 0
+    // Its shadow shows where you'd come down
+    if (!down) {
+      c.fillStyle = `rgba(0,0,0,${0.12 + drop.t * 0.3})`
+      c.beginPath()
+      c.ellipse(x, floor, (16 - drop.t * 5) * s, 4 * s, 0, 0, Math.PI * 2)
+      c.fill()
+    }
+    const wet = down && spot.points === 10
+    swimmer(c, x, y, s * 1.35, 'You', true, down ? poseAt(drop.x) : 'air', time, calm ? 0 : Math.max(-0.45, Math.min(0.45, drop.v / 420)), down ? Math.max(0, 1 - drop.rest * 2.2) : Math.min(1, 0.3 + drop.t * 9))
+    if (wet || (down && spot.points === 0 && drop.x < 0)) {
+      // Water, or needles
+      const n = calm ? 0 : 26
+      for (let i = 0; i < n; i++) {
+        const t = drop.rest * (0.9 + fixed(i + 5) * 0.6)
+        if (t > 1) continue
+        const a = -Math.PI * (0.12 + fixed(i) * 0.76)
+        const v = 70 + fixed(i + 50) * 110
+        art.dot(c, wet ? (i % 3 ? '#9fe3ff' : '#fff') : i % 2 ? '#418a68' : '#205550', x + Math.cos(a) * v * t * s, y + (Math.sin(a) * v * t + 190 * t * t) * s, (1 - t) * 5.5 * s, 1.4)
+      }
+    }
+  }
+
   return {
+    /** Someone you can meet on the way up. */
+    meet(id: string, picture: HTMLImageElement) {
+      const sprite = friend(id, picture)
+      if (sprite) friends.set(id, sprite)
+    },
+    /** What's at this place in the picture, in CSS pixels. */
+    at(x: number, y: number): { friend: string } | { rocket: true } | undefined {
+      if (near && Math.hypot(x - near.x, y - near.y) < near.r) return { friend: near.id }
+      if (Math.abs(x - rocket.x) < 105 * size && y > rocket.y - 150 * size && y < rocket.y + 150 * size) return { rocket: true }
+    },
+    /** You met them: they jump for joy. */
+    greet(id: string) {
+      if (near?.id === id) {
+        caught.push({ id, age: 0, x: near.x, y: near.y })
+        const { x, y } = near
+        burst('paper', 34, 420, () => ({ x, y, color: any(CONFETTI), life: between(0.8, 1.5), size: between(5, 9), gravity: 240 }))
+      }
+    },
+    /** A tap on the pump. */
+    pump() {
+      pumped = 1
+      for (const side of [-1, 1]) add('smoke', { x: rocket.x + side * 68 * size, y: rocket.y + 24 * size, vx: side * between(40, 120), vy: between(-90, -30), life: 0.5, size: 9 * size, color: '#ff9cdd' })
+    },
     /** His cut-out photo. */
     dress(picture: HTMLImageElement) {
       brand = art.photo(picture, PHOTO.w, PHOTO.h)
@@ -348,14 +516,17 @@ export function createScene(calm: boolean) {
       pieces = []
       jumpers = []
       jumped = 0
+      caught = []
+      near = undefined
     },
     /** Someone got out in time: they float away with their winnings. */
     jump(name: string, won: string, mine = false) {
       jumpers.push({ age: 0, side: jumped % 2 ? 1 : -1, lane: Math.floor(jumped / 2) % 3, name, won, mine })
       jumped++
     },
-    liftoff() {
-      shake = 14
+    liftoff(fuel = 0) {
+      shake = 14 + fuel * 14
+      if (fuel === 1) burst('paper', 70, 700, () => ({ color: any(CONFETTI), life: between(1, 1.9), size: between(6, 10), gravity: 300 }))
       boost = 1
       flash = 0.35
     },
@@ -404,7 +575,10 @@ export function createScene(calm: boolean) {
     },
 
     draw(c: Paint, w: number, h: number, view: View) {
-      const { phase, climb, time, wait } = view
+      const { time, wait, fuel = 0, landing: drop } = view
+      // On the way down, you see the Shack come closer, whatever the rocket is doing
+      const phase = drop ? 'ground' : view.phase
+      const climb = drop ? 0.3 * (1 - drop.t) ** 1.6 : view.climb
       const dt = Math.min(0.05, Math.max(0, (time - last) / 1000))
       last = time
       const flying = phase === 'flying'
@@ -412,9 +586,10 @@ export function createScene(calm: boolean) {
       const top = phase === 'top'
       const heat = clamp(climb / 2.6)
 
-      if (flying || top) lift += (1 - lift) * (1 - Math.exp(-dt * 1.7))
-      if (fell) broke += dt
-      if (top) down += dt
+      pumped *= Math.exp(-dt * 9)
+      if (view.phase === 'flying' || view.phase === 'top') lift += (1 - lift) * (1 - Math.exp(-dt * 1.7))
+      if (view.phase === 'crashed') broke += dt
+      if (view.phase === 'top') down += dt
       shake *= Math.exp(-dt * 5)
       flash = Math.max(0, flash - dt * 3.2)
       boost *= Math.exp(-dt * 2.4)
@@ -423,6 +598,8 @@ export function createScene(calm: boolean) {
       // How high the picture is: after the bang, it sinks a little
       const sunk = fell ? 130 * broke * broke * Math.min(1, 1.6 / Math.max(broke, 0.01)) : 0
       const high = Math.max(0, distance(climb) - sunk)
+      const raised = lift
+      if (drop) lift = shake = 0
       const moved = Math.max(-60, Math.min(140, high - scroll))
       scroll = high
 
@@ -451,7 +628,7 @@ export function createScene(calm: boolean) {
       const sway = calm ? 0 : settle * (flying || top ? Math.sin(time / 520) * (5 + heat * 13) * lift : 0)
       const pop = fell ? Math.max(0, 1 - (broke / 0.38 - 1) ** 2) * 62 - smooth(broke, 0.3, 1.1) * 60 - Math.max(0, broke - 0.4) * 24 : 0
       const heave = top ? (1 - settle) * 24 * size : calm ? 0 : flying ? Math.sin(time / 300) * 6 * lift : 0
-      const eager = phase === 'ground' ? smooth(3 - wait, 0, 3) : 0
+      const eager = phase === 'ground' && !drop ? smooth(3 - wait, 0, 3) : 0
       const rumble = calm ? 0 : shake + (flying ? 0.8 + heat * 2.4 : 0) + eager * 1.6
       rocket = { x: pad + (w / 2 - pad) * lift + sway, y: Math.min(still + heave - pop * size, fell ? ground - 30 * size : Infinity) }
 
@@ -501,6 +678,16 @@ export function createScene(calm: boolean) {
       c.translate(w / 2, rocket.y)
       c.scale(zoom, zoom)
       c.translate(-w / 2 + (Math.random() - 0.5) * rumble, -rocket.y + (Math.random() - 0.5) * rumble)
+      // Closer to the Shack, to land there
+      const closer = big ? 1.5 : 1.42
+      const pivot = h - view.bottom - room
+      if (drop) {
+        // Never past the left end of the scenery, and above the names on a small phone
+        const left = Math.max(-10, big ? camp + 20 * s - w / 2 / closer : 0)
+        c.translate(0, pivot - (free < 300 ? 38 : 0))
+        c.scale(closer, closer)
+        c.translate(-left, -pivot)
+      }
       c.lineJoin = c.lineCap = 'round'
 
       const night = smooth(climb, 0.1, 1.1)
@@ -655,9 +842,9 @@ export function createScene(calm: boolean) {
       }
       pass(2.35, 0.6, once.plane, w * 0.2 + (calm ? 0 : Math.sin(time / 2600) * 20), big ? 1.4 : 0.9)
 
-      beam(c, lampAt.x, lampAt.y, aim, Math.max(w, h) * 0.72, power)
+      if (!drop) beam(c, lampAt.x, lampAt.y, aim, Math.max(w, h) * 0.72, power)
       // Dust and snow, only where the lamp shines
-      if (!calm) {
+      if (!calm && !drop) {
         c.fillStyle = '#fffbe0'
         for (let i = 0; i < 70; i++) {
           const x = wrap(fixed(i + 900) * w + Math.sin(time / 1300 + i) * 14, w)
@@ -773,6 +960,31 @@ export function createScene(calm: boolean) {
 
         // Where it takes off
         art.stamp(c, once.pad, pad, ground, size)
+        if (drop) {
+          descent(c, drop, camp, back, s, pivot - (pivot - view.top - 70) / closer, time)
+          if (!calm && !drop.rest) {
+            // The wind, so you see where it blows
+            c.strokeStyle = '#fff'
+            c.lineWidth = 2
+            for (let i = 0; i < 12; i++) {
+              const x = wrap(fixed(i + 20) * w + (time / 1000) * drop.wind * 260, w + 80) - 40
+              c.globalAlpha = Math.min(0.65, Math.abs(drop.wind) * 0.9)
+              c.beginPath()
+              c.moveTo(x, pivot - fixed(i + 33) * free * 0.62)
+              c.lineTo(x + drop.wind * 46, pivot - fixed(i + 33) * free * 0.62)
+              c.stroke()
+            }
+            c.globalAlpha = 1
+          }
+        }
+      }
+      if (drop) {
+        bits = []
+        pieces = []
+        jumpers = []
+        lift = raised
+        c.restore()
+        return
       }
 
       if (flying && !calm && climb > 0.12) {
@@ -854,7 +1066,7 @@ export function createScene(calm: boolean) {
         const squash = calm ? 0 : boost * 0.05
         c.scale(1 - squash, 1 + squash)
         if (burning) {
-          const long = eager ? 10 + eager * 26 : top ? 12 + 60 * settle : 46 + heat * 62 + boost * 40
+          const long = eager ? 10 + eager * (26 + fuel * 26) : top ? 12 + 60 * settle : (46 + heat * 62 + boost * 40) * (1 + fuel * 0.45)
           for (const n of art.NOZZLES) flame(c, n.x, n.y, n.size, long / (n.size === 1 ? 1 : 0.8), climb, time)
         }
         art.stamp(c, once.nozzle, 0, 90)
@@ -865,6 +1077,20 @@ export function createScene(calm: boolean) {
           art.stamp(c, once.tank, 68, 54)
           c.restore()
         }
+        // The pumps: both tanks fill up with pink fuel
+        if (fuel > 0) {
+          for (const side of [-1, 1]) {
+            c.save()
+            c.beginPath()
+            c.roundRect(side * 68 - 13.5, 32, 27, 47, 11)
+            c.clip()
+            c.fillStyle = fuel === 1 ? '#ffe927' : '#ff7ac0'
+            c.globalAlpha = 0.8
+            const level = 80 - 48 * fuel - pumped * 3 + (calm ? 0 : Math.sin(time / 170 + side) * 1.5)
+            c.fillRect(side * 68 - 16, level, 32, 60)
+            c.restore()
+          }
+        }
         art.stamp(c, once.tub)
         person(c)
         art.stamp(c, once.hull)
@@ -872,6 +1098,60 @@ export function createScene(calm: boolean) {
         lamp(c, power)
       }
       c.restore()
+
+      cloudy(true)
+      c.strokeStyle = '#000'
+      // The friends: each comes from the side, stays for a moment, and is left behind
+      near = undefined
+      const spare = w / 2 - 74 * size
+      const fit = Math.min(big ? 1.7 : 1.15, Math.max(0.56, spare / 138))
+      FRIENDS.forEach((who, i) => {
+        const sprite = friends.get(who.id)
+        const met = caught.find((x) => x.id === who.id)
+        if (!sprite) return
+        if (who.at === MAX) {
+          // He lives there
+          const up = top ? (calm ? 1 : clamp((down - 0.6) / 0.35)) : 0
+          if (up) art.stamp(c, sprite, w / 2 - Math.min(w / 2 - 66 * fit, 230 * size), soil + 70 * size, fit * up)
+          return
+        }
+        if (met) {
+          met.age += dt
+          const t = met.age / 0.7
+          if (t < 1) art.stamp(c, sprite, met.x, met.y - t * 90, fit * (1 + Math.sin(t * Math.PI) * 0.35) * (1 - smooth(t, 0.6, 1)))
+          return
+        }
+        const t = (climb - Math.log(who.at)) / climbAt(MEET_MS)
+        if (!flying || t <= 0 || t >= 1) return
+        // On a small phone, they keep clear of the text and of the buttons on the right
+        const tight = !big && free < 300
+        const side = i % 2 && !tight ? 1 : -1
+        const away = (1 - smooth(t, 0, 0.16)) * (spare + 90)
+        const x = w / 2 + side * (big ? Math.min(w / 2 - 90 * fit, 250 * size) : w / 2 - 70 * fit) + side * away
+        const y = rocket.y + (tight ? 46 : big ? -40 : -62) * size - (1 - t) * 26 + smooth(t, 0.84, 1) * h * 0.7 + (calm ? 0 : Math.sin(time / 260) * 5)
+        c.save()
+        c.translate(x, y)
+        c.rotate(calm ? 0 : Math.sin(time / 420) * 0.07)
+        if (view.aboard) glow(c, 0, 0, 92 * fit, '255,233,120', 0.5 + (calm ? 0 : Math.sin(time / 120) * 0.2))
+        art.stamp(c, sprite, 0, 0, fit)
+        if (view.aboard) {
+          const k = fit * (calm ? 1 : 1 + Math.sin(time / 110) * 0.06)
+          c.scale(k, k)
+          c.font = '900 15px -apple-system, sans-serif'
+          c.textAlign = 'center'
+          c.textBaseline = 'middle'
+          c.beginPath()
+          c.roundRect(-46, 68, 92, 25, 10)
+          c.fillStyle = '#ffe927'
+          c.fill()
+          c.lineWidth = 2.6
+          c.stroke()
+          c.fillStyle = '#000'
+          c.fillText(`Tap ${who.name}!`, 0, 81.5)
+        }
+        c.restore()
+        if (view.aboard) near = { id: who.id, x, y, r: 82 * fit }
+      })
 
       if (pieces.length) {
         c.save()
@@ -959,7 +1239,6 @@ export function createScene(calm: boolean) {
         c.restore()
       }
 
-      cloudy(true)
       c.restore()
 
       if (flash > 0 && !calm) {

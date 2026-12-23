@@ -30,8 +30,10 @@ The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are
 
 - `games/`: an exact copy of that repository's folder. Copy a newer version over it, then run `npm run build`.
 - `new-games/split-the-g/`: this site's own Split the G, where you drink a realistic pint yourself. It replaces the one in `games/`, which
-  stays untouched. `sim.ts` has every number that makes it harder or easier, and `view.ts` draws what you see.
-- `new-games/nullo-crash/`: this site's own Nullo Crash, about Brand instead of Peep, and without the auto bail-out. `art.ts` and `scene.ts` draw it.
+  stays untouched. `sim.ts` has every number that makes it harder or easier, `view.ts` draws what you see, `pub.ts` the people behind it, and
+  `session.ts` plays the music.
+- `new-games/nullo-crash/`: this site's own Nullo Crash, about Brand instead of Peep, and without the auto bail-out. It has three minigames: pump the rocket, meet
+  friends in the sky, and land your parachute. `rules.ts` has their numbers, and `art.ts`, `friends.ts` and `scene.ts` draw it.
 - `new-games/`: what connects them to this site. `server.ts` decides every result and moves the coins, `main.ts` shows the game.
 - After changing either, run `npm install` once, then `npm test`, `npm run check` and `npm run build`. The built files are kept
   in the repository, so `npm start` needs none of that.

@@ -1,5 +1,6 @@
 // The realistic picture, drawn by the phone's graphics chip: a pint in 3D, with the beer where physics puts it.
 // Lengths are in cm. The glass stands on its own axes: x to the right, y up from the bottom of the beer, z to your mouth.
+import { createPub, VIEW } from './pub'
 import { DEPTH, TARGET, type Shape } from './sim'
 
 type V3 = [number, number, number]
@@ -37,6 +38,8 @@ export interface RealView {
   /** Milliseconds. */
   time: number
   calm: boolean
+  /** From 0 to 1: the whole pub lifts its glass. */
+  toast?: number
   /** Standing on the bar, seen straight from the side. `size` is pixels for one cm, `y` is where the middle of the G goes. */
   side?: { size: number; y: number }
 }
@@ -69,6 +72,16 @@ float inside(float y){ float t=clamp(y/15.,0.,1.),k=(t-line[2].y)/line[2].z;
   return line[0].x+line[0].y*t+line[0].z*smoothstep(line[0].w,line[1].x,t)+line[1].y*smoothstep(line[1].z,line[1].w,t)+line[2].x*exp(-k*k); }
 vec3 toWorld(vec3 d){ return vec3(d.x,d.y*world.y-d.z*world.x,-d.y*world.x-d.z*world.y); }
 vec3 room(vec3 d){ vec3 w=normalize(toWorld(d)); return pow(texture2D(pub,vec2(atan(w.x,w.z)/6.28318+.5,asin(clamp(w.y,-1.,1.))/3.14159+.5)).rgb,vec3(2.2)); }
+/* The same, with everyone in it. Only for what you look at: the glass keeps mirroring the empty room, so the beer never changes colour. */
+uniform sampler2D life; uniform vec3 stage; // half its width, its bottom, its height
+vec3 live(vec3 d){ vec3 w=normalize(toWorld(d)); vec2 at=vec2(atan(w.x,w.z),asin(clamp(w.y,-1.,1.)));
+  vec3 col=texture2D(pub,vec2(at.x/6.28318+.5,at.y/3.14159+.5)).rgb;
+  vec2 u=vec2(at.x/stage.x*.5+.5,(at.y-stage.y)/stage.z);
+  vec2 e=smoothstep(vec2(0.),vec2(.06),u)*smoothstep(vec2(0.),vec2(.06),1.-u);
+  if(e.x*e.y>0.){ vec4 m=vec4(0.); vec2 o=vec2(.0066,.0104);
+    m+=texture2D(life,u)*.28+(texture2D(life,u+o)+texture2D(life,u-o)+texture2D(life,u+vec2(o.x,-o.y))+texture2D(life,u+vec2(-o.x,o.y)))*.18;
+    m*=e.x*e.y*.92; col=m.rgb+col*(1.-m.a); }
+  return pow(col,vec3(2.2)); }
 
 float shell(vec3 p){ float r=length(p.xz); float foot=inside(p.y)+.2-.25*smoothstep(-.6,-1.1,p.y);
   return max((r-foot)*.94,max(-1.1-p.y,p.y-15.)); }
@@ -281,7 +294,7 @@ void main(){
     float k0=max(.5,from); to=min(to,wet?tGlass:75.);
     for(int i=0;i<72;i++){ if(k0>to) break; float d=arm(ro+rd*k0); if(d<.01||(i==71&&d<.12)){tHand=k0;break;} k0+=d*.95; } }
 
-  vec3 back=room(look);
+  vec3 back=live(look);
   if(side&&ro.y+rd.y*20.<-1.1) back=wood(ro);
   vec3 col;
   if(tHand<tGlass) col=skin(ro+rd*tHand,rd);
@@ -317,7 +330,7 @@ void main(){
       }
     } else {
       vec3 bent=normalize(rd-(opening?vec3(0.):n*.3*pow(1.-facing,2.)));
-      col=side?(q.y<-.0?mix(wood(ro),vec3(.02,.01,.008),.6):room(normalize(look-n*.35*pow(1.-facing,2.)))):room(bent);
+      col=side?(q.y<-.0?mix(wood(ro),vec3(.02,.01,.008),.6):live(normalize(look-n*.35*pow(1.-facing,2.)))):live(bent);
       if(tHand<999.) col=skin(ro+rd*tHand,rd)*.88;
       col*=vec3(.9,.93,.92);
       // The far wall, seen from inside
@@ -624,6 +637,24 @@ export function createRealView(canvas: HTMLCanvasElement) {
       gl.uniform1i(gl.getUniformLocation(program, name), i)
     }
   }
+  // The people in the pub move at the pace of an old film: enough when they're out of focus, and light for phones
+  const crowd = createPub()
+  let crowdAt = -Infinity
+  function liven(gl: WebGLRenderingContext, time: number, toast: number) {
+    if (time >= crowdAt && time - crowdAt < 45) return
+    if (crowdAt === -Infinity) {
+      gl.activeTexture(gl.TEXTURE2)
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+      for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) gl.texParameteri(gl.TEXTURE_2D, key, value)
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+      gl.uniform1i(gl.getUniformLocation(program, 'life'), 2)
+      set('stage', VIEW.side, VIEW.low, VIEW.high - VIEW.low)
+    }
+    crowdAt = time
+    crowd.draw(time / 1000, toast)
+    gl.activeTexture(gl.TEXTURE2)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, crowd.el)
+  }
   const places = new Map<string, WebGLUniformLocation | null>()
   const set = (name: string, ...v: number[]) => {
     if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name))
@@ -680,6 +711,8 @@ export function createRealView(canvas: HTMLCanvasElement) {
         gl.uniform4fv(gl.getUniformLocation(program, 'line'), held.numbers)
         set('widest', (held.widest + 0.3) ** 2)
       }
+      // Without motion, they sit still
+      liven(gl, v.calm ? 4000 : v.time, v.calm ? 0 : (v.toast ?? 0))
       const passed = v.time - lastTime
       lastTime = v.time
       if (passed > 0 && passed < 250) {

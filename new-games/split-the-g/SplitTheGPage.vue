@@ -11,6 +11,7 @@ import { game, type DayView, type SplitTheGApi } from './game'
 import { drawPov } from './pov'
 import { drawMarks, drawScene, drawTarget, HEIGHT, TARGET_Y, WIDTH } from './scene'
 import { BREATH_MS, createGlass, DEPTH, endOf, MAX_TICKS, MOUTH, newGulp, shapeAt, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type End, type Glass } from './sim'
+import { createSession } from './session'
 import StatBoxes from './StatBoxes.vue'
 import StatIcon from './StatIcon.vue'
 import { createRealView, type RealPicture } from './view'
@@ -66,8 +67,22 @@ const lastShares = computed(() => club?.data?.jackpot?.shares.map((s) => `${s.mi
 
 const calm = isCalm()
 const sound = createSound()
+const session = createSession(sound)
 let doneAt = 0
 let settledAt = 0
+/** When the pub last lifted its glasses, and for how long. */
+let toastAt = -Infinity
+let toastFor = 0
+const toasting = ref('')
+let toastTimer = 0
+function toast(text: string, loud: number, long: number) {
+  toastAt = performance.now()
+  toastFor = long
+  session.cheer(loud)
+  toasting.value = text
+  clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => (toasting.value = ''), Math.min(1600, long))
+}
 let marksShown = 0
 let resetsAt = 0
 let lastLoad = 0
@@ -216,6 +231,7 @@ async function takePint() {
     fresh()
     settled.value = false
     state.value = 'waiting'
+    toast('Sláinte!', 0.35, 1500)
   } catch (e) {
     error.value = (e as Error).message
     state.value = 'ready'
@@ -365,9 +381,11 @@ function settle() {
     confetti.value?.burst(0.5, 0.5, score >= 99 ? 240 : 120)
     shake(stage.value, score >= 99 ? 14 : 7)
     sound.win(score >= 99)
+    toast('', 1, 4200)
   } else if (score >= 80) {
     confetti.value?.burst(0.5, 0.5, 30)
     sound.tone(523, 784, 0.25, 0.14)
+    toast('', 0.5, 2200)
   } else {
     sound.lose()
   }
@@ -442,6 +460,9 @@ function draw(now: number) {
   // Put down on the bar, the beer rocks for a moment. It's still by the time the score is in
   const landed = (now - doneAt) / 1000
   const rock = state.value === 'done' && !calm && landed < 1.3 ? 0.13 * Math.exp(-landed * 2.4) * Math.sin(landed * 13) * (1 - landed / 1.3) : 0
+  // Quieter while you drink, so you hear your own gulps
+  session.play(now, state.value === 'drinking' ? 0.4 : 1)
+  const cheers = Math.min(1, Math.max(0, (now - toastAt) / 260)) * Math.min(1, Math.max(0, (toastAt + toastFor - now) / 500))
   // Until the picture is ready, the pub's still dark
   const picture = real?.check()
   if (picture === 'failed') {
@@ -470,6 +491,7 @@ function draw(now: number) {
     dizzy: state.value === 'drinking' ? 1 - breath.value : 0,
     time: now,
     calm,
+    toast: cheers,
     side: state.value === 'done' ? { size: (330 / DEPTH) * (scale / ratio) * zoom, y: floor / ratio - (HEIGHT - TARGET_Y) * (scale / ratio) } : undefined,
   })
   if (real && state.value !== 'done') return
@@ -535,6 +557,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', onHide)
   document.removeEventListener('keydown', onKey)
   document.removeEventListener('keyup', onKey)
+  clearTimeout(toastTimer)
   sound.close()
   real?.close()
 })
@@ -580,6 +603,7 @@ onBeforeUnmount(() => {
       >
         Hold, and slide up to drink
       </p>
+      <p v-if="toasting" v-pop="toasting" class="pointer-events-none absolute inset-x-0 top-[16%] mx-auto w-fit rounded-2xl border-[3px] border-black bg-greeny px-5 pt-[0.12em] font-tusker-7600 text-4xl leading-[1.25] text-black uppercase shadow-cartoon">{{ toasting }}</p>
       <ConfettiLayer ref="confetti" />
     </div>
 

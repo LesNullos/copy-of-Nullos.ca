@@ -3,7 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import type { Spin } from '../games/blow-the-shack/game'
-import type { CrashState } from './nullo-crash/game'
+import type { CrashState, CrewState } from './nullo-crash/game'
+import { timeTo } from './nullo-crash/rules'
 import type { Drop } from '../games/plinko/game'
 import type { MarketState } from '../games/shack-street/game'
 import type { ClubState } from '../games/shared/club'
@@ -117,6 +118,75 @@ test('crash: nobody can launch it on the real site', () => {
   const { ann } = setup()
   expect(ann<CrashState>('nullo-crash', 'state').held).toBeUndefined()
   expect(() => ann('nullo-crash', 'launch')).toThrow('testing')
+})
+
+test('crash: a landing counts once, also when the next flight is already open, and pays no coins', () => {
+  const { time, ann, bob, club } = setup(() => 0.5)
+  const { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+  ann('nullo-crash', 'bet', round, 100)
+  bob('nullo-crash', 'bet', round, 100)
+  // It blows up at 1.94x: she gets out just before
+  time.now = startAt + timeTo(1.9)
+  ann('nullo-crash', 'cashOut', round)
+  const { coins } = club('ann')
+  expect(ann<CrewState>('nullo-crash', 'land', round, -110).week).toEqual([])
+  time.now += 4800
+  expect(bob<CrashState>('nullo-crash', 'state').round).toBe(round + 1)
+  ann('nullo-crash', 'land', round, -110)
+  expect(ann<CrewState>('nullo-crash', 'land', round, -110).week).toMatchObject([{ points: 10, mine: true }])
+  // He didn't get out
+  expect(bob<CrewState>('nullo-crash', 'land', round, -110).week).toMatchObject([{ points: 10, mine: false }])
+  expect(bob<CrashState>('nullo-crash', 'state').landings).toMatchObject([{ x: -110, points: 10, mine: false }])
+  expect(club('ann').coins).toBe(coins)
+  time.now += 7 * 24 * HOUR
+  ann('nullo-crash', 'state')
+  expect(ann<CrewState>('nullo-crash', 'crew').week).toEqual([])
+})
+
+test('crash: you only meet a friend while you are up there', () => {
+  const { time, ann, bob } = setup(() => 0.9)
+  const { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+  ann('nullo-crash', 'bet', round, 10)
+  const met = (friend: string) => ann<CrewState>('nullo-crash', 'meet', round, friend).met
+  time.now = startAt + timeTo(1.2)
+  expect(met('bk')).toEqual({})
+  time.now = startAt + timeTo(2.1)
+  expect(met('bk')).toEqual({ bk: 1 })
+  expect(met('bk')).toEqual({ bk: 1 })
+  expect(bob<CrewState>('nullo-crash', 'meet', round, 'bk').met).toEqual({})
+  expect(() => met('sim')).toThrow('Unknown')
+  time.now = startAt + timeTo(7.1)
+  expect(met('bk')).toEqual({ bk: 1 })
+  // It blew up at 9.7x, before Karl
+  time.now = startAt + timeTo(10)
+  expect(met('karl')).toEqual({ bk: 1 })
+})
+
+test('crash: whoever reaches the Moon meets Sim', () => {
+  const { time, ann } = setup(() => 0.99)
+  const { round } = ann<CrashState>('nullo-crash', 'state')
+  ann('nullo-crash', 'bet', round, 10)
+  time.now += HOUR
+  ann('nullo-crash', 'state')
+  expect(ann<CrewState>('nullo-crash', 'crew').met).toEqual({ sim: 1 })
+})
+
+test('crash: pumping fills the tank for everyone, and changes nothing else', () => {
+  const end = (pumped: boolean) => {
+    const { time, ann, bob } = setup(() => 0.8)
+    const { round, startAt } = ann<CrashState>('nullo-crash', 'state')
+    if (pumped) for (let i = 0; i < 9; i++) ann('nullo-crash', 'pump', round, 1000)
+    const { fuel } = bob<CrashState>('nullo-crash', 'state')
+    time.now = startAt
+    ann('nullo-crash', 'pump', round, 5)
+    expect(bob<CrashState>('nullo-crash', 'state').fuel).toBe(fuel)
+    time.now = startAt + timeTo(5)
+    return { fuel, crashedAt: ann<CrashState>('nullo-crash', 'state').crashedAt }
+  }
+  expect(end(false).fuel).toBe(0)
+  expect(end(true).fuel).toBe(1)
+  expect(end(true).crashedAt).toBe(end(false).crashedAt)
+  expect(() => setup().ann('nullo-crash', 'pump', 1, -5)).toThrow('taps')
 })
 
 test('shack street: same prices for everyone, never the future, and the bell pays once', () => {
@@ -237,4 +307,19 @@ test('split the G: a gulp that runs past midnight still counts as a personal bes
   time.now += 40_000
   expect(ann<DayView>('split-the-g', 'finish', id, gulp).board).toHaveLength(0)
   expect(club('ann').records['Split the G']?.best).toBe(score(gulp))
+})
+
+test('the ranking of a game has the best score of each player, best first, and no ids', () => {
+  const { ann, bob } = setup(Math.random)
+  for (let i = 0; i < 40; i++) {
+    ann('plinko', 'drop', `a${i}`, 10)
+    bob('plinko', 'drop', `b${i}`, 10)
+  }
+  const all = ann<Record<string, { name: string; mine: boolean; text: string }[]>>('leaders', 'all')
+  expect(Object.keys(all)).toEqual(['split-the-g', 'nullo-crash', 'blow-the-shack', 'shack-street', 'plinko'])
+  expect(all['split-the-g']).toEqual([])
+  const scores = all.plinko!.map(({ text }) => parseFloat(text))
+  expect(scores).toEqual([...scores].sort((a, b) => b - a))
+  expect(all.plinko!.filter(({ mine }) => mine)).toHaveLength(1)
+  expect(Object.keys(all.plinko![0]!)).toEqual(['name', 'mine', 'text'])
 })

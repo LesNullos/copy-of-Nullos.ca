@@ -8,8 +8,10 @@ import ClubSheet from '../../games/shared/ClubSheet.vue'
 import ClubSide from '../../games/shared/ClubSide.vue'
 import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
-import { game, type CrashApi, type CrashState } from './game'
-import { BETS, CHEER_MS, CHEERS, climbAt, MAX, multiplierAt, timeTo } from './rules'
+import CrewSheet from './CrewSheet.vue'
+import { game, type CrashApi, type CrashState, type CrewState } from './game'
+import { fall, startDrop, windAt, type Drop } from './landing'
+import { BETS, bonusOf, CHEER_MS, CHEERS, climbAt, FRIENDS, MAX, multiplierAt, PUMPS, spotAt, timeTo } from './rules'
 import { createScene } from './scene'
 import StatBoxes from './StatBoxes.vue'
 import StatIcon from './StatIcon.vue'
@@ -19,7 +21,12 @@ const HOW_TO = [
   'The higher Brand flies, the more your bet is worth. The Moon is at 50x.',
   'Bail out before his rocket blows up, or lose your bet.',
 ]
-const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[] }>()
+const EXTRAS = {
+  pump: 'Before takeoff, tap the rocket to pump it up.',
+  land: 'Once you’re out, steer your parachute into the spa.',
+  meet: 'Still aboard? Tap the friends you fly past.',
+}
+const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[]; /** The photos of the friends in the sky, by their id in `FRIENDS`. */ crew?: Record<string, string> }>()
 /** For the site's own haptics. */
 const emit = defineEmits<{ feel: [kind: 'light' | 'success' | 'error'] }>()
 
@@ -61,7 +68,7 @@ const riders = ref<HTMLElement>()
 const textTop = ref(0)
 const clubOpen = ref(false)
 /** Its own name, so everyone sees the new rules once. */
-const GUIDE = 'nullo-crash-brand'
+const GUIDE = 'nullo-crash-air'
 /** A new header shows the rules again. */
 const headers = ref(0)
 
@@ -69,6 +76,26 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const club = useClub()
 const scene = createScene(calm)
 const sound = createSound()
+
+/** Which minigames the server knows. */
+const can = { pump: !!props.api.pump, land: !!props.api.land && !!props.api.crew, meet: !!props.api.meet && !!props.api.crew }
+const howToPlay = [...HOW_TO, ...(['pump', 'land', 'meet'] as const).filter((x) => can[x]).map((x) => EXTRAS[x])]
+const crew = ref<CrewState>()
+const crewOpen = ref(false)
+const met = computed(() => FRIENDS.filter((f) => crew.value?.met[f.id]).length)
+/** Your own taps show right away, before the server counted them. */
+const fuel = ref(0)
+let pumps = 0
+let sending = false
+let pumpedAt = 0
+let fullRound = 0
+/** Your way down. */
+const landing = ref(false)
+let drop: (Drop & { round: number; height: number; rest: number; sent: boolean }) | undefined
+let steer = 0
+let grip: { id: number; x: number } | undefined
+const keys = { left: false, right: false }
+const tapped = new Set<string>()
 
 /** Server clock minus ours. It drifts to `target` so the climb never jumps. */
 let ahead = 0
@@ -159,6 +186,98 @@ function boom() {
   for (let i = 0; i < 5; i++) sound.tone(420 - i * 40, 160, 0.06, 0.07, 'square', 0.12 + i * 0.09)
   sound.tone(240, 620, 0.16, 0.1, 'triangle', 0.36)
 }
+async function pump() {
+  const now = performance.now()
+  if (phase.value !== 'betting' || !can.pump) return
+  sound.unlock()
+  pumps++
+  fuel.value = Math.min(1, fuel.value + 1 / PUMPS.full)
+  scene.pump()
+  sound.tone(170 + fuel.value * 420, 300 + fuel.value * 620, 0.07, 0.09, 'square')
+  emit('feel', 'light')
+  if (now - pumpedAt > 400) await sendPumps()
+}
+async function sendPumps() {
+  if (!pumps || sending || !data.value) return
+  const count = Math.min(PUMPS.once, pumps)
+  pumps = 0
+  sending = true
+  pumpedAt = performance.now()
+  await props.api.pump?.(data.value.round, count).catch(() => {})
+  sending = false
+}
+async function greet(id: string) {
+  if (!data.value || tapped.has(id)) return
+  tapped.add(id)
+  scene.greet(id)
+  sound.win()
+  emit('feel', 'success')
+  const who = FRIENDS.find((f) => f.id === id)!
+  const before = crew.value?.met[id] ?? 0
+  try {
+    crew.value = await props.api.meet!(data.value.round, id)
+    const now = crew.value.met[id] ?? 0
+    if (now > before) shout(before ? `${who.name} again!` : `${who.name} joins your crew!`)
+  } catch {
+    // Only an album: never in the way of the flight
+  }
+}
+/** The picture is for playing, and the panel below for coins. So a thumb that pumps can never bail out. */
+function touch(e: PointerEvent) {
+  if (landing.value) {
+    grip = { id: e.pointerId, x: e.clientX }
+    canvas.value?.setPointerCapture(e.pointerId)
+    return
+  }
+  const { left, top } = canvas.value!.getBoundingClientRect()
+  const hit = scene.at(e.clientX - left, e.clientY - top)
+  if (hit && 'friend' in hit) void greet(hit.friend)
+  else if (hit) void pump()
+}
+function slide(e: PointerEvent) {
+  if (grip?.id !== e.pointerId) return
+  steer = Math.max(-1, Math.min(1, (e.clientX - grip.x) / 46))
+  // The middle follows a thumb that goes too far, so turning back is quick
+  if (Math.abs(e.clientX - grip.x) > 60) grip.x = e.clientX - Math.sign(e.clientX - grip.x) * 60
+}
+function release(e: PointerEvent) {
+  if (grip?.id !== e.pointerId) return
+  grip = undefined
+  steer = 0
+}
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'ArrowLeft') keys.left = e.type === 'keydown'
+  else if (e.key === 'ArrowRight') keys.right = e.type === 'keydown'
+  else return
+  if (landing.value) e.preventDefault()
+}
+function descend(dt: number) {
+  if (!drop) return
+  if (drop.t < 1) {
+    fall(drop, drop.round, grip ? steer : Number(keys.right) - Number(keys.left), dt)
+    if (drop.t < 1) return
+    const spot = spotAt(drop.x)
+    const points = spot.points * bonusOf(drop.height)
+    shout(points ? `${spot.text} +${points}` : spot.text)
+    if (spot.points === 10) {
+      sound.tone(900, 160, 0.35, 0.16, 'sine')
+      sound.win(true)
+    } else if (points) sound.win()
+    else sound.tone(260, 70, 0.4, 0.16, 'sawtooth')
+    emit('feel', points ? 'success' : 'error')
+  }
+  drop.rest += dt / 1000
+  if (!drop.sent) {
+    drop.sent = true
+    props.api.land!(drop.round, Math.round(drop.x)).then((x) => (crew.value = x)).catch(() => {})
+  }
+  if (drop.rest > 1.5) {
+    drop = undefined
+    landing.value = false
+    grip = undefined
+    steer = 0
+  }
+}
 function howTo() {
   clubOpen.value = false
   localStorage.removeItem(`nullos.games.seen.${GUIDE}`)
@@ -184,6 +303,12 @@ function receive(state: CrashState, sent: number) {
     if (!before || Math.abs(target - ahead) > 1000) ahead = target
   }
   data.value = state
+  fuel.value = pumps || sending ? Math.max(fuel.value, state.fuel ?? 0) : (state.fuel ?? 0)
+  if (fuel.value === 1 && fullRound !== state.round && state.crashedAt === undefined && got + ahead < state.startAt) {
+    fullRound = state.round
+    shout('Full tank!')
+    sound.win()
+  }
   for (const { id, emoji, name, mine: own } of state.cheers) {
     if (lastCheer === undefined || own || id <= lastCheer) continue
     float(emoji, name)
@@ -194,6 +319,9 @@ function receive(state: CrashState, sent: number) {
   const fresh = before?.round !== state.round
   if (fresh) {
     scene.reset()
+    tapped.clear()
+    pumps = 0
+    fuel.value = state.fuel ?? 0
     error.value = ''
     const height = multiplierAt(got + ahead - state.startAt)
     passed = MILESTONES.filter((m) => m <= height).length
@@ -238,7 +366,11 @@ function receive(state: CrashState, sent: number) {
     wonAt = got
     rest()
     pulse.value = 1
-    scene.jump('You', `+${mine.value.won}`, true)
+    if (can.land && before && mine.value.cashedAt < MAX && !document.hidden) {
+      drop = { ...startDrop(state.round), round: state.round, height: mine.value.cashedAt, rest: 0, sent: false }
+      landing.value = true
+      shout('Steer into the spa!')
+    } else scene.jump('You', `+${mine.value.won}`, true)
     scene.win()
     sound.win(mine.value.cashedAt >= 5)
     emit('feel', 'success')
@@ -337,7 +469,8 @@ function advance(now: number, dt: number) {
     if (phase.value === 'betting') {
       lastSecond = 0
       shout('Liftoff!')
-      scene.liftoff()
+      scene.liftoff(fuel.value)
+      void sendPumps()
       sound.tone(120, 880, 0.5, 0.16)
       sound.tone(60, 34, 0.9, 0.3, 'sawtooth')
     }
@@ -371,6 +504,7 @@ function draw(now: number) {
   last = now
   pulse.value = pulse.value < 0.01 ? 0 : pulse.value * Math.exp(-dt / 130)
   advance(now, dt)
+  descend(dt)
   const el = canvas.value
   const c = el?.getContext('2d')
   if (!el || !c) return
@@ -391,10 +525,16 @@ function draw(now: number) {
   const top = head + (wide ? 130 : short ? 72 : 116)
   const bottom = wide ? 0 : (root.value?.offsetHeight ?? 0) - (riders.value?.offsetTop ?? 0)
   const wait = data.value ? (data.value.startAt - now - ahead) / 1000 : 9
-  scene.draw(c, el.clientWidth, el.clientHeight, { phase: pose, climb, time: now, wait, top, bottom })
+  scene.draw(c, el.clientWidth, el.clientHeight, { phase: pose, climb, time: now, wait, top, bottom, fuel: fuel.value, aboard: riding.value && can.meet,
+    landing: drop && {
+      t: drop.t, rest: drop.rest, x: drop.x, v: drop.v, wind: windAt(drop.round, drop.t), bonus: bonusOf(drop.height),
+      others: (data.value?.landings ?? []).filter((l) => !l.mine),
+    },
+  })
 }
 
 function poll() {
+  if (pumps && performance.now() - pumpedAt > 400) void sendPumps()
   const waited = performance.now() - lastLoad
   if (waited >= (phase.value === 'flying' ? 240 : phase.value === 'crashed' ? 400 : 1000)) void load()
 }
@@ -418,6 +558,14 @@ onMounted(() => {
     picture.onload = () => scene.join(i, picture)
     picture.src = src
   })
+  for (const [id, src] of Object.entries(can.meet ? (props.crew ?? {}) : {})) {
+    const picture = new Image()
+    picture.onload = () => scene.meet(id, picture)
+    picture.src = src
+  }
+  void props.api.crew?.().then((x) => (crew.value ??= x)).catch(() => {})
+  window.addEventListener('keydown', onKey)
+  window.addEventListener('keyup', onKey)
   void load()
   frame = requestAnimationFrame(draw)
   timer = window.setInterval(poll, 60)
@@ -429,6 +577,8 @@ onBeforeUnmount(() => {
   clearTimeout(restTimer)
   clearTimeout(callTimer)
   document.removeEventListener('visibilitychange', onVisibility)
+  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('keyup', onKey)
   sound.close()
 })
 </script>
@@ -440,7 +590,7 @@ onBeforeUnmount(() => {
   >
     <div ref="bar" class="relative z-40 lg:col-start-2 lg:row-start-1 lg:bg-white">
       <!-- Its own row of coins makes room for the boxes -->
-      <GameHeader :key="headers" class="max-lg:[&_h1]:text-white [&>.h-11]:hidden" :sound="sound" :game="{ ...game, id: GUIDE }" :how-to="HOW_TO" :quiet="aloft">
+      <GameHeader :key="headers" class="max-lg:[&_h1]:text-white [&>.h-11]:hidden" :sound="sound" :game="{ ...game, id: GUIDE }" :how-to="howToPlay" :quiet="aloft">
         <slot name="header"><h1 class="py-2 text-center font-tusker-7600 text-3xl uppercase">Nullo Crash</h1></slot>
       </GameHeader>
       <!-- On a phone, they make room for the flight -->
@@ -449,10 +599,11 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <ClubSheet v-if="clubOpen && club" :club="club" @close="clubOpen = false" @how-to="howTo" />
-    <ClubSide keys="Space to bet and to bail out" />
+    <CrewSheet v-if="crewOpen && crew" :crew="crew" :photos="props.crew ?? {}" :album="can.meet" :landings="can.land" @close="crewOpen = false" />
+    <ClubSide :keys="can.land ? 'Space to bet and to bail out, arrows to steer' : 'Space to bet and to bail out'" />
 
     <div class="overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black">
-      <canvas ref="canvas" class="absolute inset-0 block h-full w-full" role="img" aria-label="Brand in a homemade rocket, with his headlamp on"></canvas>
+      <canvas ref="canvas" class="absolute inset-0 block h-full w-full touch-none" role="img" @pointerdown="touch" @pointermove="slide" @pointerup="release" @pointercancel="release" aria-label="Brand in a homemade rocket, with his headlamp on"></canvas>
       <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <span v-for="f in floats" :key="f.key" v-float="f.key" class="absolute bottom-[36%] flex flex-col items-center lg:bottom-10" :style="{ left: `${f.left}%` }">
           <span class="text-4xl leading-none">{{ f.emoji }}</span>
@@ -512,7 +663,7 @@ onBeforeUnmount(() => {
 
     <div class="relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:row-start-4 lg:px-4">
       <GameError :text="error" />
-      <div v-if="phase !== 'loading'" class="absolute right-3 bottom-full mb-14 flex flex-col gap-1.5 lg:static lg:mb-2 lg:flex-row lg:justify-center" role="group" aria-label="React to the flight">
+      <div v-if="phase !== 'loading'" class="absolute right-3 bottom-full mb-14 flex flex-col gap-1.5 transition-opacity duration-300 lg:static lg:mb-2 lg:flex-row lg:justify-center" :class="landing && 'max-lg:pointer-events-none max-lg:opacity-0'" role="group" aria-label="React to the flight">
         <button
           v-for="emoji in CHEERS"
           :key="emoji"
@@ -524,6 +675,16 @@ onBeforeUnmount(() => {
           {{ emoji }}
         </button>
       </div>
+      <button
+        v-if="crew && (can.meet || can.land)"
+        type="button"
+        class="absolute bottom-full left-3 mb-14 flex h-11 items-center gap-1.5 rounded-full border-[3px] border-black bg-white px-3 font-black text-black transition-opacity duration-300 active:scale-95 lg:static lg:mx-auto lg:mb-2"
+        :class="(aloft || landing) && 'max-lg:pointer-events-none max-lg:opacity-0'"
+        aria-label="Your crew, and the best landings"
+        @click="crewOpen = true"
+      >
+        <StatIcon name="crew" class="size-5" />{{ can.meet ? `${met}/${FRIENDS.length}` : 'Landings' }}
+      </button>
       <!-- Always the same height, so no button moves under a thumb -->
       <div class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-2.5 max-lg:shadow-cartoon lg:h-52">
         <button
@@ -541,7 +702,10 @@ onBeforeUnmount(() => {
         </button>
         <template v-else-if="mine && phase === 'betting'">
           <p v-pop="mine.bet" class="pt-[0.12em] font-tusker-7600 text-[2rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.7rem]">You're in for {{ mine.bet }}!</p>
-          <p class="font-bold">Hold on tight, and bail out in time.</p>
+          <p class="font-bold">{{ landing ? 'Slide on the picture to steer!' : can.pump ? (fuel < 1 ? 'Tap the rocket to pump it up!' : 'Full tank! Hold on tight.') : 'Hold on tight, and bail out in time.' }}</p>
+          <div v-if="can.pump" :class="landing && 'opacity-30'" class="mx-auto h-5 w-full max-w-60 overflow-hidden rounded-full border-[3px] border-black bg-white" role="progressbar" aria-label="Tank" :aria-valuenow="Math.round(fuel * 100)">
+            <div class="h-full origin-left transition-transform duration-150" :class="fuel < 1 ? 'bg-pinky' : 'bg-yellowy'" :style="{ transform: `scaleX(${fuel})` }"></div>
+          </div>
         </template>
         <template v-else-if="phase !== 'loading'">
           <p v-if="mine?.cashedAt !== undefined" class="truncate font-bold">

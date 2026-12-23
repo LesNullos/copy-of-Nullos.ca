@@ -16,11 +16,12 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 1 | [The menu](#1-the-menu-awards-and-vote-out-games-in): Awards and Vote out, Games in | Tiny: one list of links | Nothing |
 | 2a | [Plinko](#the-games-one-by-one): drop balls down the pegs | Small: 1 server call | The shared part |
 | 2b | [Blow the Shack](#the-games-one-by-one): a slot machine with bonuses | Small: 1 server call | The shared part |
-| 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone | The shared part |
+| 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone. The [minigames](#the-minigames-around-the-flight) are 4 small calls more, and optional | The shared part |
 | 2d | [Shack Street](#the-games-one-by-one): one stock everyone trades | Large: 3 server calls, one live market for everyone | The shared part |
-| 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
+| 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint in a living Irish pub, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
 | 4 | [Karl's face on the Games tab](#4-karls-face-on-the-games-tab): his photo is lower and centered | Tiny: one line of CSS | Nothing |
 | 5 | [Numbers that fit in their box](#5-numbers-that-fit-in-their-box), in BK Bird, Jockey Road and the new games | Tiny: a font size | Nothing |
+| 6 | [A calmer Games page](#6-a-calmer-games-page), with who's first under each game | Small: one page, and 1 read-only server call for the new games | Nothing. The server call only if you take new games |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
   calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
@@ -40,12 +41,12 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 | File in `public/` | What was changed | Part |
 |---|---|---|
 | `assets/index-BoLM1i0I.js` | The menu, and a route for each new game | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
-| `assets/GamesPage-CnNfreAt.js` | The tiles of the new games | [2](#how-to-add-them) |
-| `assets/GamesPage-DBsTm_UL.css` | Karl's photo | [4](#4-karls-face-on-the-games-tab) |
+| `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, and the simpler tiles | [2](#how-to-add-them), [6](#6-a-calmer-games-page) |
+| `assets/GamesPage-DBsTm_UL.css` | Karl's photo, and the simpler tiles | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page) |
 | `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
 | `assets/AdminPage-DOsPAWTE.js` | No password | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `assets/VoteSteps-DfftCF9F.js` | E-transfer email and password taken out | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
-| `site-options.js` (new) | What the menu hides, and the texts of the tiles | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
+| `site-options.js` (new) | What the menu hides, and the list of new games | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
 | `new-games/*.webp` (new) | The pictures of the tiles | [2](#how-to-add-them) |
 | `new-games/*.js` (new) | What puts the games into compiled code | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 
@@ -63,7 +64,7 @@ Put the numbers you want in the first line:
 
 - **The admin page opens without a password** (`AdminPage-DOsPAWTE.js`). Only for looking around in the copy, which has no real admin
   data. On the real site, keep the password, and keep checking it on the server.
-- **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins (`testing.mjs`). `npm start` has none of it.
+- **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins, and made-up players in the leaderboards (`testing.mjs`). `npm start` has none of it.
   Two games also have code for it, turned on by `redo` in `new-games/server.ts`:
   - **Split the G:** endless replays and a choice of glass. Never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then
     hides both by itself.
@@ -86,12 +87,13 @@ Awards and Vote are seasonal. They should be easy to bring back when their seaso
 - **Where:** the list of links in the `NavMenu` component. In the original: Lobby, Vote, Leaderboard, Shacks, Nullos, Awards, Admin.
 - **What:** leave out `/vote` and `/awards`. On the copy, that's one list to change, `hiddenFromMenu` in `public/site-options.js`:
   `[...links].filter((link) => !hiddenFromMenu.includes(link.to))`. Do something as simple.
-- **Add:** Games, to `/games`, after My Binder, in `bg-pinky`, with the gamepad icon the bottom bar already uses. It's marked as the current
+- **Add:** Games, to `/games`, after My Binder and above the dashed line, in `bg-pinky`, with the gamepad icon the bottom bar already uses. It's marked as the current
   page on `/games`. The menu is then: Lobby, My Binder, Games, Leaderboard, Shacks, Nullos, Admin.
+- **Move the dashed line:** it's the bottom border of My Binder's `<li>`. Put those classes on the `<li>` of Games instead, `short:col-span-2` too.
 - **Change My Binder too:** it's a separate link with its own pattern, which includes `games`. Take `games` out of it, or both links are marked
   as the current page on `/games`.
 - **Not changed:** the pages and their routes, `/awards/:slug` too, and the links to them on the home page.
-- **Done when:** Awards and Vote aren't in the menu but still open by their address, Games is, and only Games is marked on `/games`.
+- **Done when:** Awards and Vote aren't in the menu but still open by their address, Games is above the line, and only Games is marked on `/games`.
 
 The whole edit, rewritten from the compiled code, so names will differ. My Binder isn't in this list: it's drawn after the first link.
 
@@ -108,6 +110,12 @@ The whole edit, rewritten from the compiled code, so names will differ. My Binde
   // My Binder is no longer the current page on /games
 - const binder = { to: '/binder', match: /^\/(binder|packs|trade|shop|games|slots|bk-bird|jockey)/ }
 + const binder = { to: '/binder', match: /^\/(binder|packs|trade|shop|slots|bk-bird|jockey)/ }
+
+  // In the template, the dashed line goes from My Binder to Games
+- <li>                                    <!-- each link of the list -->
++ <li :class="link.to === '/games' ? 'border-b-[3px] border-dashed border-black/20 pb-2 short:col-span-2' : ''">
+- <li v-if="index === 0" class="border-b-[3px] border-dashed border-black/20 pb-2 short:col-span-2">   <!-- My Binder -->
++ <li v-if="index === 0">
 ```
 
 ## 2. The new games
@@ -134,7 +142,7 @@ Take the ones you like. What's in this part also goes for Split the G, which has
   bank. It keeps everything in memory and one file, so on the real site each call needs a database transaction instead.
 - **Routes,** for the games you take: `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/plinko`, with `meta: { fullscreen: true }`, like the
   site's own games.
-- **Tiles on the games page,** after the original four and in the same style. The texts and colours are in `newGames` in
+- **Tiles on the games page,** after the original four and in the same style. On this copy they already look like [change 6](#6-a-calmer-games-page). The names are in `newGames` in
   `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`.
   Split the G and Nullo Crash also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
 
@@ -145,7 +153,8 @@ The edits to the site's own code are only these, rewritten from the compiled cod
 + { path: '/plinko', name: 'Plinko', component: () => import('…/YourPlinkoPage.vue'), meta: { fullscreen: true } },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 
-  <!-- The games page, after the Sleepy Karl Baccarat tile. One per game, built like the other tiles: -->
+  <!-- The games page, after the Sleepy Karl Baccarat tile. One per game, built like the other tiles.
+       With change 6, use its tile. Without it, copy one of the tiles you have, with its price and play button: -->
 + <RouterLink to="/plinko" class="tile group" aria-label="Play Plinko">…</RouterLink>
 ```
 
@@ -160,7 +169,8 @@ What the copy adds around the games, and is worth doing too:
 - **The site's sound setting** also counts for the games, both ways. The games keep theirs in `localStorage`, `nullos.games.muted`, as `1`
   or `0`. See `mount` in `new-games/main.ts`.
 - **Haptics:** each game's `feel` event goes to the site's own haptics.
-- **Nullo Crash** needs Brand's `brand` photo, and the `spa` photos of the friends in the spa. See `BRAND` and `SPA` in `new-games/main.ts`.
+- **Nullo Crash** needs Brand's `brand` photo, the `spa` photos of the friends in the spa, and the `crew` photos of the friends in the sky. See `BRAND`, `SPA` and
+  `CREW` in `new-games/main.ts`.
 
 **Bugs in `games/` to know about.** They were found by attacking the coin system here. `games/` is an exact copy, so it still has them:
 
@@ -184,7 +194,7 @@ What the copy adds around the games, and is worth doing too:
 | <img src="screenshots/nullo-crash-1-takeoff.webp" width="180" alt="Brand in a homemade rocket next to the Shack, at dusk"> | <img src="screenshots/nullo-crash.webp" width="180" alt="Brand in front of the northern lights"> | <img src="screenshots/nullo-crash-3-bang.webp" width="180" alt="Brand hanging from a parachute, with bits of rocket below"> | <img src="screenshots/nullo-crash-4-moon.webp" width="180" alt="The rocket on the Moon, between a cup and a flag"> |
 
 For the real site. The idea is that each game is about one member of the group. This one was about Peep, and is now about Brand. It **replaces**
-`games/nullo-crash/`, so don't build that one first. Same route and same 4 server calls. The odds didn't change. One rule did:
+`games/nullo-crash/`, so don't build that one first. Same route and same 4 server calls, plus 4 optional ones for the minigames. The odds didn't change. One rule did:
 **there's no auto bail-out anymore**, you always have to tap yourself. Only at 50x is everyone still in paid by itself.
 
 **What's new:** Brand's cut-out photo from his Nullos 22 card, in a rocket made from a wooden tub. He takes off from the
@@ -192,6 +202,39 @@ real place, seen from the shore of the St. Lawrence: the Shack on its posts with
 the homemade launch pad, the woods all around it, the long grass, and the rocks of the U-shaped bay, with Brand at the end of its right arm. His headlamp lights the way as it gets dark. There's
 something new to see at every height: clouds (1.5x), northern lights (2x), the Earth (3x), a space station (10x), asteroids (20x) and a
 comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang, he floats down on a parachute. On phones the picture fills the screen, with the same three boxes at the top as Split the G.
+
+#### The minigames around the flight
+
+| Pump the rocket | Friends in the sky | Land your parachute | The crew |
+|---|---|---|---|
+| <img src="screenshots/nullo-crash-5-pump.webp" width="180" alt="The rocket before takeoff, its tanks filling up with pink fuel"> | <img src="screenshots/nullo-crash-6-friend.webp" width="180" alt="A friend flying next to the rocket"> | <img src="screenshots/nullo-crash-7-landing.webp" width="180" alt="A small figure under a parachute above the Shack"> | <img src="screenshots/nullo-crash-8-crew.webp" width="180" alt="The album with nine friends, some still grey"> |
+
+- **Pump:** before takeoff, everyone taps the rocket to fill the same tank. Full, it gives a longer flame and confetti. It never changes how high the flight goes.
+- **Friends:** at 8 heights, a friend flies next to the rocket for about 3 seconds: Peep (1.5x), BK (2x), Manef (3x), Thomas (5x), Jesse (7x), Karl (10x), Max (20x) and
+  Charles (32x). Tap them while you're still aboard and they join your album. You meet Sim by reaching the Moon. Meeting someone counts even if you lose the bet.
+- **Landing:** after you bail out, you have 5 seconds to steer into the spa (10 points), onto the deck (3) or in the grass (1). A tree or the rocks give nothing. It counts double from
+  2x, triple from 5x and five times from 10x. The multiplier of the flight stays on screen, and you see others land. The ranking starts over every Monday.
+
+**Rules to keep**
+
+- **Never give coins for these.** Bets pay back 97%, so even small prizes would make the game pay more than it costs.
+- **Nothing may depend on `crashAt`.** Friends come at fixed heights, and the wind comes from the number of the round.
+- **Taps for fun are on the picture, taps for coins are in the panel.** A thumb that's still pumping at liftoff must not hit Bail out.
+- The page sends where you landed, and the server only works out the points. Someone technical can fake a landing in the spa. That's fine for points, not for prizes.
+
+**Each one is optional.** Leave a call out of `api`, and the page hides that part: `pump`, `land` and `meet`. The last two also need `crew`, which gives the album and the ranking.
+
+**The server part** is `air.ts`. Save one `Air` next to the round, start it with `newAir()`, and in the same transaction as the round:
+
+| When | Call |
+|---|---|
+| Every request, after `advance` | `open(air, round, weekOf(now))`, with `weekOf` from `shared/clubServer.ts` |
+| Once for every bet that's paid | `out(air, round.id, playerId, bet.cashedAt, now)`. It gives the right to one landing |
+| `pump`, `land`, `meet` | The function with the same name. `land` still has to work when the next round is already open |
+| `state` | Add `view(air, playerId, now)` to what `server.ts` gives |
+| `crew`, and the answer of `land` and `meet` | `crew(air, playerId)` |
+
+See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `new-games/server.test.ts`.
 
 **To bring it over**
 
@@ -201,35 +244,43 @@ comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang,
    and `auto`: it's now `bet(roundId, amount)`. Then take out the launch button, which is only for testing here:
    - `game.ts`: `held` and `launch`.
    - `server.ts`: `held` (in `Round` and in `view`), `HOUR`, `advanceHeld` and `launch`.
-   - `NulloCrashPage.vue`: the "Launch (testing)" button.
-4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
+   - `NulloCrashPage.vue`: the "Launch (testing)" button, and the `v-else` of the `<div>` right after it.
+4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" :crew="crew" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
    `nullos/site/images/cards/2022/brand.webp` on Cloudinary. The scene is made for that photo: for another one, change `PHOTO` in `scene.ts`.
    `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
+   `crew` has the photo of each friend in the sky, by id: `CREW` in `new-games/main.ts`. Who comes when is `FRIENDS` in `rules.ts`, and what they fly in is `friends.ts`.
 5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/`.
-6. Run the type check and the tests. This was tried in an empty project, also with the launch button taken out: no type errors, and all tests pass.
+6. Run the type check and the tests. This was tried in an empty project, with the launch code taken out, with and without `air.ts`: no type errors, and all 15 tests pass.
 
 | File | What it is | On the real site |
 |---|---|---|
-| `rules.ts` | The bets and the speed. The same as in `games/`, without `AUTOS` | Copy as is |
+| `rules.ts` | The bets and the speed, as in `games/` without `AUTOS`, and the numbers of the minigames | Copy as is |
 | `server.ts` | The rounds. Server only: it knows when the rocket blows up | Copy, take out the launch code. Different from `games/`: no `auto`, the 50x fix, and a text |
 | `game.ts` | The types, and what the page needs from the server | Copy, take out the launch code |
 | `NulloCrashPage.vue` | The whole screen | Copy, change the imports, take out the launch button |
 | `StatBoxes.vue`, `StatIcon.vue` | The three boxes: your coins, your best jump, your place this week (opens the club) | Copy, then use your own coin and icons |
 | `scene.ts` | Everything that moves. Plain canvas, no library | Copy as is |
 | `art.ts` | Everything that doesn't: the Shack, its deck and spa, the rocks, the rocket. Drawn once, then reused | Copy as is |
+| `air.ts` | The minigames. Server only | Copy as is, or leave it out with the minigames |
+| `landing.ts` | How the parachute falls, and the wind | Copy as is |
+| `friends.ts` | The friends in the sky, each in something that flies | Copy as is |
+| `CrewSheet.vue` | The album and the landing ranking | Copy as is |
 | `server.test.ts` | The tests | Copy if the site has tests |
 
 **Good to know**
 
 - What you see depends only on the height. Never add a sign that the bang is coming: the page doesn't know, and players would look for a pattern.
 - Without the photo, or if it doesn't load, a simple Brand is drawn instead. A friend whose photo doesn't load just isn't in the spa.
-- With `prefers-reduced-motion`, nothing shakes, flashes or streaks by.
+- With `prefers-reduced-motion`, nothing shakes, flashes or streaks by. The minigames still work.
 
 **Done when**
 
 - [ ] Two phones show the same number and the same flight, and see each other bail out.
 - [ ] After the bang, the Bet button waits a moment, so a late tap on Bail out doesn't place a bet.
 - [ ] The three boxes fade during the flight and come back after, on phones.
+- [ ] Tapping the rocket fast through liftoff never bails you out.
+- [ ] If the rocket blows up right after you bail out, your landing still counts, once, and no coins move.
+- [ ] A friend can only be added while you're aboard, and once per flight.
 - [ ] It runs smoothly on a real iPhone. **This was never tested on a real phone.**
 
 ## 3. Split the G, where you drink the pint
@@ -247,7 +298,7 @@ the G. You can't see the G while you drink. There's another glass shape every da
 **To bring it over**
 
 1. Copy `games/shared/`, unless it's already there from another game, and put `new-games/split-the-g/` next to it. Don't copy `games/split-the-g/`.
-2. In `SplitTheGPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
+2. In `SplitTheGPage.vue`, `StatBoxes.vue` and `session.ts`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
 3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (28 alone, 53 with the other four games).
 4. Write the 3 server calls: see the example below.
 5. Add the route, and a tile with `split-the-g-moving.webp` and `split-the-g.webp` from `public/new-games/`. These two pictures you can copy.
@@ -261,6 +312,8 @@ the G. You can't see the G while you drink. There's another glass shape every da
 | `SplitTheGPage.vue` | The whole screen. Give it `api`, a `header` slot and `@feel` for haptics | Copy, change the imports |
 | `StatBoxes.vue`, `StatIcon.vue` | The three boxes at the top, and their icons | Copy, then use your own coin and icons |
 | `view.ts` | The realistic picture (WebGL), with the hand, the foam and the Shack logo | Copy as is |
+| `pub.ts` | What moves in the pub behind the glass | Copy as is |
+| `session.ts` | The music and the talking | Copy, change the import |
 | `pov.ts`, `scene.ts` | A cartoon where WebGL doesn't work, and the names on the result | Copy as is |
 | `*.test.ts` | The tests | Copy if the site has tests |
 
@@ -338,6 +391,14 @@ score is in.
 **The bubbles** in the beer always sink, equally strongly before and after you grab the pint, so the beer never changes colour. With
 `prefers-reduced-motion` they stand still. This is for the real site too.
 
+**The pub is alive** (`pub.ts`): people at the bar take a sip now and then, a fiddler and a drummer play, a bartender pulls pints, someone walks by, a fire burns, lamps and flags move,
+and a neon shamrock flickers. When you grab your pint, everyone lifts theirs: "Sláinte!" From 80% you hear them cheer and clink glasses, louder from 95%. It's all out of
+focus and dark, so the glass stays the star. It's drawn very small, about 20 times a second. The glass keeps mirroring the empty room, so nobody changes the colour of the beer.
+With `prefers-reduced-motion` they sit still. The moving tile on the games page shows the same pub, in a loop of 3 seconds, with the same effervescence as in the game, a bit stronger to see it at that size.
+
+**The pub is heard** (`session.ts`): quiet talking and a jig, "The Irish Washerwoman", an old traditional tune. It's made of notes in code, so there are no files. It starts after the first tap, gets
+quieter while you drink, and follows the sound button.
+
 **The screen:** on phones, the picture fills the whole screen. The bar and the text lie on it, and the bar goes away while you drink. `cover` in
 `SplitTheGPage.vue` measures what they cover, so the glass stays clear of them. From 1024 pixels wide, there's a panel on the right as before.
 
@@ -381,6 +442,60 @@ Left: before. Right: after.
 
 **Done when** `1,234,567` has some space on both sides, on a phone 320 pixels wide.
 
+## 6. A calmer Games page
+
+**For the real site.** Every tile had a name, a picture, a price, a second line, a play button and a separate Leaderboard button. Now it has the picture and one line: who's first, and
+their score. That line is the leaderboard button.
+
+| Before | After | The leaderboard |
+|---|---|---|
+| <img src="screenshots/games-page-before.webp" width="220" alt="Tiles with prices, play buttons and Leaderboard buttons"> | <img src="screenshots/games-page.webp" width="220" alt="Tiles with only a picture and who's first"> | <img src="screenshots/games-page-leaderboard.webp" width="220" alt="The leaderboard that opens"> |
+
+- **The tile** is one card with two parts: a link around the picture, and under it a button that opens the popup you already have. Don't put the
+  button inside the link.
+- **The line** shows a crown, the first name of the ranking and the score: the best run in BK Bird and Jockey Road, the coins up or down in Chad Slots and Sleepy Karl Baccarat.
+  It says "No score yet" when nobody played, and "Sign in to see" goes to `/account`.
+- **Gone from the page:** the prices, the daily limits, the runs left and your own best. Each game shows its own when you open it.
+- **Loading:** the same call as the popup, once when the page opens and once when the popup opens. If it reads every account, keep its answer for a minute or so on the server: the page is
+  opened far more often than the popup was.
+- **The new games** have a leaderboard too, with everyone's best score ever. The numbers were already saved, in `records` of each account. See `leaders` in `new-games/server.ts`: it gives
+  names, never ids. In the popup, they say "Best ever" instead of "All time / Today".
+- **Can be left out:** `flappy` and `jockey` of today (runs, coins and best) aren't used on this page anymore, nor are the play icon and the coin.
+- **Where on the copy:** `public/new-games/tiles.js` (`loadBoards`, `LeaderLine`), and the styles at the end of `assets/GamesPage-DBsTm_UL.css`. Locked games keep their
+  "Locked" picture.
+- **Done when** the picture starts the game, the line opens that game's leaderboard, and long names are cut off with "…" while the score stays whole, also on a phone 320 pixels wide.
+
+One tile, rewritten from the compiled code, so names will differ. The other three change the same way:
+
+```diff
+- <div class="flex flex-col gap-2">
+-   <RouterLink to="/bk-bird" class="tile group" aria-label="Play BK Bird">
++ <div class="tile">
++   <RouterLink to="/bk-bird" class="relative block" aria-label="Play BK Bird">
+      <span class="screen bg-[#5ec8ff]">…</span>            <!-- the picture, the name and "Locked": not changed -->
+-     <span class="info">…</span>                          <!-- the price, the limits and the play button -->
+    </RouterLink>
+-   <button v-if="user" type="button" class="board" aria-label="BK Bird leaderboard" @click="open = 'bird'">Leaderboard</button>
++   <LeaderLine game="bird" title="BK Bird" :leader="leaderOf('bird')" @open="open = 'bird'" />
+  </div>
+```
+
+`.tile` keeps its styles and now goes on the `<div>`. `.info`, `.line`, `.play` and `.board` can go. `LeaderLine` is a small new component:
+
+```vue
+<RouterLink v-if="!user" to="/account" class="leader">…Sign in to see</RouterLink>
+<button v-else type="button" class="leader" :aria-label="`${title} leaderboard`" @click="$emit('open')">
+  <Crown /> <span class="leader-name">{{ leader?.name ?? 'No score yet' }}</span>
+  <span v-if="leader" class="leader-score">{{ leader.score }}</span>
+</button>
+```
+
+| Game | Who's first | Shown as |
+|---|---|---|
+| BK Bird, Jockey Road | the highest `best`, above 0 | `42` |
+| Chad Slots, Sleepy Karl Baccarat | the first of the list, by `net` | `+340` |
+| The new games | the highest `records[title].best`, above 0 | its `text`, such as `12x` |
+
 ## Decide first
 
 Questions for the owner of the site:
@@ -393,8 +508,9 @@ Questions for the owner of the site:
 3. **The glass says "GOONNESS"** (change 3) with a gold drawing of the real Shack between two ears of barley (`paintShack` in `view.ts`, for the real site too), instead of the logo of a real brand. Keep it?
 4. **A text in the shared folder still says "pour"** (change 3): `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink"?
 5. **Nullo Crash stars Brand** (change 2c), with his real photo. The rocket and the story are made up. Is Brand fine with it? And Peep, Jesse and Max,
-   who sit in the spa with their card photos?
+   who sit in the spa with their card photos? BK, Manef, Thomas, Karl, Charles and Sim also show up in the sky, with theirs.
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
+7. **The Games page without prices and limits** (change 6)**.** You only see what a game costs, and how many runs are left, once you open it. Is that fine? If not, keep the runs left on BK Bird.
 
 ## Check for yourself
 

@@ -5,6 +5,7 @@ import { costOf, type Bought } from '../games/blow-the-shack/rules'
 import type { ShackApi, Spin } from '../games/blow-the-shack/game'
 import { spin } from '../games/blow-the-shack/server'
 import type { CrashApi } from './nullo-crash/game'
+import * as air from './nullo-crash/air'
 import * as crash from './nullo-crash/server'
 import type { Drop, PlinkoApi } from '../games/plinko/game'
 import { drop } from '../games/plinko/server'
@@ -32,6 +33,8 @@ interface Saved {
   round?: crash.Round
   /** The bets of `round` that are paid or counted already. */
   paidBets: string[]
+  /** Nullo Crash: landings, and friends met. */
+  air: air.Air
   market?: market.Day
   marketBefore?: market.Day
   /** Drops and spins by player and id, oldest first. */
@@ -50,7 +53,7 @@ interface Options {
 }
 
 function load(file: string | undefined, now: number): Saved {
-  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], drops: [], spins: [] }
+  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), drops: [], spins: [] }
   if (!file) return fresh
   try {
     return { ...fresh, ...JSON.parse(readFileSync(file, 'utf8')) }
@@ -58,6 +61,15 @@ function load(file: string | undefined, now: number): Saved {
     if ((e as NodeJS.ErrnoException).code === 'ENOENT') return fresh
     throw new Error(`Can't read ${file}. Fix it, or delete it to start over.`, { cause: e })
   }
+}
+
+/** The games by their address, and the names their records are kept under. */
+const TITLES = {
+  'split-the-g': 'Split the G',
+  'nullo-crash': 'Nullo Crash',
+  'blow-the-shack': 'Blow the Shack',
+  'shack-street': 'Shack Street',
+  plinko: 'Plinko',
 }
 
 export function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32) / 2 ** 32, redo = false }: Options = {}) {
@@ -133,6 +145,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       club.recordBet(bank, bet.playerId, 'Nullo Crash', bet.amount, bet.won ?? 0)
       if (bet.won === undefined) continue
       club.pay(bank, bet.playerId, bet.won)
+      air.out(saved.air, round!.id, bet.playerId, bet.cashedAt!, now)
       brag(bet.playerId, 'Nullo Crash', bet.amount, bet.won, 5)
     }
   }
@@ -143,6 +156,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     payBets(last, now)
     if (round.id !== last?.id) saved.paidBets = []
     saved.round = round
+    air.open(saved.air, round, club.weekOf(now))
     return { round, now }
   }
 
@@ -184,6 +198,22 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       }
     },
 
+    /** Who's best in each game, for the tiles of the games page. */
+    leaders: (me: Me) => ({
+      all: () =>
+        Object.fromEntries(
+          Object.entries(TITLES).map(([id, title]) => [
+            id,
+            bank.accounts
+              .map((account) => ({ name: account.name, mine: account.id === me.id, best: 0, text: '', ...account.records?.[title] }))
+              .filter(({ best }) => best > 0)
+              .sort((a, b) => b.best - a.best)
+              .slice(0, 20)
+              .map(({ name, mine, text }) => ({ name, mine, text })),
+          ]),
+        ),
+    }),
+
     'split-the-g': (me: Me): Synced<SplitTheGApi> => {
       const state = () => {
         const { now, today, yesterday } = daysNow()
@@ -204,11 +234,12 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       }
     },
 
-    'nullo-crash': (me: Me): Synced<CrashApi> => {
+    'nullo-crash': (me: Me): Synced<Required<CrashApi>> => {
       const state = () => {
         const { round, now } = roundNow()
-        return crash.view(round, me.id, now)
+        return { ...crash.view(round, me.id, now), ...air.view(saved.air, me.id, now) }
       }
+      const crew = () => air.crew(saved.air, me.id)
       return {
         state,
         bet(roundId, amount) {
@@ -235,6 +266,21 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         cheer(emoji) {
           const { round, now } = roundNow()
           crash.cheer(round, me.id, me.name, emoji, now)
+        },
+        crew,
+        pump(roundId, count) {
+          const { round, now } = roundNow()
+          air.pump(saved.air, round, me.id, roundId, count, now)
+        },
+        land(roundId, x) {
+          const { now } = roundNow()
+          air.land(saved.air, me.id, me.name, roundId, x, now)
+          return crew()
+        },
+        meet(roundId, friend) {
+          const { round, now } = roundNow()
+          air.meet(saved.air, round, me.id, roundId, friend, now)
+          return crew()
         },
       }
     },

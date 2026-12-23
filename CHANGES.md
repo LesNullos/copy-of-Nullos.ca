@@ -11,6 +11,43 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: the handoff, updated for the Games page, the minigames and the pub
+
+- Only documents: `HANDOFF.md` has the exact edit for the Games page, and every way to bring over the new Nullo Crash was tried again. To undo it, put `HANDOFF.md` back from Git.
+
+### December 23, 2026: a calmer Games page, with who's first under each game
+
+- Each tile is now the picture, and one line with who's first. The picture starts the game, and the line opens the leaderboard. The prices, limits, play buttons and Leaderboard buttons
+  are gone. The five new games have a leaderboard too.
+- Edited `assets/GamesPage-CnNfreAt.js`, `assets/GamesPage-DBsTm_UL.css`, `new-games/tiles.js` and `site-options.js` (the texts that no longer show are out).
+- Edited `new-games/server.ts` (the call `leaders`) and `new-games/server.test.ts`. Rebuilt `new-games/built/server.mjs`.
+- Edited `testing.mjs`: with `npm run dev`, the site's four games have made-up players, so there's something to see.
+- New `screenshots/games-page-before.webp` and `games-page-leaderboard.webp`, and `games-page.webp` again.
+- To undo it: put those files back from Git, and run `npm run build`.
+
+### December 23, 2026: Games above the line in the menu
+
+- Edited `assets/index-BoLM1i0I.js`: the dashed line of the menu is now under Games instead of under My Binder. New `screenshots/menu-after.webp`.
+- To undo it: put both files back from Git.
+
+### December 23, 2026: three minigames in Nullo Crash
+
+- **Pump** the rocket before takeoff, **meet friends** in the sky while you're aboard, and **land your parachute** at the Shack after you bail out. Only points and an album, no coins. The
+  odds are the same.
+- New in `new-games/nullo-crash/`: `air.ts` (server), `landing.ts`, `friends.ts` and `CrewSheet.vue`. Edited there: `rules.ts`, `game.ts`, `scene.ts`, `art.ts`, `NulloCrashPage.vue`
+  and `StatIcon.vue`. Also `new-games/server.ts` (4 calls: `pump`, `land`, `meet`, `crew`), `new-games/server.test.ts` (4 tests) and `new-games/main.ts` (9 photos).
+- Rebuilt `new-games/app.js` and `new-games/built/server.mjs`. New `screenshots/nullo-crash-5-pump.webp` to `nullo-crash-8-crew.webp`.
+- To undo it: put those files back from Git, delete the four new ones, and run `npm run build`. Each minigame can also be left out alone: see `HANDOFF.md`.
+
+### December 23, 2026: a living pub behind the pint in Split the G
+
+- New `new-games/split-the-g/pub.ts`, used by `view.ts`: guests, musicians, a bartender, a fire, flags, lamps and a neon shamrock, out of focus. They lift their glasses when you grab
+  your pint, and you hear them cheer from 80%.
+- New `new-games/split-the-g/session.ts`, used by `SplitTheGPage.vue`: a quiet jig and people talking, made in code. The rules and the beer's colour didn't change.
+- On the games page, the tile shows the living pub too: new `new-games/split-the-g-moving.webp` and `new-games/split-the-g.webp`, with the glass a bit smaller. The
+  effervescence in the beer moves as in the game, a bit stronger so you see it at that size.
+- Rebuilt `new-games/app.js`, and new `screenshots/split-the-g-*.webp`. To undo it: put `view.ts` and the two tile pictures back from Git, `SplitTheGPage.vue` too, delete `pub.ts` and `session.ts`, and run `npm run build`.
+
 ### December 23, 2026: the handoff, checked against every changed file
 
 - Only documents: `HANDOFF.md` has a table of every changed file, before and after pictures for changes 4 and 5, and how to take the launch button out of
