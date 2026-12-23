@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Exact copies of the files on nullos.ca: never change their line endings.
+public/** -text
+original/** -text

@@ -1,0 +1,1 @@
+import{io as e}from"./index-BoLM1i0I.js";var t=e(`pause`,[[`rect`,{x:`14`,y:`3`,width:`5`,height:`18`,rx:`1`,key:`kaeet6`}],[`rect`,{x:`5`,y:`3`,width:`5`,height:`18`,rx:`1`,key:`1wsw3u`}]]),n=`/audio/dai-dai.mp3`,r={2024:`/audio/gaga.mp3`,2025:`/audio/fortnullard.mp3`,2026:`/audio/dai-dai.mp3`};export{r as n,t as r,n as t};

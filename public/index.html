@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/images/icons/trophy-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Images and pictures come from Cloudinary: open the connection while the page code loads. -->
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <!-- The title fonts, fetched straight away: titles that wait for them would otherwise re-wrap when they arrive. -->
+    <link rel="preload" href="/fonts/TuskerGrotesk-7600Semibold.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/TuskerGrotesk-6600Semibold.woff" as="font" type="font/woff" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nullos</title>
+    <!-- The loading screen (#splash): its styles are here so it shows the moment the page opens, before the site's
+         code and CSS arrive. -->
+    <style>.nl-loader{background:#fff;flex-direction:column;justify-content:center;align-items:center;gap:22px;display:flex}#splash{z-index:100;transition:opacity .3s;position:fixed;inset:0}#splash.nl-done{opacity:0;pointer-events:none}.nl-stage{flex-direction:column;align-items:center;display:flex;position:relative}.nl-trophy{transform-origin:50% 100%;filter:drop-shadow(4px 4px #000);width:auto;height:112px;animation:.9s cubic-bezier(.3,0,.4,1) infinite nl-hop}.nl-shadow{background:#0000002e;border-radius:50%;width:70px;height:12px;margin-top:6px;animation:.9s cubic-bezier(.3,0,.4,1) infinite nl-shadow}.nl-dots{gap:10px;display:flex}.nl-dots span{border:3px solid #000;border-radius:50%;width:14px;height:14px;animation:.9s ease-in-out infinite nl-dot}.nl-dots span:first-child{background:#ff9cdd}.nl-dots span:nth-child(2){background:#5fd0b4;animation-delay:.15s}.nl-dots span:nth-child(3){background:#ffe927;animation-delay:.3s}.nl-dots span:nth-child(4){background:#70acfe;animation-delay:.45s}.nl-bar{background:repeating-linear-gradient(90deg,#ff9cdd 0 25%,#5fd0b4 25% 50%,#ffe927 50% 75%,#70acfe 75% 100%) 0 0/200% 100%;animation:.8s linear infinite nl-bar}@keyframes nl-bar{to{background-position:-200% 0}}@keyframes nl-hop{0%,to{transform:translateY(0)scale(1.08,.92)}15%{transform:translateY(0)scale(.95,1.06)}50%{transform:translateY(-34px)rotate(-4deg)scale(1)}80%{transform:translateY(0)scale(1.02,.98)}}@keyframes nl-shadow{0%,to{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.55)}}@keyframes nl-dot{0%,to{transform:translateY(0)}40%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.nl-trophy,.nl-shadow,.nl-dots span,.nl-bar{animation-duration:2.4s}}</style>
+    <script type="module" crossorigin src="/assets/index-BoLM1i0I.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D4p5Tyy3.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Loading screen, the first time the site is opened: the trophy hops until the page, its data, fonts and on-screen
+         pictures are in (main.ts, services/pageReady.ts), then it fades out. -->
+    <div id="splash" class="nl-loader" role="status" aria-label="Loading">
+      <div class="nl-stage">
+        <svg
+          viewBox="-86.6 20 877.2 1214"
+          xmlns="http://www.w3.org/2000/svg"
+          class="nl-trophy"
+          aria-hidden="true"
+          focusable="false"
+          stroke="#000"
+          stroke-width="14"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <defs>
+            <clipPath id="splash-clip">
+              <path
+                d="M 79.3 95 C 83.3 260 106.3 380 200.8 500 C 248.1 560 281.8 592 295.3 600 H 408.7 C 422.2 592 455.9 560 503.2 500 C 597.7 380 620.7 260 624.7 95 Z"
+              ></path>
+            </clipPath>
+          </defs>
+          <g fill="#c3ccd6">
+            <g>
+              <path d="M 28 196 H 106.3 V 218 H 28 Z"></path>
+              <path
+                d="M 133.3 505 C 109 432 76.6 362 36.1 300 C -9.8 230 -55.7 160 -69.2 90 C -74.6 60 -69.2 40 -53 38 C -34.1 36 -17.9 58 -4.4 90 C 6.4 120 17.2 160 33.4 200 C 55 250 87.4 300 111.7 350 C 133.3 400 144.1 448 133.3 505 Z"
+              ></path>
+              <path
+                d="M -50.3 72 C -34.1 150 11.8 240 65.8 320 C 95.5 370 117.1 420 125.2 470"
+                fill="none"
+                stroke="#8d98a6"
+                stroke-width="7"
+                stroke-dasharray="1 14"
+              ></path>
+              <path d="M -58.4 64 C -58.4 54 -53 48 -44.9 48" fill="none" stroke="#fff" stroke-width="8"></path>
+            </g>
+            <g transform="translate(704 0) scale(-1 1)">
+              <path d="M 28 196 H 106.3 V 218 H 28 Z"></path>
+              <path
+                d="M 133.3 505 C 109 432 76.6 362 36.1 300 C -9.8 230 -55.7 160 -69.2 90 C -74.6 60 -69.2 40 -53 38 C -34.1 36 -17.9 58 -4.4 90 C 6.4 120 17.2 160 33.4 200 C 55 250 87.4 300 111.7 350 C 133.3 400 144.1 448 133.3 505 Z"
+              ></path>
+              <path
+                d="M -50.3 72 C -34.1 150 11.8 240 65.8 320 C 95.5 370 117.1 420 125.2 470"
+                fill="none"
+                stroke="#8d98a6"
+                stroke-width="7"
+                stroke-dasharray="1 14"
+              ></path>
+            </g>
+          </g>
+          <path
+            d="M 79.3 95 C 83.3 260 106.3 380 200.8 500 C 248.1 560 281.8 592 295.3 600 H 408.7 C 422.2 592 455.9 560 503.2 500 C 597.7 380 620.7 260 624.7 95 Z"
+            fill="#d5dce4"
+          ></path>
+          <g clip-path="url(#splash-clip)" stroke="none">
+            <path d="M 470.8 90 C 487 260 470.8 420 389.8 620 H 686.8 V 90 Z" fill="#aeb8c4"></path>
+            <path d="M 153.5 120 C 153.5 260 176.5 380 261.6 520" fill="none" stroke="#fff" stroke-width="30"></path>
+            <path
+              d="M 225.1 120 C 225.1 250 238.6 350 281.8 440"
+              fill="none"
+              stroke="#fff"
+              stroke-width="12"
+              opacity=".8"
+            ></path>
+            <path
+              d="M 276.4 470 C 296.6 520 316.9 560 330.4 600 M 427.6 470 C 407.4 520 387.1 560 373.6 600"
+              fill="none"
+              stroke="#8d98a6"
+              stroke-width="10"
+            ></path>
+          </g>
+          <path
+            d="M 79.3 95 C 83.3 260 106.3 380 200.8 500 C 248.1 560 281.8 592 295.3 600 H 408.7 C 422.2 592 455.9 560 503.2 500 C 597.7 380 620.7 260 624.7 95 Z"
+            fill="none"
+          ></path>
+          <ellipse cx="352" cy="95" rx="275.4" ry="34" fill="#e9eef3"></ellipse>
+          <ellipse cx="352" cy="99" rx="226.8" ry="17" fill="#6f7a88" stroke-width="10"></ellipse>
+          <path
+            d="M 292.6 600 H 411.4 C 430.3 612 430.3 632 411.4 644 H 292.6 C 273.7 632 273.7 612 292.6 600 Z"
+            fill="#c3ccd6"
+          ></path>
+          <path
+            d="M 316.9 644 H 387.1 C 384.4 672 381.7 690 392.5 706 C 443.8 742 500.5 792 500.5 868 H 203.5 C 203.5 792 260.2 742 311.5 706 C 322.3 690 319.6 672 316.9 644 Z"
+            fill="#d5dce4"
+          ></path>
+          <path d="M 257.5 790 C 246.7 812 244 832 246.7 852" fill="none" stroke="#fff" stroke-width="12"></path>
+          <rect x="200.8" y="866" width="302.4" height="34" rx="10" fill="#aeb8c4"></rect>
+          <rect x="50.6" y="900" width="602.8" height="44" rx="4" fill="#e0a868"></rect>
+          <rect x="63.8" y="944" width="576.4" height="222" fill="#c98a4b"></rect>
+          <rect x="19.8" y="1166" width="664.4" height="54" rx="4" fill="#9c6232"></rect>
+          <rect x="116.6" y="984" width="470.8" height="146" rx="8" fill="#e9eef3" stroke-width="10"></rect>
+          <g stroke="none" fill="#000" font-family="tusker-7600, Impact, sans-serif" text-anchor="middle">
+            <text x="352" y="1056" font-size="70">NULLOS</text>
+            <text x="352" y="1112" font-size="54">WORLD CUP</text>
+          </g>
+        </svg>
+        <div class="nl-shadow"></div>
+      </div>
+      <div class="nl-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <script>
+      // Only the first time the site is opened, whatever the page: after that its pictures and fonts are cached.
+      try {
+        if (localStorage.getItem('nullos.loaded')) document.getElementById('splash').remove()
+      } catch {
+        document.getElementById('splash').remove()
+      }
+    </script>
+  </body>
+</html>

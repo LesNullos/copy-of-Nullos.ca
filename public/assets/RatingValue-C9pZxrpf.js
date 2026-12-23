@@ -1,0 +1,1 @@
+import{En as e,Mo as t,Yo as n,_o as r,wo as i}from"./index-BoLM1i0I.js";var a=i({__name:`RatingValue`,props:{rating:{}},setup(i){return(a,o)=>(t(),r(n(e),{value:`${i.rating>0?`+`:``}${i.rating}%`,label:`vs avg`,size:`fit`},null,8,[`value`]))}});export{a as t};

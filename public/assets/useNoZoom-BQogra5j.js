@@ -1,0 +1,1 @@
+import{Ao as e,ko as t}from"./index-BoLM1i0I.js";function n(){let n=e=>e.preventDefault();e(()=>{document.addEventListener(`gesturestart`,n),document.addEventListener(`gesturechange`,n)}),t(()=>{document.removeEventListener(`gesturestart`,n),document.removeEventListener(`gesturechange`,n)})}export{n as t};

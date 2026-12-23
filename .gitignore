@@ -1,0 +1,4 @@
+node_modules
+.DS_Store
+# Coins, jackpot and results of the new games
+.new-games.json*

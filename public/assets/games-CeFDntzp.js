@@ -1,0 +1,1 @@
+var e=[`flappy`,`slots`,`jockey`,`baccarat`],t={flappy:`BK Bird`,slots:`Chad Slots`,jockey:`Jockey Road`,baccarat:`Sleepy Karl Baccarat`},n=e=>{if(e.runs<1)return 1;let t=e.pipes/e.runs;return 1-(1-(t/(t+1))**e.best)**e.runs},r=e=>e.best>=25&&n(e)<.001;export{t as n,r,e as t};
