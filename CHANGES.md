@@ -11,6 +11,11 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: the handoff, checked against every changed file
+
+- Only documents: `HANDOFF.md` has a table of every changed file, before and after pictures for changes 4 and 5, and how to take the launch button out of
+  Nullo Crash. Added `screenshots/karl-before-after.webp` and `screenshots/boxes-before-after.webp`. To undo it, put `HANDOFF.md` back from Git and delete both.
+
 ### December 23, 2026: numbers that fit in their box
 
 - `public/assets/FlappyPage-DTt06CQQ.js` and `public/assets/JockeyPage-Do0Clpvo.js`: the numbers in the three boxes at the top get smaller on narrow phones, so

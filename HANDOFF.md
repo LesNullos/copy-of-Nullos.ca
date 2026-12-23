@@ -33,6 +33,22 @@ Every row can be taken or left. Nothing here is all or nothing.
   - With Split the G but neither of the other two, it's the 500 coins the house adds, plus whatever wasn't won.
 - Each game was tried alone, with only `games/shared/` next to it: no type errors, and its tests pass.
 
+### Every change, and where it's explained
+
+Checked on December 23, 2026 by comparing each file with the original site. `npm run changes` lists the same files.
+
+| File in `public/` | What was changed | Part |
+|---|---|---|
+| `assets/index-BoLM1i0I.js` | The menu, and a route for each new game | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
+| `assets/GamesPage-CnNfreAt.js` | The tiles of the new games | [2](#how-to-add-them) |
+| `assets/GamesPage-DBsTm_UL.css` | Karl's photo | [4](#4-karls-face-on-the-games-tab) |
+| `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
+| `assets/AdminPage-DOsPAWTE.js` | No password | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
+| `assets/VoteSteps-DfftCF9F.js` | E-transfer email and password taken out | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
+| `site-options.js` (new) | What the menu hides, and the texts of the tiles | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
+| `new-games/*.webp` (new) | The pictures of the tiles | [2](#how-to-add-them) |
+| `new-games/*.js` (new) | What puts the games into compiled code | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
+
 **Never bring over** the admin page without a password, or anything else under [Only for this copy](#only-for-this-copy-dont-bring-these-over).
 
 ## Prompt to start with
@@ -47,8 +63,11 @@ Put the numbers you want in the first line:
 
 - **The admin page opens without a password** (`AdminPage-DOsPAWTE.js`). Only for looking around in the copy, which has no real admin
   data. On the real site, keep the password, and keep checking it on the server.
-- **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins (`testing.mjs`), and Split the G with
-  endless replays and a choice of glass, and Nullo Crash waiting for a launch button (`redo` in `new-games/server.ts`). `npm start` has none of it. On the real site, never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then hides both by itself.
+- **Testing mode**, `npm run dev`: a player who is already signed in, with every card and some coins (`testing.mjs`). `npm start` has none of it.
+  Two games also have code for it, turned on by `redo` in `new-games/server.ts`:
+  - **Split the G:** endless replays and a choice of glass. Never pass `redo` or `wanted` to the functions in `split-the-g/server.ts`. The page then
+    hides both by itself.
+  - **Nullo Crash:** a launch button. Take that code out: step 3 of [Nullo Crash, with Brand](#nullo-crash-with-brand) says where.
 - **Guests with 1000 coins**, topped up every day, kept by cookie in `.new-games.json`. The real site has accounts and Goon Coins.
 - **The voting texts without the e-transfer email and password** (`VoteSteps-DfftCF9F.js`). They were only taken out because this
   repository is public.
@@ -106,6 +125,7 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 ### How to add them
 
 - **Source:** `games/`, an unchanged copy of [LesNullos/new-games](https://github.com/LesNullos/new-games) at commit `8b3dcd5`.
+- **The theme:** the games need Vue 3, Tailwind 4, and the site's own colours, font and shadow. `new-games/style.css` has the names they use.
 - **Follow `games/CLAUDE.md`.** It has the steps, the rules for coins, the traps with Firestore, and the checks. `games/shared/README.md`
   covers the coins and the jackpot, and each game has its own README.
 - **`playground/` isn't in this repository.** When those guides say to follow `playground/fakeServer.ts`, it's
@@ -178,21 +198,26 @@ comet (30x). The Moon grows from 6x on, and at 50x he lands on it. After a bang,
 1. Copy `games/shared/`, unless it's already there, and put `new-games/nullo-crash/` next to it. Don't copy `games/nullo-crash/`.
 2. In `NulloCrashPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
 3. Write the 4 server calls as in [games/nullo-crash/README.md](games/nullo-crash/README.md), which still applies, except for `peep`
-   and `auto`: it's now `bet(roundId, amount)`. Leave out `launch`, `advanceHeld` and `held`: they're only for testing here.
+   and `auto`: it's now `bet(roundId, amount)`. Then take out the launch button, which is only for testing here:
+   - `game.ts`: `held` and `launch`.
+   - `server.ts`: `held` (in `Round` and in `view`), `HOUR`, `advanceHeld` and `launch`.
+   - `NulloCrashPage.vue`: the "Launch (testing)" button.
 4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
    `nullos/site/images/cards/2022/brand.webp` on Cloudinary. The scene is made for that photo: for another one, change `PHOTO` in `scene.ts`.
    `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
 5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/`.
+6. Run the type check and the tests. This was tried in an empty project, also with the launch button taken out: no type errors, and all tests pass.
 
 | File | What it is | On the real site |
 |---|---|---|
 | `rules.ts` | The bets and the speed. The same as in `games/`, without `AUTOS` | Copy as is |
-| `server.ts` | The rounds. Server only: it knows when the rocket blows up | Copy as is. Different from `games/`: no `auto`, the 50x fix, and a text |
-| `game.ts` | The types, and what the page needs from the server | Copy as is |
-| `NulloCrashPage.vue` | The whole screen | Copy, change the imports |
+| `server.ts` | The rounds. Server only: it knows when the rocket blows up | Copy, take out the launch code. Different from `games/`: no `auto`, the 50x fix, and a text |
+| `game.ts` | The types, and what the page needs from the server | Copy, take out the launch code |
+| `NulloCrashPage.vue` | The whole screen | Copy, change the imports, take out the launch button |
 | `StatBoxes.vue`, `StatIcon.vue` | The three boxes: your coins, your best jump, your place this week (opens the club) | Copy, then use your own coin and icons |
 | `scene.ts` | Everything that moves. Plain canvas, no library | Copy as is |
 | `art.ts` | Everything that doesn't: the Shack, its deck and spa, the rocks, the rocket. Drawn once, then reused | Copy as is |
+| `server.test.ts` | The tests | Copy if the site has tests |
 
 **Good to know**
 
@@ -223,8 +248,7 @@ the G. You can't see the G while you drink. There's another glass shape every da
 
 1. Copy `games/shared/`, unless it's already there from another game, and put `new-games/split-the-g/` next to it. Don't copy `games/split-the-g/`.
 2. In `SplitTheGPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
-3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (28 alone, 52 with the other four games).
-
+3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (28 alone, 53 with the other four games).
 4. Write the 3 server calls: see the example below.
 5. Add the route, and a tile with `split-the-g-moving.webp` and `split-the-g.webp` from `public/new-games/`. These two pictures you can copy.
 6. Go through "Done when" at the end of this part.
@@ -334,15 +358,24 @@ score is in.
 
 **For the real site.** On the tile of Sleepy Karl Baccarat, the logo covered Karl's eyes. His photo is now lower and a bit more to the left, so you see his whole face.
 
+<img src="screenshots/karl-before-after.webp" width="400" alt="The tile before, with the logo over his eyes, and after, with his whole face">
+
+Left: before. Right: after.
+
 In the styles of the games page, `.baccarat-karl` goes from `bottom: 0; left: 50%; width: 105%` to `bottom: -31%; left: 44.5%; width: 116%`. The tile already cuts off what sticks out.
 
 **Done when** you see his closed eyes and his smile under the logo, on a phone and on a computer.
 
 ## 5. Numbers that fit in their box
 
-**For the real site.** In the three boxes at the top of a game, a long number touched the sides, such as `1,000` coins or `610 km`.
+**For the real site.** In the three boxes at the top of a game, a long number touched the sides, such as `1,000` coins. On a small phone, `610 km` broke onto two lines.
 
-- **BK Bird and Jockey Road:** the numbers are `min(1.5rem, 6vw)` instead of always `text-2xl`. `610 km` is `min(1.3rem, 5.3vw)`, on one line.
+<img src="screenshots/boxes-before-after.webp" width="600" alt="Jockey Road on a small phone, before and after">
+
+Left: before. Right: after.
+
+- **BK Bird and Jockey Road:** the numbers are `min(1.5rem, 6vw)` instead of always `text-2xl`. The distance in Jockey Road, such as `610 km`, is
+  `min(1.3rem, 5.3vw)`, with `whitespace-nowrap` and a line height of `1.8rem`.
 - **Split the G and Nullo Crash:** the size follows the length of the number and the width of the box. See `fit` in their `StatBoxes.vue`. If you
   make one shared box for all the games, use that one: it also works for coins in the millions.
 
@@ -367,10 +400,11 @@ Questions for the owner of the site:
 
 ```sh
 npm start         # the copy, with every change, on http://localhost:3000
-npm run dev       # the same for testing: signed in, and Split the G as often as you like
+npm run dev       # the same for testing: signed in, Split the G as often as you like, and a launch button in Nullo Crash
 npm run changes   # every file that differs from the original site, and whether it's written down
 ```
 
-- `original/` has the untouched version of three of the compiled files that were edited: the menu and the routes (`index-BoLM1i0I.js`), the
-  games page (`GamesPage-CnNfreAt.js`) and the admin page (`AdminPage-DOsPAWTE.js`). The only other edited file is the voting page (see above).
+- `original/` has the untouched version of every compiled file that was edited, except the voting page (see above). Compare it with the same file in
+  `public/` to see an edit.
+- `docs/superpowers/` has an early plan for Split the G. It's out of date, for example about the spill warning: follow this guide instead.
 - `CHANGES.md` is the history, file by file.
