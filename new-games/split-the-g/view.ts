@@ -8,6 +8,9 @@ export interface RealView {
   shape: Shape
   width: number
   height: number
+  /** How much of the picture the bar and the text cover. */
+  top: number
+  bottom: number
   /** Where the beer's surface crosses the middle of the glass, and how thick the head is. */
   middle: number
   foam: number
@@ -21,6 +24,8 @@ export interface RealView {
   flow: number
   /** From 0 to 1: how much runs over your lips. */
   spill: number
+  /** How far the beer leans to the side, once the glass is on the bar. */
+  rock: number
   /** Ml you drank: the head drifts to you with it. */
   drank: number
   /** From 0 to 1: how much foam clings to the glass. */
@@ -45,7 +50,7 @@ uniform vec4 lens; // zoom, spread, cm per pixel, y of the middle
 uniform vec4 beer; // middle, lean, foam, cos
 uniform vec4 mood; // flow, lace, stir, dizzy
 uniform vec3 world; // sin, cos, seconds
-uniform float spin, hand, drift, near, spill;
+uniform float spin, hand, drift, near, spill, rock;
 /* Seen from outside, thick glass bends the light so the beer seems to fill it to its edge. From inside, it's where it is. */
 float swell;
 uniform vec4 bones[22]; // four fingers of 4 (knuckle to tip), thumb of 4, wrist, elbow
@@ -67,7 +72,7 @@ vec3 room(vec3 d){ vec3 w=normalize(toWorld(d)); return pow(texture2D(pub,vec2(a
 
 float shell(vec3 p){ float r=length(p.xz); float foot=inside(p.y)+.2-.25*smoothstep(-.6,-1.1,p.y);
   return max((r-foot)*.94,max(-1.1-p.y,p.y-15.)); }
-float above(vec3 p){ return p.y-(beer.x+p.z*beer.y); }
+float above(vec3 p){ return p.y-(beer.x+p.z*beer.y+p.x*rock); }
 float drink(vec3 p){ return max(max((length(p.xz)-inside(p.y)-swell)*.94,(above(p)-beer.z)*beer.w),-p.y); }
 
 float bone(vec3 p,vec4 a,vec4 b){ vec3 ab=b.xyz-a.xyz; float t=clamp(dot(p-a.xyz,ab)/dot(ab,ab),0.,1.); return length(p-a.xyz-ab*t)-mix(a.w,b.w,t); }
@@ -188,19 +193,24 @@ vec3 stout(vec3 p,vec3 n,vec3 d,float h){
   float wave=cloud(vec2(a*9.,p.y*.5+world.z*1.3))*.6+noise(vec2(a*34.,p.y*.9+world.z*2.4))*.4;
   c+=vec3(.11,.055,.024)*mood.z*smoothstep(.3,.85,wave)*(.15+.85*smoothstep(-11.,0.,h));
   // The line under the head is a little soft, as in a real pint
-  return mix(c,vec3(.2,.1,.045),smoothstep(-.16,0.,h)*.75);
+  float soft=h+.05*(noise(vec2(a*26.,2.))-.5);
+  return mix(c,vec3(.2,.1,.045),smoothstep(-.2,0.,soft)*.8);
 }
 
 /** Foam left on the glass, in rings and flecks. */
 float lace(vec3 p){
   float h=above(p)-beer.z; if(h<0.||p.y>14.7||p.y<0.) return 0.;
   float a=turnOf(p);
-  // A ring for each swallow, thin and torn, and a film that runs down
-  float ring=pow(.5+.5*sin((p.y+cloud(vec2(a*2.5,1.))*.9)*4.4),6.);
-  float torn=smoothstep(.38,.62,cloud(vec2(a*8.,p.y*3.)));
-  float fleck=smoothstep(.7,.82,noise(vec2(a*30.,p.y*9.)))*.5;
-  float film=.03+.06*noise(vec2(a*22.,p.y*.8));
-  return clamp(ring*torn*.8+fleck*torn+film,0.,.9)*mood.y*mix(1.,.3,smoothstep(0.,7.,h))+.75*mood.y*smoothstep(.3,0.,h+.12*noise(vec2(a*14.,3.)));
+  // Torn, grainy patches with holes: nearly whole where the beer stood between two swallows, only flecks in between
+  float w=p.y+(cloud(vec2(a*1.7,2.))-.5)*1.3;
+  float stood=max(smoothstep(.35,.9,noise(vec2(w*1.3+2.,4.))),smoothstep(1.6,0.,h)*.8);
+  float torn=cloud(vec2(a*8.,p.y*2.3)+cloud(vec2(a*4.,p.y)+7.)*.8)*.6+noise(vec2(a*37.,p.y*10.))*.24+noise(vec2(a*83.,p.y*22.)+3.)*.16;
+  float edge=.66-.2*stood;
+  float web=smoothstep(edge,edge+.07,torn)*(.62+.38*smoothstep(edge+.03,edge+.2,torn));
+  // What runs back down, in thin streaks
+  float film=.02+.09*pow(noise(vec2(a*24.,p.y*.35)),3.);
+  float crest=h+.22*(cloud(vec2(a*7.,3.))-.5)+.08*noise(vec2(a*30.,5.));
+  return clamp(clamp(web*.9+film,0.,.9)*mix(1.,.6,smoothstep(1.,8.,h))*smoothstep(14.7,13.4,p.y)+.95*smoothstep(.2,.02,crest),0.,.97)*mood.y;
 }
 vec4 print(vec3 p){
   float a=atan(p.x,p.z)-spin; vec2 uv=vec2((a*4.+1.2)/8.,(p.y-7.1)/5.);
@@ -241,7 +251,7 @@ vec3 over(vec3 col,vec3 p,float a,float out0){
 void main(){
   vec2 s=gl_FragCoord.xy-size*.5;
   if(mood.w>0.){ float k=sin(world.z*2.4)*.035*mood.w; s=mat2(cos(k),-sin(k),sin(k),cos(k))*s*(1.-.06*mood.w); }
-  vec3 ro=eye, rd=ahead*lens.x+(right*s.x+up*s.y)*lens.y;
+  vec3 ro=eye, rd=ahead*lens.x+(right*s.x+up*(s.y-lens.w))*lens.y;
   vec3 look=rd;
   bool side=lens.z>0.;
   if(side){ ro+=right*s.x*lens.z+up*(s.y*lens.z+lens.w); look=ahead*30.+right*s.x*lens.z+up*(s.y*lens.z*.8+3.); }
@@ -295,6 +305,8 @@ void main(){
         float lit=.66+.5*max(0.,dot(m,normalize(LAMP)));
         float wall=length(q.xz)-inside(q.y);
         col=head(q,top)*lit;
+        // Round, so it turns away from the light at the sides, and a little darker where the beer starts
+        if(side) col*=(.38+.62*smoothstep(0.,.95,facing))*(.86+.14*smoothstep(0.,.45,h));
         if(top){
           // It climbs a little against the glass, and lies in its shadow
           col*=.8+.2*smoothstep(0.,-1.1,wall); col*=mix(.93,1.06,cloud(q.xz*.8-vec2(0.,drift*.8)));
@@ -422,6 +434,97 @@ function paintPub() {
   return big
 }
 
+/**
+ * The emblem: the real Shack, between two ears of barley. 340 wide and 200 high, standing on the middle of its bottom. On the left, the
+ * first part: a gable, a deck, and a door between two windows. On the right, what was added later, seen along its side, with the stovepipe behind its roof.
+ */
+function paintShack(c: CanvasRenderingContext2D) {
+  const shape = (...points: [number, number][]) => {
+    c.beginPath()
+    for (const [x, y] of points) c.lineTo(x, y)
+    c.closePath()
+    c.fill()
+  }
+  const line = (width: number, ...points: [number, number][]) => {
+    c.lineWidth = width
+    c.beginPath()
+    for (const [x, y] of points) c.lineTo(x, y)
+    c.stroke()
+  }
+  /** Leaves the glass bare. */
+  const cut = (draw: () => void) => {
+    c.globalCompositeOperation = 'destination-out'
+    draw()
+    c.globalCompositeOperation = 'source-over'
+  }
+  const window = (x: number, y: number, w: number, h: number) => {
+    cut(() => c.fillRect(x, y, w, h))
+    line(3.5, [x + w / 2, y], [x + w / 2, y + h])
+    line(3.5, [x, y + h / 2], [x + w, y + h / 2])
+  }
+  c.lineCap = c.lineJoin = 'round'
+  // The addition: a long wall, and the long side of its roof
+  shape([-2, -66], [126, -66], [126, 0], [-2, 0])
+  shape([-30, -122], [124, -122], [136, -74], [22, -74])
+  cut(() => {
+    for (const y of [-22, -44]) line(3, [-2, y], [130, y])
+    for (const y of [-106, -90]) line(3, [-40, y], [140, y])
+  })
+  window(26, -54, 32, 28)
+  window(80, -54, 32, 28)
+  // The stovepipe: a thin pole on the far side of the roof, so it comes up from behind the ridge, a bit left of its middle
+  line(7, [60, -124], [60, -150])
+  cut(() => c.fillRect(50, -126, 20, 4))
+  shape([48, -153], [60, -163], [72, -153])
+  c.lineWidth = 6
+  c.beginPath()
+  c.moveTo(61, -171)
+  c.bezierCurveTo(50, -180, 72, -186, 62, -197)
+  c.stroke()
+  // The first part, in front: bare glass around it keeps the two apart
+  cut(() => {
+    shape([-122, -78], [-66, -130], [-10, -78], [-10, 0], [-122, 0])
+    line(27, [-138, -72], [-66, -139], [6, -72])
+    line(9, [-7, -72], [-7, 0])
+  })
+  shape([-120, -78], [-66, -128], [-12, -78], [-12, -12], [-120, -12])
+  cut(() => {
+    line(17, [-138, -66], [-66, -133], [6, -66])
+    for (const y of [-34, -55, -76]) line(3, [-122, y], [-10, y])
+  })
+  line(12, [-134, -74], [-66, -138], [2, -74])
+  cut(() => c.fillRect(-83, -66, 34, 54))
+  c.fillRect(-78, -61, 24, 49)
+  cut(() => c.fillRect(-61, -38, 4, 6))
+  window(-114, -66, 24, 24)
+  window(-42, -66, 24, 24)
+  // The deck, open all around, and a step
+  cut(() => c.fillRect(-140, -13, 146, 13))
+  line(6, [-136, -9], [4, -9])
+  line(5, [-88, 0], [-44, 0])
+  // The ground, and the barley
+  line(6, [-128, 8], [128, 8])
+  for (const side of [-1, 1]) {
+    c.lineWidth = 4
+    c.beginPath()
+    c.moveTo(side * 132, 8)
+    c.quadraticCurveTo(side * 168, -14, side * 158, -84)
+    c.stroke()
+    for (let i = 0; i < 5; i++) {
+      const t = 0.32 + i * 0.16
+      const [x, y] = [side * (132 * (1 - t) ** 2 + 336 * t * (1 - t) + 158 * t * t), 8 * (1 - t) ** 2 - 28 * t * (1 - t) - 84 * t * t]
+      for (const out of [-1, 1]) {
+        c.beginPath()
+        c.ellipse(x + out * 7, y - 5, 4.6, 10.5, out * 0.5 + side * (0.35 - t * 0.4), 0, Math.PI * 2)
+        c.fill()
+      }
+    }
+    c.beginPath()
+    c.ellipse(side * 157, -96, 4.6, 11, -side * 0.08, 0, Math.PI * 2)
+    c.fill()
+  }
+}
+
 /** What's printed on the glass: 8 cm of its side by 5 cm. The bar of the G is exactly on the target, whatever fonts the phone has. */
 function paintLabel() {
   const canvas = document.createElement('canvas')
@@ -461,20 +564,13 @@ function paintLabel() {
   c.fillText(word, 0, 0)
   c.restore()
   // A shack where the real one has its harp
-  c.strokeStyle = c.fillStyle = '#d9ab4a'
-  c.lineWidth = 9
-  c.lineJoin = c.lineCap = 'round'
-  const [sx, sy] = [x + 3.1 * cm, middle - tall * 0.78]
-  c.beginPath()
-  c.moveTo(sx - 66, sy - 62)
-  c.lineTo(sx, sy - 112)
-  c.lineTo(sx + 66, sy - 62)
-  c.moveTo(sx - 48, sy - 68)
-  c.lineTo(sx - 48, sy)
-  c.lineTo(sx + 48, sy)
-  c.lineTo(sx + 48, sy - 68)
-  c.stroke()
-  c.fillRect(sx - 14, sy - 42, 28, 42)
+  const [sx, sy] = [x + 3.1 * cm, middle - tall * 0.68]
+  c.save()
+  c.translate(sx, sy)
+  c.scale(1.08, 1.08)
+  c.fillStyle = c.strokeStyle = '#d9ab4a'
+  paintShack(c)
+  c.restore()
   c.font = `600 ${tall * 0.2}px Georgia, "Times New Roman", serif`
   c.textAlign = 'center'
   c.fillStyle = ink
@@ -625,7 +721,11 @@ export function createRealView(canvas: HTMLCanvasElement) {
         set('right', 1, 0, 0)
         set('up', ...turn([0, Math.cos(look), Math.sin(look)]))
         set('ahead', ...turn([0, -Math.sin(look), Math.cos(look)]))
-        set('lens', 310 * pixels, 1, 0, 0)
+        // As big as fits between what covers the picture, until it's at your lips. At rest, a glass is 280 high here, 42 under the middle
+        const free = v.height - v.top - v.bottom
+        const bigger = Math.max(0.75, Math.min(1.45, (free * ratio * 0.88) / (280 * pixels)))
+        const up = (v.height / 2 - v.top - free / 2) * ratio + (v.top || v.bottom ? 42 * pixels * bigger : 0)
+        set('lens', 310 * pixels * mix(bigger, 1, v.raise), 1, 0, up * (1 - v.raise))
         // The elbow stays low on your right while the glass tips
         const elbow = turn([13, -22, 4])
         const joints = gripOn(v.shape, v.calm ? 1 : v.grip)
@@ -650,6 +750,7 @@ export function createRealView(canvas: HTMLCanvasElement) {
       set('near', v.side ? 0 : v.raise)
       set('drift', v.drank * 0.012)
       set('spill', v.side ? 0 : v.spill)
+      set('rock', v.side ? v.rock : 0)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
     lost: () => gl.isContextLost(),

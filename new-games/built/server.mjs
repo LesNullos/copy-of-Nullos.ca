@@ -1181,17 +1181,16 @@ function step(glass, gulp, tilt) {
 	if (gulp.drank > 0) {
 		gulp.breath += 20;
 		gulp.dry = gulp.flow > 0 ? 0 : gulp.dry + 20;
-		if (gulp.breath >= 7e3 || gulp.dry >= DRY_MS || gulp.shirt >= 25) gulp.letGo ??= 0;
+		if (gulp.breath >= 7e3 || gulp.dry >= DRY_MS) gulp.letGo ??= 0;
 	}
 	gulp.over = gulp.letGo !== void 0 && gulp.letGo > LAST_MOUTHFUL_MS && gulp.flow === 0;
 }
 function verdictOf({ level, shirt }) {
-	const spilled = shirt >= 25;
 	const offBy = Math.round((level - 62) * 100) / 100;
 	return {
-		score: spilled ? 0 : Math.max(0, Math.round((100 - Math.abs(offBy) * PENALTY) * 100) / 100),
+		score: Math.max(0, Math.round((100 - Math.abs(offBy) * PENALTY) * 100) / 100),
 		offBy,
-		spilled
+		shirt: Math.round(shirt)
 	};
 }
 /** Plays the whole gulp again. After the last tilt, the glass goes down by itself. */
@@ -1228,12 +1227,12 @@ function resetsAt(now) {
 var glassOf = (day) => Math.round(Date.parse(day) / 864e5) % SHAPES.length;
 /** One pint a day each, or as many as you like with `redo`: the last one counts. `id` and `seed` are only used for a new one. */
 function start(day, playerId, name, id, seed, now, redo = false, wanted) {
-	const before = day.pours.find((p) => p.playerId === playerId && p.rules === 4)?.shape;
+	const before = day.pours.find((p) => p.playerId === playerId && p.rules === 5)?.shape;
 	const chosen = redo && wanted != null;
 	if (chosen && !(Number.isInteger(wanted) && wanted >= 0 && wanted < SHAPES.length)) throw new Error("We don't have that glass.");
 	const shape = chosen ? wanted : redo && before !== void 0 ? (before + 1) % SHAPES.length : glassOf(day.key);
-	if (redo) day.pours = day.pours.filter((p) => p.playerId !== playerId || p.rules !== 4 || !p.verdict && (!chosen || p.shape === wanted));
-	let pour = day.pours.find((p) => p.playerId === playerId && p.rules === 4);
+	if (redo) day.pours = day.pours.filter((p) => p.playerId !== playerId || p.rules !== 5 || !p.verdict && (!chosen || p.shape === wanted));
+	let pour = day.pours.find((p) => p.playerId === playerId && p.rules === 5);
 	if (pour?.verdict) throw new Error("You already drank today's pint. Come back tomorrow!");
 	if (!pour) {
 		pour = {
@@ -1242,7 +1241,7 @@ function start(day, playerId, name, id, seed, now, redo = false, wanted) {
 			name,
 			seed,
 			startedAt: now,
-			rules: 4,
+			rules: 5,
 			shape
 		};
 		day.pours.push(pour);
@@ -1257,20 +1256,21 @@ function start(day, playerId, name, id, seed, now, redo = false, wanted) {
 function finish(days, playerId, id, tilts, now) {
 	const pour = days.flatMap((d) => d.closed ? [] : d.pours).find((p) => p.id === id && p.playerId === playerId);
 	if (!pour) throw new Error("That pint is gone. Start a new one.");
-	if (pour.verdict) return;
+	if (pour.verdict) return pour.verdict;
 	const verdict = judge(pour.seed, tilts, pour.shape);
 	if (tilts.length * 20 > now - pour.startedAt) throw new Error("That gulp took longer than possible.");
 	pour.verdict = verdict;
+	return verdict;
 }
 function ranking(day) {
-	return (day?.pours ?? []).flatMap((p) => p.verdict && p.rules === 4 ? [{
+	return (day?.pours ?? []).flatMap((p) => p.verdict && p.rules === 5 ? [{
 		...p,
 		verdict: p.verdict
 	}] : []).sort((a, b) => b.verdict.score - a.verdict.score || Math.abs(a.verdict.offBy) - Math.abs(b.verdict.offBy));
 }
 /**
 * Closes a day that is over. Gives the ids of who drank, closest first, only the first time. Pass them to `sharePot`.
-* A spilled or hopeless gulp (0%) wins nothing.
+* A hopeless gulp (0%) wins nothing.
 */
 function closeDay(day, now) {
 	if (day.closed || dayOf(now - 12e4) <= day.key) return;
@@ -1302,8 +1302,8 @@ function view(today, yesterday, playerId, now, redo = false) {
 // new-games/server.ts
 /** New players get this, and whoever has less gets back to it once a day, so nobody is stuck at 0. */
 var START_COINS = 1e3;
-/** Results kept to answer a phone that asks again. */
-var KEPT_RESULTS = 500;
+/** Results kept for each player, to answer a phone that asks again. */
+var KEPT_RESULTS = 100;
 var SAVE_MS = 1e3;
 function load(file, now) {
 	const fresh = {
@@ -1372,7 +1372,8 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		if (before) return before[1];
 		const result = play();
 		results.push([key, result]);
-		if (results.length > KEPT_RESULTS) results.shift();
+		const mine = results.filter(([k]) => k.startsWith(`${playerId} `));
+		if (mine.length > KEPT_RESULTS) results.splice(results.indexOf(mine[0]), 1);
 		return result;
 	}
 	function daysNow() {
@@ -1471,11 +1472,9 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				},
 				finish(id, tilts) {
 					const { now } = daysNow();
-					finish(saved.pints, me.id, id, tilts, now);
-					const day = state();
-					const mine = day.board.find((entry) => entry.mine);
-					if (mine) recordScore(bank, me.id, "Split the G", mine.score, `${mine.score.toFixed(2)}%`);
-					return day;
+					const { score } = finish(saved.pints, me.id, id, tilts, now);
+					recordScore(bank, me.id, "Split the G", score, `${score.toFixed(2)}%`);
+					return state();
 				}
 			};
 		},
@@ -1517,6 +1516,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			return result;
 		}) }),
 		"blow-the-shack": (me) => ({ spin: (id, bet, buy) => once(saved.spins, me.id, id, () => {
+			if (buy != null && typeof buy !== "string") throw new Error("Unknown bonus.");
 			const result = spin(bet, random, buy);
 			const cost = costOf(bet, buy);
 			take(bank, me.id, cost);

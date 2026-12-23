@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { BREATH_MS, createGlass, DEPTH, judge, MAX_ANGLE, MAX_TICKS, newGulp, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type Gulp, type Shape } from './sim'
+import { BREATH_MS, createGlass, DEPTH, endOf, judge, MAX_ANGLE, MAX_TICKS, newGulp, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type Gulp, type Shape } from './sim'
 
 const seeds = Array.from({ length: 60 }, (_, i) => i * 7919)
 
@@ -93,11 +93,28 @@ test('a last mouthful goes down after letting go', () => {
   }
 })
 
-test('too careful runs out of breath, too greedy ends up on your shirt', () => {
+test('too careful runs out of breath', () => {
+  for (const seed of seeds) expect(drink(seed, 2, perfect).verdict.offBy).toBeGreaterThan(5)
+})
+
+test('spilling is fine: only where the line ends up counts', () => {
   for (const seed of seeds) {
-    expect(drink(seed, 2, perfect).verdict.offBy).toBeGreaterThan(5)
-    expect(drink(seed, 25, perfect).verdict).toMatchObject({ spilled: true, score: 0 })
+    const { verdict } = drink(seed, 25, perfect)
+    expect(verdict.shirt).toBeGreaterThan(25)
+    expect(verdict.score).toBeCloseTo(Math.max(0, 100 - Math.abs(verdict.offBy) * 4), 1)
+    expect(verdict.score).toBeGreaterThan(60)
   }
+  // All of it, over your head
+  const { offBy, score } = judge(1, Array(300).fill(TILT_STEPS))
+  expect(offBy).toBeLessThan(-25)
+  expect(score).toBe(0)
+})
+
+test('it knows why the glass went down', () => {
+  const gulp = newGulp(SHAPES[0]!)
+  expect(endOf({ ...gulp, breath: BREATH_MS }, true)).toBe('breath')
+  expect(endOf({ ...gulp, breath: BREATH_MS - 20 }, false)).toBe('you')
+  expect(endOf({ ...gulp, breath: 900, dry: 500 }, true)).toBe('dry')
 })
 
 test('it is one gulp: tipping it again after letting go does nothing', () => {

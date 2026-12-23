@@ -45,13 +45,14 @@ export function start(day: Day, playerId: string, name: string, id: string, seed
 }
 
 /** Pass today and yesterday, so a gulp that runs past midnight still counts for its own day. */
-export function finish(days: Day[], playerId: string, id: string, tilts: number[], now: number) {
+export function finish(days: Day[], playerId: string, id: string, tilts: number[], now: number): Verdict {
   const pour = days.flatMap((d) => (d.closed ? [] : d.pours)).find((p) => p.id === id && p.playerId === playerId)
   if (!pour) throw new Error('That pint is gone. Start a new one.')
-  if (pour.verdict) return
+  if (pour.verdict) return pour.verdict
   const verdict = judge(pour.seed, tilts, pour.shape)
   if (tilts.length * TICK_MS > now - pour.startedAt) throw new Error('That gulp took longer than possible.')
   pour.verdict = verdict
+  return verdict
 }
 
 function ranking(day: Day | undefined) {
@@ -64,7 +65,7 @@ export const LATE_MS = 120_000
 
 /**
  * Closes a day that is over. Gives the ids of who drank, closest first, only the first time. Pass them to `sharePot`.
- * A spilled or hopeless gulp (0%) wins nothing.
+ * A hopeless gulp (0%) wins nothing.
  */
 export function closeDay(day: Day, now: number): string[] | undefined {
   if (day.closed || dayOf(now - LATE_MS) <= day.key) return

@@ -3,20 +3,24 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 
 import { shareOf, useClub } from '../../games/shared/club'
 import ConfettiLayer from '../../games/shared/ConfettiLayer.vue'
 import { isCalm, shake, vPop } from '../../games/shared/fx'
+import ClubSheet from '../../games/shared/ClubSheet.vue'
 import ClubSide from '../../games/shared/ClubSide.vue'
 import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
 import { game, type DayView, type SplitTheGApi } from './game'
 import { drawPov } from './pov'
 import { drawMarks, drawScene, drawTarget, HEIGHT, TARGET_Y, WIDTH } from './scene'
-import { BREATH_MS, createGlass, DEPTH, MAX_TICKS, MOUTH, newGulp, shapeAt, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type Glass } from './sim'
-import { dangerOf, endOf, type End } from './spill'
+import { BREATH_MS, createGlass, DEPTH, endOf, MAX_TICKS, MOUTH, newGulp, shapeAt, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type End, type Glass } from './sim'
+import StatBoxes from './StatBoxes.vue'
+import StatIcon from './StatIcon.vue'
 import { createRealView, type RealPicture } from './view'
 
+/** Its own id, so whoever knows the pouring version sees the new rules once. */
+const GUIDE = 'split-the-g-pov'
 const HOW_TO = [
   'Hold, and slide up to bring the pint to your lips and tip it. The further, the faster it runs.',
   "Let go when the black line will sit across the middle of the G, once the glass is back down. The foam doesn't count.",
-  "Every day is another glass, the same for everyone. One breath, a few good swallows. You can't see the G while you drink, so feel it. Too fast, and it's down your shirt.",
+  "Every day is another glass, the same for everyone. One breath, a few good swallows. You can't see the G while you drink, so feel it. Spilling is fine: only where the line ends up counts.",
 ]
 const props = defineProps<{ api: SplitTheGApi }>()
 /** For the site's own sounds and haptics. */
@@ -49,6 +53,15 @@ const picked = ref<number>()
 const club = useClub()
 /** What a line on the board would win if the day ended now. */
 const prize = (i: number) => (club?.data && today.value!.board[i]!.score > 0 ? shareOf(club.data.pot, i + 1) : 0)
+const best = computed(() => Math.max(club?.records[game.title]?.best ?? 0, settled.value ? (result.value?.score ?? 0) : 0))
+const clubOpen = ref(false)
+/** The header explains the game to whoever didn't see that yet, so it has to start again. */
+const headers = ref(0)
+function howTo() {
+  clubOpen.value = false
+  localStorage.removeItem(`nullos.games.seen.${GUIDE}`)
+  headers.value++
+}
 const lastShares = computed(() => club?.data?.jackpot?.shares.map((s) => `${s.mine ? 'You' : s.name} +${s.won}`).join(', '))
 
 const calm = isCalm()
@@ -94,16 +107,19 @@ let raise = 0
 let swallows = 0
 let level = 0
 const breath = ref(1)
-/** From 0 to 1: how close it is to being all over your shirt. */
-const danger = ref(0)
+/** From 0 to 1: how much runs down your shirt now, for the drawing. */
+let mess = 0
 /** Why the glass went down. */
 const end = ref<End>('you')
-let nextAlarm = 0
-/** The words stay long enough to read, also after a quick flick. */
-const warning = ref(false)
-let warnedAt = -Infinity
-const ENDS: Record<End, string> = { you: 'Ahhh…', shirt: "Too fast! It's all down your shirt", breath: 'Out of breath!', dry: 'It stopped running: one gulp only' }
+let nextSplash = 0
+const ENDS: Record<End, string> = { you: 'Ahhh…', breath: 'Out of breath!', dry: 'It stopped running: one gulp only' }
 let middle = 0
+/** On a phone, the picture fills the screen, and the bar and the text lie on it. This is how much they cover. */
+const bar = ref<HTMLElement>()
+const panel = ref<HTMLElement>()
+const cover = { top: 0, bottom: 0 }
+const quietBar = computed(() => ['waiting', 'drinking', 'saving'].includes(state.value))
+const isCard = computed(() => ['ready', 'starting', 'done', 'unsaved'].includes(state.value))
 
 /** The realistic picture, when the device can draw it. */
 let real: RealPicture | undefined
@@ -121,7 +137,6 @@ let frame = 0
 const headline = computed(() => {
   const r = result.value
   if (!r) return ''
-  if (r.spilled) return 'Party foul!'
   if (r.score >= 99) return 'Split it!'
   if (r.score >= 95) return 'So close!'
   if (r.score >= 80) return 'Not bad'
@@ -131,7 +146,6 @@ const headline = computed(() => {
 const detail = computed(() => {
   const r = result.value
   if (!r) return ''
-  if (r.spilled) return 'More on your shirt than in your mouth.'
   const mm = Math.abs((r.offBy / 100) * DEPTH * 10)
   return mm < 0.05 ? 'Right through the middle.' : `${mm.toFixed(1)} mm ${r.offBy > 0 ? 'above' : 'below'} the middle of the G`
 })
@@ -186,8 +200,7 @@ function fresh() {
   holding.value = false
   keys.clear()
   breath.value = 1
-  danger.value = 0
-  warning.value = false
+  mess = 0
   end.value = 'you'
 }
 
@@ -278,17 +291,13 @@ function drink(now: number) {
     // The game put it down, not you: that has to be felt
     holding.value = false
     emit('feel', 'error')
-    if (end.value === 'shirt') sound.tone(420, 70, 0.4, 0.2, 'sawtooth')
-    else sound.tone(300, 120, 0.3, 0.15)
+    sound.tone(300, 120, 0.3, 0.15)
   }
-  danger.value = dangerOf(run!.glass, gulp, tilts)
-  if (danger.value > 0) warnedAt = now
-  warning.value = holding.value && now - warnedAt < 400
-  // Faster and higher as it gets worse
-  if (danger.value > 0 && holding.value && now > nextAlarm) {
-    nextAlarm = now + 170 - danger.value * 100
-    sound.tone(620 + danger.value * 500, 380 + danger.value * 300, 0.09, 0.14, 'square')
-    emit('feel', 'error')
+  // More than you can swallow runs down your shirt: a mess, but it doesn't matter
+  if (gulp.flow > MOUTH && now > nextSplash) {
+    nextSplash = now + 150
+    sound.tone(330, 130, 0.09, 0.07, 'triangle')
+    emit('feel', 'light')
   }
   if (!gulp.drank && tilts.length > MAX_TICKS / 2) {
     fresh()
@@ -347,7 +356,7 @@ function giveUp() {
 
 /** The big moment, once the score has counted up. */
 function settle() {
-  const { score, spilled } = result.value!
+  const { score } = result.value!
   settled.value = true
   counted.value = score
   settledAt = performance.now()
@@ -360,7 +369,6 @@ function settle() {
     confetti.value?.burst(0.5, 0.5, 30)
     sound.tone(523, 784, 0.25, 0.14)
   } else {
-    if (spilled) shake(stage.value, 18)
     sound.lose()
   }
   emit('feel', score >= 80 ? 'success' : 'error')
@@ -412,7 +420,13 @@ function draw(now: number) {
     el.width = width
     el.height = height
   }
-  const scale = Math.min(width / WIDTH, height / HEIGHT)
+  const over = !window.matchMedia('(min-width: 64rem)').matches
+  const ease = cover.bottom ? 1 - Math.exp(-passed / 120) : 1
+  cover.top += ((over ? (bar.value?.offsetHeight ?? 0) : 0) - cover.top) * ease
+  cover.bottom += ((over ? (panel.value?.offsetHeight ?? 0) : 0) - cover.bottom) * ease
+  /** Where the result stands. */
+  const floor = height - cover.bottom * ratio
+  const scale = Math.min(width / WIDTH, floor / HEIGHT)
   c.setTransform(1, 0, 0, 1, 0, 0)
   c.clearRect(0, 0, width, height)
   if (real?.lost()) {
@@ -422,8 +436,12 @@ function draw(now: number) {
   }
   const shown = state.value === 'loading' ? START : level
   middle = shape.value.surfaceOf(shape.value.volumeOf(shown), shownAngle, middle || DEPTH / 2)
-  // What runs over your lips now: it wells up with the warning, and stops with the beer
-  const spill = state.value === 'drinking' && gulp.flow > 0 ? danger.value : 0
+  const over60 = state.value === 'drinking' ? gulp.flow - MOUTH : 0
+  mess += ((over60 > 0 ? Math.min(1, 0.3 + over60 / 120) : 0) - mess) * (1 - Math.exp(-passed / 70))
+  const spill = mess > 0.02 ? mess : 0
+  // Put down on the bar, the beer rocks for a moment. It's still by the time the score is in
+  const landed = (now - doneAt) / 1000
+  const rock = state.value === 'done' && !calm && landed < 1.3 ? 0.13 * Math.exp(-landed * 2.4) * Math.sin(landed * 13) * (1 - landed / 1.3) : 0
   // Until the picture is ready, the pub's still dark
   const picture = real?.check()
   if (picture === 'failed') {
@@ -435,21 +453,24 @@ function draw(now: number) {
     shape: shape.value,
     width: el.clientWidth,
     height: el.clientHeight,
+    top: cover.top,
+    bottom: cover.bottom,
     middle: state.value === 'done' ? (level / 100) * DEPTH : middle,
     foam: state.value === 'done' ? 1.1 : gulp.foam,
     angle: shownAngle,
     raise,
     grip: raise,
     spill,
+    rock,
     flow: Math.min(1, gulp.flow / MOUTH),
     drank: gulp.drank,
     lace: state.value === 'done' ? 1 : Math.min(1, gulp.drank / 50),
-    // Always the same, so the beer never changes colour
-    stir: 0.5,
+    // Always the same while you hold it, so the beer never changes colour. On the bar it has nearly settled
+    stir: state.value === 'done' ? 0.2 : 0.5,
     dizzy: state.value === 'drinking' ? 1 - breath.value : 0,
     time: now,
     calm,
-    side: state.value === 'done' ? { size: (330 / DEPTH) * (scale / ratio) * zoom, y: el.clientHeight - (HEIGHT - TARGET_Y) * (scale / ratio) } : undefined,
+    side: state.value === 'done' ? { size: (330 / DEPTH) * (scale / ratio) * zoom, y: floor / ratio - (HEIGHT - TARGET_Y) * (scale / ratio) } : undefined,
   })
   if (real && state.value !== 'done') return
   if (state.value !== 'done') {
@@ -469,7 +490,7 @@ function draw(now: number) {
     })
     return
   }
-  c.setTransform(scale, 0, 0, scale, (width - WIDTH * scale) / 2, height - HEIGHT * scale)
+  c.setTransform(scale, 0, 0, scale, (width - WIDTH * scale) / 2, floor - HEIGHT * scale)
   // Lean in on the G for the verdict.
   c.translate(WIDTH / 2, TARGET_Y)
   c.scale(zoom, zoom)
@@ -486,7 +507,7 @@ function draw(now: number) {
   if (!settled.value) return
   // Worst first, so the winner lands last.
   const pints = board.map((e, i) => ({ ...e, place: i + 1 })).filter((e) => e.place <= 16 || e.mine)
-  c.setTransform(scale, 0, 0, scale, (width - WIDTH * scale) / 2, height - HEIGHT * scale)
+  c.setTransform(scale, 0, 0, scale, (width - WIDTH * scale) / 2, floor - HEIGHT * scale)
   drawMarks(
     c,
     pints.reverse().slice(0, marksShown).map((e) => ({
@@ -497,6 +518,7 @@ function draw(now: number) {
       dim: picked.value !== undefined && picked.value !== e.place - 1,
     })),
     zoom,
+    Math.max(0, (cover.top * ratio - (floor - HEIGHT * scale)) / scale),
   )
 }
 
@@ -519,16 +541,27 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey">
-    <!-- Its own id, so whoever knows the pouring version sees the new rules once -->
-    <GameHeader :sound="sound" :game="{ ...game, id: 'split-the-g-pov' }" :how-to="HOW_TO" :quiet="state !== 'ready' && !(state === 'done' && settled)">
-      <slot name="header"><h1 class="py-2 text-center font-tusker-7600 text-3xl uppercase">Split the G</h1></slot>
-    </GameHeader>
+  <div class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey">
+    <div ref="bar" class="relative z-50 transition-opacity duration-300 lg:col-start-2 lg:row-start-1 lg:bg-white" :class="quietBar && 'max-lg:pointer-events-none max-lg:opacity-0'">
+      <!-- Its own row of coins makes room for the boxes -->
+      <GameHeader
+        :key="headers"
+        class="max-lg:[&_h1]:text-white [&>.h-11]:hidden"
+        :sound="sound"
+        :game="{ ...game, id: GUIDE }"
+        :how-to="HOW_TO"
+        :quiet="state !== 'ready' && !(state === 'done' && settled)"
+      >
+        <slot name="header"><h1 class="py-2 text-center font-tusker-7600 text-3xl uppercase">Split the G</h1></slot>
+      </GameHeader>
+      <StatBoxes v-if="club?.data" :pot="club.data.pot" :best="best" :place="settled ? place : 0" :poured="today?.poured ?? 0" @club="clubOpen = true" />
+    </div>
+    <ClubSheet v-if="clubOpen && club" :club="club" @close="clubOpen = false" @how-to="howTo" />
     <ClubSide keys="Hold Space, tip with ↑ and ↓, let go to stop" />
 
     <div
       ref="stage"
-      class="relative min-h-0 flex-1 touch-none overflow-hidden select-none lg:col-start-1 lg:row-span-full lg:row-start-1 lg:border-y-0 lg:border-r-[3px] lg:border-black"
+      class="touch-none overflow-hidden select-none max-lg:absolute max-lg:inset-0 lg:relative lg:min-h-0 lg:col-start-1 lg:row-span-full lg:row-start-1 lg:border-y-0 lg:border-r-[3px] lg:border-black"
       @pointerdown.prevent="hold($event)"
       @pointermove="slide"
       @pointerup="letGo()"
@@ -543,26 +576,37 @@ onBeforeUnmount(() => {
       ></canvas>
       <p
         v-if="state === 'waiting'"
-        class="pointer-events-none absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full border-[3px] border-black bg-yellowy px-4 py-1 font-black shadow-cartoon"
+        class="pointer-events-none absolute inset-x-0 bottom-20 mx-auto lg:bottom-3 w-fit rounded-full border-[3px] border-black bg-yellowy px-4 py-1 font-black shadow-cartoon"
       >
         Hold, and slide up to drink
       </p>
       <ConfettiLayer ref="confetti" />
     </div>
 
-    <div class="flex h-60 shrink-0 items-center [@media(min-height:700px)]:h-72 lg:col-start-2 lg:row-start-4 lg:border-t-0 justify-center border-t-[3px] border-black bg-white px-4 py-3 text-center">
-      <div class="w-full max-w-sm" aria-live="polite">
+    <div
+      ref="panel"
+      class="relative z-10 flex shrink-0 items-center justify-center px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:h-72 lg:bg-white"
+      :class="[
+        !isCard && 'max-lg:bg-linear-to-t max-lg:from-black/80 max-lg:to-transparent max-lg:pt-10 max-lg:text-white',
+        quietBar && 'pointer-events-none max-lg:min-h-24',
+      ]"
+    >
+      <div class="w-full max-w-sm" :class="isCard && 'max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-3 max-lg:shadow-cartoon'" aria-live="polite">
         <template v-if="state === 'done' && result && !settled">
           <p class="font-tusker-7600 text-6xl tabular-nums">{{ counted.toFixed(2) }}%</p>
         </template>
         <template v-else-if="state === 'done' && result">
-          <h2 v-pop="headline" class="font-tusker-7600 text-3xl uppercase">{{ headline }} {{ result.score.toFixed(2) }}%</h2>
+          <h2 v-pop="headline" class="pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]">{{ headline }} {{ result.score.toFixed(2) }}%</h2>
           <p class="text-sm font-bold">
             {{ detail }}{{ detail.endsWith('.') ? '' : '.' }}
+            {{ result.shirt > 4 ? `${result.shirt} ml on your shirt.` : '' }}
             {{ place === 1 && result.score ? "You're in the lead!" : `${ordinal(place)} of ${today!.board.length} so far.` }}
             {{ prize(place - 1) ? `Worth ${prize(place - 1)} coins if it holds.` : '' }}
           </p>
-          <ol class="mt-2 touch-pan-y overflow-y-auto overscroll-contain rounded-xl border-[3px] border-black text-left" :class="today!.redo ? 'h-14 [@media(min-height:700px)]:h-29' : 'h-28 [@media(min-height:700px)]:h-39'">
+          <p class="flex items-center justify-center gap-1 text-sm font-bold text-black/60 [@media(max-height:600px)]:hidden">
+            <StatIcon name="trophy" class="size-4" />Best ever: {{ best.toFixed(2) }}%{{ best && result.score >= best ? ' (new!)' : '' }}
+          </p>
+          <ol class="mt-2 [@media(max-height:600px)]:hidden touch-pan-y overflow-y-auto overscroll-contain rounded-xl border-[3px] border-black text-left" :class="today!.redo ? 'max-h-14 [@media(min-height:700px)]:max-h-29' : 'max-h-28 [@media(min-height:700px)]:max-h-39'">
             <li v-for="(entry, i) in today!.board" :key="i" v-find="entry.mine" class="border-t border-black/10 first:border-t-0">
               <button
                 type="button"
@@ -574,31 +618,31 @@ onBeforeUnmount(() => {
                 <span class="w-6 text-center font-tusker-7600 text-lg leading-none">{{ ['🥇', '🥈', '🥉'][i] ?? i + 1 }}</span>
                 <span class="min-w-0 flex-1 truncate">{{ entry.mine ? 'You' : entry.name }}</span>
                 <span v-if="prize(i)" class="font-black text-emerald-700 tabular-nums">+{{ prize(i) }}</span>
-                <span class="w-16 text-right tabular-nums">{{ entry.spilled ? 'Shirt' : `${entry.score.toFixed(2)}%` }}</span>
+                <span class="w-16 text-right tabular-nums">{{ entry.score.toFixed(2) }}%</span>
               </button>
             </li>
           </ol>
           <div v-if="today!.redo" class="mt-2 flex gap-2">
-            <select :value="chosen" aria-label="Glass, for testing" class="min-h-11 w-32 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-2 text-base font-black" @change="choose">
+            <select :value="chosen" aria-label="Glass, for testing" class="min-h-11 w-32 max-[359px]:w-24 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-2 text-base font-black" @change="choose">
               <option v-for="(glass, i) in SHAPES" :key="glass.name" :value="i">{{ glass.name }}</option>
             </select>
           <button
             type="button"
-            class="min-h-11 flex-1 rounded-2xl border-[3px] border-black bg-yellowy font-black shadow-cartoon active:translate-y-0.5"
+            class="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-[3px] border-black bg-greeny font-black whitespace-nowrap shadow-cartoon max-[359px]:text-sm active:translate-y-0.5"
             data-key="Space"
             @click="takePint"
           >
-            Drink another
+            <StatIcon name="again" class="size-5" />Drink another
           </button>
           </div>
           <p v-else class="mt-1.5 text-sm font-bold tabular-nums">Next pint in {{ nextPint }}</p>
         </template>
         <template v-else-if="state === 'ready' || state === 'starting'">
-          <p class="font-tusker-7600 text-2xl uppercase">{{ club?.data ? `Split ${club.data.pot.toLocaleString('en-CA')} coins` : 'One gulp. Make it count.' }}</p>
+          <h2 class="pt-[0.12em] font-tusker-7600 text-4xl leading-[1.15] uppercase">Split the G</h2>
           <p class="text-sm font-bold">{{ today?.redo ? '' : `Today's glass: ${shape.name}. ` }}Get the black line across the middle of the G, in one go. {{ club?.data ? 'The 3 closest share the jackpot at midnight.' : 'A last mouthful goes down after you stop.' }}</p>
           <label v-if="today?.redo" class="mt-2 flex items-center justify-center gap-2 text-sm font-black">
             Glass (testing)
-            <select :value="chosen" :disabled="state === 'starting'" class="min-h-11 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-3 text-base font-black" @change="choose">
+            <select :value="chosen" :disabled="state === 'starting'" class="min-h-11 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-3 text-base font-black text-black" @change="choose">
               <option v-for="(glass, i) in SHAPES" :key="glass.name" :value="i">{{ glass.name }}</option>
             </select>
           </label>
@@ -612,22 +656,22 @@ onBeforeUnmount(() => {
         </template>
         <p v-else-if="state === 'loading' && !error" class="font-bold">Loading…</p>
         <p v-else-if="state === 'waiting'" class="font-bold">Your glass: {{ shape.name }}. Ready when you are.</p>
-        <p v-else-if="state === 'drinking' && (holding || end === 'you')" class="font-tusker-7600 uppercase" :class="warning ? 'text-3xl text-red-600' : 'text-4xl'">
-          {{ warning ? 'Too fast! Ease off' : breath < 0.3 ? 'Out of air…' : 'Let go to stop' }}
+        <p v-else-if="state === 'drinking' && (holding || end === 'you')" class="font-tusker-7600 text-4xl uppercase [paint-order:stroke_fill] max-lg:[-webkit-text-stroke:6px_#000]">
+          {{ breath < 0.3 ? 'Out of air…' : 'Let go to stop' }}
         </p>
         <p v-else-if="state === 'drinking' || state === 'saving'" :class="end === 'you' ? 'font-bold' : 'font-tusker-7600 text-3xl uppercase'">{{ ENDS[end] }}</p>
 
-        <p v-if="error" role="alert" class="font-bold text-red-700">{{ error }}</p>
+        <p v-if="error" role="alert" class="rounded-xl bg-white px-3 py-1 font-bold text-red-700">{{ error }}</p>
 
         <button
           v-if="state === 'ready' || state === 'starting'"
           type="button"
-          class="mt-3 h-16 w-full rounded-2xl border-[3px] border-black bg-yellowy font-tusker-7600 text-2xl uppercase shadow-cartoon active:translate-y-0.5 disabled:opacity-60 min-[360px]:text-3xl"
+          class="mt-3 h-16 w-full rounded-2xl border-[3px] border-black flex items-center justify-center gap-2 bg-greeny font-tusker-7600 text-2xl whitespace-nowrap text-black max-[359px]:text-xl shadow-cartoon active:translate-y-0.5 disabled:opacity-60"
           :disabled="state === 'starting' || preparing"
           data-key="Space"
           @click="takePint"
         >
-          {{ preparing ? 'Pouring…' : "Grab today's pint" }}
+          <StatIcon name="play" class="size-6" /><span class="pt-[0.12em]">{{ preparing ? 'Pouring…' : "Grab today's pint" }}</span>
         </button>
         <button
           v-else-if="state === 'unsaved'"

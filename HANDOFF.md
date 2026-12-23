@@ -18,7 +18,7 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 2b | [Blow the Shack](#the-games-one-by-one): a slot machine with bonuses | Small: 1 server call | The shared part |
 | 2c | [Nullo Crash](#the-games-one-by-one): cash out before Peep falls | Large: 4 server calls, one live round for everyone | The shared part |
 | 2d | [Shack Street](#the-games-one-by-one): one stock everyone trades | Large: 3 server calls, one live market for everyone | The shared part |
-| 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint, once a day | Medium: 3 server calls, and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
+| 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
   calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
@@ -140,6 +140,17 @@ What the copy adds around the games, and is worth doing too:
 - **Haptics:** each game's `feel` event goes to the site's own haptics.
 - **Nullo Crash** needs a `peep` picture. See `PEEP` in `new-games/main.ts`.
 
+**Bugs in `games/` to know about.** They were found by attacking the coin system here. `games/` is an exact copy, so it still has them:
+
+- **Free money in Blow the Shack.** `spin(bet, random, buy)` accepts a list: `['free']` costs 20 bets, but plays the climb, which is worth about 20.6.
+  Add this at the top of `spin` in `games/blow-the-shack/server.ts`:
+  ```ts
+  if (buy != null && typeof buy !== 'string') throw new Error('Unknown bonus.')
+  ```
+- **A retry can cost a second bet.** If you only keep the last results, keep them for each player, not the last ones of everyone together.
+- **Win streaks in Nullo Crash are easy to fake:** cashing out right away at 1.01x counts as a win. Don't give rewards for that streak.
+- **Reactions don't reach "my biggest win"** once the club was saved and loaded: `account.best` is then a copy of the win in `wins`. Only for show.
+
 **Done when:** the checklist at the end of `games/CLAUDE.md` passes.
 
 ## 3. Split the G, where you drink the pint
@@ -157,8 +168,64 @@ the G. You can't see the G while you drink. There's another glass shape every da
 **To bring it over**
 
 1. Copy `games/shared/`, unless it's already there from another game, and put `new-games/split-the-g/` next to it. Don't copy `games/split-the-g/`.
-2. In `SplitTheGPage.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
-3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (30 alone, 54 with the other four games).
+2. In `SplitTheGPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
+3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (28 alone, 52 with the other four games).
+
+4. Write the 3 server calls: see the example below.
+5. Add the route, and a tile with `split-the-g-moving.webp` and `split-the-g.webp` from `public/new-games/`. These two pictures you can copy.
+6. Go through "Done when" at the end of this part.
+
+| File | What it is | On the real site |
+|---|---|---|
+| `sim.ts` | All the rules and numbers, for the page and the server | Copy as is |
+| `server.ts` | The day, the scores and the ranking. Server only: never import it in a page | Copy as is, and call it from your server calls |
+| `game.ts` | The types, and what the page needs from the server | Copy as is |
+| `SplitTheGPage.vue` | The whole screen. Give it `api`, a `header` slot and `@feel` for haptics | Copy, change the imports |
+| `StatBoxes.vue`, `StatIcon.vue` | The three boxes at the top, and their icons | Copy, then use your own coin and icons |
+| `view.ts` | The realistic picture (WebGL), with the hand, the foam and the Shack logo | Copy as is |
+| `pov.ts`, `scene.ts` | A cartoon where WebGL doesn't work, and the names on the result | Copy as is |
+| `*.test.ts` | The tests | Copy if the site has tests |
+
+**The server calls.** Each one is a single transaction: load, run this, save, return. `club` and `days` are what you saved, `days` with today and
+yesterday. Without coins, leave out every line with `club`, and pass the player's name yourself.
+
+```ts
+import { randomInt, randomUUID } from 'node:crypto'
+import * as clubs from '../shared/clubServer'
+import * as split from './server'
+
+/** Call first, in every call: starts today, and pays the jackpot of a day that's over, once. */
+function open(club: clubs.Club, days: split.Day[], now: number) {
+  clubs.roll(club, now)
+  const key = split.dayOf(now)
+  if (days[0]?.key !== key) days.unshift({ key, pours: [] })
+  for (const day of days) {
+    const players = split.closeDay(day, now)
+    if (players) clubs.sharePot(club, day.key, players, now)
+  }
+  return days[0]!
+}
+/** Yesterday, only for the name of its winner. */
+const before = (days: split.Day[], now: number) => {
+  const noon = new Date(`${split.dayOf(now)}T12:00:00Z`).getTime()
+  return days.find((day) => day.key === new Date(noon - 86_400_000).toISOString().slice(0, 10))
+}
+
+export function state(club: clubs.Club, days: split.Day[], playerId: string, now: number) {
+  return split.view(open(club, days, now), before(days, now), playerId, now)
+}
+export function start(club: clubs.Club, days: split.Day[], playerId: string, name: string, now: number) {
+  return split.start(open(club, days, now), playerId, name, randomUUID(), randomInt(2 ** 32), now)
+}
+export function finish(club: clubs.Club, days: split.Day[], playerId: string, id: string, tilts: number[], now: number) {
+  open(club, days, now)
+  const { score } = split.finish(days, playerId, id, tilts, now)
+  clubs.recordScore(club, playerId, 'Split the G', score, `${score.toFixed(2)}%`)
+  return state(club, days, playerId, now)
+}
+```
+
+Take `playerId` and `name` from the login, never from the request. Only drop a day from `days` once it's `closed`.
 
 **What's different from `games/split-the-g/README.md`** (the rest of it still applies)
 
@@ -173,14 +240,30 @@ the G. You can't see the G while you drink. There's another glass shape every da
 - After changing a number in `sim.ts` that affects scores, raise `RULES`. Older scores then stop counting.
 - Only add glasses at the end of `LINES`: saved pints point to their place in that list.
 
-**When you tip too far,** the game ends the gulp after 25 ml on your shirt, only about 0.3 seconds after the first spill. That's on purpose, but it has to
-be explained, or it feels like a bug. So `spill.ts` looks ahead and warns first, and the page says why a gulp ended.
+### How it should behave
+
+**Spilling is fine:** what you can't swallow (over 60 ml a second) runs down your shirt, but only where the line ends up counts. The verdict has `shirt`,
+in ml, only to show it.
+
+**The stats** look like those of BK Bird and Jockey Road: three boxes (`StatBoxes.vue`) and a white card. On the real site, use your own `GoonCoin`,
+icons and `CartoonButton` in place of `StatIcon.vue` and the plain buttons. The row of coins in `GameHeader` is hidden here, so the last box opens the club.
+
+| Box | Shows |
+|---|---|
+| Yellow | What's in the jackpot now |
+| Trophy | Your best score ever |
+| Crown | Before your pint, how many people drank theirs today. After it, your place, such as "#2 of 4 today" |
+
+**The result** looks like a real pint: foam in torn patches on the glass, and the beer rocks a moment when the glass lands. It's still by the time the
+score is in.
 
 **The bubbles** in the beer always sink, equally strongly before and after you grab the pint, so the beer never changes colour. With
 `prefers-reduced-motion` they stand still. This is for the real site too.
 
-**The files:** `sim.ts` has all the rules and numbers. `spill.ts` has the warning, for the page only. `view.ts` draws the realistic picture with WebGL, and gets less sharp on slow phones.
-`pov.ts` and `scene.ts` draw a cartoon where WebGL doesn't work. `server.ts` is for the server only.
+**The screen:** on phones, the picture fills the whole screen. The bar and the text lie on it, and the bar goes away while you drink. `cover` in
+`SplitTheGPage.vue` measures what they cover, so the glass stays clear of them. From 1024 pixels wide, there's a panel on the right as before.
+
+**A gulp that ends after midnight** still counts for the day it was started. So give `recordScore` what `split.finish` returns: today's board doesn't have it.
 
 **Done when**
 
@@ -188,7 +271,9 @@ be explained, or it feels like a bug. So `spill.ts` looks ahead and warns first,
 - [ ] Two accounts get the same glass today, and another one tomorrow.
 - [ ] Sending the same gulp twice changes nothing.
 - [ ] The jackpot goes to the 3 closest after midnight, once.
-- [ ] Tipping all the way shows "Too fast! Ease off" before the gulp ends, and then says why it ended.
+- [ ] Tipping all the way spills, but the gulp goes on until you let go, and still gets a score.
+- [ ] On a phone, the pint fills the screen, and the three boxes show the jackpot, your best, and your place.
+- [ ] With less motion turned on, the tile and the bubbles stand still.
 - [ ] The realistic picture runs smoothly on a real iPhone, from the home screen. **This was never tested on a real phone.**
 
 ## Decide first
@@ -197,9 +282,10 @@ Questions for the owner of the site:
 
 1. **Cheating in Split the G** (change 3)**.** The browser knows how the glass will behave, so someone technical could work out a perfect gulp. Reloading
    halfway also gives the same full glass again, which allows practice. The jackpot is real Goon Coins. Is that fine among friends? If not,
-   a started pint could count as drunk, but then a lost connection costs the day's pint.
+   a started pint could count as drunk, but then a lost connection costs the day's pint. A quick bot tried here scored 67 to 81% within a tenth of a second.
+   One person with three accounts can also take all three places.
 2. **Coins** (change 3)**.** The house adds 500 coins to every new jackpot, once a day at most (`POT_START`). Is that right for the real economy?
-3. **The glass says "GOONNESS"** (change 3) with a small shack, instead of the logo of a real brand. Keep it?
+3. **The glass says "GOONNESS"** (change 3) with a gold drawing of the real Shack between two ears of barley (`paintShack` in `view.ts`, for the real site too), instead of the logo of a real brand. Keep it?
 4. **A text in the shared folder still says "pour"** (change 3): `explainPot` in `games/shared/GameHeader.vue`. Change it to "drink"?
 5. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 

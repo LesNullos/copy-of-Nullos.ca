@@ -2,7 +2,7 @@
 // Everything is in centimetres, millilitres and seconds, as in real pint glasses: 15 cm deep, about 8 cm wide, 568 ml.
 
 /** Goes up when a change makes old scores unfair: each version has its own board. */
-export const RULES = 4
+export const RULES = 5
 export const DEPTH = 15
 /** Levels are how high the black beer stands once the glass is upright, in percent of its depth. This is the middle of the G. */
 export const TARGET = 62
@@ -19,8 +19,6 @@ const STEEPEST = 84
 export const BREATH_MS = 7000
 /** The most you can swallow, in ml a second. What's over it runs down your chin. */
 export const MOUTH = 60
-/** This many ml on your shirt, and it doesn't count. */
-export const SHIRT = 25
 /** Once you let go, the glass stays at your lips this long: the last mouthful. */
 const LAST_MOUTHFUL_MS = 180
 /** Not drinking for this long ends the gulp: it's a single one. */
@@ -71,8 +69,8 @@ export interface Verdict {
   score: number
   /** Percent of the glass above (+) or below (-) the middle of the G. */
   offBy: number
-  /** Too much went down your shirt. */
-  spilled: boolean
+  /** Ml that ran down your shirt. Only for show: where the line ends up is all that counts. */
+  shirt: number
 }
 
 const smooth = (from: number, to: number, x: number) => {
@@ -231,17 +229,20 @@ export function step(glass: Glass, gulp: Gulp, tilt: number) {
   if (gulp.drank > 0) {
     gulp.breath += TICK_MS
     gulp.dry = gulp.flow > 0 ? 0 : gulp.dry + TICK_MS
-    if (gulp.breath >= BREATH_MS || gulp.dry >= DRY_MS || gulp.shirt >= SHIRT) gulp.letGo ??= 0
+    if (gulp.breath >= BREATH_MS || gulp.dry >= DRY_MS) gulp.letGo ??= 0
   }
   gulp.over = gulp.letGo !== undefined && gulp.letGo > LAST_MOUTHFUL_MS && gulp.flow === 0
 }
 
 export function verdictOf({ level, shirt }: Gulp): Verdict {
-  const spilled = shirt >= SHIRT
   const offBy = Math.round((level - TARGET) * 100) / 100
-  const score = spilled ? 0 : Math.max(0, Math.round((100 - Math.abs(offBy) * PENALTY) * 100) / 100)
-  return { score, offBy, spilled }
+  const score = Math.max(0, Math.round((100 - Math.abs(offBy) * PENALTY) * 100) / 100)
+  return { score, offBy, shirt: Math.round(shirt) }
 }
+
+export type End = 'you' | 'breath' | 'dry'
+/** Why the glass goes down. Ask when it starts to. `holding` is whether the player still held it. */
+export const endOf = (gulp: Gulp, holding: boolean): End => (!holding ? 'you' : gulp.breath >= BREATH_MS ? 'breath' : 'dry')
 
 /** Plays the whole gulp again. After the last tilt, the glass goes down by itself. */
 export function judge(seed: number, tilts: number[], shape = 0): Verdict {

@@ -33,11 +33,11 @@ export interface Mark {
 
 /**
  * The photo finish: a line at the exact height where each person's beer ended, with their name at the side. Draw it over the
- * scene without its zoom, so the names keep their size.
+ * scene without its zoom, so the names keep their size. They stay under `top`.
  */
-export function drawMarks(c: CanvasRenderingContext2D, marks: Mark[], zoom: number) {
+export function drawMarks(c: CanvasRenderingContext2D, marks: Mark[], zoom: number, top = 0) {
   const GAP = 29
-  const [HIGHEST, LOWEST] = [22, BOTTOM - 8]
+  const [HIGHEST, LOWEST] = [top + 22, BOTTOM - 8]
   const heightOf = (m: Mark) => TARGET_Y + (yOf(m.level) - TARGET_Y) * zoom
   const inside = (y: number) => Math.max(HIGHEST, Math.min(LOWEST, y))
   const sorted = [...marks].sort((a, b) => b.level - a.level)

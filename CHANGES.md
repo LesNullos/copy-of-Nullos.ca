@@ -11,12 +11,49 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: an easier handoff for Split the G
+
+- Only `HANDOFF.md`: a table of the files, the code for the 3 server calls, what each box shows, and the fixes for the bugs in `games/`.
+
+### December 23, 2026: a new shack on the glass in Split the G
+
+- The thin little house above "GOONNESS" is now a gold emblem of the real Shack, between two ears of barley. On the left, the first part: a gable, a deck,
+  and a door between two windows. On the right, the longer part that was added later, with two windows, and the stovepipe behind its roof. It's drawn in code, by
+  `paintShack` in `new-games/split-the-g/view.ts`. New `new-games/split-the-g.webp`, `new-games/split-the-g-moving.webp` and `screenshots/`, and a rebuilt
+  `new-games/app.js`. To undo it, put those files back from Git.
+
+### December 23, 2026: Split the G: spilling is fine, a more realistic split, and stats like the other games
+
+All in `new-games/split-the-g/`. To undo it, put that folder, `public/new-games/app.js`, `new-games/built/server.mjs` and `screenshots/` back from Git.
+
+- **Rules** (`sim.ts`, `RULES` is now 5, so older scores stop counting): beer on your shirt doesn't end the gulp or cost points anymore. Only where the
+  line ends up counts. The result says how much you spilled. The warning is gone, and so are `spill.ts` and its tests.
+- **The split** (`view.ts`): foam sticks to the glass in torn patches, the head is round, and the beer rocks and settles when the glass lands.
+- **Stats** (new `StatBoxes.vue` and `StatIcon.vue`, `SplitTheGPage.vue`): three boxes at the top and a white card with a green button, as in BK Bird and
+  Jockey Road. The boxes show the jackpot, your best ever, and your place today. The last one opens the club.
+
+### December 23, 2026: Split the G fills the phone, and three coin bugs are fixed
+
+**The screen** (`SplitTheGPage.vue`, `view.ts`, `scene.ts` in `new-games/split-the-g/`)
+
+- On phones, the pint fills the whole screen and is bigger. The bar, the text and the button lie on the picture, and the bar goes away while you
+  drink. Only the result has a white card. Computers look the same as before.
+
+**The coins** (`new-games/server.ts`, `new-games/split-the-g/server.ts`, each with a new test in `new-games/server.test.ts`)
+
+- Blow the Shack: sending `['free']` instead of `'free'` bought the climb (22 bets) for the price of free spins (20 bets), and won more than it cost
+  over time. Now only the name itself is accepted.
+- A gulp that ran past midnight counted for the jackpot, but not as your personal best.
+- The 500 last plays were remembered for everyone together, so many plays by others could make a retry count as a new bet. Now it's 100 for each player.
+
+Rebuilt `new-games/app.js` and `new-games/built/server.mjs`. To undo it, put those files back from Git.
+
 ### December 23, 2026: Split the G always has its bubbles, also on the games page
 
 - The bubbles in the beer always sink, just as strongly before and after you grab the pint, so the beer never changes colour. They stand
   still for people who asked their device for less motion. The glass is turned a bit, so your hand doesn't hide the word (`view.ts`,
   `SplitTheGPage.vue`). Rebuilt `new-games/app.js`.
-- On the games page, the picture of the game moves: added `new-games/split-the-g-moving.webp`, a loop of 3 seconds (145 KB), made from the game's own
+- On the games page, the picture of the game moves: added `new-games/split-the-g-moving.webp`, a loop of 3 seconds, made from the game's own
   picture. People who asked their device for less motion see the still one, `new-games/split-the-g.webp`.
 - Edited `new-games/tiles.js` and `site-options.js` (`moving`). To undo only that, remove `moving: true` from `site-options.js`.
 

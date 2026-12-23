@@ -9,6 +9,7 @@ import type { MarketState } from '../games/shack-street/game'
 import type { ClubState } from '../games/shared/club'
 import type { DayView } from './split-the-g/game'
 import { createGames } from './server'
+import { judge } from './split-the-g/sim'
 
 const NOON = Date.parse('2026-12-23T17:00:00Z')
 const HOUR = 3_600_000
@@ -174,4 +175,43 @@ test('everything is still there after a restart', () => {
   const second = setup(Math.random, file)
   expect(second.ann('plinko', 'drop', 'a', 50)).toEqual(drop)
   expect(second.club('ann')).toMatchObject({ coins, pot })
+})
+
+test('a bonus only sells under its own name, so nobody gets one at the price of the other', () => {
+  const { ann, club } = setup()
+  for (const buy of [['free'], ['climb'], {}, 1, true]) expect(() => ann('blow-the-shack', 'spin', JSON.stringify(buy), 10, buy)).toThrow('Unknown bonus')
+  expect(club('ann').coins).toBe(1000)
+})
+
+test('a play sent again is still known after many plays by others', () => {
+  const { ann, bob, club } = setup(Math.random)
+  const drop = ann<Drop>('plinko', 'drop', 'a', 10)
+  const { coins } = club('ann')
+  for (let i = 0; i < 600; i++) {
+    try {
+      bob('plinko', 'drop', `${i}`, 10)
+    } catch {
+      break
+    }
+  }
+  expect(ann('plinko', 'drop', 'a', 10)).toEqual(drop)
+  expect(club('ann').coins).toBe(coins)
+})
+
+test('split the G: a gulp that runs past midnight still counts as a personal best', () => {
+  const { time, ann, club } = setup()
+  time.now = Date.parse('2026-12-24T04:59:50Z')
+  const { id, seed, shape } = ann<{ id: string; seed: number; shape: number }>('split-the-g', 'start')
+  const gulps = Array.from({ length: 300 }, (_, n) => Array.from({ length: n + 60 }, (_, i) => Math.min(480, 100 + i * 6)))
+  const score = (tilts: number[]) => {
+    try {
+      return judge(seed, tilts, shape).score
+    } catch {
+      return 0
+    }
+  }
+  const gulp = gulps.find((tilts) => score(tilts) > 0)!
+  time.now += 40_000
+  expect(ann<DayView>('split-the-g', 'finish', id, gulp).board).toHaveLength(0)
+  expect(club('ann').records['Split the G']?.best).toBe(score(gulp))
 })

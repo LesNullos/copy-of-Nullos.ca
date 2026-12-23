@@ -17,8 +17,8 @@ import * as split from './split-the-g/server'
 
 /** New players get this, and whoever has less gets back to it once a day, so nobody is stuck at 0. */
 const START_COINS = 1000
-/** Results kept to answer a phone that asks again. */
-const KEPT_RESULTS = 500
+/** Results kept for each player, to answer a phone that asks again. */
+const KEPT_RESULTS = 100
 const SAVE_MS = 1000
 
 type Synced<Api> = { [Call in keyof Api]: Api[Call] extends (...args: infer Args) => Promise<infer Answer> ? (...args: Args) => Answer : never }
@@ -106,7 +106,8 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     if (before) return before[1]
     const result = play()
     results.push([key, result])
-    if (results.length > KEPT_RESULTS) results.shift()
+    const mine = results.filter(([k]) => k.startsWith(`${playerId} `))
+    if (mine.length > KEPT_RESULTS) results.splice(results.indexOf(mine[0]!), 1)
     return result
   }
 
@@ -196,11 +197,9 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         },
         finish(id, tilts) {
           const { now } = daysNow()
-          split.finish(saved.pints, me.id, id, tilts, now)
-          const day = state()
-          const mine = day.board.find((entry) => entry.mine)
-          if (mine) club.recordScore(bank, me.id, 'Split the G', mine.score, `${mine.score.toFixed(2)}%`)
-          return day
+          const { score } = split.finish(saved.pints, me.id, id, tilts, now)
+          club.recordScore(bank, me.id, 'Split the G', score, `${score.toFixed(2)}%`)
+          return state()
         },
       }
     },
@@ -250,6 +249,8 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     'blow-the-shack': (me: Me): Synced<ShackApi> => ({
       spin: (id: string, bet: number, buy?: Bought) =>
         once(saved.spins, me.id, id, () => {
+          // A list like ['free'] has the price of one bonus, but would play the other
+          if (buy != null && typeof buy !== 'string') throw new Error('Unknown bonus.')
           const result = spin(bet, random, buy)
           const cost = costOf(bet, buy)
           club.take(bank, me.id, cost)

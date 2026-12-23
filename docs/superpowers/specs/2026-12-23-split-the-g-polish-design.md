@@ -1,5 +1,7 @@
 # Split the G: a better hand, and a spill you can see coming
 
+> Later that day, spilling stopped mattering, so the warning described here is gone. See `CHANGES.md`.
+
 **Why:** the hand is the weakest part of the picture. And when you tip too far, the game puts the glass down by itself, which feels like a bug.
 
 ## Goals
