@@ -138,26 +138,6 @@ export function drawMoon(c: C) {
     oval(c, '#efeaff', x, y, size, size * 0.7)
   }
   c.restore()
-
-  // The flag, the trophy, and the way home
-  oval(c, 'rgba(50,40,100,.35)', 416, 512, 34, 6)
-  art.stamp(c, art.trophy(), 430, 462, 0.44)
-  const post = (x: number, y: number) => {
-    oval(c, 'rgba(50,40,100,.35)', x - 12, y + 2, 26, 5)
-    c.lineJoin = 'round'
-    c.strokeStyle = '#000'
-    art.shape(c, '#8f4f26', [[x - 4, y - 88], [x + 4, y - 88], [x + 5, y + 2], [x - 5, y + 2]], 3)
-    const arrow = (at: number, words: string, color: string) => {
-      art.shape(c, color, [[x - 58, at + 13], [x - 42, at], [x + 36, at - 2], [x + 38, at + 25], [x - 42, at + 27]], 3)
-      c.fillStyle = '#000'
-      c.font = '19px tusker-7600, Impact, sans-serif'
-      c.textAlign = 'center'
-      c.fillText(words, x - 5, at + 20, 76)
-    }
-    arrow(y - 84, 'SHACK', '#ffe927')
-    arrow(y - 53, '384 400 KM', '#d9914f')
-  }
-  post(82, 566)
 }
 
 function flame(c: C, x: number, y: number, size: number, turn: number, seed: number) {
@@ -184,10 +164,10 @@ function flame(c: C, x: number, y: number, size: number, turn: number, seed: num
   c.restore()
 }
 
-let parts: Record<'tub' | 'hull' | 'fin' | 'tank' | 'nozzle' | 'flag', art.Sprite> | undefined
+let parts: Record<'tub' | 'hull' | 'fin' | 'tank' | 'nozzle', art.Sprite> | undefined
 /** One moment of the loop. `ground` is what `drawMoon` drew, and `brand` his photo, cut out. */
 export function drawShowcase(c: C, ground: CanvasImageSource, brand: CanvasImageSource, ms: number) {
-  parts ??= { tub: art.tub(), hull: art.hull(), fin: art.fin(), tank: art.tank(), nozzle: art.nozzle(), flag: art.flag() }
+  parts ??= { tub: art.tub(), hull: art.hull(), fin: art.fin(), tank: art.tank(), nozzle: art.nozzle() }
   const t = (ms % LOOP_MS) / LOOP_MS
   const turn = t * Math.PI * 2
   c.lineCap = c.lineJoin = 'round'
@@ -213,15 +193,6 @@ export function drawShowcase(c: C, ground: CanvasImageSource, brand: CanvasImage
     c.lineTo(x - 74, y - 24)
     c.stroke()
   }
-  // The flag, held out by its pole: there's no wind up there
-  c.save()
-  c.translate(48, 472)
-  c.rotate(-0.05)
-  c.transform(1, Math.sin(turn) * 0.02, 0, 1, 0, 0)
-  c.strokeStyle = '#000'
-  art.stamp(c, parts.flag, 0, 0, 1.02)
-  c.restore()
-
   // The rocket shakes, ready to go
   const { x, y, size } = ROCKET
   const foot = y + 142 * size

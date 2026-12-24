@@ -1,9 +1,9 @@
 // Shows one of the games inside the site. The site only exists as compiled code, so the games run as their own small Vue app.
 import { createApp, h, type Component } from 'vue'
 import BlowTheShackPage from '../games/blow-the-shack/BlowTheShackPage.vue'
-import PlinkoPage from '../games/plinko/PlinkoPage.vue'
 import { CLUB, createClub, type ClubApi } from '../games/shared/club'
 import NulloCrashPage from './nullo-crash/NulloCrashPage.vue'
+import BongarooPage from './bongaroo/BongarooPage.vue'
 import ShackStreetPage from './shack-street/ShackStreetPage.vue'
 import SplitTheGPage from './split-the-g/SplitTheGPage.vue'
 import GameRoot from './GameRoot.vue'
@@ -14,7 +14,7 @@ const pages: Record<string, Component> = {
   'nullo-crash': NulloCrashPage,
   'blow-the-shack': BlowTheShackPage,
   'shack-street': ShackStreetPage,
-  plinko: PlinkoPage,
+  bongaroo: BongarooPage,
 }
 const CARDS = 'https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards'
 /** The cut-out photo of his Nullos 22 card. */
@@ -34,6 +34,9 @@ const CREW = Object.fromEntries(
 const PEEP = '/new-games/shack-street-peep.webp'
 /** The Shack as drawn for Nullo Crash, behind SHAK. */
 const SHACK = '/new-games/shack-street-shack.webp'
+
+/** Jesse, next to the board of Bongaroo. */
+const JESSE = `${CARDS}/2022/jesse.webp`
 
 /** Sends every call of a game's `api` to the server. */
 function connect<Api extends object>(game: string): Api {
@@ -77,7 +80,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }), ...(id === 'bongaroo' && { jesse: JESSE, shack: SHACK, card: '/images/cards/alt/jesse-roo.webp' }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createClub(club))
   app.mount(el)

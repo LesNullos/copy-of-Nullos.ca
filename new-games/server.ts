@@ -8,7 +8,10 @@ import type { CrashApi } from './nullo-crash/game'
 import * as air from './nullo-crash/air'
 import { reached } from './nullo-crash/goals'
 import * as crash from './nullo-crash/server'
-import type { Drop, PlinkoApi } from '../games/plinko/game'
+import type { RooApi } from './bongaroo/api'
+import { reached as rooReached } from './bongaroo/milestones'
+import * as roo from './bongaroo/record'
+import type { Drop } from '../games/plinko/game'
 import { drop } from '../games/plinko/server'
 import * as market from '../games/shack-street/server'
 import type { StreetApi } from './shack-street/api'
@@ -42,6 +45,8 @@ interface Saved {
   marketBefore?: market.Day
   /** Shack Street: what each player did, for the milestones. */
   street: street.Records
+  /** Bongaroo: the same. */
+  roo: roo.Records
   /** Drops and spins by player and id, oldest first. */
   drops: [string, Drop][]
   spins: [string, Spin][]
@@ -57,11 +62,24 @@ interface Options {
   redo?: boolean
 }
 
+/** Bongaroo was called Plinko: scores and wins saved under that name move along. */
+function renamed(saved: Saved): Saved {
+  const wins = [...saved.club.wins]
+  for (const { records, best } of saved.club.accounts) {
+    if (best) wins.push(best)
+    if (!records?.Plinko) continue
+    records.Bongaroo ??= records.Plinko
+    delete records.Plinko
+  }
+  for (const win of wins) if (win.game === 'Plinko') win.game = 'Bongaroo'
+  return saved
+}
+
 function load(file: string | undefined, now: number): Saved {
-  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), street: {}, drops: [], spins: [] }
+  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), street: {}, roo: {}, drops: [], spins: [] }
   if (!file) return fresh
   try {
-    return { ...fresh, ...JSON.parse(readFileSync(file, 'utf8')) }
+    return renamed({ ...fresh, ...JSON.parse(readFileSync(file, 'utf8')) })
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === 'ENOENT') return fresh
     throw new Error(`Can't read ${file}. Fix it, or delete it to start over.`, { cause: e })
@@ -74,7 +92,7 @@ const TITLES = {
   'nullo-crash': 'Nullo Crash',
   'blow-the-shack': 'Blow the Shack',
   'shack-street': 'Shack Street',
-  plinko: 'Plinko',
+  bongaroo: 'Bongaroo',
 }
 
 /** Coins the house adds to the jackpot for every finished pint, since a pint is free. The other games add a share of each bet. */
@@ -303,14 +321,16 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       }
     },
 
-    plinko: (me: Me): Synced<PlinkoApi> => ({
+    bongaroo: (me: Me): Synced<Required<RooApi>> => ({
+      progress: () => roo.progressOf(saved.roo, me.id),
       drop: (id, bet) =>
         once(saved.drops, me.id, id, () => {
           const result = drop(bet, random)
           club.take(bank, me.id, bet)
           club.pay(bank, me.id, result.won)
-          club.recordBet(bank, me.id, 'Plinko', bet, result.won)
-          brag(me.id, 'Plinko', bet, result.won, 6)
+          club.recordBet(bank, me.id, 'Bongaroo', bet, result.won)
+          brag(me.id, 'Bongaroo', bet, result.won, 6)
+          roo.count(saved.roo, me.id, bet, result)
           club.feedPot(bank, bet)
           return result
         }),
@@ -374,6 +394,11 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       marketNow()
       const progress = street.progressOf(saved.street, playerId)
       return { ...progress, reached: streetReached(progress) }
+    },
+    /** The same for Bongaroo. */
+    rooProgress(playerId: string) {
+      const progress = roo.progressOf(saved.roo, playerId)
+      return { ...progress, reached: rooReached(progress) }
     },
     /** Runs from start to end without waiting for anything, so two calls can never mix. */
     handle(playerId: string, game: string, call: string, args: unknown[]): unknown {

@@ -15,5 +15,5 @@ export const newGames = [
   { id: 'nullo-crash', kind: 'gambling', title: 'Nullo Crash', moving: true },
   { id: 'blow-the-shack', kind: 'gambling', title: 'Blow the Shack' },
   { id: 'shack-street', kind: 'gambling', title: 'Shack Street', moving: true },
-  { id: 'plinko', kind: 'gambling', title: 'Plinko' },
+  { id: 'bongaroo', kind: 'gambling', title: 'Bongaroo', moving: true },
 ]

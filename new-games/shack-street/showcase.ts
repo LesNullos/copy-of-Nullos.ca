@@ -1,8 +1,9 @@
-// The picture of Shack Street on the Games page: Wall Street, but made of shacks, with the real Shack as its stock exchange.
-// The site only shows the saved pictures (shack-street.webp and shack-street-moving.webp). This is what draws them.
+// The picture of Shack Street on the Games page: Peep rides the bull and yells into his megaphone. And Peep's card, with a street of shacks behind him.
+// The site only shows the saved pictures (shack-street.webp and shack-street-moving.webp, and the card). This is what draws them.
 // Everything comes back to where it started after LOOP_MS, so the moving one never jumps.
 import { createAnimals } from './animals'
-import { CALLS, type Mouth } from './peep'
+import { drawMouth, mouthAt } from './mouth'
+import { CALLS } from './peep'
 import { at, box, chance, dot, line, poly, shine, sign, stars } from './places'
 
 type C = CanvasRenderingContext2D
@@ -29,8 +30,8 @@ function cabin(c: C, i: number) {
   if (i % 2 === 0) box(c, ['#5fd0b4', '#ff6161', '#ffe927'][i % 3]!, 27, -35, 15, 37, 2)
 }
 
-/** What stands still: draw it once. */
-export function drawStreet(c: C) {
+/** The street behind him on the card: towers of shacks. */
+function drawStreet(c: C) {
   const sky = c.createLinearGradient(0, 0, 0, END.y)
   for (const [stop, color] of [[0, '#1a0b4a'], [0.4, '#6a1f8c'], [0.72, '#f0567d'], [1, '#ffc25a']] as const) sky.addColorStop(stop, color)
   c.fillStyle = sky
@@ -83,33 +84,6 @@ function ticker(c: C, x: number, y: number, lean: number, tall: number, slide: n
   c.restore()
 }
 
-/** Peep's drawn mouth, the same as in PeepCall.vue: a flat cartoon on purpose, 120 wide. */
-function mouth(c: C, is: Mouth) {
-  if (is === 'shut') return
-  const part = (d: string, fill: string, width: number) => {
-    const path = new Path2D(d)
-    c.fillStyle = fill
-    c.fill(path)
-    c.strokeStyle = '#000'
-    c.lineWidth = width
-    c.lineJoin = 'round'
-    c.stroke(path)
-  }
-  if (is === 'wide') {
-    part('M5 40 Q30 14 60 21 Q90 14 115 40 Q90 68 60 68 Q30 68 5 40 Z', '#ff7d8f', 5)
-    part('M18 40 Q38 28 60 31 Q82 28 102 40 Q82 56 60 56 Q38 56 18 40 Z', '#fff', 4)
-    part('M22 42 H98 M46 31 V55 M60 31 V56 M74 31 V55', 'transparent', 2.5)
-  } else if (is === 'open') {
-    part('M6 36 Q30 8 60 15 Q90 8 114 36 Q104 94 60 94 Q16 94 6 36 Z', '#ff7d8f', 5)
-    part('M18 37 Q38 22 60 26 Q82 22 102 37 Q94 82 60 82 Q26 82 18 37 Z', '#5a0f1f', 4)
-    part('M20 36 Q38 24 60 27 Q82 24 100 36 L95 45 H25 Z', '#fff', 3)
-    part('M35 74 Q44 58 60 62 Q76 58 85 74 Q74 82 60 82 Q46 82 35 74 Z', '#ff5470', 3)
-  } else {
-    part('M8 42 Q20 8 60 10 Q100 8 112 42 Q100 78 60 78 Q20 78 8 42 Z', '#ff7d8f', 5)
-    part('M35 44 A25 20 0 1 0 85 44 A25 20 0 1 0 35 44 Z', '#5a0f1f', 4)
-    part('M42 33 Q60 26 78 33 L76 39 H44 Z', '#fff', 3)
-  }
-}
 function megaphone(c: C, blast: number) {
   const part = (d: string, fill: string) => {
     const path = new Path2D(d)
@@ -132,72 +106,210 @@ function megaphone(c: C, blast: number) {
 }
 
 const animals = typeof document === 'undefined' ? undefined : createAnimals()
-/** One moment of the loop. `street` is what `drawStreet` drew. */
-export function drawShowcase(c: C, street: CanvasImageSource, shack: CanvasImageSource, peep: CanvasImageSource, ms: number) {
-  const t = (ms % LOOP_MS) / LOOP_MS
-  const turn = t * Math.PI * 2
-  const call = CALLS.down
-  c.drawImage(street, 0, 0, WIDE, TALL)
-  // Prices across the street, behind the exchange
-  ticker(c, WIDE / 2, 254, -0.07, 25, t, 0)
-  // The exchange is the Shack, with its flag
-  line(c, '#150a26', 4, END.x - 34, END.y - 128, END.x - 34, END.y - 176)
-  c.fillStyle = '#5fd0b4'
-  c.beginPath()
-  for (let i = 0; i <= 8; i++) c.lineTo(END.x - 32 + i * 5, END.y - 176 + Math.sin(i * 0.9 - turn * 2) * i * 0.4)
-  for (let i = 8; i >= 0; i--) c.lineTo(END.x - 32 + i * 5, END.y - 154 + Math.sin(i * 0.9 - turn * 2) * i * 0.4)
-  c.fill()
-  sign(c, '$', END.x - 13, END.y - 165, 19, '#0d2b26')
-  c.drawImage(shack, END.x - 104, END.y - 154, 208, 146)
-  // More prices, in front
-  ticker(c, WIDE / 2, 408, 0.05, 31, 1 - t, 3)
-  // The bull and the bear, face to face
-  for (const [side, who] of [[-1, 'bull'], [1, 'bear']] as const) {
-    const charge = Math.max(0, Math.sin(turn * 2 + (side > 0 ? Math.PI : 0)))
-    const [x, y] = [END.x + side * (178 - charge * 10), 350 - charge * 9]
-    shine(c, x, y, 96, side < 0 ? '70,255,180' : '255,70,110', 0.75)
-    at(c, x, y, 1, () => {
-      c.rotate(-side * 0.1 - side * charge * 0.1)
-      animals?.(c, who, 45)
-    })
+/** The bars behind him: how high each one starts and ends, from the bottom of the picture. */
+const BARS = [[40, 128, 205], [106, 170, 255], [370, 236, 326], [438, 280, 362]] as const
+
+const HIDE = 'M14 670 C16 502 88 474 240 480 C392 474 464 502 466 670 Z'
+const HEAD = 'M-34 -14 C-34 -40 34 -40 34 -14 C34 6 30 22 24 34 C18 52 -18 52 -24 34 C-30 22 -34 6 -34 -14 Z'
+/** The bull up close, with Peep's glasses on. The same head as on the line of the chart, about 124 wide. */
+function bullHead(c: C, fur: CanvasGradient, sunny: number, nostril: number) {
+  const part = (d: string, fill: string | CanvasGradient, width = 2.6) => {
+    const path = new Path2D(d)
+    c.fillStyle = fill
+    c.fill(path)
+    c.lineWidth = width
+    c.stroke(path)
   }
-  // Slips of paper and coins rain on the street
-  for (let i = 0; i < 26; i++) {
-    const fall = (t + chance(i)) % 1
-    at(c, chance(i + 30) * WIDE + Math.sin(turn + i) * 14, -20 + fall * (TALL + 40), 0.8 + chance(i + 60) * 0.6, () => {
-      const spin = Math.cos(turn * (1 + (i % 2)) + i)
-      if (i % 4 === 0) {
-        c.scale(Math.max(0.15, Math.abs(spin)), 1)
-        dot(c, '#7c3a05', 0, 0, 10)
-        dot(c, '#ffc53d', 0, 0, 8)
-        sign(c, 'G', 0, 0, 12, '#8a4606')
-      } else {
-        c.rotate(i + Math.sin(turn + i) * 0.5)
-        c.scale(1, spin)
-        box(c, '#fffaf0', -7, -9, 14, 18, 1)
-        for (const y of [-5, -1, 3]) box(c, i % 2 ? '#3dbb8d' : '#e2557a', -4, y, y > 2 ? 5 : 8, 1.8)
-      }
-    })
+  c.strokeStyle = '#000'
+  const horn = c.createLinearGradient(0, -60, 0, -4)
+  horn.addColorStop(0, '#fffdf2')
+  horn.addColorStop(0.5, '#ffedc4')
+  horn.addColorStop(1, '#d9a765')
+  for (const side of [-1, 1]) {
+    c.save()
+    c.scale(side, 1)
+    part('M22 -22 C44 -20 54 -34 50 -60 C70 -42 68 -4 28 -4 Z', horn)
+    c.rotate(sunny * 0.05)
+    part('M30 -6 C48 -14 60 -6 62 4 C50 12 38 10 30 4 Z', '#d9822b')
+    part('M37 -2 C46 -6 53 -3 56 2 C49 6 42 5 37 2 Z', '#ffb796', 0.01)
+    c.restore()
   }
-  // Peep, yelling at BK
-  const now = t * LOOP_MS
-  const hop = call.words.reduce((sum, { at: from }) => sum + Math.exp(-(((now - from - 90) / 70) ** 2)), 0)
-  const is = call.mouths.filter((m) => m.at <= now).at(-1)!.is
-  const loud = is === 'shut' ? 0 : 0.5 + 0.5 * Math.sin(now / 38)
-  const size = 318
-  shine(c, 214, TALL - 150, 215, '255,232,90', 0.62)
+  part(HEAD, fur)
+  // Sunlight along the edge
   c.save()
-  c.translate(206, TALL + 8)
-  c.rotate(-0.035 * hop)
-  c.scale(1 + hop * 0.03, 1 + hop * 0.045)
+  c.clip(new Path2D(HEAD))
+  c.strokeStyle = 'rgba(255,240,170,.7)'
+  c.lineWidth = 8
+  c.stroke(new Path2D(HEAD))
+  c.restore()
+  part(HEAD, 'transparent')
+  part('M-15 -33 C-13 -20 -7 -25 -4 -14 C-1 -22 2 -22 4 -13 C8 -24 13 -21 15 -33 C6 -43 -6 -43 -15 -33 Z', '#8a4412')
+  part('M-28 28 C-28 10 28 10 28 28 C28 52 -28 52 -28 28 Z', '#ffe2ba')
+  for (const side of [-1, 1]) {
+    c.save()
+    c.scale(side, 1)
+    // Round glasses, like his
+    c.fillStyle = '#fff'
+    c.beginPath()
+    c.ellipse(14.5, -5, 9, 10, 0, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#000'
+    c.beginPath()
+    c.ellipse(12, -3, 4.4, 5.6, 0, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#fff'
+    c.beginPath()
+    c.arc(12 + side * 1.6, -5.5, 1.5, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = 'rgba(160,225,255,.28)'
+    c.beginPath()
+    c.arc(14.5, -4, 13, 0, Math.PI * 2)
+    c.fill()
+    c.lineWidth = 2.6
+    c.stroke()
+    c.beginPath()
+    c.moveTo(27, -6)
+    c.lineTo(34, -9)
+    c.stroke()
+    c.lineWidth = 4
+    c.beginPath()
+    c.moveTo(4, -17)
+    c.lineTo(25, -23)
+    c.stroke()
+    c.fillStyle = '#3a1206'
+    c.beginPath()
+    c.ellipse(11, 25, 4.4 + nostril, 5.2 + nostril, 0, 0, Math.PI * 2)
+    c.fill()
+    c.restore()
+  }
+  c.lineWidth = 2.6
+  c.beginPath()
+  c.moveTo(-2.5, -6)
+  c.quadraticCurveTo(0, -9, 2.5, -6)
+  c.stroke()
+  for (const [color, width] of [['#000', 7.5], ['#ffd21f', 4], ['#fff6b0', 1.2]] as const) {
+    c.strokeStyle = color
+    c.lineWidth = width
+    c.stroke(new Path2D('M-7 33 C-9 47 9 47 7 33'))
+  }
+  c.strokeStyle = '#000'
+}
+
+/** What stands still in the picture of the Games page: draw it once. */
+export function drawPlace(c: C) {
+  const sky = c.createLinearGradient(0, 0, 0, TALL)
+  for (const [stop, color] of [[0, '#1a0b4a'], [0.38, '#5b1f8f'], [0.72, '#c93a8c'], [1, '#ff9a5a']] as const) sky.addColorStop(stop, color)
+  c.fillStyle = sky
+  c.fillRect(0, 0, WIDE, TALL)
+  stars(c, WIDE, 260, 3)
+  // A low sun behind them
+  shine(c, 240, 400, 320, '255,190,100', 0.6)
+  const sun = c.createLinearGradient(0, 230, 0, 590)
+  sun.addColorStop(0, '#fff0a8')
+  sun.addColorStop(0.5, '#ffc95c')
+  sun.addColorStop(1, '#ff7f5f')
+  c.fillStyle = sun
+  c.beginPath()
+  c.arc(236, 408, 176, 0, Math.PI * 2)
+  c.fill()
+}
+
+/** One moment of the loop: Peep rides the bull and yells "BK, buy this!". `place` is what `drawPlace` drew. */
+export function drawShowcase(c: C, place: CanvasImageSource, peep: CanvasImageSource, ms: number) {
+  ms %= LOOP_MS
+  const turn = (ms / LOOP_MS) * Math.PI * 2
+  const call = CALLS.up
+  /** 1 on every word, and longer on the last. */
+  const shout = Math.min(1, call.words.reduce((sum, { at: from }, i) => sum + Math.exp(-(((ms - from - 110) / (i === 2 ? 190 : 85)) ** 2)), 0))
+  const mouth = mouthAt(call.mouths, ms)
+  const loud = mouth && mouth.down > 5 ? 0.5 + 0.5 * Math.sin(ms / 38) : 0
+  /** The bull trots: two steps in every loop. */
+  const step = Math.abs(Math.sin(turn))
+  const snort = ((ms / LOOP_MS) * 2) % 1
+  c.drawImage(place, 0, 0, WIDE, TALL)
+  c.lineJoin = c.lineCap = 'round'
+
+  // The price goes up when he yells
+  for (const [i, [x, low, high]] of BARS.entries()) {
+    const jump = shout * (10 + i * 5)
+    shine(c, x, TALL - (low + high) / 2, 90, '70,255,170', 0.2 + shout * 0.3)
+    line(c, '#0b3b2c', 8, x, TALL - low + 34, x, TALL - high - jump - 24)
+    c.beginPath()
+    c.roundRect(x - 23, TALL - high - jump, 46, high - low + jump * 0.4, 9)
+    const green = c.createLinearGradient(x - 25, 0, x + 25, 0)
+    green.addColorStop(0, '#7dffc0')
+    green.addColorStop(0.45, '#2fdc92')
+    green.addColorStop(1, '#14a56b')
+    c.fillStyle = green
+    c.fill()
+    c.strokeStyle = '#000'
+    c.lineWidth = 5
+    c.stroke()
+  }
+
+  c.save()
+  c.translate(240, TALL)
+  c.rotate(Math.sin(turn) * 0.018)
+  c.translate(-240, -TALL - step * 9)
+  // Peep. The photo stays as it is, with the drawn mouth on top
+  const size = 286
+  c.save()
+  c.translate(226, 516)
+  c.rotate(-0.045 * shout)
+  c.scale(1 + shout * 0.035, 1 + shout * 0.05)
   c.translate(-size / 2, -size)
+  c.imageSmoothingQuality = 'high'
   c.drawImage(peep, 0, 0, size, size)
-  at(c, size * 0.347, size * 0.524, (size * 0.24) / 120, () => mouth(c, is))
-  c.translate(size * 0.6, size * 0.6)
-  c.rotate(-0.06 + loud * 0.12)
-  c.scale((size * 0.47) / 100, (size * 0.47) / 100)
+  if (mouth) at(c, size * 0.347, size * 0.524, (size * 0.24) / 120, () => drawMouth(c, mouth))
+  c.translate(size * 0.6, size * 0.56)
+  c.rotate(-0.16 + loud * 0.1)
+  c.scale((size * 0.54) / 100, (size * 0.54) / 100)
   megaphone(c, loud)
   c.restore()
+
+  // The bull carries him: its back, then its head
+  const hide = c.createLinearGradient(0, 476, 0, TALL)
+  hide.addColorStop(0, '#e59038')
+  hide.addColorStop(0.55, '#b8651f')
+  hide.addColorStop(1, '#7a3c10')
+  const back = new Path2D(HIDE)
+  c.fillStyle = hide
+  c.fill(back)
+  c.save()
+  c.clip(back)
+  c.strokeStyle = 'rgba(255,232,150,.75)'
+  c.lineWidth = 18
+  c.stroke(back)
+  // The shadow of Peep, of the head, and big shoulders
+  for (const [x, y, rx, ry, dark] of [[226, 480, 120, 20, 0.34], [240, 600, 128, 100, 0.3]] as const) {
+    c.fillStyle = `rgba(70,25,5,${dark})`
+    c.beginPath()
+    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
+    c.fill()
+  }
+  c.strokeStyle = 'rgba(70,25,5,.55)'
+  c.lineWidth = 5
+  c.stroke(new Path2D('M82 545 Q112 580 104 650 M398 545 Q368 580 376 650'))
+  c.restore()
+  c.strokeStyle = '#000'
+  c.lineWidth = 5
+  c.stroke(back)
+  // It throws its head up with every shout
+  const fur = c.createLinearGradient(0, -40, 0, 50)
+  fur.addColorStop(0, '#ffb84a')
+  fur.addColorStop(1, '#f08a22')
+  at(c, 240, 568 + step * 5 - shout * 9, 1.9, () => {
+    c.rotate(-Math.sin(turn) * 0.05 + shout * 0.05)
+    bullHead(c, fur, shout * 4 + Math.sin(turn * 2), snort < 0.35 ? 1.2 : 0)
+  })
+  c.restore()
+
+  // It snorts on every step
+  if (snort < 0.7) for (const [fill, more] of [['#000', 3.5], ['#fff', 0]] as const) for (const side of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const out = 1 - (1 - snort / 0.7) ** 2
+    const r = [15, 19, 13, 9][i]! * Math.sin(Math.min(1, snort / 0.7) * Math.PI) ** 0.7
+    if (r > 1.5) dot(c, fill, 240 + side * (46 + out * (44 + [0, 20, 40, 56][i]!)), 614 + [4, -5, 5, -4][i]! * out, r + more)
+  }
 }
 
 /** Peep's commemorative card, 500 by 700: what's in front, with nothing behind it. His photo stays as it is. */

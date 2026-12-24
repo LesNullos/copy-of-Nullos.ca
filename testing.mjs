@@ -66,24 +66,25 @@ const sampleCards = async (i) => Object.fromEntries(Object.entries(await allCard
 /** What the tester collected in their binder, until the server restarts. */
 const claimed = ['first-pack', 'lore']
 let packs = 3
-/** The tester's own cards, coins and progress. `crash` and `street` are what they did in Nullo Crash and Shack Street. */
-const collectionOf = async ({ crash, street }) => ({
+/** The tester's own cards, coins and progress. `crash`, `street` and `roo` are what they did in Nullo Crash, Shack Street and Bongaroo. */
+const collectionOf = async ({ crash, street, roo }) => ({
   name: TESTER.displayName, cards: await allCards(), coins: 1000, packs, special: {}, opened: 20, claimed, created: '2026-01-01T12:00:00Z',
   crashAll: { best: crash.best, met: crash.met },
   streetAll: { gain: street.gain, short: street.short, stocks: street.stocks, bell: street.bell, row: street.row, profit: street.profit },
-  secrets: [...(crash.secret ? ['secret-crash'] : []), ...(street.secret ? ['secret-street'] : [])],
+  rooAll: { drops: roo.drops, best: roo.best, sixes: roo.sixes, thirties: roo.thirties, cups: roo.cups, row: roo.row },
+  secrets: [...(crash.secret ? ['secret-crash'] : []), ...(street.secret ? ['secret-street'] : []), ...(roo.secret ? ['secret-roo'] : [])],
 })
 
 /**
  * What the server says to a signed-in player. Undefined for anything else: that's answered as usual. `done` gives what they did in Nullo
- * Crash and Shack Street, and `body` what was sent.
+ * Crash, Shack Street and Bongaroo, and `body` what was sent.
  */
 export async function testAnswer(method, name, query, done, body) {
   if (method === 'POST' && name === 'collection' && !query.size) {
     const { action, milestone } = await body()
     if (action !== 'claim' || typeof milestone !== 'string') return
     // The page never decides: what counts is what the server knows
-    const game = /^(crash|street)-/.exec(milestone)?.[1]
+    const game = /^(crash|street|roo)-/.exec(milestone)?.[1]
     if (claimed.includes(milestone) || (game && !done()[game].reached.includes(milestone))) return { refused: 'Nothing to collect there' }
     claimed.push(milestone)
     packs++

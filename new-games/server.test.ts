@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
@@ -10,6 +10,8 @@ import type { Drop } from '../games/plinko/game'
 import type { MarketState } from '../games/shack-street/game'
 import { LAST as STREET_LAST, MILESTONES, SECRET as STREET_SECRET } from './shack-street/milestones'
 import * as street from './shack-street/record'
+import { LAST as ROO_LAST, MILESTONES as ROO_GOALS, SECRET as ROO_SECRET } from './bongaroo/milestones'
+import * as roo from './bongaroo/record'
 import type { ClubState } from '../games/shared/club'
 import type { DayView } from './split-the-g/game'
 import { createGames } from './server'
@@ -20,7 +22,7 @@ import { judge } from './split-the-g/sim'
 const NOON = Date.parse('2026-12-23T17:00:00Z')
 const HOUR = 3_600_000
 
-/** Left and right in turn: every Plinko ball lands in the middle, where it loses. */
+/** Left and right in turn: every Bongaroo ball lands in the middle, where it loses. */
 const losing = () => {
   let left = false
   return () => ((left = !left) ? 0 : 0.9)
@@ -36,8 +38,8 @@ function setup(random = () => 0.5, file?: string, redo = false) {
 
 test('a drop or spin sent twice moves the coins once', () => {
   const { ann, club } = setup(Math.random)
-  const drop = ann<Drop>('plinko', 'drop', 'a', 10)
-  expect(ann('plinko', 'drop', 'a', 10)).toEqual(drop)
+  const drop = ann<Drop>('bongaroo', 'drop', 'a', 10)
+  expect(ann('bongaroo', 'drop', 'a', 10)).toEqual(drop)
   expect(club('ann').coins).toBe(1000 - 10 + drop.won)
   const spin = ann<Spin>('blow-the-shack', 'spin', 'a', 20)
   expect(ann('blow-the-shack', 'spin', 'a', 20)).toEqual(spin)
@@ -46,19 +48,19 @@ test('a drop or spin sent twice moves the coins once', () => {
 
 test("the same id from someone else is their own play, and coins don't mix", () => {
   const { ann, bob, club } = setup()
-  ann('plinko', 'drop', 'a', 10)
+  ann('bongaroo', 'drop', 'a', 10)
   expect(club('bob').coins).toBe(1000)
-  bob('plinko', 'drop', 'a', 100)
+  bob('bongaroo', 'drop', 'a', 100)
   expect(club('bob').coins).not.toBe(1000)
 })
 
 test('refuses a bet above the balance, and made-up bets', () => {
   const { ann, club } = setup(losing())
-  for (let i = 0; i < 100 && club('ann').coins >= 100; i++) ann('plinko', 'drop', `${i}`, 100)
+  for (let i = 0; i < 100 && club('ann').coins >= 100; i++) ann('bongaroo', 'drop', `${i}`, 100)
   const { coins } = club('ann')
-  expect(() => ann('plinko', 'drop', 'x', 100)).toThrow('more coins')
-  expect(() => ann('plinko', 'drop', 'y', -10)).toThrow('Pick one')
-  expect(() => ann('plinko', 'drop', 'y', 5)).toThrow('Pick one')
+  expect(() => ann('bongaroo', 'drop', 'x', 100)).toThrow('more coins')
+  expect(() => ann('bongaroo', 'drop', 'y', -10)).toThrow('Pick one')
+  expect(() => ann('bongaroo', 'drop', 'y', 5)).toThrow('Pick one')
   expect(() => ann('nullo-crash', 'bet', 1, 100)).toThrow('more coins')
   expect(() => ann('shack-street', 'open', 'up', 100)).toThrow('more coins')
   expect(club('ann').coins).toBe(coins)
@@ -66,7 +68,7 @@ test('refuses a bet above the balance, and made-up bets', () => {
 
 test('refuses calls that do not exist', () => {
   const { ann } = setup()
-  expect(() => ann('plinko', 'constructor')).toThrow('Unknown call')
+  expect(() => ann('bongaroo', 'constructor')).toThrow('Unknown call')
   expect(() => ann('toString', 'call')).toThrow('Unknown call')
 })
 
@@ -273,7 +275,7 @@ test("crash: the site's own list has the same milestones", () => {
 
 test('while testing, a milestone is only collected once it is reached, and once', async () => {
   const claim = (milestone: unknown, reached: string[]) =>
-    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ crash: { best: 0, met: 0, secret: false, reached }, street: { reached: [] } }), async () => ({ action: 'claim', milestone }))
+    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ crash: { best: 0, met: 0, secret: false, reached }, street: { reached: [] }, roo: { reached: [] } }), async () => ({ action: 'claim', milestone }))
   expect(await claim('crash-5', ['crash-2'])).toHaveProperty('refused')
   expect((await claim('crash-2', ['crash-2'])).collection).toMatchObject({ packs: 4, claimed: expect.arrayContaining(['crash-2']) })
   expect(await claim('crash-2', ['crash-2'])).toHaveProperty('refused')
@@ -358,7 +360,7 @@ test('split the G: while testing, you can drink again and the last one counts', 
 
 test('whoever is short gets back to 1000 the next day, not before', () => {
   const { time, ann, club } = setup(losing())
-  ann('plinko', 'drop', 'a', 100)
+  ann('bongaroo', 'drop', 'a', 100)
   const { coins } = club('ann')
   expect(coins).toBeLessThan(1000)
   time.now += HOUR
@@ -370,13 +372,26 @@ test('whoever is short gets back to 1000 the next day, not before', () => {
 test('everything is still there after a restart', () => {
   const file = join(mkdtempSync(join(tmpdir(), 'games-')), 'saved.json')
   const first = setup(Math.random, file)
-  const drop = first.ann<Drop>('plinko', 'drop', 'a', 50)
+  const drop = first.ann<Drop>('bongaroo', 'drop', 'a', 50)
   const { coins, pot } = first.club('ann')
   first.games.save()
   expect(readFileSync(file, 'utf8')).toContain('ann')
   const second = setup(Math.random, file)
-  expect(second.ann('plinko', 'drop', 'a', 50)).toEqual(drop)
+  expect(second.ann('bongaroo', 'drop', 'a', 50)).toEqual(drop)
   expect(second.club('ann')).toMatchObject({ coins, pot })
+})
+
+test('scores from when Bongaroo was called Plinko are kept', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'games-')), 'saved.json')
+  const first = setup(() => 0, file)
+  first.ann('bongaroo', 'drop', 'a', 10)
+  const { records } = first.club('ann')
+  first.games.save()
+  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('Bongaroo', 'Plinko'))
+  const { club } = setup(() => 0, file)
+  expect(records.Bongaroo).toBeDefined()
+  expect(club('ann').records).toEqual(records)
+  expect(club('ann').wins[0]!.game).toBe('Bongaroo')
 })
 
 test('a bonus only sells under its own name, so nobody gets one at the price of the other', () => {
@@ -387,16 +402,16 @@ test('a bonus only sells under its own name, so nobody gets one at the price of 
 
 test('a play sent again is still known after many plays by others', () => {
   const { ann, bob, club } = setup(Math.random)
-  const drop = ann<Drop>('plinko', 'drop', 'a', 10)
+  const drop = ann<Drop>('bongaroo', 'drop', 'a', 10)
   const { coins } = club('ann')
   for (let i = 0; i < 600; i++) {
     try {
-      bob('plinko', 'drop', `${i}`, 10)
+      bob('bongaroo', 'drop', `${i}`, 10)
     } catch {
       break
     }
   }
-  expect(ann('plinko', 'drop', 'a', 10)).toEqual(drop)
+  expect(ann('bongaroo', 'drop', 'a', 10)).toEqual(drop)
   expect(club('ann').coins).toBe(coins)
 })
 
@@ -421,16 +436,16 @@ test('split the G: a gulp that runs past midnight still counts as a personal bes
 test('the ranking of a game has the best score of each player, best first, and no ids', () => {
   const { ann, bob } = setup(Math.random)
   for (let i = 0; i < 40; i++) {
-    ann('plinko', 'drop', `a${i}`, 10)
-    bob('plinko', 'drop', `b${i}`, 10)
+    ann('bongaroo', 'drop', `a${i}`, 10)
+    bob('bongaroo', 'drop', `b${i}`, 10)
   }
   const all = ann<Record<string, { name: string; mine: boolean; text: string }[]>>('leaders', 'all')
-  expect(Object.keys(all)).toEqual(['split-the-g', 'nullo-crash', 'blow-the-shack', 'shack-street', 'plinko'])
+  expect(Object.keys(all)).toEqual(['split-the-g', 'nullo-crash', 'blow-the-shack', 'shack-street', 'bongaroo'])
   expect(all['split-the-g']).toEqual([])
-  const scores = all.plinko!.map(({ text }) => parseFloat(text))
+  const scores = all.bongaroo!.map(({ text }) => parseFloat(text))
   expect(scores).toEqual([...scores].sort((a, b) => b - a))
-  expect(all.plinko!.filter(({ mine }) => mine)).toHaveLength(1)
-  expect(Object.keys(all.plinko![0]!)).toEqual(['name', 'mine', 'text'])
+  expect(all.bongaroo!.filter(({ mine }) => mine)).toHaveLength(1)
+  expect(Object.keys(all.bongaroo![0]!)).toEqual(['name', 'mine', 'text'])
 })
 
 test('every game adds to the jackpot, once per play', () => {
@@ -442,8 +457,8 @@ test('every game adds to the jackpot, once per play', () => {
     before = pot
     return more
   }
-  ann('plinko', 'drop', 'a', 100)
-  ann('plinko', 'drop', 'a', 100)
+  ann('bongaroo', 'drop', 'a', 100)
+  ann('bongaroo', 'drop', 'a', 100)
   expect(added()).toBe(1)
   ann('blow-the-shack', 'spin', 'a', 100)
   expect(added()).toBe(1)
@@ -527,4 +542,67 @@ test("street: the site's own list has the same milestones", () => {
   const site = readFileSync('public/assets/index-BoLM1i0I.js', 'utf8')
   for (const { id, tier, title, detail } of [...MILESTONES, STREET_LAST]) expect(site).toContain(`{id:\`${id}\`,tier:\`${tier}\`,group:\`street\`,title:\`${title}\`,detail:\`${detail}\``)
   expect(site).toContain(`{id:\`${STREET_SECRET.id}\`,game:\`street\`,title:\`${STREET_SECRET.title}\`,detail:\`${STREET_SECRET.detail}\``)
+})
+
+/** L is left, R is right. */
+const way = (path: string, won: number): Drop => ({ path: [...path].map((x) => x === 'R'), won })
+test('bongaroo: milestones count cups, big hits and profits in a row, for good', () => {
+  const all: roo.Records = {}
+  const mine = () => roo.progressOf(all, 'ann')
+  roo.count(all, 'ann', 10, way('LLLLLLLLLL', 300))
+  expect(mine()).toMatchObject({ drops: 1, best: 30, sixes: 1, thirties: 1, cups: 1, row: 1, slots: [0] })
+  roo.count(all, 'ann', 10, way('RRRRRRRRRR', 300))
+  // The same cup by another way
+  roo.count(all, 'ann', 10, way('RLLLLLLLLL', 60))
+  roo.count(all, 'ann', 10, way('LRLLLLLLLL', 60))
+  expect(mine()).toMatchObject({ drops: 4, best: 30, sixes: 4, thirties: 2, cups: 3, row: 4 })
+  roo.count(all, 'ann', 10, way('LLRRRRRLLL', 3))
+  roo.count(all, 'ann', 10, way('LLLRRRLLLL', 12))
+  expect(mine()).toMatchObject({ row: 4, cups: 5, secret: false })
+  expect(roo.progressOf(all, 'bob')).toMatchObject({ drops: 0, slots: [], secret: false })
+})
+
+test('bongaroo: the secret mission is a zigzag from the first cap to the last', () => {
+  const found = (path: string) => {
+    const all: roo.Records = {}
+    roo.count(all, 'ann', 10, way(path, 3))
+    return roo.progressOf(all, 'ann').secret
+  }
+  expect(found('LRLRLRLRLR')).toBe(true)
+  expect(found('RLRLRLRLRL')).toBe(true)
+  expect(found('LRLRLRLRRL')).toBe(false)
+  expect(found('LLLLLLLLLL')).toBe(false)
+})
+
+test('bongaroo: a drop sent twice counts once, a refused one never, and it is still there after a restart', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'games-')), 'saved.json')
+  const first = setup(() => 0, file)
+  first.ann('bongaroo', 'drop', 'a', 10)
+  first.ann('bongaroo', 'drop', 'a', 10)
+  expect(() => first.ann('bongaroo', 'drop', 'b', 7)).toThrow('Pick one')
+  expect(first.games.rooProgress('ann')).toMatchObject({ drops: 1, reached: ['roo-best-6', 'roo-best-30'] })
+  first.games.save()
+  expect(setup(() => 0, file).ann('bongaroo', 'progress')).toMatchObject({ drops: 1, thirties: 1 })
+  expect(first.games.rooProgress('bob').reached).toEqual([])
+})
+
+test('bongaroo: a player without coins gets no progress', () => {
+  const { ann, games } = setup(losing())
+  for (let i = 0; i < 100; i++) {
+    try {
+      ann('bongaroo', 'drop', `${i}`, 100)
+    } catch {
+      break
+    }
+  }
+  const { drops } = games.rooProgress('ann')
+  expect(() => ann('bongaroo', 'drop', 'more', 100)).toThrow('more coins')
+  expect(games.rooProgress('ann').drops).toBe(drops)
+})
+
+test("bongaroo: the site's own list has the same milestones", () => {
+  const site = readFileSync('public/assets/index-BoLM1i0I.js', 'utf8')
+  for (const { id, tier, title, detail } of [...ROO_GOALS, ROO_LAST]) expect(site).toContain(`{id:\`${id}\`,tier:\`${tier}\`,group:\`roo\`,title:\`${title}\`,detail:\`${detail}\``)
+  expect(site).toContain(`{id:\`${ROO_SECRET.id}\`,game:\`roo\`,title:\`${ROO_SECRET.title}\`,detail:\`${ROO_SECRET.detail}\``)
+  expect(site).toContain(`{id:\`${ROO_LAST.card}\``)
 })

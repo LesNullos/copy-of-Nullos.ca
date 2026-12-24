@@ -620,7 +620,7 @@ var GOALS = [
 	crew$1(FRIENDS.length, "gooner", "Full Crew", `Meet all ${FRIENDS.length} friends, Sim on the Moon too`)
 ];
 /** The last one, for whoever has all the others. It gives this card too. */
-var LAST$1 = {
+var LAST$2 = {
 	id: "crash-card",
 	tier: "crown",
 	title: "Brand Card",
@@ -636,11 +636,11 @@ var SECRET$1 = {
 	ms: 100
 };
 /** Whole steps, for a bar. */
-var have$1 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+var have$2 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
 /** The ids of everything reached. The server checks this again before it gives anything. */
-function reached$1(progress) {
-	const done = GOALS.filter((goal) => have$1(goal, progress) >= goal.need).map((goal) => goal.id);
-	return done.length === GOALS.length ? [...done, LAST$1.id] : done;
+function reached$2(progress) {
+	const done = GOALS.filter((goal) => have$2(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === GOALS.length ? [...done, LAST$2.id] : done;
 }
 // new-games/nullo-crash/air.ts
 var newAir = () => ({
@@ -894,6 +894,77 @@ var SLOTS = [
 ];
 var slotOf = (path) => path.filter(Boolean).length;
 var payout = (bet, slot) => Math.floor(bet * SLOTS[slot] + 1e-9);
+// new-games/bongaroo/milestones.ts
+var goal$1 = (of, need, tier, title, detail) => ({
+	id: `roo-${of}-${need}`,
+	tier,
+	title,
+	detail,
+	of,
+	need
+});
+/**
+* How long they take, on average: 6x comes once in 51 drops and 30x once in 512. 4 profits in a row take about 110 drops and 6 about 930,
+* and every cup about 1500. All of them together are a grind of thousands of drops.
+*/
+var MILESTONES$1 = [
+	goal$1("drops", 100, "uncommon", "Hop Along", "Drop 100 kangaroos"),
+	goal$1("best", 6, "uncommon", "Big Hop", "Land in a 6x cup"),
+	goal$1("row", 4, "rare", "On the Bounce", "Make a profit 4 drops in a row"),
+	goal$1("sixes", 6, "rare", "Six Pack", "Hit 6x or better 6 times"),
+	goal$1("drops", 1e3, "rare", "Bongaroo Race", "Drop 1000 kangaroos"),
+	goal$1("best", 30, "epic", "Golden Kangaroo", "Land in a 30x cup"),
+	goal$1("row", 6, "epic", "Unstoppaboo", "Make a profit 6 drops in a row"),
+	goal$1("cups", SLOTS.length, "lore", "Bottoms Up", `Land in all ${SLOTS.length} cups`),
+	goal$1("thirties", 5, "gooner", "King of the Pouch", "Hit 30x 5 times")
+];
+/** The last one, for whoever has all the others. It gives this card too. */
+var LAST$1 = {
+	id: "roo-card",
+	tier: "crown",
+	title: "Jesse Card",
+	detail: "Reach every Bongaroo milestone",
+	card: "jesse-roo"
+};
+/** Whole steps, for a bar. */
+var have$1 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+/** The ids of everything reached. The server checks this again before it gives anything. */
+function reached$1(progress) {
+	const done = MILESTONES$1.filter((goal) => have$1(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === MILESTONES$1.length ? [...done, LAST$1.id] : done;
+}
+// new-games/bongaroo/record.ts
+var fresh$1 = () => ({
+	drops: 0,
+	best: 0,
+	sixes: 0,
+	thirties: 0,
+	row: 0,
+	streak: 0,
+	slots: [],
+	secret: false
+});
+/** Call once for every drop that was paid, never again for the same `id`. */
+function count$1(records, playerId, bet, { path, won }) {
+	const mine = records[playerId] ??= fresh$1();
+	const slot = slotOf(path);
+	const pays = SLOTS[slot];
+	mine.drops++;
+	mine.best = Math.max(mine.best, pays);
+	if (pays >= 6) mine.sixes++;
+	if (pays >= 30) mine.thirties++;
+	if (!mine.slots.includes(slot)) mine.slots.push(slot);
+	mine.streak = won > bet ? mine.streak + 1 : 0;
+	mine.row = Math.max(mine.row, mine.streak);
+	if (path.every((right, i) => !i || right !== path[i - 1])) mine.secret = true;
+}
+function progressOf$1(records, playerId) {
+	const { streak: _, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh$1();
+	return {
+		...mine,
+		cups: mine.slots.length
+	};
+}
 // games/plinko/server.ts
 /** `random` gives numbers from 0 up to, but not including, 1. */
 function drop(bet, random) {
@@ -1702,6 +1773,18 @@ var START_COINS = 1e3;
 /** Results kept for each player, to answer a phone that asks again. */
 var KEPT_RESULTS = 100;
 var SAVE_MS = 1e3;
+/** Bongaroo was called Plinko: scores and wins saved under that name move along. */
+function renamed(saved) {
+	const wins = [...saved.club.wins];
+	for (const { records, best } of saved.club.accounts) {
+		if (best) wins.push(best);
+		if (!records?.Plinko) continue;
+		records.Bongaroo ??= records.Plinko;
+		delete records.Plinko;
+	}
+	for (const win of wins) if (win.game === "Plinko") win.game = "Bongaroo";
+	return saved;
+}
 function load(file, now) {
 	const fresh = {
 		club: newClub(now),
@@ -1710,15 +1793,16 @@ function load(file, now) {
 		paidBets: [],
 		air: newAir(),
 		street: {},
+		roo: {},
 		drops: [],
 		spins: []
 	};
 	if (!file) return fresh;
 	try {
-		return {
+		return renamed({
 			...fresh,
 			...JSON.parse(readFileSync(file, "utf8"))
-		};
+		});
 	} catch (e) {
 		if (e.code === "ENOENT") return fresh;
 		throw new Error(`Can't read ${file}. Fix it, or delete it to start over.`, { cause: e });
@@ -1730,7 +1814,7 @@ var TITLES = {
 	"nullo-crash": "Nullo Crash",
 	"blow-the-shack": "Blow the Shack",
 	"shack-street": "Shack Street",
-	plinko: "Plinko"
+	bongaroo: "Bongaroo"
 };
 /** Coins the house adds to the jackpot for every finished pint, since a pint is free. The other games add a share of each bet. */
 var PINT_ADDS = 10;
@@ -1964,15 +2048,19 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				}
 			};
 		},
-		plinko: (me) => ({ drop: (id, bet) => once(saved.drops, me.id, id, () => {
-			const result = drop(bet, random);
-			take(bank, me.id, bet);
-			pay(bank, me.id, result.won);
-			recordBet(bank, me.id, "Plinko", bet, result.won);
-			brag(me.id, "Plinko", bet, result.won, 6);
-			feedPot(bank, bet);
-			return result;
-		}) }),
+		bongaroo: (me) => ({
+			progress: () => progressOf$1(saved.roo, me.id),
+			drop: (id, bet) => once(saved.drops, me.id, id, () => {
+				const result = drop(bet, random);
+				take(bank, me.id, bet);
+				pay(bank, me.id, result.won);
+				recordBet(bank, me.id, "Bongaroo", bet, result.won);
+				brag(me.id, "Bongaroo", bet, result.won, 6);
+				count$1(saved.roo, me.id, bet, result);
+				feedPot(bank, bet);
+				return result;
+			})
+		}),
 		"blow-the-shack": (me) => ({ spin: (id, bet, buy) => once(saved.spins, me.id, id, () => {
 			if (buy != null && typeof buy !== "string") throw new Error("Unknown bonus.");
 			const result = spin(bet, random, buy);
@@ -2023,7 +2111,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			};
 			return {
 				...progress,
-				reached: reached$1(progress)
+				reached: reached$2(progress)
 			};
 		},
 		/** The same for Shack Street. */
@@ -2033,6 +2121,14 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			return {
 				...progress,
 				reached: reached(progress)
+			};
+		},
+		/** The same for Bongaroo. */
+		rooProgress(playerId) {
+			const progress = progressOf$1(saved.roo, playerId);
+			return {
+				...progress,
+				reached: reached$1(progress)
 			};
 		},
 		/** Runs from start to end without waiting for anything, so two calls can never mix. */

@@ -11,6 +11,26 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: milestones for Bongaroo, and a better mouth for Peep
+
+- **Milestones for Bongaroo.** New `milestones.ts`, `record.ts`, `api.ts` and `MilestoneSheet.vue`, and edited `BongarooPage.vue`, `StatBoxes.vue` and `showcase.ts` (it draws the card too), in `new-games/bongaroo/`.
+  Edited `new-games/server.ts`, `new-games/server.test.ts`, `new-games/main.ts`, `server.mjs` and `testing.mjs`. In `public/`: the rows, the card and the secret mission in `assets/index-BoLM1i0I.js`, the name of the game in
+  `assets/BinderPage-1oXi_aVy.js`, and new `images/cards/alt/jesse-roo.webp` and `images/cards/alt/jesse-roo-bg.webp`.
+- **Peep's mouth** glides from sound to sound, with teeth, a tongue and a bigger shout. New `mouth.ts` in `new-games/shack-street/` draws it for the game and for the tile, and edited `peep.ts`, `PeepCall.vue` and `showcase.ts` there.
+- **The tile of Shack Street is polished:** a low sun behind Peep, and a bull with round glasses that throws its head up at every shout. New `new-games/shack-street.webp` and `new-games/shack-street-moving.webp`.
+- To undo one of these, put its files back from Git, delete the new ones, and build. The Bongaroo folder isn't in 40b5e9b yet: without the milestones, only leave `progress` out of `new-games/server.ts`, and take the `roo` rows out of `index-BoLM1i0I.js`.
+
+### December 23, 2026: Plinko becomes Bongaroo, with Jesse, and a calmer Moon
+
+- **Bongaroo.** New folder `new-games/bongaroo/`: the page, the scene, the drawings, and `showcase.ts`, which draws the tile (Jesse in the pouch of a hopping kangaroo with the same glasses). It replaces the page in `games/plinko/`, which stays untouched and still has the rules, the odds and the server part.
+  Edited `new-games/main.ts`, `new-games/server.ts` (the name, and `renamed`, which moves scores saved under "Plinko" along), `new-games/server.test.ts` and `public/site-options.js`. The address is now `/bongaroo`.
+  In `public/`: `new-games/plinko.webp` is gone, and new `new-games/bongaroo.webp` and `new-games/bongaroo-moving.webp`.
+- **Long names on the tiles** get smaller letters: `fitTitle` in `public/new-games/tiles.js`.
+- **A simpler tile for Shack Street:** Peep rides the bull and yells into his megaphone, and the prices jump. Edited `showcase.ts` in `new-games/shack-street/`, and new `new-games/shack-street.webp` and
+  `new-games/shack-street-moving.webp`. The street of shacks is now only on Peep's card.
+- **The tile of Nullo Crash is calmer:** no trophy, no flag and no signs to the Shack anymore. Edited `new-games/nullo-crash/showcase.ts`, and new `new-games/nullo-crash.webp` and `new-games/nullo-crash-moving.webp`.
+- To undo it, put these files back from Git (40b5e9b), delete the new ones, and build. Scores already moved to "Bongaroo" then have to be renamed back in `.new-games.json`.
+
 ### December 23, 2026: milestones for Shack Street, Brand on the Moon, and the count on the menu button
 
 - **Milestones for Shack Street.** New `milestones.ts`, `record.ts`, `api.ts` and `MilestoneSheet.vue`, and edited `ShackStreetPage.vue`, `StatBoxes.vue`, `market.ts` and `showcase.ts` (it draws the card too), in `new-games/shack-street/`.

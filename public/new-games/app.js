@@ -14,16 +14,16 @@ var t = {}, n = [], r = () => {}, i = () => !1, a = (e) => e.charCodeAt(0) === 1
 		let i = t[r];
 		return i === void 0 ? (++n > E && (t = /* @__PURE__ */ Object.create(null), n = 1), t[r] = e(r)) : i;
 	});
-}, te = /-\w/g, D = /* @__PURE__ */ ee((e) => e.replace(te, (e) => e.slice(1).toUpperCase())), ne = /\B([A-Z])/g, O = /* @__PURE__ */ ee((e) => e.replace(ne, "-$1").toLowerCase()), k = /* @__PURE__ */ ee((e) => e.charAt(0).toUpperCase() + e.slice(1)), A = /* @__PURE__ */ ee((e) => e ? `on${k(e)}` : ""), re = (e, t) => !Object.is(e, t), j = (e, ...t) => {
+}, te = /-\w/g, D = /* @__PURE__ */ ee((e) => e.replace(te, (e) => e.slice(1).toUpperCase())), O = /\B([A-Z])/g, k = /* @__PURE__ */ ee((e) => e.replace(O, "-$1").toLowerCase()), A = /* @__PURE__ */ ee((e) => e.charAt(0).toUpperCase() + e.slice(1)), j = /* @__PURE__ */ ee((e) => e ? `on${A(e)}` : ""), ne = (e, t) => !Object.is(e, t), M = (e, ...t) => {
 	for (let n = 0; n < e.length; n++) e[n](...t);
-}, ie = (e, t, n, r = !1) => {
+}, re = (e, t, n, r = !1) => {
 	Object.defineProperty(e, t, {
 		configurable: !0,
 		enumerable: !1,
 		writable: r,
 		value: n
 	});
-}, M = (e) => {
+}, ie = (e) => {
 	let t = parseFloat(e);
 	return isNaN(t) ? e : t;
 }, ae = (e) => {
@@ -294,7 +294,7 @@ function lt(e) {
 	try {
 		ot(e);
 		let n = e.fn(e._value);
-		(t.version === 0 || re(n, e._value)) && (e.flags |= 128, e._value = n, t.version++);
+		(t.version === 0 || ne(n, e._value)) && (e.flags |= 128, e._value = n, t.version++);
 	} catch (e) {
 		throw t.version++, e;
 	} finally {
@@ -620,7 +620,7 @@ var gn = class {
 			if (!/* @__PURE__ */ mr(n) && !/* @__PURE__ */ pr(n) && (i = /* @__PURE__ */ gr(i), n = /* @__PURE__ */ gr(n)), !a && /* @__PURE__ */ yr(i) && !/* @__PURE__ */ yr(n)) return e || (i.value = n), !0;
 		}
 		let o = a ? Number(t) < e.length : u(e, t), s = Reflect.set(e, t, n, /* @__PURE__ */ yr(e) ? e : r);
-		return e === /* @__PURE__ */ gr(r) && s && (o ? re(n, i) && Et(e, "set", t, n, i) : Et(e, "add", t, n)), s;
+		return e === /* @__PURE__ */ gr(r) && s && (o ? ne(n, i) && Et(e, "set", t, n, i) : Et(e, "add", t, n)), s;
 	}
 	deleteProperty(e, t) {
 		let n = u(e, t), r = e[t], i = Reflect.deleteProperty(e, t);
@@ -668,7 +668,7 @@ function En(e, t) {
 	let n = {
 		get(n) {
 			let r = this.__v_raw, i = /* @__PURE__ */ gr(r), a = /* @__PURE__ */ gr(n);
-			e || (re(n, a) && Tt(i, "get", n), Tt(i, "get", a));
+			e || (ne(n, a) && Tt(i, "get", n), Tt(i, "get", a));
 			let { has: o } = Cn(i), s = t ? Sn : e ? vr : _r;
 			if (o.call(i, n)) return s(r.get(n));
 			if (o.call(i, a)) return s(r.get(a));
@@ -680,7 +680,7 @@ function En(e, t) {
 		},
 		has(t) {
 			let n = this.__v_raw, r = /* @__PURE__ */ gr(n), i = /* @__PURE__ */ gr(t);
-			return e || (re(t, i) && Tt(r, "has", t), Tt(r, "has", i)), t === i ? n.has(t) : n.has(t) || n.has(i);
+			return e || (ne(t, i) && Tt(r, "has", t), Tt(r, "has", i)), t === i ? n.has(t) : n.has(t) || n.has(i);
 		},
 		forEach(n, r) {
 			let i = this, a = i.__v_raw, o = /* @__PURE__ */ gr(a), s = t ? Sn : e ? vr : _r;
@@ -695,14 +695,14 @@ function En(e, t) {
 	} : {
 		add(e) {
 			let n = /* @__PURE__ */ gr(this), r = Cn(n), i = /* @__PURE__ */ gr(e), a = !t && !/* @__PURE__ */ mr(e) && !/* @__PURE__ */ pr(e) ? i : e;
-			return r.has.call(n, a) || re(e, a) && r.has.call(n, e) || re(i, a) && r.has.call(n, i) || (n.add(a), Et(n, "add", a, a)), this;
+			return r.has.call(n, a) || ne(e, a) && r.has.call(n, e) || ne(i, a) && r.has.call(n, i) || (n.add(a), Et(n, "add", a, a)), this;
 		},
 		set(e, n) {
 			t || /* @__PURE__ */ mr(n) || /* @__PURE__ */ pr(n) || (n = /* @__PURE__ */ gr(n));
 			let r = /* @__PURE__ */ gr(this), { has: i, get: a } = Cn(r), o = i.call(r, e);
 			o ||= (e = /* @__PURE__ */ gr(e), i.call(r, e));
 			let s = a.call(r, e);
-			return r.set(e, n), o ? re(n, s) && Et(r, "set", e, n, s) : Et(r, "add", e, n), this;
+			return r.set(e, n), o ? ne(n, s) && Et(r, "set", e, n, s) : Et(r, "add", e, n), this;
 		},
 		delete(e) {
 			let t = /* @__PURE__ */ gr(this), { has: n, get: r } = Cn(t), i = n.call(t, e);
@@ -798,7 +798,7 @@ var xr = class {
 	}
 	set value(e) {
 		let t = this._rawValue, n = this.__v_isShallow || /* @__PURE__ */ mr(e) || /* @__PURE__ */ pr(e);
-		e = n ? e : /* @__PURE__ */ gr(e), re(e, t) && (this._rawValue = e, this._value = n ? e : _r(e), this.dep.trigger());
+		e = n ? e : /* @__PURE__ */ gr(e), ne(e, t) && (this._rawValue = e, this._value = n ? e : _r(e), this.dep.trigger());
 	}
 };
 function H(e) {
@@ -897,7 +897,7 @@ function ii(e, n, i = t) {
 		if (!w && g.flags & 1 && (g.dirty || e)) {
 			if (n) {
 				let t = g.run();
-				if (e || o || b || (x ? t.some((e, t) => re(e, T[t])) : re(t, T))) {
+				if (e || o || b || (x ? t.some((e, t) => ne(e, T[t])) : ne(t, T))) {
 					let e = ni;
 					mt();
 					try {
@@ -1476,14 +1476,14 @@ function ns(e, t, n = !0, r = !1) {
 		let n = i.type;
 		if (e === Eo) {
 			let e = nd(n, !1);
-			if (e && (e === t || e === D(t) || e === k(D(t)))) return n;
+			if (e && (e === t || e === D(t) || e === A(D(t)))) return n;
 		}
 		let a = rs(i[e] || n[e], t) || rs(i.appContext[e], t);
 		return !a && r ? n : a;
 	}
 }
 function rs(e, t) {
-	return e && (e[t] || e[D(t)] || e[k(D(t))]);
+	return e && (e[t] || e[D(t)] || e[A(D(t))]);
 }
 function is(e, t, n, r) {
 	let i, a = n && n[r], o = d(e);
@@ -1594,7 +1594,7 @@ var fs = !0;
 function ps(e) {
 	let t = _s(e), n = e.proxy, i = e.ctx;
 	fs = !1, t.beforeCreate && hs(t.beforeCreate, e, "bc");
-	let { data: a, computed: o, methods: s, watch: c, provide: l, inject: u, created: f, beforeMount: p, mounted: m, beforeUpdate: g, updated: _, activated: y, deactivated: b, beforeDestroy: x, beforeUnmount: S, destroyed: C, unmounted: w, render: T, renderTracked: E, renderTriggered: ee, errorCaptured: te, serverPrefetch: D, expose: ne, inheritAttrs: O, components: k, directives: A, filters: re } = t;
+	let { data: a, computed: o, methods: s, watch: c, provide: l, inject: u, created: f, beforeMount: p, mounted: m, beforeUpdate: g, updated: _, activated: y, deactivated: b, beforeDestroy: x, beforeUnmount: S, destroyed: C, unmounted: w, render: T, renderTracked: E, renderTriggered: ee, errorCaptured: te, serverPrefetch: D, expose: O, inheritAttrs: k, components: A, directives: j, filters: ne } = t;
 	if (u && ms(u, i, null), s) for (let e in s) {
 		let t = s[e];
 		h(t) && (i[e] = t.bind(n));
@@ -1623,13 +1623,13 @@ function ps(e) {
 		});
 	}
 	f && hs(f, e, "c");
-	function j(e, t) {
+	function M(e, t) {
 		d(t) ? t.forEach((t) => e(t.bind(n))) : t && e(t.bind(n));
 	}
-	if (j(go, p), j(_o, m), j(vo, g), j(yo, _), j(lo, y), j(uo, b), j(To, te), j(wo, E), j(Co, ee), j(bo, S), j(xo, w), j(So, D), d(ne)) {
-		if (ne.length) {
+	if (M(go, p), M(_o, m), M(vo, g), M(yo, _), M(lo, y), M(uo, b), M(To, te), M(wo, E), M(Co, ee), M(bo, S), M(xo, w), M(So, D), d(O)) {
+		if (O.length) {
 			let t = e.exposed ||= {};
-			ne.forEach((e) => {
+			O.forEach((e) => {
 				Object.defineProperty(t, e, {
 					get: () => n[e],
 					set: (t) => n[e] = t,
@@ -1638,7 +1638,7 @@ function ps(e) {
 			});
 		} else e.exposed ||= {};
 	}
-	T && e.render === r && (e.render = T), O != null && (e.inheritAttrs = O), k && (e.components = k), A && (e.directives = A), D && no(e);
+	T && e.render === r && (e.render = T), k != null && (e.inheritAttrs = k), A && (e.components = A), j && (e.directives = j), D && no(e);
 }
 function ms(e, t, n = r) {
 	d(e) && (e = xs(e));
@@ -1817,7 +1817,7 @@ function ec(e, t) {
 }
 var tc = null;
 function nc(e, n, r = t) {
-	let i = hu(), a = D(n), o = O(n), s = rc(e, a), c = function(e) {
+	let i = hu(), a = D(n), o = k(n), s = rc(e, a), c = function(e) {
 		return new wr(e);
 	}((s, c) => {
 		let l, u = t, d;
@@ -1825,16 +1825,16 @@ function nc(e, n, r = t) {
 			return fa(e, null, { flush: "sync" });
 		}(() => {
 			let t = e[a];
-			re(l, t) && (l = t, c());
+			ne(l, t) && (l = t, c());
 		}), {
 			get() {
 				return s(), r.get ? r.get(l) : l;
 			},
 			set(e) {
 				let s = r.set ? r.set(e) : e;
-				if (!re(s, l) && !(u !== t && re(e, u))) return;
+				if (!ne(s, l) && !(u !== t && ne(e, u))) return;
 				let f = i.vnode.props, p = !!(f && (n in f || a in f || o in f) && (`onUpdate:${n}` in f || `onUpdate:${a}` in f || `onUpdate:${o}` in f));
-				p || (l = e, c()), i.emit(`update:${n}`, s), re(e, u) && (re(e, s) && !re(s, d) || p && u !== t && !re(s, l)) && c(), u = e, d = s;
+				p || (l = e, c()), i.emit(`update:${n}`, s), ne(e, u) && (ne(e, s) && !ne(s, d) || p && u !== t && !ne(s, l)) && c(), u = e, d = s;
 			}
 		};
 	});
@@ -1848,13 +1848,13 @@ function nc(e, n, r = t) {
 		} };
 	}, c;
 }
-var rc = (e, t) => t === "modelValue" || t === "model-value" ? e.modelModifiers : e[`${t}Modifiers`] || e[`${D(t)}Modifiers`] || e[`${O(t)}Modifiers`];
+var rc = (e, t) => t === "modelValue" || t === "model-value" ? e.modelModifiers : e[`${t}Modifiers`] || e[`${D(t)}Modifiers`] || e[`${k(t)}Modifiers`];
 function ic(e, n, ...r) {
 	if (e.isUnmounted) return;
 	let i = e.vnode.props || t, a = r, o = n.startsWith("update:"), s = o && rc(i, n.slice(7));
-	s && (s.trim && (a = r.map((e) => g(e) ? e.trim() : e)), s.number && (a = a.map(M)));
-	let c, l = i[c = A(n)] || i[c = A(D(n))];
-	!l && o && (l = i[c = A(O(n))]), l && si(l, e, 6, a);
+	s && (s.trim && (a = r.map((e) => g(e) ? e.trim() : e)), s.number && (a = a.map(ie)));
+	let c, l = i[c = j(n)] || i[c = j(D(n))];
+	!l && o && (l = i[c = j(k(n))]), l && si(l, e, 6, a);
 	let u = i[c + "Once"];
 	if (u) {
 		if (!e.emitted) e.emitted = {};
@@ -1877,7 +1877,7 @@ function oc(e, t, n = !1) {
 	return !a && !c ? (v(e) && r.set(e, null), null) : (d(a) ? a.forEach((e) => o[e] = null) : s(o, a), v(e) && r.set(e, o), o);
 }
 function sc(e, t) {
-	return !e || !a(t) ? !1 : (t = t.slice(2), t = t === "Once" ? t : t.replace(/Once$/, ""), u(e, t[0].toLowerCase() + t.slice(1)) || u(e, O(t)) || u(e, t));
+	return !e || !a(t) ? !1 : (t = t.slice(2), t = t === "Once" ? t : t.replace(/Once$/, ""), u(e, t[0].toLowerCase() + t.slice(1)) || u(e, k(t)) || u(e, t));
 }
 function cc(e) {
 	let { type: t, vnode: n, proxy: r, withProxy: i, propsOptions: [a], slots: s, attrs: c, emit: l, render: u, renderCache: d, props: f, data: p, setupState: m, ctx: h, inheritAttrs: g } = e, _ = ra(e), v, y;
@@ -1992,7 +1992,7 @@ function bc(e, t, n, r) {
 	} else {
 		xc(e, t, i, a) && (l = !0);
 		let r;
-		for (let a in s) t && (u(t, a) || (r = O(a)) !== a && u(t, r)) || (c ? n && (n[a] !== void 0 || n[r] !== void 0) && (i[a] = Sc(c, s, a, void 0, e, !0)) : delete i[a]);
+		for (let a in s) t && (u(t, a) || (r = k(a)) !== a && u(t, r)) || (c ? n && (n[a] !== void 0 || n[r] !== void 0) && (i[a] = Sc(c, s, a, void 0, e, !0)) : delete i[a]);
 		if (a !== s) for (let e in a) t && u(t, e) || (delete a[e], l = !0);
 	}
 	l && Et(e.attrs, "set", "");
@@ -2029,7 +2029,7 @@ function Sc(e, t, n, r, i, a) {
 			} else r = e;
 			i.ce && i.ce._setProp(n, r);
 		}
-		o[0] && (a && !e ? r = !1 : o[1] && (r === "" || r === O(n)) && (r = !0));
+		o[0] && (a && !e ? r = !1 : o[1] && (r === "" || r === k(n)) && (r = !0));
 	}
 	return r;
 }
@@ -2097,7 +2097,7 @@ var Ec = (e) => e === "_" || e === "_ctx" || e === "$stable", el = (e) => d(e) ?
 	let r = e.slots = _c();
 	if (e.vnode.shapeFlag & 32) {
 		let e = t._;
-		e ? (il(r, t, n), n && ie(r, "_", e, !0)) : nl(t, r);
+		e ? (il(r, t, n), n && re(r, "_", e, !0)) : nl(t, r);
 	} else t && rl(e, t);
 }, ol = (e, n, r) => {
 	let { vnode: i, slots: a } = e, o = !0, s = t;
@@ -2127,9 +2127,9 @@ function cl(e, i) {
 				e ?? x(t, r, i, s);
 				break;
 			case U:
-				k(e, t, r, i, a, o, s, c, l);
+				A(e, t, r, i, a, o, s, c, l);
 				break;
-			default: f & 1 ? w(e, t, r, i, a, o, s, c, l) : f & 6 ? A(e, t, r, i, a, o, s, c, l) : (f & 64 || f & 128) && u.process(e, t, r, i, a, o, s, c, l, me);
+			default: f & 1 ? w(e, t, r, i, a, o, s, c, l) : f & 6 ? j(e, t, r, i, a, o, s, c, l) : (f & 64 || f & 128) && u.process(e, t, r, i, a, o, s, c, l, me);
 		}
 		d != null && a ? ao(d, e && e.ref, o, t || e, !t) : d == null && e && e.ref != null && ao(e.ref, null, o, e, !0);
 	}, y = (e, t, n, r) => {
@@ -2193,8 +2193,8 @@ function cl(e, i) {
 		let l = n.el = e.el, { patchFlag: u, dynamicChildren: d, dirs: f } = n;
 		u |= e.patchFlag & 16;
 		let m = e.props || t, h = n.props || t, g;
-		if (r && ul(r, !1), (g = h.onVnodeBeforeUpdate) && uu(g, r, n, e), f && oa(n, e, r, "beforeUpdate"), r && ul(r, !0), d && (!e.dynamicChildren || e.dynamicChildren.length !== d.length) && (u = 0, s = !1, d = null), (m.innerHTML && h.innerHTML == null || m.textContent && h.textContent == null) && p(l, ""), d ? ne(e.dynamicChildren, d, l, r, i, ll(n, a), o) : s || oe(e, n, l, null, r, i, ll(n, a), o, !1), u > 0) {
-			if (u & 16) O(l, m, h, r, a);
+		if (r && ul(r, !1), (g = h.onVnodeBeforeUpdate) && uu(g, r, n, e), f && oa(n, e, r, "beforeUpdate"), r && ul(r, !0), d && (!e.dynamicChildren || e.dynamicChildren.length !== d.length) && (u = 0, s = !1, d = null), (m.innerHTML && h.innerHTML == null || m.textContent && h.textContent == null) && p(l, ""), d ? O(e.dynamicChildren, d, l, r, i, ll(n, a), o) : s || oe(e, n, l, null, r, i, ll(n, a), o, !1), u > 0) {
+			if (u & 16) k(l, m, h, r, a);
 			else if (u & 2 && m.class !== h.class && c(l, "class", null, h.class, a), u & 4 && c(l, "style", m.style, h.style, a), u & 8) {
 				let e = n.dynamicProps;
 				for (let t = 0; t < e.length; t++) {
@@ -2203,16 +2203,16 @@ function cl(e, i) {
 				}
 			}
 			u & 1 && e.children !== n.children && p(l, n.children);
-		} else !s && d == null && O(l, m, h, r, a);
+		} else !s && d == null && k(l, m, h, r, a);
 		((g = h.onVnodeUpdated) || f) && sl(() => {
 			g && uu(g, r, n, e), f && oa(n, e, r, "updated");
 		}, i);
-	}, ne = (e, t, n, r, i, a, o) => {
+	}, O = (e, t, n, r, i, a, o) => {
 		for (let s = 0; s < t.length; s++) {
 			let c = e[s], l = t[s], u = c.el || hl(c), d = u && (c.type === U || !nu(c, l) || c.shapeFlag & 198) ? m(u) : n;
 			v(c, l, d, null, r, i, a, o, !0);
 		}
-	}, O = (e, n, r, i, a) => {
+	}, k = (e, n, r, i, a) => {
 		if (n !== r) {
 			if (n !== t) for (let t in n) !T(t) && !(t in r) && c(e, t, n[t], null, a, i);
 			for (let t in r) {
@@ -2222,20 +2222,20 @@ function cl(e, i) {
 			}
 			"value" in r && c(e, "value", n.value, r.value, a);
 		}
-	}, k = (e, t, n, r, i, a, s, c, l) => {
+	}, A = (e, t, n, r, i, a, s, c, l) => {
 		let d = t.el = e ? e.el : u(""), f = t.anchor = e ? e.anchor : u(""), { patchFlag: p, dynamicChildren: m, slotScopeIds: h } = t;
-		h && (c = c ? c.concat(h) : h), e == null ? (o(d, n, r), o(f, n, r), te(t.children || [], n, f, i, a, s, c, l)) : p > 0 && p & 64 && m && e.dynamicChildren && e.dynamicChildren.length === m.length ? (ne(e.dynamicChildren, m, n, i, a, s, c), (t.key != null || i && t === i.subTree) && dl(e, t, !0)) : oe(e, t, n, f, i, a, s, c, l);
-	}, A = (e, t, n, r, i, a, o, s, c) => {
-		t.slotScopeIds = s, e == null ? t.shapeFlag & 512 ? i.ctx.activate(t, n, r, o, c) : re(t, n, r, i, a, o, c) : ie(e, t, c);
-	}, re = (e, t, n, r, i, a, o) => {
+		h && (c = c ? c.concat(h) : h), e == null ? (o(d, n, r), o(f, n, r), te(t.children || [], n, f, i, a, s, c, l)) : p > 0 && p & 64 && m && e.dynamicChildren && e.dynamicChildren.length === m.length ? (O(e.dynamicChildren, m, n, i, a, s, c), (t.key != null || i && t === i.subTree) && dl(e, t, !0)) : oe(e, t, n, f, i, a, s, c, l);
+	}, j = (e, t, n, r, i, a, o, s, c) => {
+		t.slotScopeIds = s, e == null ? t.shapeFlag & 512 ? i.ctx.activate(t, n, r, o, c) : ne(t, n, r, i, a, o, c) : re(e, t, c);
+	}, ne = (e, t, n, r, i, a, o) => {
 		let s = e.component = pu(e, r, i);
 		if (co(e) && (s.ctx.renderer = me), Su(s, !1, o), s.asyncDep) {
-			if (i && i.registerDep(s, M, o, a), !e.el) {
+			if (i && i.registerDep(s, ie, o, a), !e.el) {
 				let r = s.subTree = q(yl);
 				b(null, r, t, n), e.placeholder = r.el;
 			}
-		} else M(s, e, t, n, i, a, o);
-	}, ie = (e, t, n) => {
+		} else ie(s, e, t, n, i, a, o);
+	}, re = (e, t, n) => {
 		let r = t.component = e.component;
 		if (fc(e, t, n)) {
 			if (r.asyncDep && !r.asyncResolved) {
@@ -2244,7 +2244,7 @@ function cl(e, i) {
 			}
 			r.next = t, r.update();
 		} else t.el = e.el, t.placeholder = e.placeholder, r.vnode = t;
-	}, M = (e, t, n, r, i, a, o) => {
+	}, ie = (e, t, n, r, i, a, o) => {
 		let s = () => {
 			if (e.isMounted) {
 				let { next: t, bu: n, u: r, parent: s, vnode: c } = e;
@@ -2261,12 +2261,12 @@ function cl(e, i) {
 					}
 				}
 				let u = t, d;
-				ul(e, !1), t ? (t.el = c.el, ae(e, t, o)) : t = c, n && j(n), (d = t.props && t.props.onVnodeBeforeUpdate) && uu(d, s, t, c), ul(e, !0);
+				ul(e, !1), t ? (t.el = c.el, ae(e, t, o)) : t = c, n && M(n), (d = t.props && t.props.onVnodeBeforeUpdate) && uu(d, s, t, c), ul(e, !0);
 				let f = cc(e), p = e.subTree;
 				e.subTree = f, v(p, f, m(p.el || hl(p)), fe(p), e, i, a), t.el = f.el, u === null && hc(e, f.el), r && sl(r, i), (d = t.props && t.props.onVnodeUpdated) && sl(() => uu(d, s, t, c), i);
 			} else {
 				let o, { el: s, props: c } = t, { bm: l, m: u, parent: d, root: f, type: p } = e, m = so(t);
-				if (ul(e, !1), l && j(l), !m && (o = c && c.onVnodeBeforeMount) && uu(o, d, t), ul(e, !0), s && he) {
+				if (ul(e, !1), l && M(l), !m && (o = c && c.onVnodeBeforeMount) && uu(o, d, t), ul(e, !0), s && he) {
 					let t = () => {
 						e.subTree = cc(e), he(s, e.subTree, e, i, null);
 					};
@@ -2422,7 +2422,7 @@ function cl(e, i) {
 		s(t);
 	}, F = (e, t, n) => {
 		let { bum: r, scope: i, job: a, subTree: o, um: s, m: c, a: l } = e;
-		ml(c), ml(l), r && j(r), i.stop(), a ? (a.flags |= 8, N(o, e, t, n)) : o && (o.transition = e.vnode.transition, N(o, e, t, n)), s && sl(s, t);
+		ml(c), ml(l), r && M(r), i.stop(), a ? (a.flags |= 8, N(o, e, t, n)) : o && (o.transition = e.vnode.transition, N(o, e, t, n)), s && sl(s, t);
 		let u = () => {
 			e.isUnmounted = !0;
 		};
@@ -2443,10 +2443,10 @@ function cl(e, i) {
 		um: N,
 		m: ue,
 		r: de,
-		mt: re,
+		mt: ne,
 		mc: te,
 		pc: oe,
-		pbc: ne,
+		pbc: O,
 		n: fe,
 		o: e
 	}, L, he;
@@ -2822,7 +2822,7 @@ var Eu = /* @__PURE__ */ Symbol(), ed = { get(e, t) {
 } };
 function td(e) {
 	var t;
-	return e.exposed ? e.exposeProxy ||= new Proxy(Cr((t = e.exposed, !u(t, "__v_skip") && Object.isExtensible(t) && ie(t, "__v_skip", !0), t)), {
+	return e.exposed ? e.exposeProxy ||= new Proxy(Cr((t = e.exposed, !u(t, "__v_skip") && Object.isExtensible(t) && re(t, "__v_skip", !0), t)), {
 		get(t, n) {
 			if (n in t) return t[n];
 			if (n in cs) return cs[n](e);
@@ -3078,7 +3078,7 @@ function _f(e, t, n) {
 	else if (n ??= "", t.startsWith("--")) gf.test(n) ? e.setProperty(t, n.replace(gf, ""), "important") : e.setProperty(t, n);
 	else {
 		let r = bf(e, t);
-		gf.test(n) ? e.setProperty(O(r), n.replace(gf, ""), "important") : e[r] = n;
+		gf.test(n) ? e.setProperty(k(r), n.replace(gf, ""), "important") : e[r] = n;
 	}
 }
 var vf = [
@@ -3091,7 +3091,7 @@ function bf(e, t) {
 	if (n) return n;
 	let r = D(t);
 	if (r !== "filter" && r in e) return yf[t] = r;
-	r = k(r);
+	r = A(r);
 	for (let n = 0; n < vf.length; n++) {
 		let i = vf[n] + r;
 		if (i in e) return yf[t] = i;
@@ -3144,7 +3144,7 @@ var tp = /(Once|Passive|Capture)$/, np = /^on:?(?:Once|Passive|Capture)$/;
 function rp(e) {
 	let t, n;
 	for (; (n = e.match(tp)) && !np.test(e);) t ||= {}, e = e.slice(0, e.length - n[1].length), t[n[1].toLowerCase()] = !0;
-	return [e[2] === ":" ? e.slice(3) : O(e.slice(2)), t];
+	return [e[2] === ":" ? e.slice(3) : k(e.slice(2)), t];
 }
 var ip = 0, ap = /* @__PURE__ */ Promise.resolve(), op = () => ip ||= (ap.then(() => ip = 0), Date.now());
 function sp(e, t) {
@@ -3286,7 +3286,7 @@ function wp(e, t, n) {
 }
 var Tp = (e) => {
 	let t = e.props["onUpdate:modelValue"] || !1;
-	return d(t) ? (e) => j(t, e) : t;
+	return d(t) ? (e) => M(t, e) : t;
 };
 function Ep(e) {
 	e.target.composing = !0;
@@ -3297,7 +3297,7 @@ function em(e) {
 }
 var tm = /* @__PURE__ */ Symbol("_assign"), nm = /* @__PURE__ */ Symbol("_initialValue");
 function rm(e, t, n) {
-	return t && (e = e.trim()), n && (e = M(e)), e;
+	return t && (e = e.trim()), n && (e = ie(e)), e;
 }
 var im = {
 	created(e, { modifiers: { lazy: t, trim: n, number: r } }, i) {
@@ -3315,7 +3315,7 @@ var im = {
 	},
 	beforeUpdate(e, { value: t, oldValue: n, modifiers: { lazy: r, trim: i, number: a } }, o) {
 		if (e[tm] = Tp(o), e.composing) return;
-		let s = (a || e.type === "number") && !/^0\d/.test(e.value) ? M(e.value) : e.value, c = t ?? "";
+		let s = (a || e.type === "number") && !/^0\d/.test(e.value) ? ie(e.value) : e.value, c = t ?? "";
 		if (s === c) return;
 		let l = e.getRootNode();
 		(l instanceof Document || l instanceof ShadowRoot) && l.activeElement === e && e.type !== "range" && (r && t === n || i && e.value.trim() === c) || (e.value = c);
@@ -4646,7 +4646,7 @@ var c1 = /* @__PURE__ */ to({
 			"wolf",
 			"log",
 			"pint"
-		], C, w = bm(), T, E = 0, ee = !1, te = -1, D = [], ne = "Good luck!", O, k = 0, A = 0, re = "reels", j = 0, ie = 3, M, ae, oe, se = [], ce = [], le = {
+		], C, w = bm(), T, E = 0, ee = !1, te = -1, D = [], O = "Good luck!", k, A = 0, j = 0, ne = "reels", M = 0, re = 3, ie, ae, oe, se = [], ce = [], le = {
 			floor: 0,
 			length: 0
 		}, ue = 0, N = /* @__PURE__ */ new Map(), de = 0, F = 0, I = 0, fe = 0, pe = [], me = 0, L = (e) => new Promise((t) => pe.push({
@@ -4692,7 +4692,7 @@ var c1 = /* @__PURE__ */ to({
 			v.unlock(), we(), l.value = "", c.value = void 0;
 			let t = d_(o.value, e);
 			if (l.value = w?.refuse(t) ?? "", l.value) return d.value = 0, i("feel", "error");
-			a.value = "spinning", ne = "Good luck!", E = o.value, s.value -= t, T = w?.play(r_.title, t), ge(), i("feel", "light");
+			a.value = "spinning", O = "Good luck!", E = o.value, s.value -= t, T = w?.play(r_.title, t), ge(), i("feel", "light");
 			let n = `${Date.now()}-${Math.random().toString(36).slice(2)}`, u = () => r.api.spin(n, E, e), p;
 			try {
 				p = await u().catch(() => new Promise((e) => setTimeout(e, 400)).then(u));
@@ -4706,18 +4706,18 @@ var c1 = /* @__PURE__ */ to({
 			await _e(m), p.thrown.length && await Ce(p);
 			let { acts: g } = p, _ = p.won - g.reduce((e, t) => e + t.won, 0);
 			(function(e, t) {
-				D = e, te = -1, t && (s.value += t, T?.win(t), O = {
+				D = e, te = -1, t && (s.value += t, T?.win(t), k = {
 					to: t,
 					at: me,
 					length: Math.min(1400, 300 + t / E * 120)
-				}, k = 0);
-			})(p.wins, _), g.length ? (a.value = "bonus", M = g[0].kind === "climb" ? "wolf" : "hat", R(`${ve(p.reels.flat(), M)} ${M === "wolf" ? "wolves" : "hats"}!`, 1600), nh(h.value, 12), v.win(!0), v.tone(90, 45, .8, .3, "sawtooth"), i("feel", "success"), await L(1700), we(), await Ee(g, t), T?.done(), f.value = !1, a.value = "idle") : (_ ? Te(_) : ne = "Spin again!", T?.done(), a.value = "idle");
+				}, A = 0);
+			})(p.wins, _), g.length ? (a.value = "bonus", ie = g[0].kind === "climb" ? "wolf" : "hat", R(`${ve(p.reels.flat(), ie)} ${ie === "wolf" ? "wolves" : "hats"}!`, 1600), nh(h.value, 12), v.win(!0), v.tone(90, 45, .8, .3, "sawtooth"), i("feel", "success"), await L(1700), we(), await Ee(g, t), T?.done(), f.value = !1, a.value = "idle") : (_ ? Te(_) : O = "Spin again!", T?.done(), a.value = "idle");
 		}
 		async function Ce(e) {
-			R("Builder pig!", 1100), ce = e.thrown.map((e) => e.spot), j = me, ce.forEach((e, t) => v.tone(500 + t * 90, 900 + t * 90, .16, .12, "triangle", .1 + t * .1)), i("feel", "success"), await L(1100), x.forEach((t, n) => t.faces = b(e.reels[n], t.turned)), ce = [], nh(h.value, 6), v.tone(150, 60, .14, .3, "square");
+			R("Builder pig!", 1100), ce = e.thrown.map((e) => e.spot), M = me, ce.forEach((e, t) => v.tone(500 + t * 90, 900 + t * 90, .16, .12, "triangle", .1 + t * .1)), i("feel", "success"), await L(1100), x.forEach((t, n) => t.faces = b(e.reels[n], t.turned)), ce = [], nh(h.value, 6), v.tone(150, 60, .14, .3, "square");
 		}
 		function we() {
-			O && (ne = `Win ${O.to}`), O = void 0;
+			k && (O = `Win ${k.to}`), k = void 0;
 		}
 		function Te(e) {
 			let t = e / E;
@@ -4730,10 +4730,10 @@ var c1 = /* @__PURE__ */ to({
 			};
 			let n = e.reduce((e, t) => e + t.won, 0);
 			for (let [t, n] of e.entries()) n.kind === "climb" ? (t && (R(`Combo ${e.slice(0, t + 1).filter((e) => e.kind === "climb").length}x!`, 1300), v.win(!0)), await et(n)) : await tt(n), v.hush();
-			ae.text = "Total win", s.value += n, T?.win(n), n >= Math.max(t * 1.5, E * 10) ? Te(n) : (R(`+${n}`, 1700), n > t && (_.value?.burst(.5, .4, 90), v.win()), i("feel", "success")), await L(2300), ne = `Win ${n}`, ae = oe = M = void 0, D = [], ie !== 3 && (ie = 3, x.forEach((e) => e.faces.clear())), re = "reels";
+			ae.text = "Total win", s.value += n, T?.win(n), n >= Math.max(t * 1.5, E * 10) ? Te(n) : (R(`+${n}`, 1700), n > t && (_.value?.burst(.5, .4, 90), v.win()), i("feel", "success")), await L(2300), O = `Win ${n}`, ae = oe = ie = void 0, D = [], re !== 3 && (re = 3, x.forEach((e) => e.faces.clear())), ne = "reels";
 		}
 		async function et({ floor: e, won: t }) {
-			re = "climb", j = me, ue = 0, le = {
+			ne = "climb", M = me, ue = 0, le = {
 				floor: e,
 				length: 1500 + e * 260
 			}, ae.text = "How high will he climb?", await L(le.length + 250);
@@ -4743,11 +4743,11 @@ var c1 = /* @__PURE__ */ to({
 			_.value?.burst(.5, .4, t >= E * 200 ? 400 : r ? 200 : 60), r && nh(h.value, 14), v.win(r), i("feel", "success"), await L(1800);
 		}
 		async function tt({ kind: e, start: t, spins: n, houses: r }) {
-			re = "reels", M = void 0, D = [], oe = t.map(() => 0), se = t.map(() => -9999), ie * 5 !== t.length && (ie = t.length / 5, x.forEach((e) => e.faces.clear())), ne = `${T_[e]}!`;
+			ne = "reels", ie = void 0, D = [], oe = t.map(() => 0), se = t.map(() => -9999), re * 5 !== t.length && (re = t.length / 5, x.forEach((e) => e.faces.clear())), O = `${T_[e]}!`;
 			let a = 6;
 			ae.text = `${a} spins left`, await L(350), nt(t), await L(900);
-			for (let e of n) a--, ae.text = a ? `${a} spin${a > 1 ? "s" : ""} left` : "Last spin!", ne = "Hats build houses!", ge(), await L(220), await _e(e.reels), nt(e.frames), e.more && (a++, ae.text = `${a} spin${a > 1 ? "s" : ""} left`, R("+1 spin!", 900), v.win()), D = e.wins, e.won && (ae.total += e.won, ne = `Win ${e.won}`, v.tick(Math.min(12, Math.round(e.won / E * 4)), .12), e.won > E && (_.value?.burst(.5, .6, Math.min(200, 20 + e.won / E * 15)), v.win(e.won >= E * 10))), await L(e.more ? 1e3 : e.won ? 800 : 350);
-			re = "houses", N = /* @__PURE__ */ new Map(), ae.text = "Huff… and puff!", v.tone(120, 420, .8, .12, "sine"), await L(1e3);
+			for (let e of n) a--, ae.text = a ? `${a} spin${a > 1 ? "s" : ""} left` : "Last spin!", O = "Hats build houses!", ge(), await L(220), await _e(e.reels), nt(e.frames), e.more && (a++, ae.text = `${a} spin${a > 1 ? "s" : ""} left`, R("+1 spin!", 900), v.win()), D = e.wins, e.won && (ae.total += e.won, O = `Win ${e.won}`, v.tick(Math.min(12, Math.round(e.won / E * 4)), .12), e.won > E && (_.value?.burst(.5, .6, Math.min(200, 20 + e.won / E * 15)), v.win(e.won >= E * 10))), await L(e.more ? 1e3 : e.won ? 800 : 350);
+			ne = "houses", N = /* @__PURE__ */ new Map(), ae.text = "Huff… and puff!", v.tone(120, 420, .8, .12, "sine"), await L(1e3);
 			let o = [...r].sort((e, t) => oe[e.spot] - oe[t.spot]);
 			for (let [e, { spot: t, prize: n, won: r }] of o.entries()) {
 				let a = oe[t] === 3;
@@ -4782,7 +4782,7 @@ var c1 = /* @__PURE__ */ to({
 					c && v.tick(3 + c + a, .12), ve(o, "wolf") && !oe && nh(h.value, 4), i("feel", "light");
 				}
 				t += ve(o, "wolf"), n += ve(o, "hat");
-			}), te >= 0 ? (ne = t >= 2 ? "One more wolf…" : "One more hat…", v.hum(180 + te * 40 + Math.sin(me / 60) * 14, .05), me > A && (A = me + 380, v.heartbeat(), i("feel", "light"))) : v.hush(), C && x.every((e) => !e.spinning)) {
+			}), te >= 0 ? (O = t >= 2 ? "One more wolf…" : "One more hat…", v.hum(180 + te * 40 + Math.sin(me / 60) * 14, .05), me > j && (j = me + 380, v.heartbeat(), i("feel", "light"))) : v.hush(), C && x.every((e) => !e.spinning)) {
 				let { done: e } = C;
 				C = void 0, te = -1, v.hush(), e();
 			}
@@ -4792,9 +4792,9 @@ var c1 = /* @__PURE__ */ to({
 			let t = Math.min(50, Math.max(0, e - fe));
 			fe = e, f.value && (t *= 3), me += t;
 			let n = pe.filter((e) => e.until <= me);
-			if (pe = pe.filter((e) => e.until > me), n.forEach((e) => e.done()), x.some((e) => e.spinning) && rt(t), O) {
-				let e = Math.min(1, (me - O.at) / O.length);
-				ne = `Win ${Math.round(O.to * (1 - (1 - e) ** 2))}`, e * 12 > k && v.tick(k++, .05), e === 1 && we();
+			if (pe = pe.filter((e) => e.until > me), n.forEach((e) => e.done()), x.some((e) => e.spinning) && rt(t), k) {
+				let e = Math.min(1, (me - k.at) / k.length);
+				O = `Win ${Math.round(k.to * (1 - (1 - e) ** 2))}`, e * 12 > A && v.tick(A++, .05), e === 1 && we();
 			}
 			let r = g.value, a = r?.getContext("2d");
 			if (!r || !a) return;
@@ -4807,10 +4807,10 @@ var c1 = /* @__PURE__ */ to({
 				o,
 				me
 			];
-			if (re === "climb") {
-				let e = Math.min(1, (me - j) / le.length), t = le.floor * (1 - (1 - e) ** 2.4);
+			if (ne === "climb") {
+				let e = Math.min(1, (me - M) / le.length), t = le.floor * (1 - (1 - e) ** 2.4);
 				Math.round(t) > ue && (ue = Math.round(t), v.tick(ue, .12), i("feel", "light")), a1(...l, t, e === 1, E, ae);
-			} else if (re === "houses") {
+			} else if (ne === "houses") {
 				let e = new Map([...N].map(([e, t]) => [e, {
 					text: t.text,
 					for: me - t.at
@@ -4820,7 +4820,7 @@ var c1 = /* @__PURE__ */ to({
 					opened: e
 				}, ae);
 			} else i1(...l, {
-				rows: ie,
+				rows: re,
 				turned: x.map((e) => e.turned),
 				symbolAt: (e, t) => x[e].faces.get(t) ?? function(e) {
 					let t = S[(e % S.length + S.length) % S.length];
@@ -4830,12 +4830,12 @@ var c1 = /* @__PURE__ */ to({
 				landedFor: x.map((e) => me - e.landedAt),
 				tense: te,
 				wins: D,
-				hot: M,
+				hot: ie,
 				frames: oe,
 				builtFor: se.map((e) => me - e),
 				thrown: ce,
-				throwing: (me - j) / 1e3,
-				sign: ne,
+				throwing: (me - M) / 1e3,
+				sign: O,
 				hud: ae
 			});
 		}
@@ -4967,348 +4967,24 @@ var c1 = /* @__PURE__ */ to({
 			}, null, 8, ["bet"])) : Y("", !0)
 		]));
 	}
-}), T0 = {
-	id: "plinko",
-	title: "Plinko",
-	route: "/plinko"
-}, E0 = [
-	10,
-	20,
-	50,
-	100
-], ev = [
-	30,
-	6,
-	2.5,
-	1.2,
-	.5,
-	.3,
-	.5,
-	1.2,
-	2.5,
-	6,
-	30
-], tv = (e) => e.filter(Boolean).length, nv = [
-	"#ff3d6e",
-	"#ff7a3d",
-	"#ffc233",
-	"#5fd0b4",
-	"#70acfe",
-	"#a98bff"
-], rv = (e) => nv[Math.min(e, 10 - e)];
-function iv(e, t) {
-	let n = Math.min(e / 11.3, 46), r = t - 40 - 8, i = (r - 78 - 8) / 10, a = Math.min(10, n * .28), o = e / 2;
-	return {
-		gap: n,
-		slotHeight: 40,
-		slotTop: r,
-		radius: a,
-		mouth: {
-			x: o,
-			y: 40
-		},
-		peg: (e, t) => ({
-			x: o + (t - e / 2) * n,
-			y: 78 + e * i
-		}),
-		spot: (e, t) => ({
-			x: o + (t - e / 2) * n,
-			y: e === 10 ? r + 4 : 78 + e * i - a - 5
-		})
-	};
-}
-var av = /* @__PURE__ */ new Map();
-function ov(e) {
-	let t = av.get(e);
-	if (!t) {
-		t = document.createElement("canvas"), t.width = t.height = 64;
-		let n = t.getContext("2d"), r = n.createRadialGradient(32, 32, 0, 32, 32, 32);
-		r.addColorStop(0, e), r.addColorStop(.35, `${e}88`), r.addColorStop(1, `${e}00`), n.fillStyle = r, n.fillRect(0, 0, 64, 64), av.set(e, t);
-	}
-	return t;
-}
-function sv(e) {
-	let t = /* @__PURE__ */ new Map(), n = ev.map(() => ({
-		age: 9,
-		color: "#ffffff"
-	})), r = 0, i = 0, a = 0, o, s = (e, t, n, r, i, a) => {
-		e.globalAlpha = Math.max(0, Math.min(1, a)), e.drawImage(ov(i), t - r, n - r, r * 2, r * 2), e.globalAlpha = 1;
-	};
-	function c(e, t, n) {
-		let r = document.createElement("canvas");
-		r.width = Math.round(e * n), r.height = Math.round(t * n);
-		let i = r.getContext("2d");
-		i.scale(n, n);
-		let { gap: a, slotTop: o } = iv(e, t), s = e / 2, c = i.createLinearGradient(0, 0, 0, t);
-		c.addColorStop(0, "#160a3d"), c.addColorStop(.55, "#4b1d8f"), c.addColorStop(1, "#c2408f"), i.fillStyle = c, i.fillRect(0, 0, e, t);
-		let l = i.createLinearGradient(0, 30, 0, o);
-		return l.addColorStop(0, "rgba(112,172,254,.30)"), l.addColorStop(1, "rgba(22,10,61,.62)"), i.fillStyle = l, i.beginPath(), i.moveTo(s - a * 1.3, 46), i.lineTo(s + a * 1.3, 46), i.lineTo(s + a * 6.1, o + 10), i.lineTo(s - a * 6.1, o + 10), i.closePath(), i.fill(), r;
-	}
-	return {
-		hitPeg(e, n, r) {
-			t.set(e * 20 + n, {
-				age: 0,
-				color: r
-			});
-		},
-		hitSlot(e) {
-			n[e] = {
-				age: 0,
-				color: rv(e)
-			}, ev[e] >= 6 && (r = 1);
-		},
-		release() {
-			i = 1;
-		},
-		draw(l, u, d, f, p, m) {
-			let h = Math.min(.05, Math.max(0, (p - a) / 1e3));
-			a = p, r = Math.max(0, r - h / 1.6), i = Math.max(0, i - h * 6);
-			let { gap: g, slotHeight: _, slotTop: v, radius: y, mouth: b, peg: x } = iv(u, d), S = u / 2;
-			o && o.width === Math.round(u * f) && o.height === Math.round(d * f) || (o = c(u, d, f)), l.drawImage(o, 0, 0, u, d), l.fillStyle = "#fff";
-			for (let t = 0; t < 12; t++) {
-				let n = t / 12 * Math.PI * 2 + (e ? 0 : p / 9e3);
-				l.globalAlpha = .035 + r * .1, l.beginPath(), l.moveTo(S, b.y), l.lineTo(S + Math.cos(n) * d * 1.3, b.y + Math.sin(n) * d * 1.3), l.lineTo(S + Math.cos(n + .2) * d * 1.3, b.y + Math.sin(n + .2) * d * 1.3), l.fill();
-			}
-			for (let e = 0; e < 26; e++) l.globalAlpha = .3 + .35 * Math.sin(p / 600 + e * 1.9), l.fillRect((e * 89 + 17) % u, (e * 53 + 9) % (d * .6), 2, 2);
-			l.globalAlpha = 1;
-			for (let t = 0; t < 15; t++) {
-				let n = t / 14, i = r > 0 ? Math.floor(p / 90 + t) % 2 == 0 : !e && Math.floor(p / 130) % 5 == t % 5;
-				for (let e of [-1, 1]) {
-					let t = S + e * g * (1.3 + 4.1 * n), r = 46 + (v - 56) * n;
-					i && s(l, t, r, 13, "#ffe927", .8), l.fillStyle = i ? "#fff7b0" : "#8a5cc7", l.beginPath(), l.arc(t, r, 3, 0, Math.PI * 2), l.fill();
-				}
-			}
-			l.strokeStyle = "#000";
-			for (let n = 0; n < 10; n++) for (let r = 0; r <= n; r++) {
-				let { x: i, y: a } = x(n, r), o = t.get(n * 20 + r), c = o ? o.age += h : 9, u = Math.max(0, 1 - c / .35);
-				o && c < .5 && (s(l, i, a, 26, o.color, u), e || (l.globalAlpha = 1 - c / .5, l.strokeStyle = o.color, l.lineWidth = 2.5, l.beginPath(), l.arc(i, a, 6 + c * 44, 0, Math.PI * 2), l.stroke(), l.globalAlpha = 1, l.strokeStyle = "#000"));
-				let d = 4.5 + u * 2.5;
-				l.lineWidth = 2, l.fillStyle = u > 0 ? "#fff" : "#d9c9ff", l.beginPath(), l.arc(i, a, d, 0, Math.PI * 2), l.fill(), l.stroke(), l.fillStyle = "#fff", l.beginPath(), l.arc(i - d * .3, a - d * .35, d * .35, 0, Math.PI * 2), l.fill();
-			}
-			l.textAlign = "center", l.textBaseline = "middle", ev.forEach((t, r) => {
-				let i = n[r];
-				i.age += h;
-				let a = rv(r), o = Math.max(0, 1 - i.age / .7), c = S + (r - 5) * g, u = g - 3, d = v + (e ? 0 : Math.sin(Math.min(1, i.age / .35) * Math.PI) * 10);
-				if (o > 0) {
-					let e = t >= 6 ? v - 40 : 150, n = l.createLinearGradient(0, v, 0, v - e);
-					n.addColorStop(0, a), n.addColorStop(1, `${a}00`), l.globalAlpha = o * .75, l.fillStyle = n, l.beginPath(), l.moveTo(c - u / 2, v), l.lineTo(c + u / 2, v), l.lineTo(c + u * .9, v - e), l.lineTo(c - u * .9, v - e), l.fill(), l.globalAlpha = 1;
-				}
-				t >= 30 && s(l, c, d + _ / 2, 40, a, e ? .5 : .55 + Math.sin(p / 260) * .3), l.lineWidth = 2.5, l.fillStyle = "#000", l.beginPath(), l.roundRect(c - u / 2, d + 4, u, _, 8), l.fill(), l.fillStyle = o > .55 ? "#fff" : a, l.beginPath(), l.roundRect(c - u / 2, d, u, _ - 2, 8), l.fill(), l.stroke(), l.fillStyle = "rgba(255,255,255,.4)", l.beginPath(), l.roundRect(c - u / 2 + 3, d + 3, u - 6, 8, 5), l.fill(), l.fillStyle = "#000", l.font = `900 ${Math.min(16, g * .43)}px -apple-system, sans-serif`, l.fillText(String(t), c, d + _ / 2 + 3);
-			}), l.globalCompositeOperation = "lighter";
-			for (let e of m) e.trail.forEach((t, n) => {
-				let r = n / e.trail.length;
-				s(l, t.x, t.y, y * (.8 + r * 1.4), e.color, r * .42);
-			});
-			l.globalCompositeOperation = "source-over";
-			for (let t of m) l.save(), l.translate(t.x, t.y), e || l.scale(1 + t.squash * .14, 1 - t.squash * .14), l.fillStyle = t.color, l.strokeStyle = "#000", l.lineWidth = 2.5, l.beginPath(), l.arc(0, 0, y, 0, Math.PI * 2), l.fill(), l.stroke(), l.strokeStyle = "rgba(0,0,0,.22)", l.lineWidth = y * .35, l.beginPath(), l.arc(0, 0, y * .7, .2, 1.7), l.stroke(), l.fillStyle = "#fff", l.beginPath(), l.ellipse(-y * .32, -y * .38, y * .3, y * .2, -.7, 0, Math.PI * 2), l.fill(), l.restore();
-			let C = 8 - i * 5;
-			l.strokeStyle = "#000", l.lineWidth = 3, l.fillStyle = "#ffc233", l.beginPath(), l.moveTo(S - 30, C), l.lineTo(S + 30, C), l.lineTo(S + 16, C + 26), l.lineTo(S - 16, C + 26), l.closePath(), l.fill(), l.stroke(), l.fillStyle = "rgba(255,255,255,.5)", l.fillRect(S - 22, C + 4, 44, 4), l.fillStyle = "#000", l.fillRect(S - 12, C + 21, 24, 5);
-		}
-	};
-}
-// games/plinko/PlinkoPage.vue?vue&type=script&setup=true&lang.ts
-var cv = { class: "flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer pb-[env(safe-area-inset-bottom)] flex-col overflow-hidden bg-white select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]" }, lv = { class: "relative mx-auto flex w-full max-w-sm lg:col-start-2 lg:row-start-4 shrink-0 flex-col gap-3 p-4 text-center" }, uv = { class: "flex h-20 gap-2" }, dv = ["aria-pressed"], fv = { class: "block text-2xl tabular-nums" }, pv = ["disabled"], mv = 12, hv = 25, gv = 450, _v = /* @__PURE__ */ to({
-	__name: "PlinkoPage",
-	props: { api: {} },
-	emits: ["feel"],
-	setup(e, { emit: t }) {
-		let n = [
-			"Pick a bet and drop a ball.",
-			"Where it lands multiplies your bet. The edges pay 30x.",
-			"Drop up to 12 at once, or let Auto drop 25 for you."
-		], r = e, i = t, a = [
-			"#ffe927",
-			"#ff9cdd",
-			"#8fe8ff",
-			"#7dffb0",
-			"#ffa24b"
-		], o = /* @__PURE__ */ V(E0[0]), s = /* @__PURE__ */ V(0), c = /* @__PURE__ */ V(0), l = /* @__PURE__ */ V(0), u = /* @__PURE__ */ V(), d = /* @__PURE__ */ V([]), f = /* @__PURE__ */ V(""), p = /* @__PURE__ */ V(), m = /* @__PURE__ */ V(), h = /* @__PURE__ */ V(), g = bm(), _ = sv(th()), v = n_(), y = [], b = [], x = 0, S = 0, C = 0, w = 0, T = 0, E = 0;
-		function ee() {
-			c.value = c.value ? 0 : hv, E = 0;
-		}
-		function te() {
-			document.hidden && (c.value = 0);
-		}
-		async function D() {
-			if (y.length >= mv) return;
-			if (v.unlock(), f.value = g?.refuse(o.value) ?? "", f.value) return c.value = 0, i("feel", "error");
-			let e = {
-				bet: o.value,
-				ticket: g?.play(T0.title, o.value),
-				color: a[w++ % a.length],
-				hop: 0,
-				t: 0,
-				x: 0,
-				y: 0,
-				squash: 0,
-				trail: []
-			};
-			y.push(e), l.value -= e.bet, s.value = y.length, v.tone(260, 420, .1), i("feel", "light");
-			let t = `${Date.now()}-${Math.random().toString(36).slice(2)}`, n = () => r.api.drop(t, e.bet);
-			try {
-				e.drop = await n().catch(() => new Promise((e) => setTimeout(e, 400)).then(n));
-			} catch (t) {
-				f.value = t.message, c.value = 0, l.value += e.bet, e.ticket?.cancel(), y = y.filter((t) => t !== e), s.value = y.length;
-			}
-		}
-		function ne(e, t, n) {
-			let r = tv(e.drop.path), a = ev[r], o = e.drop.won, s = o - e.bet;
-			l.value += o, e.ticket?.win(o), e.ticket?.done(), _.hitSlot(r), d.value = [{
-				key: ++x,
-				slot: r
-			}, ...d.value].slice(0, 6), b.push({
-				x: t,
-				y: n - 26,
-				age: 0,
-				won: o,
-				up: s > 0
-			}), a >= 6 ? (u.value = {
-				key: w + Math.random(),
-				text: `${a}x!`
-			}, clearTimeout(T), T = window.setTimeout(() => u.value = void 0, 1500), h.value?.burst(t / p.value.clientWidth, n / p.value.clientHeight, a >= 30 ? 220 : 110), nh(p.value, a >= 30 ? 16 : 9), v.win(a >= 30), i("feel", "success")) : s > 0 ? (h.value?.burst(t / p.value.clientWidth, n / p.value.clientHeight, 18), v.tone(660, 990, .18, .14), i("feel", "success")) : v.tone(190, 120, .15, .12);
-		}
-		function O(e) {
-			S = requestAnimationFrame(O);
-			let t = Math.min(50, Math.max(0, e - C));
-			C = e, c.value && e >= E && y.length < mv && (E = e + gv, c.value--, D());
-			let n = m.value, r = n?.getContext("2d");
-			if (!n || !r) return;
-			let i = n.clientWidth, a = n.clientHeight, o = Math.min(2, window.devicePixelRatio || 1);
-			(n.width !== Math.round(i * o) || n.height !== Math.round(a * o)) && (n.width = Math.round(i * o), n.height = Math.round(a * o)), r.setTransform(o, 0, 0, o, 0, 0);
-			let { mouth: l, spot: u } = iv(i, a), d = [];
-			for (let n of y) {
-				let r = n.drop?.path;
-				if (n.squash = Math.max(0, n.squash - t / 110), !r) {
-					n.x = l.x, n.y = l.y + Math.sin(e / 90) * 2;
-					continue;
-				}
-				let i = (e) => r.slice(0, e).filter(Boolean).length;
-				n.hop === 0 && n.t === 0 && _.release();
-				let a = i(Math.max(0, n.hop - 1)), o = Math.max(a, n.hop - 1 - a), s = n.hop >= 9 && o >= n.hop - 2 && !th();
-				for (n.t += t / (s ? 330 : 150); n.t >= 1 && n.hop <= 10;) --n.t, n.hop < 10 && (_.hitPeg(n.hop, i(n.hop), n.color), n.squash = 1, v.tick(n.hop, .05)), n.hop++;
-				if (n.hop > 10) {
-					let e = u(10, tv(r));
-					d.push([
-						n,
-						e.x,
-						e.y
-					]);
-					continue;
-				}
-				let c = n.hop === 0 ? l : u(n.hop - 1, i(n.hop - 1)), f = u(n.hop, i(n.hop)), p = n.hop === 0 ? n.t ** 2 : 1.9 * n.t ** 2 - .9 * n.t;
-				n.x = c.x + (f.x - c.x) * n.t, n.y = c.y + (f.y - c.y) * p, n.trail.push({
-					x: n.x,
-					y: n.y
-				}), n.trail.length > 12 && n.trail.shift();
-			}
-			if (d.length) {
-				y = y.filter((e) => !d.some(([t]) => t === e)), s.value = y.length;
-				for (let [e, t, n] of d) ne(e, t, n);
-			}
-			_.draw(r, i, a, o, e, y), b = b.filter((e) => (e.age += t / 900) < 1), r.textAlign = "center", r.strokeStyle = "#000", r.lineJoin = "round", r.font = "900 20px -apple-system, sans-serif", r.lineWidth = 5;
-			for (let e of b) {
-				let t = `+${e.won}`, n = Math.max(28, Math.min(i - 28, e.x));
-				r.globalAlpha = Math.min(1, (1 - e.age) * 2), r.strokeText(t, n, e.y - e.age * 46), r.fillStyle = e.up ? "#5fd0b4" : "#d5dce4", r.fillText(t, n, e.y - e.age * 46);
-			}
-			r.globalAlpha = 1;
-		}
-		return _o(() => {
-			S = requestAnimationFrame(O), document.addEventListener("visibilitychange", te);
-		}), bo(() => {
-			cancelAnimationFrame(S), clearTimeout(T), document.removeEventListener("visibilitychange", te);
-			for (let e of y) e.ticket?.leave();
-			v.close();
-		}), (e, t) => (W(), G("div", cv, [
-			q(e_, {
-				sound: H(v),
-				game: H(T0),
-				"how-to": n
-			}, {
-				default: ia(() => [as(e.$slots, "header", {}, () => [t[1] ||= K("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Plinko", -1)])]),
-				_: 3
-			}, 8, ["sound", "game"]),
-			q(rg, { keys: "Space to drop a ball" }),
-			K("div", {
-				ref_key: "box",
-				ref: p,
-				class: "relative min-h-0 flex-1 overflow-hidden border-y-[3px] border-black lg:col-start-1 lg:row-span-full lg:row-start-1 lg:border-y-0 lg:border-r-[3px] bg-[#160a3d]"
-			}, [
-				K("canvas", {
-					ref_key: "canvas",
-					ref: m,
-					class: "absolute inset-0 block h-full w-full",
-					role: "img",
-					"aria-label": "Plinko board"
-				}, null, 512),
-				K("p", {
-					class: P(["absolute top-2 left-2 rounded-full border-[3px] border-black px-3 text-lg font-black tabular-nums", l.value > 0 ? "bg-greeny" : l.value < 0 ? "bg-reddy" : "invisible"]),
-					"aria-label": "Up or down so far"
-				}, z(l.value > 0 ? `+${l.value}` : l.value), 3),
-				q(_p, {
-					tag: "ol",
-					class: "pointer-events-none absolute top-2 right-2 flex w-11 flex-col gap-1",
-					"enter-from-class": "-translate-y-3 scale-50 opacity-0",
-					"enter-active-class": "transition duration-200",
-					"move-class": "transition duration-200",
-					"aria-label": "Last drops"
-				}, {
-					default: ia(() => [(W(!0), G(U, null, is(d.value, (e) => (W(), G("li", {
-						key: e.key,
-						class: "rounded-lg border-2 border-black text-center text-xs font-black",
-						style: ce({ background: H(rv)(e.slot) })
-					}, z(H(ev)[e.slot]) + "x ", 5))), 128))]),
-					_: 1
-				}),
-				u.value ? (W(), G("p", {
-					key: u.value.key,
-					class: "pointer-events-none absolute inset-x-0 top-1/3 z-30 text-center",
-					"aria-live": "polite"
-				}, [aa((W(), G("span", { class: P(["inline-block font-tusker-7600 text-yellowy [-webkit-text-stroke:12px_#000] [paint-order:stroke_fill]", u.value.text.length > 3 ? "text-[9rem]" : "text-[7rem]"]) }, [J(z(u.value.text), 1)], 2)), [[H(ih), u.value.key]])])) : Y("", !0),
-				q(ah, {
-					ref_key: "confetti",
-					ref: h
-				}, null, 512)
-			], 512),
-			K("div", lv, [
-				q(sh, { text: f.value }, null, 8, ["text"]),
-				q(eh, {
-					modelValue: o.value,
-					"onUpdate:modelValue": t[0] ||= (e) => o.value = e,
-					bets: H(E0)
-				}, null, 8, ["modelValue", "bets"]),
-				K("div", uv, [K("button", {
-					type: "button",
-					class: P(["w-18 shrink-0 rounded-2xl border-[3px] border-black leading-tight font-black shadow-cartoon active:translate-y-0.5", c.value ? "bg-reddy" : "bg-white"]),
-					"aria-pressed": c.value > 0,
-					onClick: ee
-				}, [c.value ? (W(), G(U, { key: 0 }, [K("span", fv, z(c.value), 1), t[2] ||= K("span", { class: "text-xs" }, "Stop auto", -1)], 64)) : (W(), G(U, { key: 1 }, [t[3] ||= J("Auto", -1), K("span", { class: "block text-xs" }, z(hv) + " drops")], 64))], 10, dv), K("button", {
-					type: "button",
-					class: "h-20 min-w-0 flex-1 rounded-2xl border-[3px] border-black bg-yellowy font-tusker-7600 text-4xl uppercase shadow-cartoon active:translate-y-0.5 disabled:opacity-50",
-					disabled: s.value >= mv,
-					"data-key": "Space",
-					onClick: D
-				}, " Drop " + z(o.value), 9, pv)])
-			])
-		]));
-	}
 });
 // new-games/nullo-crash/backdrop.ts
-function vv(e) {
+function T0(e) {
 	let t = [document.documentElement, document.body], n = t.map((e) => e.style.backgroundColor);
 	if (window.innerWidth < 1024) for (let n of t) n.style.backgroundColor = e;
 	return () => t.forEach((e, t) => e.style.backgroundColor = n[t]);
 }
 // new-games/nullo-crash/rules.ts
-var yv = [
+var E0 = [
 	10,
 	20,
 	50,
 	100
-], bv = [
+], ev = [
 	"🔥",
 	"😱",
 	"🐔"
-], xv = 5e3, Sv = [
+], tv = 5e3, nv = [
 	{
 		at: 1.45,
 		x: .2,
@@ -5375,7 +5051,7 @@ var yv = [
 		y: .1,
 		color: "112,220,255"
 	}
-], Cv = .95, wv = 15e-5, Tv = [
+], rv = .95, iv = 15e-5, av = [
 	{
 		id: "peep",
 		name: "Peep",
@@ -5431,18 +5107,18 @@ var yv = [
 		chance: 1
 	}
 ];
-function Ev(e, t) {
-	let n = Tv.findIndex((e) => e.id === t);
+function ov(e, t) {
+	let n = av.findIndex((e) => e.id === t);
 	if (n < 0) return !1;
 	let r = Math.imul(e, 0x9e3779b1) ^ Math.imul(n + 1, 0x85ebca6b);
-	return r = Math.imul(r ^ r >>> 16, 569420461), (((r = Math.imul(r ^ r >>> 15, 0x735a2d97)) ^ r >>> 15) >>> 0) / 2 ** 32 < Tv[n].chance;
+	return r = Math.imul(r ^ r >>> 16, 569420461), (((r = Math.imul(r ^ r >>> 15, 0x735a2d97)) ^ r >>> 15) >>> 0) / 2 ** 32 < av[n].chance;
 }
-var ey = 2200, ty = {
+var sv = 2200, cv = {
 	each: 60,
 	once: 20,
 	full: 20,
 	more: 8
-}, ny = 4800, ry = [
+}, lv = 4800, uv = [
 	{
 		to: -156,
 		points: 0,
@@ -5468,11 +5144,11 @@ var ey = 2200, ty = {
 		points: 0,
 		text: "On the rocks!"
 	}
-], iy = (e) => ry.find((t) => e < t.to) ?? ry[4], ay = (e) => e >= 10 ? 5 : e >= 5 ? 3 : e >= 2 ? 2 : 1, oy = (e) => wv * Math.max(0, e);
-function sy(e) {
-	return Math.min(50, Math.floor(Math.exp(oy(e)) * 100 + 1e-9) / 100);
+], dv = (e) => uv.find((t) => e < t.to) ?? uv[4], fv = (e) => e >= 10 ? 5 : e >= 5 ? 3 : e >= 2 ? 2 : 1, pv = (e) => iv * Math.max(0, e);
+function mv(e) {
+	return Math.min(50, Math.floor(Math.exp(pv(e)) * 100 + 1e-9) / 100);
 }
-var cy = [
+var hv = [
 	{
 		at: 2,
 		color: "255,233,39"
@@ -5497,52 +5173,52 @@ var cy = [
 		at: 40,
 		color: "255,255,255"
 	}
-], ly = (e, t) => Math.abs(Math.log(e / t)) < .1, uy = (e) => e % 5 == 3, dy = (e) => Math.log(e) / wv, fy = (e, t, n) => ({
+], gv = (e, t) => Math.abs(Math.log(e / t)) < .1, _v = (e) => e % 5 == 3, vv = (e) => Math.log(e) / iv, yv = (e, t, n) => ({
 	id: `crash-${e}`,
 	tier: t,
 	title: n,
 	detail: e < 50 ? `Bail out at ${e}x or higher` : "Ride all the way to the Moon, at 50x",
 	of: "best",
 	need: e
-}), py = (e, t, n, r) => ({
+}), bv = (e, t, n, r) => ({
 	id: `crash-crew-${e}`,
 	tier: t,
 	title: n,
 	detail: r,
 	of: "met",
 	need: e
-}), my = [
-	fy(2, "uncommon", "Double"),
-	fy(5, "uncommon", "Edge of Space"),
-	py(5, "rare", "Good Company", "Meet 5 friends on the way up"),
-	fy(10, "rare", "Space Station"),
-	fy(20, "epic", "Asteroid Belt"),
-	fy(30, "epic", "Comet Chaser"),
-	fy(50, "lore", "Brand on the Moon"),
-	py(Tv.length, "gooner", "Full Crew", `Meet all ${Tv.length} friends, Sim on the Moon too`)
-], hy = {
+}), xv = [
+	yv(2, "uncommon", "Double"),
+	yv(5, "uncommon", "Edge of Space"),
+	bv(5, "rare", "Good Company", "Meet 5 friends on the way up"),
+	yv(10, "rare", "Space Station"),
+	yv(20, "epic", "Asteroid Belt"),
+	yv(30, "epic", "Comet Chaser"),
+	yv(50, "lore", "Brand on the Moon"),
+	bv(av.length, "gooner", "Full Crew", `Meet all ${av.length} friends, Sim on the Moon too`)
+], Sv = {
 	id: "crash-card",
 	tier: "crown",
 	title: "Brand Card",
 	detail: "Reach every Nullo Crash milestone",
 	card: "brand-crash"
-}, gy = {
+}, Cv = {
 	id: "secret-crash",
 	title: "Close Call",
 	detail: "Bailed out at 2x or higher, less than a tenth of a second before the bang",
 	from: 2,
 	ms: 100
-}, _y = (e, t) => Math.min(e.need, Math.floor(t[e.of])), vy = {
+}, wv = (e, t) => Math.min(e.need, Math.floor(t[e.of])), Tv = {
 	role: "dialog",
 	"aria-label": "Your crew",
 	class: "max-h-[88svh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl border-[3px] border-b-0 border-black bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
-}, yy = { class: "flex items-center justify-between" }, by = { class: "font-tusker-7600 text-[1.7rem] whitespace-nowrap uppercase max-[359px]:text-xl" }, xy = { class: "mt-3 grid grid-cols-3 gap-2" }, Sy = { class: "flex h-20 w-full items-end justify-center pt-1.5" }, Cy = ["src"], wy = { class: "w-full border-t-[3px] border-black bg-white pt-1 leading-tight font-black" }, Ty = { class: "-mb-1 w-full bg-white pb-1 text-xs font-bold text-black/60" }, Ey = { class: "mt-1 divide-y-2 divide-black/10 rounded-2xl border-[3px] border-black" }, e2 = { class: "min-w-0 flex-1 leading-tight" }, t2 = { class: "font-black" }, n2 = { class: "block text-xs font-bold text-black/60" }, r2 = { class: "shrink-0 font-black tabular-nums" }, i2 = { class: "mt-4 font-tusker-7600 text-xl whitespace-nowrap uppercase" }, a2 = {
+}, Ev = { class: "flex items-center justify-between" }, ey = { class: "font-tusker-7600 text-[1.7rem] whitespace-nowrap uppercase max-[359px]:text-xl" }, ty = { class: "mt-3 grid grid-cols-3 gap-2" }, ny = { class: "flex h-20 w-full items-end justify-center pt-1.5" }, ry = ["src"], iy = { class: "w-full border-t-[3px] border-black bg-white pt-1 leading-tight font-black" }, ay = { class: "-mb-1 w-full bg-white pb-1 text-xs font-bold text-black/60" }, oy = { class: "mt-1 divide-y-2 divide-black/10 rounded-2xl border-[3px] border-black" }, sy = { class: "min-w-0 flex-1 leading-tight" }, cy = { class: "font-black" }, ly = { class: "block text-xs font-bold text-black/60" }, uy = { class: "shrink-0 font-black tabular-nums" }, dy = { class: "mt-4 font-tusker-7600 text-xl whitespace-nowrap uppercase" }, fy = {
 	key: 0,
 	class: "mt-1 divide-y-2 divide-black/10 rounded-2xl border-[3px] border-black"
-}, o2 = { class: "w-6 font-black" }, s2 = { class: "min-w-0 flex-1 truncate" }, c2 = { class: "font-black tabular-nums" }, l2 = {
+}, py = { class: "w-6 font-black" }, my = { class: "min-w-0 flex-1 truncate" }, hy = { class: "font-black tabular-nums" }, gy = {
 	key: 1,
 	class: "mt-1 font-bold"
-}, u2 = /* @__PURE__ */ to({
+}, _y = /* @__PURE__ */ to({
 	__name: "CrewSheet",
 	props: {
 		crew: {},
@@ -5557,86 +5233,86 @@ var cy = [
 		return (t, r) => (W(), G("div", {
 			class: "fixed inset-0 z-50 flex items-end justify-center bg-black/60 text-black lg:items-center",
 			onClick: r[1] ||= sm((e) => t.$emit("close"), ["self"])
-		}, [K("div", vy, [
-			K("div", yy, [K("h2", by, z(e.album ? `Your crew ${H(Tv).filter((e) => n(e.id)).length}/${H(Tv).length}` : "Landings"), 1), K("button", {
+		}, [K("div", Tv, [
+			K("div", Ev, [K("h2", ey, z(e.album ? `Your crew ${H(av).filter((e) => n(e.id)).length}/${H(av).length}` : "Landings"), 1), K("button", {
 				type: "button",
 				class: "min-h-11 rounded-xl border-[3px] border-black px-4 font-black",
 				onClick: r[0] ||= (e) => t.$emit("close")
 			}, "Close")]),
-			e.album ? (W(), G(U, { key: 0 }, [r[2] ||= K("p", { class: "mt-1 text-sm font-bold text-black/60" }, "Everyone has their own odds of showing up. Tap them when you fly past, while you're still aboard.", -1), K("ul", xy, [(W(!0), G(U, null, is(H(Tv), (t) => (W(), G("li", {
+			e.album ? (W(), G(U, { key: 0 }, [r[2] ||= K("p", { class: "mt-1 text-sm font-bold text-black/60" }, "Everyone has their own odds of showing up. Tap them when you fly past, while you're still aboard.", -1), K("ul", ty, [(W(!0), G(U, null, is(H(av), (t) => (W(), G("li", {
 				key: t.id,
 				class: P(["flex flex-col items-center overflow-hidden rounded-2xl border-[3px] border-black pb-1 text-center", n(t.id) ? "bg-yellowy" : "bg-black/10"])
 			}, [
-				K("span", Sy, [e.photos[t.id] ? (W(), G("img", {
+				K("span", ny, [e.photos[t.id] ? (W(), G("img", {
 					key: 0,
 					src: e.photos[t.id],
 					alt: "",
 					class: P(["max-h-full max-w-[85%] object-contain", !n(t.id) && "opacity-25 brightness-0"])
-				}, null, 10, Cy)) : Y("", !0)]),
-				K("b", wy, z(n(t.id) ? t.name : "?"), 1),
-				K("span", Ty, z(t.at === H(50) ? "on the Moon" : `${t.at}x · ${Math.round(t.chance * 100)}%`) + z(n(t.id) > 1 ? ` · ×${n(t.id)}` : ""), 1)
+				}, null, 10, ry)) : Y("", !0)]),
+				K("b", iy, z(n(t.id) ? t.name : "?"), 1),
+				K("span", ay, z(t.at === H(50) ? "on the Moon" : `${t.at}x · ${Math.round(t.chance * 100)}%`) + z(n(t.id) > 1 ? ` · ×${n(t.id)}` : ""), 1)
 			], 2))), 128))])], 64)) : Y("", !0),
 			e.progress ? (W(), G(U, { key: 1 }, [
 				r[3] ||= K("h3", { class: "mt-4 font-tusker-7600 text-xl whitespace-nowrap uppercase" }, "Milestones", -1),
 				r[4] ||= K("p", { class: "text-sm font-bold text-black/60" }, "A free Shack Pack for each. Collect them in your binder.", -1),
-				K("ul", Ey, [(W(!0), G(U, null, is(H(my).filter((t) => e.album || t.of === "best"), (t) => (W(), G("li", {
+				K("ul", oy, [(W(!0), G(U, null, is(H(xv).filter((t) => e.album || t.of === "best"), (t) => (W(), G("li", {
 					key: t.id,
-					class: P(["flex items-center gap-2 px-3 py-1.5", H(_y)(t, e.progress) >= t.need && "bg-greeny first:rounded-t-xl last:rounded-b-xl"])
-				}, [K("span", e2, [K("b", t2, z(t.title), 1), K("span", n2, z(t.detail), 1)]), K("b", r2, z(H(_y)(t, e.progress) >= t.need ? "Done" : `${H(_y)(t, e.progress)}/${t.need}`), 1)], 2))), 128))])
+					class: P(["flex items-center gap-2 px-3 py-1.5", H(wv)(t, e.progress) >= t.need && "bg-greeny first:rounded-t-xl last:rounded-b-xl"])
+				}, [K("span", sy, [K("b", cy, z(t.title), 1), K("span", ly, z(t.detail), 1)]), K("b", uy, z(H(wv)(t, e.progress) >= t.need ? "Done" : `${H(wv)(t, e.progress)}/${t.need}`), 1)], 2))), 128))])
 			], 64)) : Y("", !0),
 			e.landings ? (W(), G(U, { key: 2 }, [
-				K("h3", i2, z(e.album ? "Best landers this week" : "This week"), 1),
-				e.crew.week.length ? (W(), G("ol", a2, [(W(!0), G(U, null, is(e.crew.week, (e, t) => (W(), G("li", {
+				K("h3", dy, z(e.album ? "Best landers this week" : "This week"), 1),
+				e.crew.week.length ? (W(), G("ol", fy, [(W(!0), G(U, null, is(e.crew.week, (e, t) => (W(), G("li", {
 					key: t,
 					class: P(["flex items-center gap-2 px-3 py-1.5 font-bold", e.mine && "bg-yellowy first:rounded-t-xl last:rounded-b-xl"])
 				}, [
-					K("span", o2, z(t + 1), 1),
-					K("span", s2, z(e.mine ? "You" : e.name), 1),
-					K("span", c2, z(e.points) + " " + z(e.points === 1 ? "point" : "points"), 1)
-				], 2))), 128))])) : (W(), G("p", l2, "Nobody landed yet. Bail out, then steer into the spa.")),
+					K("span", py, z(t + 1), 1),
+					K("span", my, z(e.mine ? "You" : e.name), 1),
+					K("span", hy, z(e.points) + " " + z(e.points === 1 ? "point" : "points"), 1)
+				], 2))), 128))])) : (W(), G("p", gy, "Nobody landed yet. Bail out, then steer into the spa.")),
 				r[5] ||= K("p", { class: "mt-2 text-sm font-bold text-black/60" }, "Spa 10, deck 3, grass 1. Double from 2x, triple from 5x, five times from 10x. Only points, no coins.", -1)
 			], 64)) : Y("", !0)
 		])]));
 	}
-}), d2 = {
+}), vy = {
 	id: "nullo-crash",
 	title: "Nullo Crash",
 	route: "/nullo-crash"
-}, f2 = (e) => {
+}, yy = (e) => {
 	let t = Math.sin(e * 12.9898 + 4.1) * 43758.5453;
 	return t - Math.floor(t);
-}, p2 = 6;
-function m2(e, t) {
-	let n = Math.min(.9999, Math.max(0, t)) * p2, r = Math.floor(n), i = (t) => f2(e * 31 + t) * 2 - 1, a = Math.min(1, (n - r) * 2.5);
+}, by = 6;
+function xy(e, t) {
+	let n = Math.min(.9999, Math.max(0, t)) * by, r = Math.floor(n), i = (t) => yy(e * 31 + t) * 2 - 1, a = Math.min(1, (n - r) * 2.5);
 	return (r ? i(r - 1) : 0) * (1 - a) + i(r) * a;
 }
-var h2 = (e) => ({
+var Sy = (e) => ({
 	t: 0,
-	x: 20 + f2(e * 17 + 5) * 170,
+	x: 20 + yy(e * 17 + 5) * 170,
 	v: 0
 });
-function g2(e, t, n, r) {
+function Cy(e, t, n, r) {
 	for (let i = r; i > 0; i -= 8) {
 		let r = Math.min(8, i) / 1e3;
-		e.v += (Math.max(-1, Math.min(1, n)) * 380 + m2(t, e.t) * 250 - e.v * 1.5) * r, e.x = Math.max(-215, Math.min(225, e.x + e.v * r)), e.t = Math.min(1, e.t + r * 1e3 / ny);
+		e.v += (Math.max(-1, Math.min(1, n)) * 380 + xy(t, e.t) * 250 - e.v * 1.5) * r, e.x = Math.max(-215, Math.min(225, e.x + e.v * r)), e.t = Math.min(1, e.t + r * 1e3 / lv);
 	}
 }
 // new-games/nullo-crash/art.ts
-var _2 = 3, v2 = "#000";
-function y2(e) {
-	v2 = "#1d14321f";
+var wy = 3, Ty = "#000";
+function Ey(e) {
+	Ty = "#1d14321f";
 	try {
 		return e();
 	} finally {
-		v2 = "#000";
+		Ty = "#000";
 	}
 }
-var b2 = "#6b3f2a";
-function x2(e, t, n, r, i, a = _2) {
+var e2 = "#6b3f2a";
+function t2(e, t, n, r, i, a = wy) {
 	let o = document.createElement("canvas");
 	o.width = Math.ceil(n * a), o.height = Math.ceil(r * a);
 	let s = o.getContext("2d");
-	return s.scale(a, a), s.translate(-e, -t), s.lineJoin = s.lineCap = "round", s.strokeStyle = v2, i(s), {
+	return s.scale(a, a), s.translate(-e, -t), s.lineJoin = s.lineCap = "round", s.strokeStyle = Ty, i(s), {
 		el: o,
 		x: e,
 		y: t,
@@ -5644,7 +5320,7 @@ function x2(e, t, n, r, i, a = _2) {
 		h: r
 	};
 }
-function S2(e, t, n = 0, r = 0, i = 1) {
+function n2(e, t, n = 0, r = 0, i = 1) {
 	e.drawImage(t.el, n + t.x * i, r + t.y * i, t.w * i, t.h * i);
 }
 function X(e, t, n, r = 0) {
@@ -5661,17 +5337,17 @@ function Z(e, t, n, ...r) {
 	}
 	e.restore();
 }
-function C2(e, t, n, r, i, a = 0) {
+function r2(e, t, n, r, i, a = 0) {
 	e.beginPath(), e.arc(n, r, i, 0, Math.PI * 2), e.fillStyle = t, e.fill(), a && (e.lineWidth = a, e.stroke());
 }
-function w2(e, t, n, r, i, ...a) {
+function i2(e, t, n, r, i, ...a) {
 	let o = e.createLinearGradient(t, n, r, i);
 	return a.forEach((e, t) => o.addColorStop(t / (a.length - 1), e)), o;
 }
 var Q = (e) => {
 	let t = Math.sin(e * 127.1 + 11.7) * 43758.5453;
 	return t - Math.floor(t);
-}, T2 = () => x2(-164, -205, 314, 220, (e) => {
+}, a2 = () => t2(-164, -205, 314, 220, (e) => {
 	e.fillStyle = "#1d1a2e", e.fillRect(-122, -30, 248, 31);
 	for (let t of [
 		-118,
@@ -5683,27 +5359,27 @@ var Q = (e) => {
 	]) e.fillStyle = "#8a5630", e.lineWidth = 2.5, e.fillRect(t - 4, -30, 8, 32), e.strokeRect(t - 4, -30, 8, 32);
 	e.save(), e.translate(0, -26);
 	let t = (t, n, r, i) => {
-		e.fillStyle = w2(e, 0, n, 0, n + i, "#fff3b0", "#ffb93b"), e.fillRect(t, n, r, i), e.lineWidth = 3, e.strokeRect(t, n, r, i), Z(e, b2, 2, [[t + r / 2, n], [t + r / 2, n + i]], [[t, n + i / 2], [t + r, n + i / 2]]);
+		e.fillStyle = i2(e, 0, n, 0, n + i, "#fff3b0", "#ffb93b"), e.fillRect(t, n, r, i), e.lineWidth = 3, e.strokeRect(t, n, r, i), Z(e, e2, 2, [[t + r / 2, n], [t + r / 2, n + i]], [[t, n + i / 2], [t + r, n + i / 2]]);
 	};
-	Z(e, v2, 11, [[60, -110], [60, -150]]), Z(e, "#8d95a5", 6, [[60, -110], [60, -150]]), X(e, "#6b7384", [
+	Z(e, Ty, 11, [[60, -110], [60, -150]]), Z(e, "#8d95a5", 6, [[60, -110], [60, -150]]), X(e, "#6b7384", [
 		[47, -151],
 		[60, -163],
 		[73, -151]
 	], 3);
-	let n = w2(e, 0, -80, 0, 0, "#8a4a2c", "#b06a3a");
+	let n = i2(e, 0, -80, 0, 0, "#8a4a2c", "#b06a3a");
 	X(e, n, [
 		[-24, -80],
 		[128, -80],
 		[128, 0],
 		[-24, 0]
-	], 3), Z(e, "#00000055", 2, [[-24, -20], [127, -20]], [[-24, -40], [127, -40]], [[-24, -60], [127, -60]]), X(e, w2(e, 0, -124, 0, -72, "#59405f", "#3d2b4a"), [
+	], 3), Z(e, "#00000055", 2, [[-24, -20], [127, -20]], [[-24, -40], [127, -40]], [[-24, -60], [127, -60]]), X(e, i2(e, 0, -124, 0, -72, "#59405f", "#3d2b4a"), [
 		[-50, -124],
 		[124, -124],
 		[138, -72],
 		[-14, -72]
 	], 3.5), Z(e, "#00000066", 2, [[-34, -107], [128, -107]], [[-16, -90], [133, -90]]);
 	let r = (e, t) => [e + (t + 124) * .2, t];
-	for (let t = 6; t < 100; t += 25) X(e, w2(e, t, -118, t + 24, -79, "#4f8fe0", "#1c3f8c"), [
+	for (let t = 6; t < 100; t += 25) X(e, i2(e, t, -118, t + 24, -79, "#4f8fe0", "#1c3f8c"), [
 		r(t, -118),
 		r(t + 23, -118),
 		r(t + 23, -79),
@@ -5719,7 +5395,7 @@ var Q = (e) => {
 		[-12, -78],
 		[-12, -8],
 		[-120, -8]
-	], 3), Z(e, "#00000055", 2, [[-119, -28], [-13, -28]], [[-119, -50], [-13, -50]], [[-119, -72], [-13, -72]], [[-96, -95], [-36, -95]]), Z(e, v2, 17, [
+	], 3), Z(e, "#00000055", 2, [[-119, -28], [-13, -28]], [[-119, -50], [-13, -50]], [[-119, -72], [-13, -72]], [[-96, -95], [-36, -95]]), Z(e, Ty, 17, [
 		[-134, -73],
 		[-66, -137],
 		[2, -73]
@@ -5727,7 +5403,7 @@ var Q = (e) => {
 		[-134, -73],
 		[-66, -137],
 		[2, -73]
-	]), e.fillStyle = "#5fd0b4", e.fillRect(-79, -62, 26, 54), e.lineWidth = 3, e.strokeRect(-79, -62, 26, 54), C2(e, "#ffe927", -59, -34, 2.6, 1.5), t(-113, -62, 24, 24), t(-43, -62, 24, 24), e.restore();
+	]), e.fillStyle = "#5fd0b4", e.fillRect(-79, -62, 26, 54), e.lineWidth = 3, e.strokeRect(-79, -62, 26, 54), r2(e, "#ffe927", -59, -34, 2.6, 1.5), t(-113, -62, 24, 24), t(-43, -62, 24, 24), e.restore();
 	let i = 4.5;
 	for (let [t, n] of [[-126, -1], [0, 1]]) {
 		let r = (r, i) => X(e, i, [
@@ -5765,14 +5441,14 @@ var Q = (e) => {
 		[2, -25],
 		[-128, -25]
 	], 3);
-}), E2 = {
+}), o2 = {
 	x: -110,
 	y: 15,
 	pipe: {
 		x: -96,
 		y: -58
 	}
-}, e4 = () => x2(-170, -74, 285, 156, (e) => {
+}, s2 = () => t2(-170, -74, 285, 156, (e) => {
 	let t = "#c98a4f", n = "#8a5630";
 	for (let t of [
 		-50,
@@ -5792,7 +5468,7 @@ var Q = (e) => {
 		[-60, 68]
 	], 3), e.save(), e.translate(-17, 15), e.scale(.85, .85);
 	let r = (t, n, r) => {
-		e.fillStyle = r ? "#a86c39" : "#b97a42", e.lineWidth = 2.2, r ? (e.fillRect(t - 7, n - 26, 14, 20), e.strokeRect(t - 7, n - 26, 14, 20), Z(e, b2, 1.6, [[t - 2.3, n - 25], [t - 2.3, n - 7]], [[t + 2.3, n - 25], [t + 2.3, n - 7]])) : (Z(e, b2, 3.6, [[t - 7, n - 8], [t - 8, n + 4]], [[t + 7, n - 8], [t + 8, n + 4]]), e.fillRect(t - 9, n - 27, 18, 19), e.strokeRect(t - 9, n - 27, 18, 19), Z(e, b2, 1.6, [[t - 3, n - 26], [t - 3, n - 9]], [[t + 3, n - 26], [t + 3, n - 9]]));
+		e.fillStyle = r ? "#a86c39" : "#b97a42", e.lineWidth = 2.2, r ? (e.fillRect(t - 7, n - 26, 14, 20), e.strokeRect(t - 7, n - 26, 14, 20), Z(e, e2, 1.6, [[t - 2.3, n - 25], [t - 2.3, n - 7]], [[t + 2.3, n - 25], [t + 2.3, n - 7]])) : (Z(e, e2, 3.6, [[t - 7, n - 8], [t - 8, n + 4]], [[t + 7, n - 8], [t + 8, n + 4]]), e.fillRect(t - 9, n - 27, 18, 19), e.strokeRect(t - 9, n - 27, 18, 19), Z(e, e2, 1.6, [[t - 3, n - 26], [t - 3, n - 9]], [[t + 3, n - 26], [t + 3, n - 9]]));
 	};
 	for (let e of [
 		-4,
@@ -5800,7 +5476,7 @@ var Q = (e) => {
 		56,
 		86
 	]) r(e, 22, !0);
-	for (let t of [-18, 104]) Z(e, v2, 7, [[t, 18], [t, 37]]);
+	for (let t of [-18, 104]) Z(e, Ty, 7, [[t, 18], [t, 37]]);
 	for (let t of [-18, 104]) Z(e, n, 3, [[t, 18], [t, 37]]);
 	X(e, "#e0a565", [
 		[-22, 8],
@@ -5819,8 +5495,8 @@ var Q = (e) => {
 		80
 	]) r(e, 44, !1);
 	e.restore();
-	let { x: i, y: a, pipe: o } = E2;
-	Z(e, v2, 10, [[o.x, a], [o.x, o.y]]), Z(e, "#8d95a5", 5.5, [[o.x, a], [o.x, o.y]]), X(e, "#6b7384", [
+	let { x: i, y: a, pipe: o } = o2;
+	Z(e, Ty, 10, [[o.x, a], [o.x, o.y]]), Z(e, "#8d95a5", 5.5, [[o.x, a], [o.x, o.y]]), X(e, "#6b7384", [
 		[o.x - 11, o.y],
 		[o.x, o.y - 10],
 		[o.x + 11, o.y]
@@ -5830,13 +5506,13 @@ var Q = (e) => {
 		13,
 		30
 	];
-	e.beginPath(), e.moveTo(i - s, a), e.lineTo(i - s + 2, a + l), e.quadraticCurveTo(i, a + l + c * 1.7, i + s - 2, a + l), e.lineTo(i + s, a), e.closePath(), e.fillStyle = w2(e, i - s, 0, i + s, 0, "#8f4f26", "#d9914f", "#e0a05c", "#8a4a24"), e.fill(), e.lineWidth = 3, e.stroke();
+	e.beginPath(), e.moveTo(i - s, a), e.lineTo(i - s + 2, a + l), e.quadraticCurveTo(i, a + l + c * 1.7, i + s - 2, a + l), e.lineTo(i + s, a), e.closePath(), e.fillStyle = i2(e, i - s, 0, i + s, 0, "#8f4f26", "#d9914f", "#e0a05c", "#8a4a24"), e.fill(), e.lineWidth = 3, e.stroke();
 	for (let t = -3; t <= 3; t++) {
 		let n = i + Math.sin(t * .42) * s, r = c * Math.cos(t * .42);
 		Z(e, "#4a230c", 1.8, [[n, a + r], [n, a + l + r * .8]]);
 	}
-	for (let [t, n] of [[v2, 6.5], ["#9aa4b5", 3.2]]) e.strokeStyle = t, e.lineWidth = n, e.beginPath(), e.moveTo(i - s + 1, a + 17), e.quadraticCurveTo(i, a + 17 + c * 1.8, i + s - 1, a + 17), e.stroke();
-	e.strokeStyle = v2, e.beginPath(), e.ellipse(i, a, s, c, 0, 0, Math.PI * 2), e.fillStyle = "#e0a565", e.fill(), e.lineWidth = 3, e.stroke(), e.beginPath(), e.ellipse(i, a + 1, s - 7, c - 4, 0, 0, Math.PI * 2), e.fillStyle = "#5cc4d8", e.fill(), e.lineWidth = 2, e.stroke(), Z(e, "#d9fbff", 2, [[i - 18, a], [i - 6, a + 2]], [[i + 6, a - 1], [i + 17, a + 1]]);
+	for (let [t, n] of [[Ty, 6.5], ["#9aa4b5", 3.2]]) e.strokeStyle = t, e.lineWidth = n, e.beginPath(), e.moveTo(i - s + 1, a + 17), e.quadraticCurveTo(i, a + 17 + c * 1.8, i + s - 1, a + 17), e.stroke();
+	e.strokeStyle = Ty, e.beginPath(), e.ellipse(i, a, s, c, 0, 0, Math.PI * 2), e.fillStyle = "#e0a565", e.fill(), e.lineWidth = 3, e.stroke(), e.beginPath(), e.ellipse(i, a + 1, s - 7, c - 4, 0, 0, Math.PI * 2), e.fillStyle = "#5cc4d8", e.fill(), e.lineWidth = 2, e.stroke(), Z(e, "#d9fbff", 2, [[i - 18, a], [i - 6, a + 2]], [[i + 6, a - 1], [i + 17, a + 1]]);
 	for (let t of [-114, -84]) e.fillStyle = n, e.lineWidth = 2.5, e.fillRect(t - 4, 62, 8, 15), e.strokeRect(t - 4, 62, 8, 15);
 	X(e, t, [
 		[-119, 48],
@@ -5848,14 +5524,14 @@ var Q = (e) => {
 		[-50, 60],
 		[-50, 68],
 		[-122, 68]
-	]), Z(e, "#00000045", 1.6, [[-119, 54], [-50, 54]]), Z(e, v2, 3, [
+	]), Z(e, "#00000045", 1.6, [[-119, 54], [-50, 54]]), Z(e, Ty, 3, [
 		[-58, 48],
 		[-119, 48],
 		[-122, 60],
 		[-122, 68],
 		[-50, 68]
 	], [[-122, 60], [-50, 60]]);
-}), t4 = (e, t, n) => x2(0, -16, e, t + 20, (r) => {
+}), c2 = (e, t, n) => t2(0, -16, e, t + 20, (r) => {
 	let i = Array.from({ length: Math.round(e * t / (n ? 420 : 190)) }, (n, r) => ({
 		x: Q(r + 801) * e,
 		y: Q(r + 1907) * t,
@@ -5875,14 +5551,14 @@ var Q = (e) => {
 			.2,
 			.65
 		]) Z(r, s, i * .24, [[e + t * i * .4, a], [e + t * i, a - i * (1.25 - Math.abs(t) * .5)]]);
-		o % 9 == 0 && C2(r, [
+		o % 9 == 0 && r2(r, [
 			"#ffe9a8",
 			"#f4b6d8",
 			"#ffffff"
 		][o / 9 % 3], e + i * .2, a - i * 1.3, i * .2, 0);
 	}
 }, 2);
-function n4(e, t, n, r, i, a) {
+function l2(e, t, n, r, i, a) {
 	for (let o = 0; o < 6; o++) {
 		let s = (o - 2.5) * .17 + (Q(a * 7 + o) - .5) * .25, c = r * (.65 + Q(a * 5 + o + 9) * .45), l = [t + s * c, n - c];
 		e.strokeStyle = [
@@ -5893,9 +5569,9 @@ function n4(e, t, n, r, i, a) {
 			"#6aa871"
 		][(a + o) % 5], e.lineWidth = 1.7 * i, e.beginPath(), e.moveTo(t + (o - 2.5) * 1.3 * i, n), e.quadraticCurveTo(t + s * c * .25, n - c * .6, l[0], l[1]), e.stroke(), o === 2 && a % 3 == 0 && Z(e, "#a9b27c", 2.4 * i, [l, [l[0] - s * 5 * i, l[1] + 5 * i]]);
 	}
-	e.strokeStyle = v2;
+	e.strokeStyle = Ty;
 }
-var r4 = (e, t, n, r, i, a) => x2(0, -70, e, t(0) + 140, (o) => {
+var u2 = (e, t, n, r, i, a) => t2(0, -70, e, t(0) + 140, (o) => {
 	let s = (e, t) => i.every(([n, r], o) => {
 		let [s, c] = i[Math.max(0, o - 1)], l = (n - s) ** 2 + (r - c) ** 2 || 1, u = Math.min(1, Math.max(0, ((e - s) * (n - s) + (t - c) * (r - c)) / l));
 		return Math.hypot(e - s - (n - s) * u, t - c - (r - c) * u) > a;
@@ -5908,9 +5584,9 @@ var r4 = (e, t, n, r, i, a) => x2(0, -70, e, t(0) + 140, (o) => {
 		};
 	}).filter(({ x: e, y: t }) => s(e, t));
 	c.sort((e, t) => e.y - t.y);
-	for (let { x: e, y: t, i: r } of c) n4(o, e, t, (17 + Q(r + 1401) * 15) * n, n, r);
+	for (let { x: e, y: t, i: r } of c) l2(o, e, t, (17 + Q(r + 1401) * 15) * n, n, r);
 }, 2);
-function i4(e, t, n, r, i) {
+function d2(e, t, n, r, i) {
 	let a = .95 + Q(i + 3) * .6, o = .6 + Q(i + 6) * .45, s = Array.from({ length: 9 }, (e, s) => {
 		let c = s / 9 * Math.PI * 2 + Q(i + 1), l = r * (.66 + Q(i * 9 + s) * .52);
 		return [t + Math.cos(c) * l * a, n + Math.sin(c) * l * o];
@@ -5920,7 +5596,7 @@ function i4(e, t, n, r, i) {
 		["#aaa0b4", "#726a88"],
 		["#8b85a3", "#5c5677"]
 	][Math.floor(Q(i + 5) * 4)];
-	X(e, w2(e, t, n - r * o, t + r * .4, n + r * o, c, l), s, 2.6);
+	X(e, i2(e, t, n - r * o, t + r * .4, n + r * o, c, l), s, 2.6);
 	let u = [t + (Q(i + 11) - .5) * r * .5, n - r * o * .15], d = s.filter(([, e]) => e < n - r * o * .2);
 	if (d.length > 1 && X(e, "#ffffff30", [...d, u]), Z(e, "#00000026", 1.6, [u, s[1]], [u, s[4]]), r < 30) return;
 	X(e, "#00000026", [
@@ -5942,17 +5618,17 @@ function i4(e, t, n, r, i) {
 	]);
 	for (let t = 0; t < 9; t++) {
 		let n = Q(i + t + 60), [a, o] = [s[5 + t % 3], s[6 + t % 3]];
-		C2(e, [
+		r2(e, [
 			"#5d9a68",
 			"#7dbb6c",
 			"#4a8560"
 		][t % 3], a[0] + (o[0] - a[0]) * n, a[1] + (o[1] - a[1]) * n + r * .07, r * (.035 + Q(i + t + 80) * .045));
 	}
 }
-var a4 = (e, t, n, r, i) => {
+var f2 = (e, t, n, r, i) => {
 	let a = 0;
 	for (let t = 0; t <= e; t += 8) a = Math.max(a, r(t));
-	return x2(0, -t - 60, e, t + a + 96, (o) => {
+	return t2(0, -t - 60, e, t + a + 96, (o) => {
 		let s = n ? 1.5 : 1, c = [];
 		for (let n = -10; n <= e + 10; n += 8) c.push([n, i(n) - t + 5 * s]);
 		for (let t = e + 5; t > -10; t -= 8) c.push([t, r(t) - 3]);
@@ -5986,7 +5662,7 @@ var a4 = (e, t, n, r, i) => {
 			};
 		}).filter(({ x: e, y: t }) => t < r(e) - 12 * s);
 		l.sort((e, t) => e.y - t.y);
-		for (let { x: e, y: t, i: r } of l) n4(o, e, t, (9 + Q(r + 1801) * 9) * s * (n ? .95 : .8), s * (n ? .9 : .8), r);
+		for (let { x: e, y: t, i: r } of l) l2(o, e, t, (9 + Q(r + 1801) * 9) * s * (n ? .95 : .8), s * (n ? .9 : .8), r);
 		let u = [];
 		for (let t = 0; t < e / (n ? 13 : 8); t++) {
 			let n = Q(t + 501) * e, i = r(n), a = (11 + Q(t + 521) * 13) * s, o = 26 * s + Q(t + 541) * (i - 26 * s);
@@ -6016,10 +5692,10 @@ var a4 = (e, t, n, r, i) => {
 			});
 		}
 		u.sort((e, t) => e.y - t.y);
-		for (let { x: e, y: t, r: n, n: r, wet: i } of u) i && (o.beginPath(), o.ellipse(e, t + n * .35, n * 1.5, n * .55, 0, 0, Math.PI * 2), o.fillStyle = "#ffe9dc99", o.fill()), i4(o, e, t, n, r);
+		for (let { x: e, y: t, r: n, n: r, wet: i } of u) i && (o.beginPath(), o.ellipse(e, t + n * .35, n * 1.5, n * .55, 0, 0, Math.PI * 2), o.fillStyle = "#ffe9dc99", o.fill()), d2(o, e, t, n, r);
 	}, 2);
 };
-function o4(e, t, n, r, i, a, o = !1) {
+function p2(e, t, n, r, i, a, o = !1) {
 	let s = r * .4;
 	e.fillStyle = i, o || e.fillRect(t - r * .03, n - r * .12, r * .06, r * .14);
 	for (let o = 0; o < 4; o++) {
@@ -6038,11 +5714,11 @@ function o4(e, t, n, r, i, a, o = !1) {
 		]);
 	}
 }
-var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
-	for (let s = -1; s * n < e + n; s++) o4(o, s * n + Q(s + a) * n * .6, 3, t * (.62 + Q(s * 3 + a) * .55), r, i);
-}, 2), c4 = (e, t) => {
+var m2 = (e, t, n, r, i, a) => t2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
+	for (let s = -1; s * n < e + n; s++) p2(o, s * n + Q(s + a) * n * .6, 3, t * (.62 + Q(s * 3 + a) * .55), r, i);
+}, 2), h2 = (e, t) => {
 	let n = t ? 1.5 : 1;
-	return x2(-30, -165 * n, e + 30, 215 * n, (t) => {
+	return t2(-30, -165 * n, e + 30, 215 * n, (t) => {
 		for (let r = 0; r < 4; r++) {
 			let [i, a] = [
 				["#17304a", "#214b5c"],
@@ -6052,11 +5728,11 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 			][r];
 			for (let o = 0; o * 25 * n < e + 30; o++) {
 				let e = r * 53 + o;
-				o4(t, (r * 11 + o * 25 + Q(e + 71) * 15) * n, (r * 11 + Q(e + 5) * 6) * n, (96 + Q(e + 17) * 52 - r * 5) * n, i, a);
+				p2(t, (r * 11 + o * 25 + Q(e + 71) * 15) * n, (r * 11 + Q(e + 5) * 6) * n, (96 + Q(e + 17) * 52 - r * 5) * n, i, a);
 			}
 		}
 	}, 2);
-}, l4 = () => x2(-760, -200, 620, 290, (e) => {
+}, g2 = () => t2(-760, -200, 620, 290, (e) => {
 	for (let t = 0; t < 4; t++) {
 		let [n, r] = [
 			["#17304a", "#214b5c"],
@@ -6066,24 +5742,24 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 		][t];
 		for (let i = 0; i < 19; i++) {
 			let a = t * 61 + i;
-			o4(e, -172 - t * 13 - i * 30 - Q(a + 301) * 14, t * 21 + Q(a + 311) * 9, 118 + Q(a + 317) * 52, n, r);
+			p2(e, -172 - t * 13 - i * 30 - Q(a + 301) * 14, t * 21 + Q(a + 311) * 9, 118 + Q(a + 317) * 52, n, r);
 		}
 	}
-}, 2), u4 = () => x2(-215, -290, 450, 300, (e) => {
+}, 2), _2 = () => t2(-215, -290, 450, 300, (e) => {
 	for (let t = 0; t < 2; t++) {
 		let [n, r] = [["#15233f", "#1f4354"], ["#17304a", "#214b5c"]][t];
 		for (let i = 0; i < 13; i++) {
 			let a = t * 41 + i;
-			o4(e, -152 + t * 11 + i * 25 + Q(a + 601) * 10, 0, 205 - t * 14 + Q(a + 611) * 58, n, r);
+			p2(e, -152 + t * 11 + i * 25 + Q(a + 601) * 10, 0, 205 - t * 14 + Q(a + 611) * 58, n, r);
 		}
 	}
-}, 2), d4 = () => x2(-200, -250, 110, 260, (e) => {
-	Z(e, "#33241f", 8, [[-148, 4], [-148, -90]]), o4(e, -148, -42, 200, "#1a3c4e", "#286058", !0);
-}), f4 = () => x2(-80, -205, 64, 225, (e) => {
-	Z(e, v2, 9, [[-48, 15], [-48, -110]]), Z(e, "#5b3a2b", 5, [[-48, 15], [-48, -110]]), o4(e, -48, -76, 118, "#1d4850", "#33735f", !0);
-}), p4 = () => x2(-220, -230, 180, 325, (e) => {
+}, 2), v2 = () => t2(-200, -250, 110, 260, (e) => {
+	Z(e, "#33241f", 8, [[-148, 4], [-148, -90]]), p2(e, -148, -42, 200, "#1a3c4e", "#286058", !0);
+}), y2 = () => t2(-80, -205, 64, 225, (e) => {
+	Z(e, Ty, 9, [[-48, 15], [-48, -110]]), Z(e, "#5b3a2b", 5, [[-48, 15], [-48, -110]]), p2(e, -48, -76, 118, "#1d4850", "#33735f", !0);
+}), b2 = () => t2(-220, -230, 180, 325, (e) => {
 	let t = (e) => [-168 + e * 120, -40 - e * 28 + Math.sin(e * Math.PI) * 7], n = Array.from({ length: 13 }, (e, n) => t(n / 12));
-	Z(e, v2, 2.6, n), Z(e, "#f4ead8", 1.2, n);
+	Z(e, Ty, 2.6, n), Z(e, "#f4ead8", 1.2, n);
 	let r = (n, r, i) => {
 		let [a, o] = t(n);
 		e.save(), e.translate(a, o), e.rotate(-.15), e.scale(r, r), i(), e.fillStyle = "#ffe927";
@@ -6119,7 +5795,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 			[-2, 8],
 			[2, 10],
 			[-1, 13]
-		]) C2(e, "#ff7ac0", t, n, 1.1);
+		]) r2(e, "#ff7ac0", t, n, 1.1);
 	}), r(.71, 1.15, () => {
 		X(e, "#5fd0b4", [
 			[-6, 0],
@@ -6134,7 +5810,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 			[-3.5, 4],
 			[3.5, 6],
 			[-4, 9]
-		]) C2(e, "#fff", t, n, 1);
+		]) r2(e, "#fff", t, n, 1);
 	}), r(.88, 1.05, () => {
 		X(e, "#6fa8ff", [
 			[-6, 0],
@@ -6144,14 +5820,14 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 			[-1.5, 9],
 			[-6.5, 4]
 		], 1.6);
-	}), Z(e, v2, 12, [[-168, 88], [-168, -80]]), Z(e, "#5b3a2b", 7.5, [[-168, 88], [-168, -80]]);
+	}), Z(e, Ty, 12, [[-168, 88], [-168, -80]]), Z(e, "#5b3a2b", 7.5, [[-168, 88], [-168, -80]]);
 	for (let [t, n] of [
 		[58, -1],
 		[22, -1],
 		[-18, -1]
 	]) Z(e, "#3d2620", 3, [[-168, t], [-168 + n * 9, t - 5]]);
-	o4(e, -168, -24, 190, "#205550", "#418a68", !0);
-}), m4 = () => x2(-120, -34, 240, 90, (e) => {
+	p2(e, -168, -24, 190, "#205550", "#418a68", !0);
+}), x2 = () => t2(-120, -34, 240, 90, (e) => {
 	for (let [t, n, r, i, a] of [[
 		0,
 		30,
@@ -6165,7 +5841,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 		9,
 		.45
 	]]) e.fillStyle = `rgba(20,14,26,${a})`, e.beginPath(), e.ellipse(t, n, r, i, 0, 0, Math.PI * 2), e.fill();
-	let t = (t, n) => w2(e, 0, t, 0, n, "#aab3c2", "#59617a");
+	let t = (t, n) => i2(e, 0, t, 0, n, "#aab3c2", "#59617a");
 	X(e, t(4, 32), [
 		[0, 5],
 		[34, 30],
@@ -6193,7 +5869,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 			[t - 6, n + 9.5]
 		], 2.4), e.strokeStyle = "#8a5630", e.lineWidth = 1.1;
 		for (let r of [1.4, 3.2]) e.beginPath(), e.ellipse(t, n + 4.8, r * 1.2, r, 0, 0, Math.PI * 2), e.stroke();
-		e.strokeStyle = v2;
+		e.strokeStyle = Ty;
 	};
 	for (let t of [-1, 1]) {
 		let i = t * 61;
@@ -6205,7 +5881,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 		]) r(i + e, 17.5);
 		n(i, 8, 46, "#a86c39");
 		for (let e of [-15, 15]) r(i + e, -1.5);
-		Z(e, v2, 5.5, [[t * 38, 1], [t * 24, 27]]), Z(e, "#8d95a5", 2.6, [[t * 38, 1], [t * 24, 27]]);
+		Z(e, Ty, 5.5, [[t * 38, 1], [t * 24, 27]]), Z(e, "#8d95a5", 2.6, [[t * 38, 1], [t * 24, 27]]);
 	}
 	X(e, "#59617a", [
 		[-90, -15],
@@ -6228,7 +5904,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 		[96, 0],
 		[-96, 0]
 	], 2.2);
-	for (let t = -88; t <= 88; t += 16) C2(e, "#d7dde8", t, -8.2, 1.1);
+	for (let t = -88; t <= 88; t += 16) r2(e, "#d7dde8", t, -8.2, 1.1);
 	for (let t of [-1, 1]) {
 		for (let n = 0; n < 4; n++) X(e, n % 2 ? "#111" : "#ffe927", [
 			[t * (96 - n * 5), -10],
@@ -6236,9 +5912,9 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 			[t * (91 - n * 5), -6.5],
 			[t * (96 - n * 5), -6.5]
 		]);
-		Z(e, v2, 2, [[t * 96, -10], [t * 76, -10]], [[t * 96, -6.5], [t * 76, -6.5]]);
+		Z(e, Ty, 2, [[t * 96, -10], [t * 76, -10]], [[t * 96, -6.5], [t * 76, -6.5]]);
 	}
-	e.strokeStyle = v2, e.lineWidth = 4.5, e.beginPath(), e.moveTo(-98, 26), e.bezierCurveTo(-88, 46, -52, 44, -40, 38), e.bezierCurveTo(-30, 33, -26, 12, -16, -4), e.stroke(), e.strokeStyle = "#e8853b", e.lineWidth = 2, e.stroke(), e.strokeStyle = v2, X(e, "#e8453c", [
+	e.strokeStyle = Ty, e.lineWidth = 4.5, e.beginPath(), e.moveTo(-98, 26), e.bezierCurveTo(-88, 46, -52, 44, -40, 38), e.bezierCurveTo(-30, 33, -26, 12, -16, -4), e.stroke(), e.strokeStyle = "#e8853b", e.lineWidth = 2, e.stroke(), e.strokeStyle = Ty, X(e, "#e8453c", [
 		[-114, 18],
 		[-109, 13],
 		[-95, 13],
@@ -6252,7 +5928,7 @@ var s4 = (e, t, n, r, i, a) => x2(0, -t * 1.25, e, t * 1.25 + 4, (o) => {
 		[-98, 13]
 	]);
 });
-function h4(e, t, n) {
+function S2(e, t, n) {
 	let r = 0, i = 0;
 	for (let a = 1; a < t.length; a++) {
 		let [o, s] = t[a - 1], [c, l] = t[a], u = Math.hypot(c - o, (l - s) * 1.5);
@@ -6262,12 +5938,12 @@ function h4(e, t, n) {
 				"#b9b1c4",
 				"#a39bb1",
 				"#cbc2cc"
-			][r % 3], e.fill(), e.strokeStyle = v2, e.lineWidth = 1.7 * n, e.stroke();
+			][r % 3], e.fill(), e.strokeStyle = Ty, e.lineWidth = 1.7 * n, e.stroke();
 		}
 		i -= u;
 	}
 }
-var g4 = (e, t, n, r, i) => x2(0, -t, e, t + 4, (a) => {
+var C2 = (e, t, n, r, i) => t2(0, -t, e, t + 4, (a) => {
 	for (let o = 0; o * 130 < e + 260; o++) {
 		let e = o * 130 - 60 + Q(o + i) * 60, s = t * (.5 + Q(o * 5 + i) * .46), c = s * 1.35;
 		X(a, n, [
@@ -6283,7 +5959,7 @@ var g4 = (e, t, n, r, i) => x2(0, -t, e, t + 4, (a) => {
 			[e - c * .1, -s * .7]
 		]);
 	}
-}, 2), _4 = (e, t, n) => x2(-110, -62, 220, 92, (r) => {
+}, 2), w2 = (e, t, n) => t2(-110, -62, 220, 92, (r) => {
 	let i = Array.from({ length: 9 }, (e, t) => {
 		let r = t / 8;
 		return [
@@ -6292,13 +5968,13 @@ var g4 = (e, t, n, r, i) => x2(0, -t, e, t + 4, (a) => {
 			15 + Math.sin(r * Math.PI) * 18 + Q(t * 2 + n) * 5
 		];
 	});
-	for (let [e, n, a] of i) C2(r, t, e, n + 4, a);
-	for (let [t, n, a] of i) C2(r, e, t - 1, n - 3, a * .9);
-}, 2), v4 = 42, y4 = 88, b4 = {
+	for (let [e, n, a] of i) r2(r, t, e, n + 4, a);
+	for (let [t, n, a] of i) r2(r, e, t - 1, n - 3, a * .9);
+}, 2), T2 = 42, E2 = 88, e4 = {
 	half: 66,
 	top: -4,
 	bottom: 94
-}, x4 = [
+}, t4 = [
 	{
 		x: 0,
 		y: 112,
@@ -6314,11 +5990,11 @@ var g4 = (e, t, n, r, i) => x2(0, -t, e, t + 4, (a) => {
 		y: 92,
 		size: .62
 	}
-], S4 = () => x2(-b4.half, b4.top, b4.half * 2, b4.bottom - b4.top, (e) => {
+], n4 = () => t2(-e4.half, e4.top, e4.half * 2, e4.bottom - e4.top, (e) => {
 	let t = () => {
-		e.beginPath(), e.moveTo(-62, 0), e.quadraticCurveTo(0, 17, 62, 0), e.quadraticCurveTo(62, 50, v4, y4), e.quadraticCurveTo(0, 97, -42, y4), e.quadraticCurveTo(-62, 50, -62, 0), e.closePath();
+		e.beginPath(), e.moveTo(-62, 0), e.quadraticCurveTo(0, 17, 62, 0), e.quadraticCurveTo(62, 50, T2, E2), e.quadraticCurveTo(0, 97, -42, E2), e.quadraticCurveTo(-62, 50, -62, 0), e.closePath();
 	};
-	t(), e.fillStyle = w2(e, -62, 0, 62, 0, "#8f4f26", "#d9914f", "#e8a662", "#b86c35", "#7c4220"), e.fill(), e.save(), e.clip();
+	t(), e.fillStyle = i2(e, -62, 0, 62, 0, "#8f4f26", "#d9914f", "#e8a662", "#b86c35", "#7c4220"), e.fill(), e.save(), e.clip();
 	for (let t = -3; t <= 3; t++) Z(e, "#4a230c", 2, [
 		[t * 17.5, 0],
 		[t * 17, 45],
@@ -6329,33 +6005,33 @@ var g4 = (e, t, n, r, i) => x2(0, -t, e, t + 4, (a) => {
 		Z(e, "#4a230c55", 1.2, [[n, r], [n * .98, r + 9 + Q(t + 9) * 9]]);
 	}
 	for (let t of [21, 74]) for (let [n, r] of [
-		[v2, 13],
+		[Ty, 13],
 		["#9aa4b5", 8],
 		["#dfe6f0", 2]
 	]) e.strokeStyle = n, e.lineWidth = r, e.beginPath(), e.moveTo(-70, t - (r === 2 ? 2 : 0)), e.quadraticCurveTo(0, t + 15 - (r === 2 ? 2 : 0), 70, t - (r === 2 ? 2 : 0)), e.stroke();
 	e.restore(), e.save(), e.translate(0, 53), e.rotate(-.045), e.fillStyle = "#ffe927", e.lineWidth = 3, e.beginPath(), e.roundRect(-42, -13, 84, 26, 3), e.fill(), e.stroke(), e.fillStyle = "#000", e.font = "25px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("BRAND", 0, 9.5, 66), e.fillStyle = "#c9d0dc";
 	for (let t of [-1, 1]) e.save(), e.translate(t * 40, -t * 12), e.rotate(.75), e.fillRect(-8, -3, 16, 6), e.restore();
 	e.restore(), t(), e.lineWidth = 3.5, e.stroke();
-}), C4 = () => x2(-66, -14, 132, 30, (e) => {
+}), r4 = () => t2(-66, -14, 132, 30, (e) => {
 	e.beginPath(), e.ellipse(0, 0, 62, 11, 0, 0, Math.PI * 2), e.fillStyle = "#3a1c0c", e.fill(), e.lineWidth = 3.5, e.stroke();
-}), w4 = () => x2(-4, -4, 62, 84, (e) => {
-	X(e, w2(e, 0, 0, 50, 0, "#ff6161", "#c93444"), [
+}), i4 = () => t2(-4, -4, 62, 84, (e) => {
+	X(e, i2(e, 0, 0, 50, 0, "#ff6161", "#c93444"), [
 		[0, 0],
 		[38, 34],
 		[52, 76],
 		[30, 66],
 		[0, 56]
 	], 3.5), Z(e, "#00000040", 2.5, [[9, 12], [9, 56]], [[19, 22], [19, 60]], [[29, 31], [29, 64]]);
-}), T4 = () => x2(-18, -34, 36, 74, (e) => {
-	e.fillStyle = "#6b7384", e.lineWidth = 3, e.fillRect(-7, -31, 14, 10), e.strokeRect(-7, -31, 14, 10), e.fillRect(-8, 24, 16, 13), e.strokeRect(-8, 24, 16, 13), e.fillStyle = w2(e, -15, 0, 15, 0, "#cfd6e2", "#ffffff", "#a9b3c4"), e.beginPath(), e.roundRect(-15, -23, 30, 50, 12), e.fill(), e.stroke(), e.fillStyle = "#ff6161", e.fillRect(-13.5, -3, 27, 9), e.lineWidth = 2, e.strokeRect(-13.5, -3, 27, 9);
-}), E4 = () => x2(-26, -4, 52, 30, (e) => {
-	X(e, w2(e, -20, 0, 20, 0, "#59606f", "#c3cad6", "#454b58"), [
+}), a4 = () => t2(-18, -34, 36, 74, (e) => {
+	e.fillStyle = "#6b7384", e.lineWidth = 3, e.fillRect(-7, -31, 14, 10), e.strokeRect(-7, -31, 14, 10), e.fillRect(-8, 24, 16, 13), e.strokeRect(-8, 24, 16, 13), e.fillStyle = i2(e, -15, 0, 15, 0, "#cfd6e2", "#ffffff", "#a9b3c4"), e.beginPath(), e.roundRect(-15, -23, 30, 50, 12), e.fill(), e.stroke(), e.fillStyle = "#ff6161", e.fillRect(-13.5, -3, 27, 9), e.lineWidth = 2, e.strokeRect(-13.5, -3, 27, 9);
+}), o4 = () => t2(-26, -4, 52, 30, (e) => {
+	X(e, i2(e, -20, 0, 20, 0, "#59606f", "#c3cad6", "#454b58"), [
 		[-13, 0],
 		[13, 0],
 		[22, 22],
 		[-22, 22]
 	], 3.5), Z(e, "#00000060", 2, [[-16, 9], [16, 9]]);
-}), e3 = (e) => x2(-b4.half, b4.top, b4.half * 2, 50, (t) => {
+}), s4 = (e) => t2(-e4.half, e4.top, e4.half * 2, 50, (t) => {
 	let n = [
 		[-60, 26],
 		[-50, 40],
@@ -6373,21 +6049,21 @@ var g4 = (e, t, n, r, i) => x2(0, -t, e, t + 4, (a) => {
 	];
 	t.save(), t.beginPath(), t.moveTo(-70, -10);
 	for (let [e, r] of n) t.lineTo(e, r);
-	t.lineTo(70, -10), t.closePath(), t.clip(), S2(t, e), t.restore(), Z(t, v2, 3, n);
-}), t3 = (e, t = 88) => x2(-t - 4, -t * .86, t * 2 + 8, t * .98, (n) => {
+	t.lineTo(70, -10), t.closePath(), t.clip(), n2(t, e), t.restore(), Z(t, Ty, 3, n);
+}), c4 = (e, t = 88) => t2(-t - 4, -t * .86, t * 2 + 8, t * .98, (n) => {
 	let r = t * .8, i = e.length, a = (e) => -t + e * 2 * t / i;
 	for (let o = 0; o < i; o++) {
 		let [i, s] = [a(o), a(o + 1)];
 		n.beginPath(), n.moveTo(i, 0), n.quadraticCurveTo(i * 1.02, -r * .86, 0, -r), n.quadraticCurveTo(s * 1.02, -r * .86, s, 0), n.quadraticCurveTo((i + s) / 2, -t * .13, i, 0), n.fillStyle = e[o], n.fill(), n.lineWidth = t > 50 ? 3 : 2.5, n.stroke();
 	}
 });
-function n3(e, [t, n, r, i], a) {
+function l4(e, [t, n, r, i], a) {
 	let o = a * i / r;
-	return x2(-a / 2, -o, a, o, (s) => {
+	return t2(-a / 2, -o, a, o, (s) => {
 		s.imageSmoothingQuality = "high", s.drawImage(e, t, n, r, i, -a / 2, -o, a, o);
 	}, 5);
 }
-var r3 = [
+var u4 = [
 	[
 		-.38,
 		-.34,
@@ -6464,11 +6140,11 @@ var r3 = [
 		.03
 	]
 ];
-function i3(e, t, n, r) {
+function d4(e, t, n, r) {
 	e.save(), e.translate(t, n);
 	let i = e.createRadialGradient(-r * .4, -r * .45, r * .1, 0, 0, r);
-	i.addColorStop(0, "#fffbe8"), i.addColorStop(.6, "#dcdeea"), i.addColorStop(1, "#a3a6c4"), e.strokeStyle = v2, C2(e, "#dcdeea", 0, 0, r, Math.min(4, r * .12) * 2), e.fillStyle = i, e.fill();
-	for (let [t, n, i] of r3) {
+	i.addColorStop(0, "#fffbe8"), i.addColorStop(.6, "#dcdeea"), i.addColorStop(1, "#a3a6c4"), e.strokeStyle = Ty, r2(e, "#dcdeea", 0, 0, r, Math.min(4, r * .12) * 2), e.fillStyle = i, e.fill();
+	for (let [t, n, i] of u4) {
 		let a = Math.max(.3, 1 - Math.hypot(t, n) * .75);
 		for (let [o, s, c] of [[
 			"#8c8fae",
@@ -6482,8 +6158,8 @@ function i3(e, t, n, r) {
 	}
 	e.restore();
 }
-var a3 = () => x2(-46, -46, 92, 92, (e) => {
-	C2(e, "#3f8fd8", 0, 0, 40), e.save(), e.clip();
+var f4 = () => t2(-46, -46, 92, 92, (e) => {
+	r2(e, "#3f8fd8", 0, 0, 40), e.save(), e.clip();
 	for (let [t, n, r, i] of [
 		[
 			-16,
@@ -6510,35 +6186,35 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 			6
 		]
 	]) e.beginPath(), e.ellipse(t, n, r, i, .4, 0, Math.PI * 2), e.fillStyle = "#5fd0b4", e.fill();
-	e.fillStyle = "#ffffffcc", e.fillRect(-34, -4, 30, 5), e.fillRect(4, 20, 28, 5), C2(e, "#06102e55", 26, 22, 44), e.restore(), e.lineWidth = 3, e.beginPath(), e.arc(0, 0, 40, 0, Math.PI * 2), e.stroke();
-}), o3 = () => x2(-95, -45, 190, 90, (e) => {
-	Z(e, v2, 9, [[-82, 0], [82, 0]]), Z(e, "#c3cad6", 4, [[-82, 0], [82, 0]]);
+	e.fillStyle = "#ffffffcc", e.fillRect(-34, -4, 30, 5), e.fillRect(4, 20, 28, 5), r2(e, "#06102e55", 26, 22, 44), e.restore(), e.lineWidth = 3, e.beginPath(), e.arc(0, 0, 40, 0, Math.PI * 2), e.stroke();
+}), p4 = () => t2(-95, -45, 190, 90, (e) => {
+	Z(e, Ty, 9, [[-82, 0], [82, 0]]), Z(e, "#c3cad6", 4, [[-82, 0], [82, 0]]);
 	for (let t of [
 		-84,
 		-52,
 		32,
 		64
 	]) e.fillStyle = "#2f57b0", e.lineWidth = 3, e.fillRect(t, -36, 20, 72), e.strokeRect(t, -36, 20, 72), Z(e, "#8fb4ff", 1.5, [[t + 10, -35], [t + 10, 35]], [[t, -12], [t + 20, -12]], [[t, 12], [t + 20, 12]]);
-	e.fillStyle = w2(e, 0, -14, 0, 14, "#fff", "#aab3c4"), e.beginPath(), e.roundRect(-25, -14, 50, 28, 10), e.fill(), e.lineWidth = 3, e.stroke();
+	e.fillStyle = i2(e, 0, -14, 0, 14, "#fff", "#aab3c4"), e.beginPath(), e.roundRect(-25, -14, 50, 28, 10), e.fill(), e.lineWidth = 3, e.stroke();
 	for (let t of [
 		-13,
 		0,
 		13
-	]) C2(e, "#ffd75e", t, 0, 3.6, 1.8);
-}, 2), s3 = (e) => x2(-34, -34, 68, 68, (t) => {
+	]) r2(e, "#ffd75e", t, 0, 3.6, 1.8);
+}, 2), m4 = (e) => t2(-34, -34, 68, 68, (t) => {
 	let n = Array.from({ length: 9 }, (t, n) => {
 		let r = n / 9 * Math.PI * 2, i = 21 + Q(n + e) * 10;
 		return [Math.cos(r) * i, Math.sin(r) * i * .85];
 	});
-	X(t, w2(t, -20, -20, 20, 24, "#b39a94", "#5f4a5c"), n, 3), C2(t, "#00000033", -7, -5, 6), C2(t, "#00000033", 9, 7, 4);
-}, 2), c3 = () => x2(-24, -150, 200, 176, (e) => {
-	e.fillStyle = w2(e, 0, 0, 150, -126, "#8fe3ffee", "#8fe3ff00"), e.beginPath(), e.moveTo(-9, -14), e.lineTo(160, -146), e.lineTo(14, 10), e.fill(), C2(e, "#e8fbff", 0, 0, 15, 3), C2(e, "#9fd8ef", 4, 4, 6);
-}, 2), l3 = () => x2(-8, -134, 92, 140, (e) => {
-	Z(e, v2, 8, [[0, 2], [0, -126]]), Z(e, "#dfe6f0", 3.5, [[0, 2], [0, -126]]), e.beginPath(), e.moveTo(2, -126), e.quadraticCurveTo(24, -136, 42, -126), e.quadraticCurveTo(60, -117, 78, -125), e.lineTo(78, -80), e.quadraticCurveTo(60, -72, 42, -81), e.quadraticCurveTo(24, -91, 2, -81), e.closePath(), e.fillStyle = "#ff9cdd", e.fill(), e.lineWidth = 3, e.stroke(), e.fillStyle = "#000", e.font = "20px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("NULLOS", 40, -96, 62);
-}), u3 = () => x2(-95, -110, 190, 225, (e) => {
-	let t = w2(e, -60, 0, 60, 0, "#ffe27a", "#fff6c9", "#ffc233", "#d98a14");
-	for (let t of [-1, 1]) for (let [n, r] of [[v2, 17], ["#ffc233", 10]]) e.strokeStyle = n, e.lineWidth = r, e.beginPath(), e.moveTo(t * 52, -78), e.bezierCurveTo(t * 100, -84, t * 92, -14, t * 34, -8), e.stroke();
-	e.strokeStyle = v2, e.beginPath(), e.moveTo(-60, -98), e.lineTo(60, -98), e.bezierCurveTo(58, -20, 40, 18, 11, 24), e.lineTo(13, 58), e.lineTo(-13, 58), e.lineTo(-11, 24), e.bezierCurveTo(-40, 18, -58, -20, -60, -98), e.closePath(), e.fillStyle = t, e.fill(), e.lineWidth = 4, e.stroke(), X(e, t, [
+	X(t, i2(t, -20, -20, 20, 24, "#b39a94", "#5f4a5c"), n, 3), r2(t, "#00000033", -7, -5, 6), r2(t, "#00000033", 9, 7, 4);
+}, 2), h4 = () => t2(-24, -150, 200, 176, (e) => {
+	e.fillStyle = i2(e, 0, 0, 150, -126, "#8fe3ffee", "#8fe3ff00"), e.beginPath(), e.moveTo(-9, -14), e.lineTo(160, -146), e.lineTo(14, 10), e.fill(), r2(e, "#e8fbff", 0, 0, 15, 3), r2(e, "#9fd8ef", 4, 4, 6);
+}, 2), g4 = () => t2(-8, -134, 92, 140, (e) => {
+	Z(e, Ty, 8, [[0, 2], [0, -126]]), Z(e, "#dfe6f0", 3.5, [[0, 2], [0, -126]]), e.beginPath(), e.moveTo(2, -126), e.quadraticCurveTo(24, -136, 42, -126), e.quadraticCurveTo(60, -117, 78, -125), e.lineTo(78, -80), e.quadraticCurveTo(60, -72, 42, -81), e.quadraticCurveTo(24, -91, 2, -81), e.closePath(), e.fillStyle = "#ff9cdd", e.fill(), e.lineWidth = 3, e.stroke(), e.fillStyle = "#000", e.font = "20px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("NULLOS", 40, -96, 62);
+}), _4 = () => t2(-95, -110, 190, 225, (e) => {
+	let t = i2(e, -60, 0, 60, 0, "#ffe27a", "#fff6c9", "#ffc233", "#d98a14");
+	for (let t of [-1, 1]) for (let [n, r] of [[Ty, 17], ["#ffc233", 10]]) e.strokeStyle = n, e.lineWidth = r, e.beginPath(), e.moveTo(t * 52, -78), e.bezierCurveTo(t * 100, -84, t * 92, -14, t * 34, -8), e.stroke();
+	e.strokeStyle = Ty, e.beginPath(), e.moveTo(-60, -98), e.lineTo(60, -98), e.bezierCurveTo(58, -20, 40, 18, 11, 24), e.lineTo(13, 58), e.lineTo(-13, 58), e.lineTo(-11, 24), e.bezierCurveTo(-40, 18, -58, -20, -60, -98), e.closePath(), e.fillStyle = t, e.fill(), e.lineWidth = 4, e.stroke(), X(e, t, [
 		[-34, 58],
 		[34, 58],
 		[42, 82],
@@ -6549,9 +6225,9 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 		[54, 108],
 		[-54, 108]
 	], 4), e.fillStyle = "#000", e.font = "50px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.fillText("50x", 0, -28, 84);
-}, 2), d3 = () => x2(0, 0, 4, 128, (e) => {
-	e.fillStyle = w2(e, 0, 0, 0, 128, "#c891f300", "#c891f355", "#5fd0b4aa", "#8affc9ee", "#8affc900"), e.fillRect(0, 0, 4, 128);
-}, 1), f3 = () => x2(0, 0, 120, 160, (e) => {
+}, 2), v4 = () => t2(0, 0, 4, 128, (e) => {
+	e.fillStyle = i2(e, 0, 0, 0, 128, "#c891f300", "#c891f355", "#5fd0b4aa", "#8affc9ee", "#8affc900"), e.fillRect(0, 0, 4, 128);
+}, 1), y4 = () => t2(0, 0, 120, 160, (e) => {
 	e.globalCompositeOperation = "lighter";
 	for (let [t, n, r, i] of [
 		[
@@ -6600,7 +6276,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 		let a = e.createRadialGradient(t, n, 0, t, n, r);
 		a.addColorStop(0, `rgba(${i},.5)`), a.addColorStop(.5, `rgba(${i},.18)`), a.addColorStop(1, `rgba(${i},0)`), e.fillStyle = a, e.fillRect(t - r, n - r, r * 2, r * 2);
 	}
-}, 1), p3 = () => x2(-110, -70, 220, 140, (e) => {
+}, 1), b4 = () => t2(-110, -70, 220, 140, (e) => {
 	e.rotate(-.32);
 	let t = (t, n) => {
 		for (let [r, i, a] of [
@@ -6633,14 +6309,14 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 	});
 	let n = e.createRadialGradient(-20, -22, 10, -6, -6, 62);
 	n.addColorStop(0, "rgba(255,255,255,.35)"), n.addColorStop(.45, "rgba(60,20,90,0)"), n.addColorStop(1, "rgba(40,12,80,.75)"), e.fillStyle = n, e.fillRect(-50, -50, 100, 100), e.restore(), t(0, Math.PI);
-}), m3 = "#b97a42", h3 = (e, t, n, r, i) => {
-	C2(e, i, t, n, r, 2.5), e.fillStyle = "#ffffff70", e.beginPath(), e.ellipse(t - r * .35, n - r * .4, r * .22, r * .34, .5, 0, Math.PI * 2), e.fill();
-}, g3 = (e, t, n, r = 3) => {
+}), x4 = "#b97a42", S4 = (e, t, n, r, i) => {
+	r2(e, i, t, n, r, 2.5), e.fillStyle = "#ffffff70", e.beginPath(), e.ellipse(t - r * .35, n - r * .4, r * .22, r * .34, .5, 0, Math.PI * 2), e.fill();
+}, C4 = (e, t, n, r = 3) => {
 	e.beginPath(), n(), e.fillStyle = t, e.fill(), e.lineWidth = r, e.stroke();
-}, _3 = (e, t, n) => {
-	for (let [t, r, i] of n) C2(e, "#000", t, r, i + 2.5);
-	for (let [r, i, a] of n) C2(e, t, r, i, a);
-}, v3 = {
+}, w4 = (e, t, n) => {
+	for (let [t, r, i] of n) r2(e, "#000", t, r, i + 2.5);
+	for (let [r, i, a] of n) r2(e, t, r, i, a);
+}, T4 = {
 	peep: {
 		cut: [
 			0,
@@ -6685,10 +6361,10 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 				]
 			];
 			for (let [n, r] of t) Z(e, "#000", 1.6, [[n, r + 14], [Math.sign(n) * 30, 26]]);
-			for (let [n, r, i] of t) h3(e, n, r, 16, i);
+			for (let [n, r, i] of t) S4(e, n, r, 16, i);
 		},
 		front(e) {
-			X(e, m3, [
+			X(e, x4, [
 				[-38, 24],
 				[38, 24],
 				[30, 56],
@@ -6726,7 +6402,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 		x: 12,
 		y: 28,
 		front(e) {
-			Z(e, "#000", 8.5, [[-16, -44], [-16, 56]]), Z(e, "#d9995a", 4.5, [[-16, -44], [-16, 56]]), g3(e, "#d9995a", () => e.ellipse(-16, 58, 6, 12, 0, 0, Math.PI * 2), 2.4), g3(e, "#e8453c", () => {
+			Z(e, "#000", 8.5, [[-16, -44], [-16, 56]]), Z(e, "#d9995a", 4.5, [[-16, -44], [-16, 56]]), C4(e, "#d9995a", () => e.ellipse(-16, 58, 6, 12, 0, 0, Math.PI * 2), 2.4), C4(e, "#e8453c", () => {
 				e.moveTo(-66, -12), e.bezierCurveTo(-16, -22, -34, 24, 0, 24), e.bezierCurveTo(34, 24, 48, 24, 66, -2), e.bezierCurveTo(66, 40, 40, 50, 0, 50), e.bezierCurveTo(-44, 50, -66, 34, -66, -12);
 			}), Z(e, "#fff", 3, [
 				[-44, 32],
@@ -6738,7 +6414,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 				[-52, 58],
 				[-36, 66],
 				[40, 62]
-			]) C2(e, "#ffe927", t, n, 2.4);
+			]) r2(e, "#ffe927", t, n, 2.4);
 		}
 	},
 	thomas: {
@@ -6754,15 +6430,15 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 		clip: (e) => {
 			e.beginPath(), e.arc(0, 6, 38, 0, Math.PI * 2);
 		},
-		behind: (e) => C2(e, "#253a6e", 0, 6, 38, 3),
+		behind: (e) => r2(e, "#253a6e", 0, 6, 38, 3),
 		front(e) {
-			e.lineWidth = 3, e.beginPath(), e.arc(0, 6, 38, 0, Math.PI * 2), e.stroke(), e.lineWidth = 4, e.strokeStyle = "#ffffff90", e.beginPath(), e.arc(0, 6, 32, -2.7, -1.9), e.stroke(), e.strokeStyle = "#000", g3(e, "#aab3c2", () => e.ellipse(0, 36, 64, 17, 0, 0, Math.PI * 2)), g3(e, "#d5dbe6", () => e.ellipse(0, 31, 50, 9, 0, 0, Math.PI * 2), 2), [
+			e.lineWidth = 3, e.beginPath(), e.arc(0, 6, 38, 0, Math.PI * 2), e.stroke(), e.lineWidth = 4, e.strokeStyle = "#ffffff90", e.beginPath(), e.arc(0, 6, 32, -2.7, -1.9), e.stroke(), e.strokeStyle = "#000", C4(e, "#aab3c2", () => e.ellipse(0, 36, 64, 17, 0, 0, Math.PI * 2)), C4(e, "#d5dbe6", () => e.ellipse(0, 31, 50, 9, 0, 0, Math.PI * 2), 2), [
 				-46,
 				-24,
 				0,
 				24,
 				46
-			].forEach((t, n) => C2(e, [
+			].forEach((t, n) => r2(e, [
 				"#ff6161",
 				"#ffe927",
 				"#5fd0b4",
@@ -6781,19 +6457,19 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 		w: 88,
 		x: -12,
 		y: 27,
-		behind: (e) => g3(e, "#2a2233", () => e.roundRect(-60, 14, 60, 20, 8)),
+		behind: (e) => C4(e, "#2a2233", () => e.roundRect(-60, 14, 60, 20, 8)),
 		front(e) {
-			g3(e, "#2a2233", () => e.roundRect(-64, 12, 44, 24, 8)), g3(e, "#9fe3ff", () => {
+			C4(e, "#2a2233", () => e.roundRect(-64, 12, 44, 24, 8)), C4(e, "#9fe3ff", () => {
 				e.moveTo(24, 16), e.lineTo(38, -14), e.quadraticCurveTo(48, -4, 48, 14);
-			}, 2.6), g3(e, "#ffe927", () => {
+			}, 2.6), C4(e, "#ffe927", () => {
 				e.moveTo(-34, 22), e.lineTo(20, 14), e.quadraticCurveTo(58, 10, 66, 34), e.lineTo(-30, 42), e.closePath();
-			}), Z(e, "#111", 5, [[-14, 30], [34, 25]]), C2(e, "#fff", 57, 27, 4, 2), g3(e, "#2a2233", () => e.roundRect(-60, 38, 74, 17, 8));
+			}), Z(e, "#111", 5, [[-14, 30], [34, 25]]), r2(e, "#fff", 57, 27, 4, 2), C4(e, "#2a2233", () => e.roundRect(-60, 38, 74, 17, 8));
 			for (let t of [
 				-48,
 				-30,
 				-12,
 				4
-			]) C2(e, "#8d95a5", t, 46.5, 5, 2);
+			]) r2(e, "#8d95a5", t, 46.5, 5, 2);
 			Z(e, "#000", 7, [
 				[26, 56],
 				[62, 56],
@@ -6815,7 +6491,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 		w: 92,
 		x: 2,
 		y: 38,
-		behind: (e) => _3(e, "#aeb4e6", [
+		behind: (e) => w4(e, "#aeb4e6", [
 			[
 				-50,
 				24,
@@ -6838,7 +6514,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 			]
 		]),
 		front(e) {
-			_3(e, "#dfe2ff", [
+			w4(e, "#dfe2ff", [
 				[
 					-58,
 					40,
@@ -6925,7 +6601,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 					54,
 					5
 				]
-			]) C2(e, "#6b6078", t, n, r), C2(e, "#a397ad", t + 1, n + r * .35, r * .7);
+			]) r2(e, "#6b6078", t, n, r), r2(e, "#a397ad", t + 1, n + r * .35, r * .7);
 		}
 	},
 	charles: {
@@ -6952,7 +6628,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 			], n === 1 ? 3 : 0);
 		},
 		front(e) {
-			C2(e, "#ffd98a", 8, 42, 25, 3), C2(e, "#fff4c8", 2, 35, 13);
+			r2(e, "#ffd98a", 8, 42, 25, 3), r2(e, "#fff4c8", 2, 35, 13);
 			for (let [t, n, r] of [
 				[
 					18,
@@ -6969,7 +6645,7 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 					33,
 					3
 				]
-			]) C2(e, "#e0a44e", t, n, r);
+			]) r2(e, "#e0a44e", t, n, r);
 		}
 	},
 	sim: {
@@ -7000,13 +6676,13 @@ var a3 = () => x2(-46, -46, 92, 92, (e) => {
 				18,
 				42,
 				6
-			]]) C2(e, "#8c8fae", t, n, r), C2(e, "#d5d8e6", t + 1, n + 2, r * .7);
-			for (let t = 0; t < 5; t++) C2(e, "#a3a6c4", -36 + t * 18, 54 + Q(t) * 3, 1.6);
+			]]) r2(e, "#8c8fae", t, n, r), r2(e, "#d5d8e6", t + 1, n + 2, r * .7);
+			for (let t = 0; t < 5; t++) r2(e, "#a3a6c4", -36 + t * 18, 54 + Q(t) * 3, 1.6);
 		}
 	}
 };
-function y3(e, t) {
-	let n = v3[e];
+function E4(e, t) {
+	let n = T4[e];
 	if (!n) return;
 	let [r, i] = [t.naturalWidth, t.naturalHeight], [a, o, s, c] = [
 		n.cut[0] * r,
@@ -7014,12 +6690,12 @@ function y3(e, t) {
 		n.cut[2] * r,
 		n.cut[3] * i
 	], l = n.w * c / s;
-	return x2(-76, -104, 152, 176, (e) => {
+	return t2(-76, -104, 152, 176, (e) => {
 		n.behind?.(e), e.save(), n.clip && (n.clip(e), e.clip()), e.imageSmoothingQuality = "high", e.drawImage(t, a, o, s, c, n.x - n.w / 2, n.y - l, n.w, l), e.restore(), n.front?.(e);
 	});
 }
 // new-games/nullo-crash/scene.ts
-var b3 = (e) => 900 * e + 1400 * e * e, x3 = (e) => b3(Math.log(e)), S3 = [
+var e3 = (e) => 900 * e + 1400 * e * e, t3 = (e) => e3(Math.log(e)), n3 = [
 	[
 		0,
 		[
@@ -7164,20 +6840,20 @@ var b3 = (e) => 900 * e + 1400 * e * e, x3 = (e) => b3(Math.log(e)), S3 = [
 			100
 		]
 	]
-], C3 = [
+], r3 = [
 	"#ff9cdd",
 	"#5fd0b4",
 	"#ffe927",
 	"#70acfe",
 	"#ffffff",
 	"#ffa24b"
-], w3 = [
+], i3 = [
 	"#ff6161",
 	"#ffe927",
 	"#5fd0b4",
 	"#70acfe",
 	"#ff9cdd"
-], T3 = [
+], a3 = [
 	{
 		cut: [
 			60,
@@ -7211,7 +6887,7 @@ var b3 = (e) => 900 * e + 1400 * e * e, x3 = (e) => b3(Math.log(e)), S3 = [
 		x: 24,
 		y: 2
 	}
-], E3 = [
+], o3 = [
 	[-230, -46],
 	[-160, -40],
 	[-148, 14],
@@ -7222,14 +6898,14 @@ var b3 = (e) => 900 * e + 1400 * e * e, x3 = (e) => b3(Math.log(e)), S3 = [
 	[165, 74],
 	[185, 108],
 	[260, 112]
-], e6 = (e) => {
-	let t = Math.max(1, E3.findIndex(([t]) => e < t)), [[n, r], [i, a]] = [E3[t - 1], E3[t]];
+], s3 = (e) => {
+	let t = Math.max(1, o3.findIndex(([t]) => e < t)), [[n, r], [i, a]] = [o3[t - 1], o3[t]];
 	return r + (a - r) * Math.min(1, Math.max(0, (e - n) / (i - n)));
-}, t6 = [
+}, c3 = [
 	[-110, -76],
 	[22, -14],
 	[136, 20]
-], n6 = {
+], l3 = {
 	w: 428,
 	h: 500,
 	scale: .3,
@@ -7239,24 +6915,24 @@ var b3 = (e) => 900 * e + 1400 * e * e, x3 = (e) => b3(Math.log(e)), S3 = [
 		x: -11.5,
 		y: -118
 	}
-}, r6 = (e) => Math.min(1, Math.max(0, e)), i6 = (e, t, n) => {
-	let r = r6((e - t) / (n - t));
+}, u3 = (e) => Math.min(1, Math.max(0, e)), d3 = (e, t, n) => {
+	let r = u3((e - t) / (n - t));
 	return r * r * (3 - 2 * r);
-}, a6 = (e, t) => (e % t + t) % t, o6 = (e) => {
+}, f3 = (e, t) => (e % t + t) % t, p3 = (e) => {
 	let t = Math.sin(e * 91.7 + 3.1) * 24634.6345;
 	return t - Math.floor(t);
-}, s6 = (e) => e[Math.floor(Math.random() * e.length)], c6 = (e, t) => e + Math.random() * (t - e);
-function l6(e) {
+}, m3 = (e) => e[Math.floor(Math.random() * e.length)], h3 = (e, t) => e + Math.random() * (t - e);
+function g3(e) {
 	let t = 0;
-	for (; t < S3.length - 2 && e > S3[t + 1][0];) t++;
-	let [n, r] = [S3[t], S3[t + 1]], i = r6((e - n[0]) / (r[0] - n[0]));
+	for (; t < n3.length - 2 && e > n3[t + 1][0];) t++;
+	let [n, r] = [n3[t], n3[t + 1]], i = u3((e - n[0]) / (r[0] - n[0]));
 	return [
 		1,
 		2,
 		3
 	].map((e) => `rgb(${n[e].map((t, n) => Math.round(t + (r[e][n] - t) * i)).join()})`);
 }
-var u6 = [
+var _3 = [
 	{
 		from: Math.log(10),
 		colors: [
@@ -7289,26 +6965,26 @@ var u6 = [
 			"#fff6b0"
 		]
 	}
-], d6 = (e) => u6.find((t) => e >= t.from).colors, f6 = [
+], v3 = (e) => _3.find((t) => e >= t.from).colors, y3 = [
 	3.9,
 	8.6,
 	12.5
-], p6 = [
+], b3 = [
 	1.12,
 	1.19,
 	1.24,
 	1.31,
 	...Array.from({ length: 26 }, (e, t) => 13.2 * 1.017 ** t)
 ];
-function m6(e) {
+function x3(e) {
 	let t = {
-		shack: y2(T2),
-		hull: S4(),
-		tub: C4(),
-		fin: w4(),
-		tank: T4(),
-		nozzle: E4(),
-		chute: t3([
+		shack: Ey(a2),
+		hull: n4(),
+		tub: r4(),
+		fin: i4(),
+		tank: a4(),
+		nozzle: o4(),
+		chute: c4([
 			"#ff6161",
 			"#fff4d6",
 			"#5fd0b4",
@@ -7316,37 +6992,37 @@ function m6(e) {
 			"#70acfe",
 			"#ff9cdd"
 		]),
-		small: w3.map((e) => t3([
+		small: i3.map((e) => c4([
 			e,
 			"#fff",
 			e,
 			"#fff"
 		], 30)),
-		clouds: [[_4("#ffd9c2", "#c9779b", 1), _4("#ffcdbd", "#b56c9c", 5)], [_4("#c3c6ee", "#6a68ad", 9), _4("#aeb4e6", "#5a5ba4", 14)]],
-		earth: y2(a3),
-		station: y2(o3),
-		rocks: y2(() => [
-			s3(1),
-			s3(12),
-			s3(23)
+		clouds: [[w2("#ffd9c2", "#c9779b", 1), w2("#ffcdbd", "#b56c9c", 5)], [w2("#c3c6ee", "#6a68ad", 9), w2("#aeb4e6", "#5a5ba4", 14)]],
+		earth: Ey(f4),
+		station: Ey(p4),
+		rocks: Ey(() => [
+			m4(1),
+			m4(12),
+			m4(23)
 		]),
-		comet: y2(c3),
-		trophy: y2(u3),
-		flag: y2(l3),
-		curtain: d3(),
-		nebula: f3(),
-		ringed: y2(p3),
-		yard: y2(e4),
-		leftWood: y2(l4),
-		behind: y2(u4),
-		backTree: y2(d4),
-		lineTree: y2(f4),
-		pad: y2(m4),
-		frontTree: y2(p4)
-	}, n = e3(t.hull), r = document.createElement("canvas"), i, a, o = [], s = 0, c = 0, l = 0, u = 0, d = 9, f = 0, p = 0, m = 0, h = 0, g = 1, _ = {
+		comet: Ey(h4),
+		trophy: Ey(_4),
+		flag: Ey(g4),
+		curtain: v4(),
+		nebula: y4(),
+		ringed: Ey(b4),
+		yard: Ey(s2),
+		leftWood: Ey(g2),
+		behind: Ey(_2),
+		backTree: Ey(v2),
+		lineTree: Ey(y2),
+		pad: Ey(x2),
+		frontTree: Ey(b2)
+	}, n = s4(t.hull), r = document.createElement("canvas"), i, a, o = [], s = 0, c = 0, l = 0, u = 0, d = 9, f = 0, p = 0, m = 0, h = 0, g = 1, _ = {
 		x: 0,
 		y: 0
-	}, v = 0, y = 0, b = [], x = [], S = [], C = 0, w = /* @__PURE__ */ new Map(), T, E = [], ee = 0, te = !1, D = !1, ne = (e, t) => {
+	}, v = 0, y = 0, b = [], x = [], S = [], C = 0, w = /* @__PURE__ */ new Map(), T, E = [], ee = 0, te = !1, D = !1, O = (e, t) => {
 		b.length > 420 && b.shift(), b.push({
 			kind: e,
 			x: _.x,
@@ -7361,17 +7037,17 @@ function m6(e) {
 			...t
 		});
 	};
-	function O(e, t, n, r) {
+	function k(e, t, n, r) {
 		for (let i = 0; i < t; i++) {
-			let t = Math.random() * Math.PI * 2, i = n * c6(.25, 1);
-			ne(e, {
+			let t = Math.random() * Math.PI * 2, i = n * h3(.25, 1);
+			O(e, {
 				vx: Math.cos(t) * i,
 				vy: Math.sin(t) * i,
 				...r()
 			});
 		}
 	}
-	function k(e, t, n) {
+	function A(e, t, n) {
 		b = b.filter((e) => (e.age += t) < e.life);
 		for (let e of b) {
 			e.vy += e.gravity * t;
@@ -7380,7 +7056,7 @@ function m6(e) {
 		}
 		let r = b.filter((e) => e.kind === "smoke"), i = (e) => {
 			let t = e.age / e.life;
-			return e.size * (.45 + .75 * Math.sqrt(t)) * (1 - i6(t, .55, 1));
+			return e.size * (.45 + .75 * Math.sqrt(t)) * (1 - d3(t, .55, 1));
 		};
 		for (let t of r) {
 			let n = i(t);
@@ -7388,11 +7064,11 @@ function m6(e) {
 		}
 		for (let t of b) {
 			let n = t.age / t.life;
-			t.kind !== "smoke" && (e.globalAlpha = 1 - i6(n, .6, 1), e.fillStyle = t.color, t.kind === "spark" ? (e.beginPath(), e.arc(t.x, t.y, t.size * (1 - n * .6), 0, Math.PI * 2), e.fill()) : (e.save(), e.translate(t.x, t.y), e.rotate(t.age * 6 + t.size), e.scale(1, Math.cos(t.age * 9 + t.size)), e.fillRect(-t.size * .7, -t.size * .45, t.size * 1.4, t.size * .9), e.restore()));
+			t.kind !== "smoke" && (e.globalAlpha = 1 - d3(n, .6, 1), e.fillStyle = t.color, t.kind === "spark" ? (e.beginPath(), e.arc(t.x, t.y, t.size * (1 - n * .6), 0, Math.PI * 2), e.fill()) : (e.save(), e.translate(t.x, t.y), e.rotate(t.age * 6 + t.size), e.scale(1, Math.cos(t.age * 9 + t.size)), e.fillRect(-t.size * .7, -t.size * .45, t.size * 1.4, t.size * .9), e.restore()));
 		}
 		e.globalAlpha = 1;
 	}
-	function A(t, n, r, i, a) {
+	function j(t, n, r, i, a) {
 		if (i <= 0 || e) return;
 		let o = Math.hypot(n, r) * .62;
 		t.save(), t.translate(_.x, _.y), t.globalCompositeOperation = "lighter", t.lineCap = "round", [
@@ -7402,13 +7078,13 @@ function m6(e) {
 		].forEach((e, n) => {
 			t.strokeStyle = `rgba(${e},${.75 * i})`, t.lineWidth = 1.4 + n * .7, t.beginPath();
 			for (let e = n; e < 84; e += 3) {
-				let n = o6(e + 301) * Math.PI * 2, r = (a / (900 - 420 * i) + o6(e + 401)) % 1, s = 60 + o * r * r, c = s + (12 + 230 * r) * i;
+				let n = p3(e + 301) * Math.PI * 2, r = (a / (900 - 420 * i) + p3(e + 401)) % 1, s = 60 + o * r * r, c = s + (12 + 230 * r) * i;
 				t.moveTo(Math.cos(n) * s, Math.sin(n) * s), t.lineTo(Math.cos(n) * c, Math.sin(n) * c);
 			}
 			t.stroke();
 		}), t.restore();
 	}
-	function re(t, n, r, i, a) {
+	function ne(t, n, r, i, a) {
 		if (i <= 0) return;
 		let o = Math.hypot(n, r) * .75;
 		t.save(), t.translate(_.x, _.y), t.rotate(e ? 0 : a / 5200);
@@ -7420,8 +7096,8 @@ function m6(e) {
 		}
 		t.fill(), t.restore();
 	}
-	function j(e, t, n, r) {
-		e.save(), e.globalCompositeOperation = "lighter", e.lineCap = "round", Sv.forEach((i, a) => {
+	function M(e, t, n, r) {
+		e.save(), e.globalCompositeOperation = "lighter", e.lineCap = "round", nv.forEach((i, a) => {
 			let o = m - i.at;
 			if (o < -.5 || o > 1.6) return;
 			let s = i.x * t, c = n + i.y * (r - n);
@@ -7431,10 +7107,10 @@ function m6(e) {
 				return;
 			}
 			o < .3 && oe(e, s, c, 150 * g, i.color, .8 * (1 - o / .3));
-			let l = Math.min(170, t * .3) * (.8 + o6(a + 71) * .4), u = (e, t) => {
+			let l = Math.min(170, t * .3) * (.8 + p3(a + 71) * .4), u = (e, t) => {
 				let n = e / 34 * Math.PI * 2 + a, r = l * (1 - Math.exp(-Math.max(0, t) * 3.4)) * (e % 2 ? 1 : .62);
 				return [s + Math.cos(n) * r, c + Math.sin(n) * r + 46 * Math.max(0, t) ** 2];
-			}, d = 1 - i6(o, .7, 1.6);
+			}, d = 1 - d3(o, .7, 1.6);
 			for (let [t, n, r] of [[
 				i.color,
 				4,
@@ -7450,24 +7126,24 @@ function m6(e) {
 			}
 		}), e.restore();
 	}
-	function ie(e, t, n) {
+	function re(e, t, n) {
 		for (let r of [
 			0,
 			.14,
 			.3
 		]) {
-			let i = (m - Cv - r) / .8;
+			let i = (m - rv - r) / .8;
 			if (i <= 0 || i >= 1) continue;
 			let a = Math.sqrt(i) * Math.min(t * .75, 620);
 			e.strokeStyle = `rgba(255,240,180,${(1 - i) * .9})`, e.lineWidth = (1 - i) * 12 * g, e.beginPath(), e.ellipse(_.x, n, a, a * .16, 0, 0, Math.PI * 2), e.stroke();
 		}
 	}
-	function M(e, t, n) {
+	function ie(e, t, n) {
 		for (let r = 0; r < 46; r++) {
-			let i = (m - 2 - o6(r + 501) * 2.6) / (1.25 + o6(r + 551) * .5);
+			let i = (m - 2 - p3(r + 501) * 2.6) / (1.25 + p3(r + 551) * .5);
 			if (i <= 0 || i >= 1) continue;
-			let a = (8 + o6(r + 601) * 7) * Math.min(1.3, g);
-			e.save(), e.translate(o6(r + 651) * t, -20 + i * (.35 + .65 * i) * (n + 40)), e.rotate(r), e.scale(Math.max(.16, Math.abs(Math.cos(i * 9 + r))), 1), e.fillStyle = r % 3 ? "#ffc93c" : "#ffa24b", e.strokeStyle = "#000", e.lineWidth = 2, e.beginPath(), e.arc(0, 0, a, 0, Math.PI * 2), e.fill(), e.stroke(), e.strokeStyle = "#b8650a", e.lineWidth = 1.6, e.beginPath(), e.arc(0, 0, a * .6, 0, Math.PI * 2), e.stroke(), e.restore();
+			let a = (8 + p3(r + 601) * 7) * Math.min(1.3, g);
+			e.save(), e.translate(p3(r + 651) * t, -20 + i * (.35 + .65 * i) * (n + 40)), e.rotate(r), e.scale(Math.max(.16, Math.abs(Math.cos(i * 9 + r))), 1), e.fillStyle = r % 3 ? "#ffc93c" : "#ffa24b", e.strokeStyle = "#000", e.lineWidth = 2, e.beginPath(), e.arc(0, 0, a, 0, Math.PI * 2), e.fill(), e.stroke(), e.strokeStyle = "#b8650a", e.lineWidth = 1.6, e.beginPath(), e.arc(0, 0, a * .6, 0, Math.PI * 2), e.stroke(), e.restore();
 		}
 	}
 	function ae(e, t, n, r, i, a) {
@@ -7490,11 +7166,11 @@ function m6(e) {
 		t.stroke();
 		for (let n = 0; n < a; n++) {
 			let [r, i] = c((n + .5) / a), l = e || (Math.floor(o / 900) + n) % 3 != 0;
-			t.fillStyle = w3[n % w3.length], t.globalAlpha = l ? 1 : .45, t.beginPath(), t.arc(r, i + s, s, 0, Math.PI * 2), t.fill(), t.globalAlpha = 1, t.lineWidth = 1.5, t.stroke();
+			t.fillStyle = i3[n % i3.length], t.globalAlpha = l ? 1 : .45, t.beginPath(), t.arc(r, i + s, s, 0, Math.PI * 2), t.fill(), t.globalAlpha = 1, t.lineWidth = 1.5, t.stroke();
 		}
 	}
 	function ce(t, n, r, i, a, o, s) {
-		let c = d6(o);
+		let c = v3(o);
 		t.save(), t.translate(n, r), t.scale(i, i), [
 			1,
 			.68,
@@ -7505,10 +7181,10 @@ function m6(e) {
 		}), t.restore();
 	}
 	function le(e) {
-		a ? S2(e, a, n6.x, n6.y, n6.scale) : (e.lineWidth = 3, e.strokeStyle = "#000", e.fillStyle = "#2b3d6b", e.beginPath(), e.ellipse(0, 0, 54, 62, 0, Math.PI, 0), e.fill(), e.stroke(), e.fillStyle = "#e0a57c", e.beginPath(), e.arc(-14, -88, 30, 0, Math.PI * 2), e.fill(), e.stroke(), e.fillStyle = "#1c1720", e.fillRect(-45, -114, 62, 9), e.strokeRect(-32, -92, 16, 11), e.strokeRect(-10, -92, 16, 11), e.beginPath(), e.arc(-13, -76, 9, .2, Math.PI - .2), e.stroke());
+		a ? n2(e, a, l3.x, l3.y, l3.scale) : (e.lineWidth = 3, e.strokeStyle = "#000", e.fillStyle = "#2b3d6b", e.beginPath(), e.ellipse(0, 0, 54, 62, 0, Math.PI, 0), e.fill(), e.stroke(), e.fillStyle = "#e0a57c", e.beginPath(), e.arc(-14, -88, 30, 0, Math.PI * 2), e.fill(), e.stroke(), e.fillStyle = "#1c1720", e.fillRect(-45, -114, 62, 9), e.strokeRect(-32, -92, 16, 11), e.strokeRect(-10, -92, 16, 11), e.beginPath(), e.arc(-13, -76, 9, .2, Math.PI - .2), e.stroke());
 	}
 	function ue(e, t) {
-		let { x: n, y: r } = n6.lamp;
+		let { x: n, y: r } = l3.lamp;
 		oe(e, n, r, 15 + t * 5, "255,246,205", .9);
 	}
 	function N(n, r, i, a, o, s, c, l, u = 0, d = 1) {
@@ -7520,7 +7196,7 @@ function m6(e) {
 				10,
 				28
 			]) n.moveTo(e, -34 * d), n.lineTo(0, 0);
-			n.stroke(), n.translate(0, -34 * d), n.scale(1 + (1 - d) * .5, d), S2(n, t.small[s ? 1 : 2 + o.length % 3]), n.restore();
+			n.stroke(), n.translate(0, -34 * d), n.scale(1 + (1 - d) * .5, d), n2(n, t.small[s ? 1 : 2 + o.length % 3]), n.restore();
 		}
 		n.save(), n.rotate(u * .6);
 		let f = e ? 0 : Math.sin(l / 130) * 3;
@@ -7533,15 +7209,15 @@ function m6(e) {
 			[6, -20],
 			[5, -6],
 			[-5, -6]
-		], 2), C2(n, "#e0a57c", 0, -26, 7, 2), n.fillStyle = s ? "#ffe927" : "#fff", n.beginPath(), n.arc(0, -27, 7.2, Math.PI, 0), n.fill(), n.stroke(), Z(n, "#000", 2.2, [[-7, -26], [7, -26]]);
-		for (let e of [-1, 1]) C2(n, "#9fe3ff", e * 2.9, -25.6, 2.4, 1.3);
+		], 2), r2(n, "#e0a57c", 0, -26, 7, 2), n.fillStyle = s ? "#ffe927" : "#fff", n.beginPath(), n.arc(0, -27, 7.2, Math.PI, 0), n.fill(), n.stroke(), Z(n, "#000", 2.2, [[-7, -26], [7, -26]]);
+		for (let e of [-1, 1]) r2(n, "#9fe3ff", e * 2.9, -25.6, 2.4, 1.3);
 		n.restore(), n.font = "900 10px -apple-system, sans-serif", n.textAlign = "center", n.lineWidth = 3.4, n.fillStyle = s ? "#ffe927" : "#fff";
 		let p = c === "air" ? 13 : -40;
 		n.strokeText(o, 0, p), n.fillText(o, 0, p), n.restore();
 	}
 	function de(t, n, r, i, a, o, s) {
-		let c = (e, t) => [r + e * a, i + t * a], l = iy(n.x);
-		t.strokeStyle = "#000", t6.forEach(([r, i], o) => {
+		let c = (e, t) => [r + e * a, i + t * a], l = dv(n.x);
+		t.strokeStyle = "#000", c3.forEach(([r, i], o) => {
 			let u = [
 				10,
 				3,
@@ -7557,24 +7233,24 @@ function m6(e) {
 				[0, 20]
 			]), t.textAlign = "center", t.textBaseline = "middle", t.fillStyle = "#000", t.fillText(h, 0, 1), t.restore();
 		});
-		let u = (e) => iy(e).points === 10 ? "spa" : "stand";
-		for (let e of n.others) N(t, ...c(e.x, e6(e.x)), a * 1.1, e.name, !1, u(e.x), s + e.id * 900, 0, 0);
-		let [d, f] = c(n.x, e6(n.x)), p = o + (f - o) * n.t, m = n.rest > 0;
+		let u = (e) => dv(e).points === 10 ? "spa" : "stand";
+		for (let e of n.others) N(t, ...c(e.x, s3(e.x)), a * 1.1, e.name, !1, u(e.x), s + e.id * 900, 0, 0);
+		let [d, f] = c(n.x, s3(n.x)), p = o + (f - o) * n.t, m = n.rest > 0;
 		m || (t.fillStyle = `rgba(0,0,0,${.12 + n.t * .3})`, t.beginPath(), t.ellipse(d, f, (16 - n.t * 5) * a, 4 * a, 0, 0, Math.PI * 2), t.fill());
 		let h = m && l.points === 10;
 		if (N(t, d, p, a * 1.35, "You", !0, m ? u(n.x) : "air", s, e ? 0 : Math.max(-.45, Math.min(.45, n.v / 420)), m ? Math.max(0, 1 - n.rest * 2.2) : Math.min(1, .3 + n.t * 9)), h || m && l.points === 0 && n.x < 0) {
 			let r = e ? 0 : 26;
 			for (let e = 0; e < r; e++) {
-				let r = n.rest * (.9 + o6(e + 5) * .6);
+				let r = n.rest * (.9 + p3(e + 5) * .6);
 				if (r > 1) continue;
-				let i = -Math.PI * (.12 + o6(e) * .76), o = 70 + o6(e + 50) * 110;
-				C2(t, h ? e % 3 ? "#9fe3ff" : "#fff" : e % 2 ? "#418a68" : "#205550", d + Math.cos(i) * o * r * a, p + (Math.sin(i) * o * r + 190 * r * r) * a, (1 - r) * 5.5 * a, 1.4);
+				let i = -Math.PI * (.12 + p3(e) * .76), o = 70 + p3(e + 50) * 110;
+				r2(t, h ? e % 3 ? "#9fe3ff" : "#fff" : e % 2 ? "#418a68" : "#205550", d + Math.cos(i) * o * r * a, p + (Math.sin(i) * o * r + 190 * r * r) * a, (1 - r) * 5.5 * a, 1.4);
 			}
 		}
 	}
 	return {
 		meet(e, t) {
-			let n = y3(e, t);
+			let n = E4(e, t);
 			n && w.set(e, n);
 		},
 		at(e, t) {
@@ -7590,23 +7266,23 @@ function m6(e) {
 					y: T.y
 				});
 				let { x: t, y: n } = T;
-				O("paper", 34, 420, () => ({
+				k("paper", 34, 420, () => ({
 					x: t,
 					y: n,
-					color: s6(C3),
-					life: c6(.8, 1.5),
-					size: c6(5, 9),
+					color: m3(r3),
+					life: h3(.8, 1.5),
+					size: h3(5, 9),
 					gravity: 240
 				}));
 			}
 		},
 		pump() {
 			ee = 1;
-			for (let e of [-1, 1]) ne("smoke", {
+			for (let e of [-1, 1]) O("smoke", {
 				x: _.x + e * 68 * g,
 				y: _.y + 24 * g,
-				vx: e * c6(40, 120),
-				vy: c6(-90, -30),
+				vx: e * h3(40, 120),
+				vy: h3(-90, -30),
 				life: .5,
 				size: 9 * g,
 				color: "#ff9cdd"
@@ -7622,11 +7298,11 @@ function m6(e) {
 					w: t,
 					h: n
 				};
-			}(e, n6.w, n6.h);
+			}(e, l3.w, l3.h);
 		},
 		join(e, t) {
-			let n = T3[e];
-			n && (o[e] = n3(t, n.cut, n.w));
+			let n = a3[e];
+			n && (o[e] = l4(t, n.cut, n.w));
 		},
 		reset() {
 			c = l = u = p = m = f = h = 0, d = 9, b = [], x = [], te = D = !1, S = [], C = 0, E = [], T = void 0;
@@ -7642,10 +7318,10 @@ function m6(e) {
 			}), C++;
 		},
 		liftoff(e = 0) {
-			l = 9 + e * 6, e === 1 && O("paper", 70, 700, () => ({
-				color: s6(C3),
-				life: c6(1, 1.9),
-				size: c6(6, 10),
+			l = 9 + e * 6, e === 1 && k("paper", 70, 700, () => ({
+				color: m3(r3),
+				life: h3(1, 1.9),
+				size: h3(6, 10),
 				gravity: 300
 			})), f = 1, u = .35;
 		},
@@ -7653,91 +7329,91 @@ function m6(e) {
 			if (f = Math.max(f, n ? 1 : .6), !e) {
 				n && (u = Math.max(u, .16));
 				for (let e = 0; e < (n ? 34 : 18); e++) {
-					let n = Math.random() * Math.PI * 2, r = c6(260, 560);
-					ne("spark", {
+					let n = Math.random() * Math.PI * 2, r = h3(260, 560);
+					O("spark", {
 						x: _.x + Math.cos(n) * 110 * g,
 						y: _.y + 30 * g + Math.sin(n) * 24 * g,
 						vx: Math.cos(n) * r,
 						vy: Math.sin(n) * r * .4 + 120,
 						color: e % 3 ? `rgb(${t})` : "#fff",
-						life: c6(.4, .9),
-						size: c6(2, 4.5)
+						life: h3(.4, .9),
+						size: h3(2, 4.5)
 					});
 				}
 			}
 		},
 		moon(e) {
-			te = e, u = 1, l = 16, O("spark", 60, 900, () => ({
-				color: s6([
+			te = e, u = 1, l = 16, k("spark", 60, 900, () => ({
+				color: m3([
 					"#fff",
 					"#ffe927",
 					"#8fdcff"
 				]),
-				life: c6(.4, .9),
-				size: c6(2, 5)
+				life: h3(.4, .9),
+				size: h3(2, 5)
 			}));
 		},
 		win() {
-			u = .35, O("paper", 90, 760, () => ({
-				color: s6(C3),
-				life: c6(1.3, 2.2),
-				size: c6(6, 11),
+			u = .35, k("paper", 90, 760, () => ({
+				color: m3(r3),
+				life: h3(1.3, 2.2),
+				size: h3(6, 11),
 				gravity: 320
 			}));
 		},
 		crash() {
-			y = _.x, l = 26, u = 1, d = 0, O("spark", 54, 640, () => ({
-				color: s6([
+			y = _.x, l = 26, u = 1, d = 0, k("spark", 54, 640, () => ({
+				color: m3([
 					"#ff6161",
 					"#ffa24b",
 					"#ffe927",
 					"#fff"
 				]),
-				life: c6(.4, .9),
-				size: c6(3, 7),
+				life: h3(.4, .9),
+				size: h3(3, 7),
 				gravity: 500
-			})), O("smoke", 30, 330, () => ({
-				color: s6([
+			})), k("smoke", 30, 330, () => ({
+				color: m3([
 					"#fff6e0",
 					"#ffcf8a",
 					"#c9b7d6",
 					"#8d85a8"
 				]),
-				life: c6(.8, 1.7),
-				size: c6(20, 42) * g,
+				life: h3(.8, 1.7),
+				size: h3(20, 42) * g,
 				gravity: -40
 			}));
 			let e = (e, t, n) => x.push({
 				x: e * g,
 				y: t * g,
-				vx: e * c6(4, 7) + c6(-60, 60),
-				vy: c6(-420, -120) + t,
+				vx: e * h3(4, 7) + h3(-60, 60),
+				vy: h3(-420, -120) + t,
 				turn: 0,
-				spin: c6(-9, 9),
+				spin: h3(-9, 9),
 				draw: n
 			});
 			for (let n = 0; n < 7; n++) {
 				let r = 108 / 7, i = -54 + n * r;
 				e(i + r / 2, 58, (e) => {
-					e.save(), e.beginPath(), e.rect(-7.714285714285714, -28, r, 58), e.clip(), S2(e, t.hull, -(i + r / 2), -58), e.restore(), e.lineWidth = 3, e.strokeStyle = "#000", e.strokeRect(-7.714285714285714, -28, r, 54);
+					e.save(), e.beginPath(), e.rect(-7.714285714285714, -28, r, 58), e.clip(), n2(e, t.hull, -(i + r / 2), -58), e.restore(), e.lineWidth = 3, e.strokeStyle = "#000", e.strokeRect(-7.714285714285714, -28, r, 54);
 				});
 			}
-			for (let n of [-1, 1]) e(n * 70, 56, (e) => S2(e, t.tank)), e(n * 50, 50, (e) => {
-				e.scale(n, 1), S2(e, t.fin, -26, -40);
+			for (let n of [-1, 1]) e(n * 70, 56, (e) => n2(e, t.tank)), e(n * 50, 50, (e) => {
+				e.scale(n, 1), n2(e, t.fin, -26, -40);
 			});
-			e(0, 100, (e) => S2(e, t.nozzle, 0, -10));
+			e(0, 100, (e) => n2(e, t.nozzle, 0, -10));
 		},
 		draw(a, C, N, P) {
 			let { time: F, wait: I, fuel: fe = 0, landing: pe } = P, me = pe ? "ground" : P.phase, L = pe ? .3 * (1 - pe.t) ** 1.6 : P.climb, he = Math.min(.05, Math.max(0, (F - s) / 1e3));
 			s = F;
-			let R = me === "flying", ge = me === "crashed", _e = me === "top", ve = r6(L / 2.6);
-			ee *= Math.exp(-he * 9), (P.phase === "flying" || P.phase === "top") && (c += (1 - c) * (1 - Math.exp(-he * 1.7))), P.phase === "crashed" && (p += he), P.phase === "top" && (m += he), _e && !D && m >= .95 && (D = !0, l = 24, u = .45, O("paper", 110, 900, () => ({
-				color: s6(C3),
-				life: c6(1.6, 2.8),
-				size: c6(6, 12),
+			let R = me === "flying", ge = me === "crashed", _e = me === "top", ve = u3(L / 2.6);
+			ee *= Math.exp(-he * 9), (P.phase === "flying" || P.phase === "top") && (c += (1 - c) * (1 - Math.exp(-he * 1.7))), P.phase === "crashed" && (p += he), P.phase === "top" && (m += he), _e && !D && m >= .95 && (D = !0, l = 24, u = .45, k("paper", 110, 900, () => ({
+				color: m3(r3),
+				life: h3(1.6, 2.8),
+				size: h3(6, 12),
 				gravity: 210
 			}))), l *= Math.exp(-he * 5), u = Math.max(0, u - he * 3.2), f *= Math.exp(-he * 2.4), d += he;
-			let z = ge ? 130 * p * p * Math.min(1, 1.6 / Math.max(p, .01)) : 0, ye = Math.max(0, b3(L) - z), be = c;
+			let z = ge ? 130 * p * p * Math.min(1, 1.6 / Math.max(p, .01)) : 0, ye = Math.max(0, e3(L) - z), be = c;
 			pe && (c = l = 0);
 			let xe = Math.max(-60, Math.min(140, ye - h));
 			h = ye;
@@ -7749,7 +7425,7 @@ function m6(e) {
 				return (n * (B ? 112 : 74) + r * (B ? 85 : 50)) * (1 + Math.sin(e / 31) * .07 + Math.sin(e / 13) * .04);
 			};
 			g = Math.max(.5, Math.min(B ? 1.5 : 1.12, Se / 335)), v = N - P.bottom - Ce + ye;
-			let Ee = N - P.bottom - Ce - 123 * g, et = P.top + (Se - 335 * g) / 2 + 150 * g, tt = Ee + (Math.min(Ee, et) - Ee) * c, nt = _e ? 1 - i6(m, 0, .9) : 1, rt = e ? 0 : nt * (R || _e ? Math.sin(F / 520) * (5 + ve * 13) * c : 0), it = ge ? Math.max(0, 1 - (p / .38 - 1) ** 2) * 62 - i6(p, .3, 1.1) * 60 - Math.max(0, p - .4) * 24 : 0, at = _e && !e ? Math.abs(Math.sin((m - Cv) * 5.2)) * 13 * g * i6(m, 1.25, 1.6) : 0, ot = _e ? (1 - nt) * 24 * g - at : e ? 0 : R ? Math.sin(F / 300) * 6 * c : 0, st = me === "ground" && !pe ? i6(3 - I, 0, 3) : 0, ct = e ? 0 : l + (R ? .3 + ve * .9 : 0) + st * 1.6;
+			let Ee = N - P.bottom - Ce - 123 * g, et = P.top + (Se - 335 * g) / 2 + 150 * g, tt = Ee + (Math.min(Ee, et) - Ee) * c, nt = _e ? 1 - d3(m, 0, .9) : 1, rt = e ? 0 : nt * (R || _e ? Math.sin(F / 520) * (5 + ve * 13) * c : 0), it = ge ? Math.max(0, 1 - (p / .38 - 1) ** 2) * 62 - d3(p, .3, 1.1) * 60 - Math.max(0, p - .4) * 24 : 0, at = _e && !e ? Math.abs(Math.sin((m - rv) * 5.2)) * 13 * g * d3(m, 1.25, 1.6) : 0, ot = _e ? (1 - nt) * 24 * g - at : e ? 0 : R ? Math.sin(F / 300) * 6 * c : 0, st = me === "ground" && !pe ? d3(3 - I, 0, 3) : 0, ct = e ? 0 : l + (R ? .3 + ve * .9 : 0) + st * 1.6;
 			_ = {
 				x: we + (C / 2 - we) * c + rt,
 				y: Math.min(tt + ot - it * g, ge ? v - 30 * g : 1e400)
@@ -7762,17 +7438,17 @@ function m6(e) {
 				[122, 48],
 				[124, 72]
 			].map(([e, t]) => [ut + e * lt, t * lt]), [Math.max(ut + 126 * lt, we - (B ? 90 : 60)), dt - (B ? 18 : 12)]];
-			i && i.w === C || (i = y2(() => ({
+			i && i.w === C || (i = Ey(() => ({
 				w: C,
-				far: g4(C + 40, B ? 210 : 130, "#5b3f86", "#f7b3a4", 2),
-				trees: s4(C + 40, B ? 120 : 84, 34, "#33285f", void 0, 4),
-				near: s4(C + 40, B ? 190 : 118, 46, "#15233f", "#1f4354", 8),
-				shore: a4(C + 40, B ? 58 : 30, B, (e) => Te(e - 20), ft),
-				herbs: t4(C + 40, B ? 190 : 100, B),
-				tall: r4(C + 40, (e) => dt - (B ? 20 : 8) + ft(e), B ? 1.4 : .8, (e) => (e - 20 < ut - 125 * lt ? 88 : e - 20 < ut + 112 * lt ? 96 : 40) * lt, pt.map(([e, t]) => [e + 20, t]), B ? 21 : 11),
-				wood: c4(B ? C / 2 + 180 : C - 120, B)
+				far: C2(C + 40, B ? 210 : 130, "#5b3f86", "#f7b3a4", 2),
+				trees: m2(C + 40, B ? 120 : 84, 34, "#33285f", void 0, 4),
+				near: m2(C + 40, B ? 190 : 118, 46, "#15233f", "#1f4354", 8),
+				shore: f2(C + 40, B ? 58 : 30, B, (e) => Te(e - 20), ft),
+				herbs: c2(C + 40, B ? 190 : 100, B),
+				tall: u2(C + 40, (e) => dt - (B ? 20 : 8) + ft(e), B ? 1.4 : .8, (e) => (e - 20 < ut - 125 * lt ? 88 : e - 20 < ut + 112 * lt ? 96 : 40) * lt, pt.map(([e, t]) => [e + 20, t]), B ? 21 : 11),
+				wood: h2(B ? C / 2 + 180 : C - 120, B)
 			}))), a.save();
-			let [mt, ht, gt] = l6(L), _t = N - P.bottom * .75, vt = a.createLinearGradient(0, 0, 0, _t);
+			let [mt, ht, gt] = g3(L), _t = N - P.bottom * .75, vt = a.createLinearGradient(0, 0, 0, _t);
 			vt.addColorStop(0, mt), vt.addColorStop(.55, ht), vt.addColorStop(1, gt), a.fillStyle = vt, a.fillRect(0, 0, C, N);
 			let yt = e ? 1 : 1 + f * .045;
 			a.translate(C / 2, _.y), a.scale(yt, yt), a.translate(-C / 2 + (Math.random() - .5) * ct, -_.y + (Math.random() - .5) * ct);
@@ -7782,17 +7458,17 @@ function m6(e) {
 				a.translate(0, xt - (Se < 300 ? 38 : 0)), a.scale(bt, bt), a.translate(-e, -xt);
 			}
 			a.lineJoin = a.lineCap = "round";
-			let St = i6(L, .1, 1.1);
+			let St = d3(L, .1, 1.1);
 			a.fillStyle = "#fff";
-			let Ct = B ? 170 : 90, wt = R ? r6((L - 1.4) / 2) : 0;
+			let Ct = B ? 170 : 90, wt = R ? u3((L - 1.4) / 2) : 0;
 			for (let t = 0; t < Ct; t++) {
-				let n = .03 + t % 3 * .035, r = a6(o6(t) * N + ye * n, N + 20) - 10, i = 1 - i6(r, _t * .35, _t * .8), o = e ? 1 : .72 + .28 * Math.sin(F / 260 + t * 1.7);
+				let n = .03 + t % 3 * .035, r = f3(p3(t) * N + ye * n, N + 20) - 10, i = 1 - d3(r, _t * .35, _t * .8), o = e ? 1 : .72 + .28 * Math.sin(F / 260 + t * 1.7);
 				a.globalAlpha = Math.max(St, i * .55) * o * (.45 + t % 3 * .27);
 				let s = 1.2 + t % 3 * .75;
-				a.fillRect(o6(t + 500) * C, r, s, s * (1 + (e ? 0 : t % 3 * wt * 3)));
+				a.fillRect(p3(t + 500) * C, r, s, s * (1 + (e ? 0 : t % 3 * wt * 3)));
 			}
-			a.globalAlpha = 1, L < 1 && oe(a, C * .76, _t - 70 + ye * .2, C * .5 + 90, "255,170,90", .5 * (1 - i6(L, 0, .8)));
-			let Tt = i6(L, .66, .78) * (1 - i6(L, 1.65, 2.1)) * (1.55 - .55 * i6(L, .8, 1.3));
+			a.globalAlpha = 1, L < 1 && oe(a, C * .76, _t - 70 + ye * .2, C * .5 + 90, "255,170,90", .5 * (1 - d3(L, 0, .8)));
+			let Tt = d3(L, .66, .78) * (1 - d3(L, 1.65, 2.1)) * (1.55 - .55 * d3(L, .8, 1.3));
 			if (Tt > .01) {
 				let [n, i] = [Math.ceil(C / 5), Math.ceil(N / 5)];
 				(r.width !== n || r.height !== i) && (r.width = n, r.height = i);
@@ -7805,39 +7481,39 @@ function m6(e) {
 				}
 				a.save(), a.globalCompositeOperation = "lighter", a.drawImage(r, -20, -20, C + 40, N + 40), a.restore();
 			}
-			let Et = i6(L, 2.25, 2.55) * (1 - i6(L, 3.3, 3.75));
-			if (Et > 0 && (a.save(), a.globalCompositeOperation = "lighter", a.globalAlpha = Et * (e ? .85 : .85 + Math.sin(F / 1700) * .1), a.drawImage(t.nebula.el, -C * .1, -N * .2 + (L - 2.3) * N * .16, C * 1.2, N * 1.1), a.restore()), R && !e) for (let [e, t] of (uy(P.round ?? 0) ? [...f6, ...p6] : f6).entries()) {
-				let n = (L - Math.log(t)) / oy(750);
+			let Et = d3(L, 2.25, 2.55) * (1 - d3(L, 3.3, 3.75));
+			if (Et > 0 && (a.save(), a.globalCompositeOperation = "lighter", a.globalAlpha = Et * (e ? .85 : .85 + Math.sin(F / 1700) * .1), a.drawImage(t.nebula.el, -C * .1, -N * .2 + (L - 2.3) * N * .16, C * 1.2, N * 1.1), a.restore()), R && !e) for (let [e, t] of (_v(P.round ?? 0) ? [...y3, ...b3] : y3).entries()) {
+				let n = (L - Math.log(t)) / pv(750);
 				if (n <= 0 || n >= 1) continue;
-				let r = (B ? 230 : 150) * Math.sin(n * Math.PI), i = C * (.25 + o6(e + 811) * 1.05) - n * C * .5, o = P.top * .7 + o6(e + 871) * Se * .8 + n * C * .24, s = a.createLinearGradient(i, o, i + r, o - r * .48);
+				let r = (B ? 230 : 150) * Math.sin(n * Math.PI), i = C * (.25 + p3(e + 811) * 1.05) - n * C * .5, o = P.top * .7 + p3(e + 871) * Se * .8 + n * C * .24, s = a.createLinearGradient(i, o, i + r, o - r * .48);
 				s.addColorStop(0, `rgba(255,255,255,${Math.sin(n * Math.PI)})`), s.addColorStop(1, "rgba(160,200,255,0)"), a.strokeStyle = s, a.lineWidth = 3, a.beginPath(), a.moveTo(i, o), a.lineTo(i + r, o - r * .48), a.stroke(), oe(a, i, o, 17, "255,255,255", Math.sin(n * Math.PI));
 			}
 			let en = (e, t, n, r, i, o = 0) => {
-				let s = _.y + o + (ye - x3(e)) * t;
-				if (!(s + (n.y + n.h) * i < -20 || s + n.y * i > N + 20)) return S2(a, n, r, s, i), s;
+				let s = _.y + o + (ye - t3(e)) * t;
+				if (!(s + (n.y + n.h) * i < -20 || s + n.y * i > N + 20)) return n2(a, n, r, s, i), s;
 			};
-			A(a, C, N, R ? i6(L, Math.log(38), Math.log(50)) : _e ? 1 - i6(m, 0, .55) : 0, F), _e && re(a, C, N, i6(m, .7, 1.3), F);
-			let tn = _e ? i6(m, 0, .95) : 0, nn = et + 136 * g;
+			j(a, C, N, R ? d3(L, Math.log(38), Math.log(50)) : _e ? 1 - d3(m, 0, .55) : 0, F), _e && ne(a, C, N, d3(m, .7, 1.3), F);
+			let tn = _e ? d3(m, 0, .95) : 0, nn = et + 136 * g;
 			if (L > 1.75) {
-				let e = r6((L - 1.75) / 1.55), t = i6(L, 3.3, 3.9), n = Math.max(C * 1.05, 520), r = 15 * ((C * .27 + 20) / 15) ** e, i = (e, n) => e + (n - e) * t;
-				a.globalAlpha = i6(L, 1.75, 1.95);
+				let e = u3((L - 1.75) / 1.55), t = d3(L, 3.3, 3.9), n = Math.max(C * 1.05, 520), r = 15 * ((C * .27 + 20) / 15) ** e, i = (e, n) => e + (n - e) * t;
+				a.globalAlpha = d3(L, 1.75, 1.95);
 				let [o, s, c] = [
 					i(C * .79, C / 2),
 					i(P.top + Se * .2, nn + n),
 					r * (n / r) ** t
 				];
-				oe(a, o, s, c * 1.5, "210,220,255", .22), y2(() => i3(a, o, s, c)), a.globalAlpha = 1;
+				oe(a, o, s, c * 1.5, "210,220,255", .22), Ey(() => d4(a, o, s, c)), a.globalAlpha = 1;
 			}
-			let rn = i6(L, 3.45, 3.85);
-			rn > 0 && (a.globalAlpha = rn, S2(a, t.earth, C * .17, P.top + Se * .12, g), a.globalAlpha = 1);
+			let rn = d3(L, 3.45, 3.85);
+			rn > 0 && (a.globalAlpha = rn, n2(a, t.earth, C * .17, P.top + Se * .12, g), a.globalAlpha = 1);
 			let an = B ? 1.5 : .95;
 			en(10, .3, t.station, C * .22, an, -70), en(15, .2, t.ringed, C * .16, an * 1.1, -90);
 			for (let e = 0; e < 16; e++) {
-				let n = e % 2 ? .02 + o6(e + 40) * .24 : .76 + o6(e + 40) * .24;
-				en(17 + o6(e + 20) * 7, .24 + o6(e) * .12, t.rocks[e % 3], n * C, an * (.45 + o6(e + 60) * .7));
+				let n = e % 2 ? .02 + p3(e + 40) * .24 : .76 + p3(e + 40) * .24;
+				en(17 + p3(e + 20) * 7, .24 + p3(e) * .12, t.rocks[e % 3], n * C, an * (.45 + p3(e + 60) * .7));
 			}
 			en(31, .3, t.comet, C * .16, an, -30);
-			let on = i6(L, .95, 1.5) * (1 - i6(L, 1.7, 2.5));
+			let on = d3(L, .95, 1.5) * (1 - d3(L, 1.7, 2.5));
 			if (on > 0) {
 				let e = C * 1.5 + 300, t = N - P.bottom + 110 - on * 130 + e;
 				for (let [n, r] of [
@@ -7848,40 +7524,40 @@ function m6(e) {
 				let n = a.createLinearGradient(0, t - e, 0, t - e + 230);
 				n.addColorStop(0, "#3f8fd8"), n.addColorStop(1, "#0f2a5e"), a.fillStyle = n, a.beginPath(), a.arc(C / 2, t, e, 0, Math.PI * 2), a.fill();
 				for (let n = 0; n < 46; n++) {
-					let r = -Math.PI / 2 + (o6(n + 70) - .5) * (C / e) * 1.1, i = e - 12 - o6(n + 170) * 120;
-					a.fillStyle = "#ffd98a", a.globalAlpha = .35 + o6(n + 270) * .6, a.fillRect(C / 2 + Math.cos(r) * i, t + Math.sin(r) * i, 2.4, 2.4);
+					let r = -Math.PI / 2 + (p3(n + 70) - .5) * (C / e) * 1.1, i = e - 12 - p3(n + 170) * 120;
+					a.fillStyle = "#ffd98a", a.globalAlpha = .35 + p3(n + 270) * .6, a.fillRect(C / 2 + Math.cos(r) * i, t + Math.sin(r) * i, 2.4, 2.4);
 				}
 				a.globalAlpha = 1;
 			}
-			ye < 5e3 && (S2(a, i.far, -20, _t - 44 + ye * .22), a.fillStyle = "#5b3f86", a.fillRect(-20, _t - 42 + ye * .22, C + 40, N), S2(a, i.trees, -20, _t - 22 + ye * .42), a.fillStyle = "#33285f", a.fillRect(-20, _t - 20 + ye * .42, C + 40, N));
+			ye < 5e3 && (n2(a, i.far, -20, _t - 44 + ye * .22), a.fillStyle = "#5b3f86", a.fillRect(-20, _t - 42 + ye * .22, C + 40, N), n2(a, i.trees, -20, _t - 22 + ye * .42), a.fillStyle = "#33285f", a.fillRect(-20, _t - 20 + ye * .42, C + 40, N));
 			let sn = .55 + St * .45, cn = {
-				x: _.x + n6.lamp.x * g,
-				y: _.y + n6.lamp.y * g
+				x: _.x + l3.lamp.x * g,
+				y: _.y + l3.lamp.y * g
 			}, ln = -1.02 + (e ? 0 : Math.sin(F / 900) * .2 + Math.sin(F / 370) * .05), un = (n) => {
 				for (let r = 0; r < 26; r++) {
 					if ((r % 4 == 0 && r > 7) !== n || r % 8 < 3 && r < 8) continue;
-					let i = r > 7, o = i ? 1.5 + o6(r) * .42 : 1.1 + r * .045, s = n ? 1.3 : (i ? .85 : .6) + o6(r + 60) * .3, c = t.clouds[+(o > 1.45)][r % 2];
+					let i = r > 7, o = i ? 1.5 + p3(r) * .42 : 1.1 + r * .045, s = n ? 1.3 : (i ? .85 : .6) + p3(r + 60) * .3, c = t.clouds[+(o > 1.45)][r % 2];
 					a.globalAlpha = n ? .93 : .8;
-					let l = n ? (r % 8 ? C + 40 : -40) + (o6(r + 30) - .5) * 60 : o6(r + 30) * (C + 120) - 60, u = e ? 0 : Math.sin(F / 4e3 + r) * 12;
-					en(o, s, c, l + u, (n ? 1.5 : .75 + o6(r + 90) * .5) * (B ? 1.7 : 1));
+					let l = n ? (r % 8 ? C + 40 : -40) + (p3(r + 30) - .5) * 60 : p3(r + 30) * (C + 120) - 60, u = e ? 0 : Math.sin(F / 4e3 + r) * 12;
+					en(o, s, c, l + u, (n ? 1.5 : .75 + p3(r + 90) * .5) * (B ? 1.7 : 1));
 				}
 				a.globalAlpha = 1;
 			};
 			un(!1);
-			let dn = i6(L, .4, .62) * (1 - i6(L, .66, .72));
+			let dn = d3(L, .4, .62) * (1 - d3(L, .66, .72));
 			if (dn > 0 && !pe && (a.globalAlpha = dn * .5, a.fillStyle = "#b9b6e6", a.fillRect(-40, -40, C + 80, N + 80), a.globalAlpha = 1), pe || ae(a, cn.x, cn.y, ln, Math.max(C, N) * .6, sn * .55), !e && !pe) {
 				a.fillStyle = "#fffbe0";
 				for (let e = 0; e < 30; e++) {
-					let t = a6(o6(e + 900) * C + Math.sin(F / 1300 + e) * 14, C), n = a6(o6(e + 990) * N + ye * (.7 + e % 4 * .18) + F * .012, N), r = Math.abs(Math.atan2(n - cn.y, t - cn.x) - ln);
+					let t = f3(p3(e + 900) * C + Math.sin(F / 1300 + e) * 14, C), n = f3(p3(e + 990) * N + ye * (.7 + e % 4 * .18) + F * .012, N), r = Math.abs(Math.atan2(n - cn.y, t - cn.x) - ln);
 					if (r > .27) continue;
 					let i = Math.hypot(t - cn.x, n - cn.y) / (N * .7);
-					a.globalAlpha = r6((.27 - r) * 7) * r6(1.05 - i) * sn, a.beginPath(), a.arc(t, n, 1.1 + e % 3 * .7, 0, Math.PI * 2), a.fill();
+					a.globalAlpha = u3((.27 - r) * 7) * u3(1.05 - i) * sn, a.beginPath(), a.arc(t, n, 1.1 + e % 3 * .7, 0, Math.PI * 2), a.fill();
 				}
 				a.globalAlpha = 1;
 			}
 			let fn = v - dt, pn = v + (B ? 34 : 20);
 			if (fn < N + 240) {
-				S2(a, i.near, -20, fn + 2), a.fillStyle = "#2f6b52", a.beginPath(), a.moveTo(-40, fn - 6), a.quadraticCurveTo(C * .5, fn - 14, C + 40, fn - 2), a.lineTo(C + 40, pn), a.lineTo(-40, pn), a.fill(), S2(a, i.herbs, -20, fn);
+				n2(a, i.near, -20, fn + 2), a.fillStyle = "#2f6b52", a.beginPath(), a.moveTo(-40, fn - 6), a.quadraticCurveTo(C * .5, fn - 14, C + 40, fn - 2), a.lineTo(C + 40, pn), a.lineTo(-40, pn), a.fill(), n2(a, i.herbs, -20, fn);
 				let n = a.createLinearGradient(0, pn, 0, pn + 190);
 				n.addColorStop(0, "#d9788f"), n.addColorStop(.35, "#7a4a92"), n.addColorStop(1, "#262a68"), a.fillStyle = n;
 				let r = (t) => pn + Te(t) + 3 + Math.sin(t / 23) * 3 + (e ? 0 : Math.sin(F / 700 + t / 41) * 2.2);
@@ -7891,17 +7567,17 @@ function m6(e) {
 				for (let e = -40; e <= C + 40; e += 10) a.lineTo(e, r(e));
 				a.stroke(), a.strokeStyle = "#ffe9dc", a.lineWidth = 2;
 				for (let t = 0; t < C / 15; t++) {
-					let n = pn + 11 + o6(t + 611) * 150, r = o6(t + 640) * C + (e ? 0 : Math.sin(F / 1100 + t) * 7);
-					n < pn + Math.max(Te(r), Te(r + 28)) + (B ? 52 : 26) || (a.globalAlpha = .25 + o6(t + 670) * .35, a.beginPath(), a.moveTo(r, n), a.lineTo(r + 10 + o6(t) * 18, n), a.stroke());
+					let n = pn + 11 + p3(t + 611) * 150, r = p3(t + 640) * C + (e ? 0 : Math.sin(F / 1100 + t) * 7);
+					n < pn + Math.max(Te(r), Te(r + 28)) + (B ? 52 : 26) || (a.globalAlpha = .25 + p3(t + 670) * .35, a.beginPath(), a.moveTo(r, n), a.lineTo(r + 10 + p3(t) * 18, n), a.stroke());
 				}
 				a.globalAlpha = 1;
 				let s = ut;
-				oe(a, s - 40 * lt, fn - 40 * lt, 130 * lt, "255,190,90", .35), S2(a, t.behind, s, fn, lt), S2(a, i.wood, s + 138 * lt, fn), S2(a, t.leftWood, s, fn, lt), S2(a, t.backTree, s, fn, lt), S2(a, t.shack, s, fn, lt), S2(a, t.lineTree, s, fn, lt), y2(() => h4(a, pt.map(([e, t]) => [e, t + fn]), lt)), S2(a, t.yard, s, fn, lt), T3.forEach((t, n) => {
+				oe(a, s - 40 * lt, fn - 40 * lt, 130 * lt, "255,190,90", .35), n2(a, t.behind, s, fn, lt), n2(a, i.wood, s + 138 * lt, fn), n2(a, t.leftWood, s, fn, lt), n2(a, t.backTree, s, fn, lt), n2(a, t.shack, s, fn, lt), n2(a, t.lineTree, s, fn, lt), Ey(() => S2(a, pt.map(([e, t]) => [e, t + fn]), lt)), n2(a, t.yard, s, fn, lt), a3.forEach((t, n) => {
 					let r = o[n];
 					if (!r) return;
-					let i = s + (E2.x + t.x) * lt, c = fn + (E2.y + t.y + 3) * lt, l = e ? 0 : (1 + Math.sin(F / 1500 + n * 2)) * .9 * lt;
-					a.save(), a.beginPath(), a.rect(i - 40 * lt, c - 80 * lt, 80 * lt, 80 * lt), a.clip(), S2(a, r, i, c + l, lt), a.restore(), a.strokeStyle = "#d9fbff", a.lineWidth = 1.6 * lt, a.beginPath(), a.ellipse(i, c, t.w * .46 * lt, 2.6 * lt, 0, 0, Math.PI), a.stroke();
-				}), S2(a, i.tall, -20, fn), S2(a, t.frontTree, s, fn, lt), S2(a, i.shore, -20, pn);
+					let i = s + (o2.x + t.x) * lt, c = fn + (o2.y + t.y + 3) * lt, l = e ? 0 : (1 + Math.sin(F / 1500 + n * 2)) * .9 * lt;
+					a.save(), a.beginPath(), a.rect(i - 40 * lt, c - 80 * lt, 80 * lt, 80 * lt), a.clip(), n2(a, r, i, c + l, lt), a.restore(), a.strokeStyle = "#d9fbff", a.lineWidth = 1.6 * lt, a.beginPath(), a.ellipse(i, c, t.w * .46 * lt, 2.6 * lt, 0, 0, Math.PI), a.stroke();
+				}), n2(a, i.tall, -20, fn), n2(a, t.frontTree, s, fn, lt), n2(a, i.shore, -20, pn);
 				let c = (t, n, r, i, o) => {
 					for (let c = 0; c < 4; c++) {
 						let l = e ? c / 4 : (F / 2600 + c / 4) % 1;
@@ -7909,11 +7585,11 @@ function m6(e) {
 					}
 					a.globalAlpha = 1;
 				};
-				if (c(60, -194, 62, 5, .42), c(E2.pipe.x, E2.pipe.y - 14, 58, 5, .5), c(E2.x - 42, E2.y - 4, 30, 5, .3), c(E2.x + 40, E2.y - 2, 26, 5, .3), pe || (a.globalAlpha = .26 * (1 - i6(L, 0, .25)), a.fillStyle = "#43306f", a.fillRect(-40, -40, C + 80, N + 80), a.globalAlpha = 1), S2(a, t.pad, we, v, g), pe && (de(a, pe, ut, fn, lt, xt - (xt - P.top - 70) / bt, F), !e && !pe.rest)) {
+				if (c(60, -194, 62, 5, .42), c(o2.pipe.x, o2.pipe.y - 14, 58, 5, .5), c(o2.x - 42, o2.y - 4, 30, 5, .3), c(o2.x + 40, o2.y - 2, 26, 5, .3), pe || (a.globalAlpha = .26 * (1 - d3(L, 0, .25)), a.fillStyle = "#43306f", a.fillRect(-40, -40, C + 80, N + 80), a.globalAlpha = 1), n2(a, t.pad, we, v, g), pe && (de(a, pe, ut, fn, lt, xt - (xt - P.top - 70) / bt, F), !e && !pe.rest)) {
 					a.strokeStyle = "#fff", a.lineWidth = 2;
 					for (let e = 0; e < 12; e++) {
-						let t = a6(o6(e + 20) * C + F / 1e3 * pe.wind * 260, C + 80) - 40;
-						a.globalAlpha = Math.min(.65, Math.abs(pe.wind) * .9), a.beginPath(), a.moveTo(t, xt - o6(e + 33) * Se * .62), a.lineTo(t + pe.wind * 46, xt - o6(e + 33) * Se * .62), a.stroke();
+						let t = f3(p3(e + 20) * C + F / 1e3 * pe.wind * 260, C + 80) - 40;
+						a.globalAlpha = Math.min(.65, Math.abs(pe.wind) * .9), a.beginPath(), a.moveTo(t, xt - p3(e + 33) * Se * .62), a.lineTo(t + pe.wind * 46, xt - p3(e + 33) * Se * .62), a.stroke();
 					}
 					a.globalAlpha = 1;
 				}
@@ -7925,10 +7601,10 @@ function m6(e) {
 			if (R && !e && L > .12) {
 				a.strokeStyle = "#fff", a.lineWidth = 2.5;
 				for (let e = 0; e < (B ? 14 : 7); e++) {
-					let t = o6(e + 300) * C;
+					let t = p3(e + 300) * C;
 					if (Math.abs(t - _.x) < 78 * g) continue;
 					a.globalAlpha = Math.min(.3, ve * .45) * (.35 + e % 4 * .2);
-					let n = 24 + ve * 150, r = a6(o6(e + 400) * N + ye * 1.9, N + n * 2) - n;
+					let n = 24 + ve * 150, r = f3(p3(e + 400) * N + ye * 1.9, N + n * 2) - n;
 					a.beginPath(), a.moveTo(t, r), a.lineTo(t, r + n), a.stroke();
 				}
 				a.globalAlpha = 1;
@@ -7936,16 +7612,16 @@ function m6(e) {
 			let mn = R || _e && m < .92 || st > .05;
 			if (mn && !e) {
 				let e = st ? st * 26 : 34;
-				for (let t of x4) {
+				for (let t of t4) {
 					let n = _e || _.y + (t.y + 24) * g > v - 60;
-					!n && t.size !== 1 || Math.random() > he * e * (t.size === 1 ? 1.4 : 1) || ne("smoke", {
+					!n && t.size !== 1 || Math.random() > he * e * (t.size === 1 ? 1.4 : 1) || O("smoke", {
 						x: _.x + t.x * g,
 						y: _.y + (t.y + (n ? 14 : 62)) * g,
-						vx: n ? s6([-1, 1]) * c6(90, 330) : c6(-34, 34),
-						vy: n ? c6(-24, 6) : c6(140, 300),
-						life: n ? c6(.9, 1.8) : c6(.45, .9),
-						size: (n ? c6(18, 34) : c6(9, 19)) * g,
-						color: s6(_e ? [
+						vx: n ? m3([-1, 1]) * h3(90, 330) : h3(-34, 34),
+						vy: n ? h3(-24, 6) : h3(140, 300),
+						life: n ? h3(.9, 1.8) : h3(.45, .9),
+						size: (n ? h3(18, 34) : h3(9, 19)) * g,
+						color: m3(_e ? [
 							"#eceef6",
 							"#c3c6da",
 							"#a3a6c4"
@@ -7957,13 +7633,13 @@ function m6(e) {
 					});
 				}
 			}
-			if (_e && !e && (j(a, C, P.top, nn), ie(a, C, nn)), k(a, he, xe * .55), tn > .98) {
-				let n = e ? 1 : r6((m - .95) / .3), r = n * (1 + Math.sin(n * Math.PI) * .25), i = Math.min(C / 2 - 44 * g, 138 * g);
-				S2(a, t.trophy, C / 2 - i, nn + 12 * g - 60 * g * r, .55 * g * r), S2(a, t.flag, C / 2 + 94 * g, nn + 8 * g, .85 * g * r);
+			if (_e && !e && (M(a, C, P.top, nn), re(a, C, nn)), A(a, he, xe * .55), tn > .98) {
+				let n = e ? 1 : u3((m - .95) / .3), r = n * (1 + Math.sin(n * Math.PI) * .25), i = Math.min(C / 2 - 44 * g, 138 * g);
+				n2(a, t.trophy, C / 2 - i, nn + 12 * g - 60 * g * r, .55 * g * r), n2(a, t.flag, C / 2 + 94 * g, nn + 8 * g, .85 * g * r);
 			}
 			let hn = (t) => {
 				if (!R || e) return;
-				let n = P.record ?? 0, r = cy.filter((e) => !n || !ly(e.at, n)).map((e) => ({
+				let n = P.record ?? 0, r = hv.filter((e) => !n || !gv(e.at, n)).map((e) => ({
 					...e,
 					gold: !1
 				}));
@@ -7972,21 +7648,21 @@ function m6(e) {
 					color: "255,205,60",
 					gold: !0
 				}] : r) {
-					let n = (Math.log(e) - L) / oy(1e3);
+					let n = (Math.log(e) - L) / pv(1e3);
 					if (n > 1.6 || n < -.45) continue;
-					let r = r6(-n / .45), s = _.y + 30 * g - (n > 0 ? n / 1.5 * (_.y + 40) : n * N * .9), c = Math.min(C * .46, 128 * g) * (1 + r * .7), l = c * (.2 + r * .08), u = (1 - r) * i6(1.6 - n, 0, .25);
+					let r = u3(-n / .45), s = _.y + 30 * g - (n > 0 ? n / 1.5 * (_.y + 40) : n * N * .9), c = Math.min(C * .46, 128 * g) * (1 + r * .7), l = c * (.2 + r * .08), u = (1 - r) * d3(1.6 - n, 0, .25);
 					a.save(), a.globalCompositeOperation = "lighter";
 					for (let [e, n] of [
 						[22, .16],
 						[11, .34],
 						[4, 1]
 					]) a.strokeStyle = `rgba(${i},${u * n})`, a.lineWidth = e * g, a.beginPath(), a.ellipse(_.x, s, c, l, 0, t ? 0 : Math.PI, t ? Math.PI : Math.PI * 2), a.stroke();
-					a.restore(), o && t && n > .45 && (a.save(), a.globalAlpha = u * i6(n, .45, .6), a.font = `900 ${B ? 17 : 14}px -apple-system, sans-serif`, a.textAlign = "center", a.lineWidth = 4, a.strokeStyle = "#000", a.fillStyle = "#ffcd3c", a.strokeText("Your best", _.x, s + l + 20 * g), a.fillText("Your best", _.x, s + l + 20 * g), a.restore());
+					a.restore(), o && t && n > .45 && (a.save(), a.globalAlpha = u * d3(n, .45, .6), a.font = `900 ${B ? 17 : 14}px -apple-system, sans-serif`, a.textAlign = "center", a.lineWidth = 4, a.strokeStyle = "#000", a.fillStyle = "#ffcd3c", a.strokeText("Your best", _.x, s + l + 20 * g), a.fillText("Your best", _.x, s + l + 20 * g), a.restore());
 				}
 			};
 			if (hn(!1), mn && oe(a, _.x, _.y + 150 * g, (120 + ve * 60) * g, "255,140,60", .3 * (st || 1)), a.save(), a.translate(_.x, _.y), a.scale(g, g), a.strokeStyle = "#000", ge) {
-				let r = e ? 1 : r6((p - .3) / .35), i = r < 1 ? r * (1 + Math.sin(r * Math.PI) * .3) : 1 + Math.sin(p * 5) * .015;
-				a.rotate(e ? 0 : Math.sin(p * 2.7) * .15 * r6(p * 2));
+				let r = e ? 1 : u3((p - .3) / .35), i = r < 1 ? r * (1 + Math.sin(r * Math.PI) * .3) : 1 + Math.sin(p * 5) * .015;
+				a.rotate(e ? 0 : Math.sin(p * 2.7) * .15 * u3(p * 2));
 				let o = -150 - 18 * r;
 				if (r > 0) {
 					a.lineWidth = 2, a.beginPath();
@@ -7996,47 +7672,47 @@ function m6(e) {
 						.36,
 						1
 					]) a.moveTo(e * 86 * i, o), a.lineTo(Math.sign(e) * 56, 4);
-					a.stroke(), a.save(), a.translate(0, o), a.scale(i, r), S2(a, t.chute), a.restore();
+					a.stroke(), a.save(), a.translate(0, o), a.scale(i, r), n2(a, t.chute), a.restore();
 				}
-				S2(a, t.tub), le(a), S2(a, n), ue(a, sn);
+				n2(a, t.tub), le(a), n2(a, n), ue(a, sn);
 			} else {
 				a.rotate(rt * .006 + (e ? 0 : st * Math.sin(F / 28) * .012));
 				let n = e ? 0 : f * .05;
 				if (a.scale(1 - n, 1 + n), mn) {
 					let e = st ? 10 + st * (26 + fe * 26) : _e ? 12 + 60 * nt : (46 + ve * 62 + f * 40) * (1 + fe * .45);
-					for (let t of x4) ce(a, t.x, t.y, t.size, e / (t.size === 1 ? 1 : .8), L, F);
+					for (let t of t4) ce(a, t.x, t.y, t.size, e / (t.size === 1 ? 1 : .8), L, F);
 				}
-				S2(a, t.nozzle, 0, 90);
-				for (let e of [-1, 1]) a.save(), a.scale(e, 1), S2(a, t.fin, 40, 30), S2(a, t.tank, 68, 54), a.restore();
+				n2(a, t.nozzle, 0, 90);
+				for (let e of [-1, 1]) a.save(), a.scale(e, 1), n2(a, t.fin, 40, 30), n2(a, t.tank, 68, 54), a.restore();
 				if (fe > 0) for (let t of [-1, 1]) {
 					a.save(), a.beginPath(), a.roundRect(t * 68 - 13.5, 32, 27, 47, 11), a.clip(), a.fillStyle = fe === 1 ? "#ffe927" : "#ff7ac0", a.globalAlpha = .8;
 					let n = 80 - 48 * fe - ee * 3 + (e ? 0 : Math.sin(F / 170 + t) * 1.5);
 					a.fillRect(t * 68 - 16, n, 32, 60), a.restore();
 				}
-				S2(a, t.tub), le(a), S2(a, t.hull), se(a, [-61, 1], [61, 1], 16, 9, F, 3.6), ue(a, sn);
+				n2(a, t.tub), le(a), n2(a, t.hull), se(a, [-61, 1], [61, 1], 16, 9, F, 3.6), ue(a, sn);
 			}
 			a.restore(), hn(!0), un(!0), a.strokeStyle = "#000", T = void 0;
 			let gn = C / 2 - 74 * g, _n = Math.min(B ? 1.7 : 1.15, Math.max(.56, gn / 138));
-			if (Tv.forEach((t, n) => {
+			if (av.forEach((t, n) => {
 				let r = w.get(t.id), i = E.find((e) => e.id === t.id);
 				if (!r) return;
 				if (t.at === 50) {
-					let t = _e ? e ? 1 : r6((m - .6) / .35) : 0;
-					t && S2(a, r, C / 2 - Math.min(C / 2 - 66 * _n, 230 * g), nn + 70 * g, _n * t);
+					let t = _e ? e ? 1 : u3((m - .6) / .35) : 0;
+					t && n2(a, r, C / 2 - Math.min(C / 2 - 66 * _n, 230 * g), nn + 70 * g, _n * t);
 					return;
 				}
 				if (i) {
 					i.age += he;
 					let e = i.age / .7;
-					e < 1 && S2(a, r, i.x, i.y - e * 90, _n * (1 + Math.sin(e * Math.PI) * .35) * (1 - i6(e, .6, 1)));
+					e < 1 && n2(a, r, i.x, i.y - e * 90, _n * (1 + Math.sin(e * Math.PI) * .35) * (1 - d3(e, .6, 1)));
 					return;
 				}
-				let o = (L - Math.log(t.at)) / oy(ey);
-				if (!R || o <= 0 || o >= 1 || !Ev(P.round ?? 0, t.id)) return;
-				let s = !B && Se < 300, c = n % 2 && !s ? 1 : -1, l = (1 - i6(o, 0, .16)) * (gn + 90), u = C / 2 + c * (B ? Math.min(C / 2 - 90 * _n, 250 * g) : C / 2 - 70 * _n) + c * l, d = _.y + (s ? 46 : B ? -40 : -62) * g - (1 - o) * 26 + i6(o, .84, 1) * N * .7 + (e ? 0 : Math.sin(F / 260) * 5);
+				let o = (L - Math.log(t.at)) / pv(sv);
+				if (!R || o <= 0 || o >= 1 || !ov(P.round ?? 0, t.id)) return;
+				let s = !B && Se < 300, c = n % 2 && !s ? 1 : -1, l = (1 - d3(o, 0, .16)) * (gn + 90), u = C / 2 + c * (B ? Math.min(C / 2 - 90 * _n, 250 * g) : C / 2 - 70 * _n) + c * l, d = _.y + (s ? 46 : B ? -40 : -62) * g - (1 - o) * 26 + d3(o, .84, 1) * N * .7 + (e ? 0 : Math.sin(F / 260) * 5);
 				a.save(), a.translate(u, d), a.rotate(e ? 0 : Math.sin(F / 420) * .07);
 				let f = P.aboard && !P.met?.[t.id];
-				f && oe(a, 0, 0, 92 * _n, "255,233,120", .4), S2(a, r, 0, 0, _n), f && (a.scale(_n, _n), a.font = "900 15px -apple-system, sans-serif", a.textAlign = "center", a.textBaseline = "middle", a.beginPath(), a.roundRect(-46, 68, 92, 25, 10), a.fillStyle = "#ffe927", a.fill(), a.lineWidth = 2.6, a.stroke(), a.fillStyle = "#000", a.fillText(`Tap ${t.name}!`, 0, 81.5)), a.restore(), P.aboard && (T = {
+				f && oe(a, 0, 0, 92 * _n, "255,233,120", .4), n2(a, r, 0, 0, _n), f && (a.scale(_n, _n), a.font = "900 15px -apple-system, sans-serif", a.textAlign = "center", a.textBaseline = "middle", a.beginPath(), a.roundRect(-46, 68, 92, 25, 10), a.fillStyle = "#ffe927", a.fill(), a.lineWidth = 2.6, a.stroke(), a.fillStyle = "#000", a.fillText(`Tap ${t.name}!`, 0, 81.5)), a.restore(), P.aboard && (T = {
 					id: t.id,
 					x: u,
 					y: d,
@@ -8061,9 +7737,9 @@ function m6(e) {
 					[.48, "#ffe927"],
 					[.25, "#fff"]
 				]) {
-					a.globalAlpha = 1 - i6(e, .55, 1), a.beginPath();
+					a.globalAlpha = 1 - d3(e, .55, 1), a.beginPath();
 					for (let e = 0; e < 26; e++) {
-						let r = e / 26 * Math.PI * 2, i = t * n * (e % 2 ? .62 : .88 + o6(e) * .3);
+						let r = e / 26 * Math.PI * 2, i = t * n * (e % 2 ? .62 : .88 + p3(e) * .3);
 						a.lineTo(Math.cos(r) * i, Math.sin(r) * i);
 					}
 					a.closePath(), a.fillStyle = r, a.fill(), n === 1 && (a.lineWidth = 4, a.strokeStyle = "#000", a.stroke());
@@ -8073,27 +7749,27 @@ function m6(e) {
 			S = S.filter((e) => (e.age += he) < (e.mine ? 3.4 : 2.7));
 			for (let n of S) {
 				let r = n.mine ? 1.35 : 1, i = Math.max(112 * g, (C / 2 - 40 * r) * (.8 + n.lane * .1)), o = C / 2 + n.side * Math.min(i, C / 2 - 34 * r, 300) * (1 - Math.exp(-n.age * 3.2)), s = _.y - 40 - n.lane * 74 * g + (n.age - .25) * (n.mine ? 44 : 62) - Math.exp(-n.age * 5) * 40, c = e ? 0 : Math.sin(n.age * 3.4 + n.lane) * .13;
-				a.save(), a.translate(o, s), a.rotate(c), a.scale(r, r), a.globalAlpha = r6((n.mine ? 3.4 : 2.7) - n.age), a.strokeStyle = "#000", a.lineWidth = 2, a.beginPath();
+				a.save(), a.translate(o, s), a.rotate(c), a.scale(r, r), a.globalAlpha = u3((n.mine ? 3.4 : 2.7) - n.age), a.strokeStyle = "#000", a.lineWidth = 2, a.beginPath();
 				for (let e of [
 					-28,
 					-10,
 					10,
 					28
 				]) a.moveTo(e, -22), a.lineTo(0, 2);
-				a.stroke(), S2(a, t.small[(n.lane * 2 + +(n.side > 0)) % t.small.length], 0, -22), a.textAlign = "center", a.lineWidth = 4.5, a.fillStyle = "#fff", a.font = "900 13px -apple-system, sans-serif", a.strokeText(n.name, 0, 14), a.fillText(n.name, 0, 14), a.fillStyle = "#ffe927", a.font = "900 17px -apple-system, sans-serif", a.strokeText(n.won, 0, 32), a.fillText(n.won, 0, 32), a.restore();
+				a.stroke(), n2(a, t.small[(n.lane * 2 + +(n.side > 0)) % t.small.length], 0, -22), a.textAlign = "center", a.lineWidth = 4.5, a.fillStyle = "#fff", a.font = "900 13px -apple-system, sans-serif", a.strokeText(n.name, 0, 14), a.fillText(n.name, 0, 14), a.fillStyle = "#ffe927", a.font = "900 17px -apple-system, sans-serif", a.strokeText(n.won, 0, 32), a.fillText(n.won, 0, 32), a.restore();
 			}
-			a.restore(), _e && te && !e && M(a, C, N), u > 0 && !e && (a.fillStyle = `rgba(255,250,230,${u * .75})`, a.fillRect(0, 0, C, N));
+			a.restore(), _e && te && !e && ie(a, C, N), u > 0 && !e && (a.fillStyle = `rgba(255,250,230,${u * .75})`, a.fillRect(0, 0, C, N));
 		}
 	};
 }
 // new-games/nullo-crash/StatIcon.vue?vue&type=script&setup=true&lang.ts
-var h6 = {
+var S3 = {
 	key: 0,
 	viewBox: "0 0 24 24",
 	fill: "none",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, g6 = {
+}, C3 = {
 	key: 1,
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -8103,7 +7779,7 @@ var h6 = {
 	"stroke-linejoin": "round",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, _6 = ["d"], v6 = /* @__PURE__ */ to({
+}, w3 = ["d"], T3 = /* @__PURE__ */ to({
 	__name: "StatIcon",
 	props: { name: {} },
 	setup(e) {
@@ -8113,7 +7789,7 @@ var h6 = {
 			crew: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750",
 			rocket: "M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.600-1.100 5 0 5 0M12 15v5s3-.6 4-2c1.100-1.600 0-5 0-5M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1z"
 		};
-		return (n, r) => e.name === "coin" ? (W(), G("svg", h6, [...r[0] ||= [
+		return (n, r) => e.name === "coin" ? (W(), G("svg", S3, [...r[0] ||= [
 			K("circle", {
 				cx: "12",
 				cy: "12",
@@ -8136,9 +7812,9 @@ var h6 = {
 				"stroke-linecap": "round",
 				"stroke-linejoin": "round"
 			}, null, -1)
-		]])) : (W(), G("svg", g6, [K("path", { d: t[e.name] }, null, 8, _6)]));
+		]])) : (W(), G("svg", C3, [K("path", { d: t[e.name] }, null, 8, w3)]));
 	}
-}), y6 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, b6 = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", x6 = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", S6 = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", C6 = /* @__PURE__ */ to({
+}), E3 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, e6 = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", t6 = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", n6 = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", r6 = /* @__PURE__ */ to({
 	__name: "StatBoxes",
 	props: {
 		coins: {},
@@ -8149,67 +7825,67 @@ var h6 = {
 	emits: ["club"],
 	setup(e) {
 		let t = (e) => ({ fontSize: `min(1.5rem, calc((100cqw - 6px) / ${(String(e).length * .62 + .95).toFixed(2)}))` });
-		return (n, r) => (W(), G("div", y6, [
-			K("div", { class: P([b6, "bg-yellowy"]) }, [aa((W(), G("span", {
-				class: P(x6),
+		return (n, r) => (W(), G("div", E3, [
+			K("div", { class: P([e6, "bg-yellowy"]) }, [aa((W(), G("span", {
+				class: P(t6),
 				style: ce(t(e.coins.toLocaleString("en-CA")))
-			}, [q(v6, {
+			}, [q(T3, {
 				name: "coin",
 				class: "size-[0.83em]"
-			}), J(z(e.coins.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.coins]]), K("span", { class: P(S6) }, "your coins")]),
-			K("div", { class: P([b6, "bg-white"]) }, [aa((W(), G("span", {
-				class: P(x6),
+			}), J(z(e.coins.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.coins]]), K("span", { class: P(n6) }, "your coins")]),
+			K("div", { class: P([e6, "bg-white"]) }, [aa((W(), G("span", {
+				class: P(t6),
 				style: ce(t(e.best))
-			}, [q(v6, {
+			}, [q(T3, {
 				name: "trophy",
 				class: "size-[0.83em]"
-			}), J(z(e.best || "–"), 1)], 4)), [[H(ih), e.best]]), K("span", { class: P(S6) }, "best jump")]),
+			}), J(z(e.best || "–"), 1)], 4)), [[H(ih), e.best]]), K("span", { class: P(n6) }, "best jump")]),
 			K("button", {
 				type: "button",
-				class: P([b6, "bg-white active:translate-y-0.5"]),
+				class: P([e6, "bg-white active:translate-y-0.5"]),
 				"aria-label": "The club: this week, and big wins",
 				onClick: r[0] ||= (e) => n.$emit("club")
 			}, [K("span", {
-				class: P(x6),
+				class: P(t6),
 				style: ce(t(`#${e.place}`))
-			}, [q(v6, {
+			}, [q(T3, {
 				name: "crown",
 				class: "size-[0.83em]"
-			}), J(z(e.place ? `#${e.place}` : "–"), 1)], 4), K("span", { class: P(S6) }, z(e.place ? `of ${e.of} this week` : "this week"), 1)])
+			}), J(z(e.place ? `#${e.place}` : "–"), 1)], 4), K("span", { class: P(n6) }, z(e.place ? `of ${e.of} this week` : "this week"), 1)])
 		]));
 	}
-}), w6 = { class: "overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black" }, T6 = {
+}), i6 = { class: "overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black" }, a6 = {
 	class: "pointer-events-none absolute inset-0 overflow-hidden",
 	"aria-hidden": "true"
-}, E6 = { class: "text-4xl leading-none" }, eb = { class: "rounded-full border-2 border-black bg-white px-1.5 text-xs font-black" }, tb = {
+}, o6 = { class: "text-4xl leading-none" }, s6 = { class: "rounded-full border-2 border-black bg-white px-1.5 text-xs font-black" }, c6 = {
 	key: 0,
 	class: "flex flex-wrap items-stretch justify-center gap-2 [&>*]:pointer-events-auto"
-}, nb = ["disabled"], rb = { class: "flex items-center gap-1 rounded-2xl border-[3px] border-black bg-white px-3 font-black shadow-cartoon" }, ib = ["max"], ab = {
+}, l6 = ["disabled"], u6 = { class: "flex items-center gap-1 rounded-2xl border-[3px] border-black bg-white px-3 font-black shadow-cartoon" }, d6 = ["max"], f6 = {
 	key: 1,
 	class: "text-white [paint-order:stroke_fill] [-webkit-text-stroke:6px_#000] max-lg:[@media(max-height:760px)]:flex max-lg:[@media(max-height:760px)]:items-center max-lg:[@media(max-height:760px)]:justify-center max-lg:[@media(max-height:760px)]:gap-2"
-}, ob = {
+}, p6 = {
 	key: 2,
 	class: "mt-2 flex justify-center gap-1 max-lg:[@media(max-height:860px)]:hidden",
 	"aria-label": "Last flights"
-}, sb = ["aria-label"], cb = {
+}, m6 = ["aria-label"], h6 = {
 	key: 3,
 	class: "mt-4 lg:mt-8"
-}, lb = { class: "inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black shadow-cartoon" }, ub = { class: "inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black max-lg:[@media(max-height:640px)]:text-base" }, db = { class: "relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:row-start-4 lg:px-4" }, fb = ["aria-label", "onClick"], pb = ["aria-expanded"], mb = ["disabled"], hb = { class: "block pt-[0.12em] text-2xl leading-[1.15]" }, gb = { class: "-mt-[0.2em] flex items-center justify-center gap-2 pt-[0.32em] text-6xl leading-[1.1] tabular-nums" }, _b = { class: "-mt-[0.2em] pt-[0.32em] font-tusker-7600 text-[2rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.7rem]" }, vb = { class: "font-bold" }, yb = ["aria-valuenow"], bb = {
+}, g6 = { class: "inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black shadow-cartoon" }, _6 = { class: "inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black max-lg:[@media(max-height:640px)]:text-base" }, v6 = { class: "relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:row-start-4 lg:px-4" }, y6 = ["aria-label", "onClick"], b6 = ["aria-expanded"], x6 = ["disabled"], S6 = { class: "block pt-[0.12em] text-2xl leading-[1.15]" }, C6 = { class: "-mt-[0.2em] flex items-center justify-center gap-2 pt-[0.32em] text-6xl leading-[1.1] tabular-nums" }, w6 = { class: "-mt-[0.2em] pt-[0.32em] font-tusker-7600 text-[2rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.7rem]" }, T6 = { class: "font-bold" }, E6 = ["aria-valuenow"], eb = {
 	key: 0,
 	class: "font-tusker-7600 text-2xl leading-none whitespace-nowrap uppercase"
-}, xb = {
+}, tb = {
 	key: 1,
 	class: "truncate font-bold"
-}, Sb = { class: "font-tusker-7600 text-2xl leading-none font-normal uppercase tabular-nums" }, Cb = {
+}, nb = { class: "font-tusker-7600 text-2xl leading-none font-normal uppercase tabular-nums" }, rb = {
 	key: 2,
 	class: "font-tusker-7600 text-2xl leading-none uppercase"
-}, wb = {
+}, ib = {
 	key: 3,
 	class: "font-bold"
-}, Tb = ["disabled"], Eb = { class: "flex items-center justify-center gap-2 pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] uppercase" }, e8 = { class: "text-xs font-bold" }, t8 = {
+}, ab = ["disabled"], ob = { class: "flex items-center justify-center gap-2 pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] uppercase" }, sb = { class: "text-xs font-bold" }, cb = {
 	key: 3,
 	class: "font-bold"
-}, n8 = "nullo-crash-air", r8 = 2300, i8 = 1700, a8 = /* @__PURE__ */ to({
+}, lb = "nullo-crash-air", ub = 2300, db = 1700, fb = /* @__PURE__ */ to({
 	__name: "NulloCrashPage",
 	props: {
 		api: {},
@@ -8231,30 +7907,30 @@ var h6 = {
 		}, i = e, a = t, o = {
 			10: "Space station!",
 			40: "Almost there!"
-		}, s = /* @__PURE__ */ V(), c = /* @__PURE__ */ V("loading"), l = /* @__PURE__ */ V(yv[0]), u = /* @__PURE__ */ V(1), d = /* @__PURE__ */ V(0), f = /* @__PURE__ */ V(0), p = /* @__PURE__ */ V(0), m = /* @__PURE__ */ V(!1), h = /* @__PURE__ */ V(0), g = /* @__PURE__ */ V(!1), _ = /* @__PURE__ */ V(!1), v = /* @__PURE__ */ V([]), y = /* @__PURE__ */ V(), b = /* @__PURE__ */ V(""), x = /* @__PURE__ */ V(), S = /* @__PURE__ */ V(), C = /* @__PURE__ */ V(), w = /* @__PURE__ */ V(), T = /* @__PURE__ */ V(), E = /* @__PURE__ */ V(0), ee = /* @__PURE__ */ V(!1), te = /* @__PURE__ */ V(0), D = window.matchMedia("(prefers-reduced-motion: reduce)").matches, ne = bm(), O = m6(D), k = n_(), A = {
+		}, s = /* @__PURE__ */ V(), c = /* @__PURE__ */ V("loading"), l = /* @__PURE__ */ V(E0[0]), u = /* @__PURE__ */ V(1), d = /* @__PURE__ */ V(0), f = /* @__PURE__ */ V(0), p = /* @__PURE__ */ V(0), m = /* @__PURE__ */ V(!1), h = /* @__PURE__ */ V(0), g = /* @__PURE__ */ V(!1), _ = /* @__PURE__ */ V(!1), v = /* @__PURE__ */ V([]), y = /* @__PURE__ */ V(), b = /* @__PURE__ */ V(""), x = /* @__PURE__ */ V(), S = /* @__PURE__ */ V(), C = /* @__PURE__ */ V(), w = /* @__PURE__ */ V(), T = /* @__PURE__ */ V(), E = /* @__PURE__ */ V(0), ee = /* @__PURE__ */ V(!1), te = /* @__PURE__ */ V(0), D = window.matchMedia("(prefers-reduced-motion: reduce)").matches, O = bm(), k = x3(D), A = n_(), j = {
 			pump: !!i.api.pump,
 			land: !!i.api.land && !!i.api.crew,
 			meet: !!i.api.meet && !!i.api.crew
-		}, re = [...n, ...[
+		}, ne = [...n, ...[
 			"pump",
 			"land",
 			"meet"
-		].filter((e) => A[e]).map((e) => r[e])], j = /* @__PURE__ */ V(), ie = /* @__PURE__ */ V(!1), M = rd(() => Tv.filter((e) => j.value?.met[e.id]).length), ae = rd(() => ({
-			best: ne?.records[d2.title]?.best ?? 0,
-			met: M.value,
-			secret: !!j.value?.secret
+		].filter((e) => j[e]).map((e) => r[e])], M = /* @__PURE__ */ V(), re = /* @__PURE__ */ V(!1), ie = rd(() => av.filter((e) => M.value?.met[e.id]).length), ae = rd(() => ({
+			best: O?.records[vy.title]?.best ?? 0,
+			met: ie.value,
+			secret: !!M.value?.secret
 		})), oe = [], se;
-		da(() => ne?.data && j.value ? [...function(e) {
-			let t = my.filter((t) => _y(t, e) >= t.need).map((e) => e.id);
-			return t.length === my.length ? [...t, hy.id] : t;
-		}(ae.value), ...ae.value.secret ? [gy.id] : []] : void 0, (e) => {
+		da(() => O?.data && M.value ? [...function(e) {
+			let t = xv.filter((t) => wv(t, e) >= t.need).map((e) => e.id);
+			return t.length === xv.length ? [...t, Sv.id] : t;
+		}(ae.value), ...ae.value.secret ? [Cv.id] : []] : void 0, (e) => {
 			if (e) {
-				for (let t of se ? e.filter((e) => !se.includes(e)) : []) oe.push(t === gy.id ? `Secret mission: ${gy.title}!` : `Milestone: ${[...my, hy].find((e) => e.id === t).title}!`);
+				for (let t of se ? e.filter((e) => !se.includes(e)) : []) oe.push(t === Cv.id ? `Secret mission: ${Cv.title}!` : `Milestone: ${[...xv, Sv].find((e) => e.id === t).title}!`);
 				se = e;
 			}
 		});
 		function le() {
-			i.milestones && oe.length && !he.value && !y.value && c.value === "betting" && (rn(oe.length > 1 ? `${oe.length} milestones reached!` : oe[0], 2200), oe.length = 0, k.win(!0), a("feel", "success"));
+			i.milestones && oe.length && !he.value && !y.value && c.value === "betting" && (rn(oe.length > 1 ? `${oe.length} milestones reached!` : oe[0], 2200), oe.length = 0, A.win(!0), a("feel", "success"));
 		}
 		let ue = /* @__PURE__ */ V(0), N = 0, de = !1, F = 0, I = 0, fe = /* @__PURE__ */ V(""), pe = /* @__PURE__ */ V(!1);
 		function me() {
@@ -8268,7 +7944,7 @@ var h6 = {
 		let he = /* @__PURE__ */ V(!1), R, ge = 0, _e, ve = {
 			left: !1,
 			right: !1
-		}, ye = /* @__PURE__ */ new Set(), be = 0, xe = 0, Se = 1e400, B = 0, Ce = 0, we = 0, Te = 1, Ee = 0, et = 0, tt = 0, nt = 0, rt = !1, it = 1, at = 0, ot = 0, st = 0, ct = 0, lt = 0, ut = 0, dt = -1e400, ft, pt = 0, mt = 0, ht = 0, gt = !1, _t = 0, vt = !1, yt = 2, bt = 16, xt = rd(() => s.value?.players.find((e) => e.mine)), St = rd(() => s.value?.players.some((e) => !e.mine) ? [...s.value.players].sort((e, t) => Number(t.mine) - Number(e.mine)) : []), Ct = rd(() => c.value === "flying" && !!xt.value && xt.value.cashedAt === void 0), wt = rd(() => c.value === "flying" || c.value === "crashed"), Tt = rd(() => s.value?.crashedAt === 50), Et = rd(() => ne?.records[d2.title]?.text ?? ""), en = rd(() => (ne?.data?.week.findIndex((e) => e.mine) ?? -1) + 1), tn = rd(() => c.value === "crashed" ? Tt.value ? "bg-gold" : "bg-reddy" : "bg-white"), nn = rd(() => D ? 1 : 1 + Math.min(.2, Math.log(u.value) * .13) + p.value * .12);
+		}, ye = /* @__PURE__ */ new Set(), be = 0, xe = 0, Se = 1e400, B = 0, Ce = 0, we = 0, Te = 1, Ee = 0, et = 0, tt = 0, nt = 0, rt = !1, it = 1, at = 0, ot = 0, st = 0, ct = 0, lt = 0, ut = 0, dt = -1e400, ft, pt = 0, mt = 0, ht = 0, gt = !1, _t = 0, vt = !1, yt = 2, bt = 16, xt = rd(() => s.value?.players.find((e) => e.mine)), St = rd(() => s.value?.players.some((e) => !e.mine) ? [...s.value.players].sort((e, t) => Number(t.mine) - Number(e.mine)) : []), Ct = rd(() => c.value === "flying" && !!xt.value && xt.value.cashedAt === void 0), wt = rd(() => c.value === "flying" || c.value === "crashed"), Tt = rd(() => s.value?.crashedAt === 50), Et = rd(() => O?.records[vy.title]?.text ?? ""), en = rd(() => (O?.data?.week.findIndex((e) => e.mine) ?? -1) + 1), tn = rd(() => c.value === "crashed" ? Tt.value ? "bg-gold" : "bg-reddy" : "bg-white"), nn = rd(() => D ? 1 : 1 + Math.min(.2, Math.log(u.value) * .13) + p.value * .12);
 		function rn(e, t = 1300) {
 			y.value = {
 				key: ++lt,
@@ -8312,19 +7988,19 @@ var h6 = {
 		} };
 		function sn(e) {
 			let t = performance.now();
-			t - dt < 500 || (dt = t, _.value = !1, k.unlock(), k.tone(520, 900, .08, .06), a("feel", "light"), an(e, "You"), i.api.cheer(e).catch(() => {}));
+			t - dt < 500 || (dt = t, _.value = !1, A.unlock(), A.tone(520, 900, .08, .06), a("feel", "light"), an(e, "You"), i.api.cheer(e).catch(() => {}));
 		}
 		let cn = /* @__PURE__ */ V(), ln = /* @__PURE__ */ V(0), un = /* @__PURE__ */ V(!1), dn = 0, fn = 0, pn = [];
 		function mn() {
 			pn.splice(0).forEach(clearTimeout), cn.value = void 0;
 		}
 		function hn(e) {
-			mn(), dn = performance.now(), fn = 0, ln.value = 0, O.moon(e !== void 0), k.hush(), k.tone(1600, 90, Cv, .12, "sawtooth"), k.tone(110, 26, .9, .36, "square", Cv), k.tone(60, 24, 1.3, .36, "triangle", Cv);
+			mn(), dn = performance.now(), fn = 0, ln.value = 0, k.moon(e !== void 0), A.hush(), A.tone(1600, 90, rv, .12, "sawtooth"), A.tone(110, 26, .9, .36, "square", rv), A.tone(60, 24, 1.3, .36, "triangle", rv);
 			let t = (e, t, n) => [
 				1,
 				1.26,
 				1.5
-			].forEach((r) => k.tone(e * r, e * r, n, .07, "sawtooth", Cv + t));
+			].forEach((r) => A.tone(e * r, e * r, n, .07, "sawtooth", rv + t));
 			for (let [e, n, r] of [
 				[
 					392,
@@ -8362,48 +8038,48 @@ var h6 = {
 					.9
 				]
 			]) t(e, n, r);
-			for (let { at: e } of Sv) {
-				k.tone(500, 1500, .4, .02, "sine", e - .45), k.tone(130, 34, .45, .2, "square", e);
-				for (let t = 0; t < 4; t++) k.tone(2600 - t * 300, 1400, .04, .03, "square", e + .12 + t * .07);
+			for (let { at: e } of nv) {
+				A.tone(500, 1500, .4, .02, "sine", e - .45), A.tone(130, 34, .45, .2, "square", e);
+				for (let t = 0; t < 4; t++) A.tone(2600 - t * 300, 1400, .04, .03, "square", e + .12 + t * .07);
 			}
-			((e, t) => pn.push(window.setTimeout(t, D ? 0 : e)))(Cv * 1e3, () => {
+			((e, t) => pn.push(window.setTimeout(t, D ? 0 : e)))(rv * 1e3, () => {
 				cn.value = { text: "On the Moon!" }, a("feel", "success");
 			}), e !== void 0 && (pn.push(window.setTimeout(() => cn.value = {
 				text: "50 times your bet!",
 				won: e
-			}, r8)), pn.push(window.setTimeout(() => a("feel", "success"), 4e3)));
+			}, ub)), pn.push(window.setTimeout(() => a("feel", "success"), 4e3)));
 		}
 		function gn(e) {
 			let t = cn.value?.won;
 			if (t === void 0) return;
-			let n = D ? 1 : Math.min(1, (e - dn - r8) / i8);
-			ln.value = Math.round(t * (1 - (1 - Math.max(0, n)) ** 2)), Math.floor(n * 16) > fn && (fn = Math.floor(n * 16), p.value = 1, fn < 16 ? k.tone(700 + fn * 70, 900 + fn * 90, .07, .08) : [
+			let n = D ? 1 : Math.min(1, (e - dn - ub) / db);
+			ln.value = Math.round(t * (1 - (1 - Math.max(0, n)) ** 2)), Math.floor(n * 16) > fn && (fn = Math.floor(n * 16), p.value = 1, fn < 16 ? A.tone(700 + fn * 70, 900 + fn * 90, .07, .08) : [
 				1047,
 				1319,
 				1568,
 				2093
-			].forEach((e, t) => k.tone(e, e, .5, .1, "triangle", t * .05)));
+			].forEach((e, t) => A.tone(e, e, .5, .1, "triangle", t * .05)));
 		}
 		function _n() {
-			k.hush(), k.tone(150, 28, .9, .34, "sawtooth"), k.tone(75, 24, 1.1, .3, "square");
-			for (let e = 0; e < 5; e++) k.tone(420 - e * 40, 160, .06, .07, "square", .12 + e * .09);
-			k.tone(240, 620, .16, .1, "triangle", .36);
+			A.hush(), A.tone(150, 28, .9, .34, "sawtooth"), A.tone(75, 24, 1.1, .3, "square");
+			for (let e = 0; e < 5; e++) A.tone(420 - e * 40, 160, .06, .07, "square", .12 + e * .09);
+			A.tone(240, 620, .16, .1, "triangle", .36);
 		}
 		async function vn() {
 			let e = performance.now();
-			c.value === "betting" && A.pump && (k.unlock(), N++, ue.value = Math.min(1, ue.value + 1 / ty.full), O.pump(), k.tone(170 + ue.value * 420, 300 + ue.value * 620, .07, .09, "square"), a("feel", "light"), e - F > 400 && await yn());
+			c.value === "betting" && j.pump && (A.unlock(), N++, ue.value = Math.min(1, ue.value + 1 / cv.full), k.pump(), A.tone(170 + ue.value * 420, 300 + ue.value * 620, .07, .09, "square"), a("feel", "light"), e - F > 400 && await yn());
 		}
 		async function yn() {
 			if (!N || de || !s.value) return;
-			let e = Math.min(ty.once, N);
+			let e = Math.min(cv.once, N);
 			N = 0, de = !0, F = performance.now(), await i.api.pump?.(s.value.round, e).catch(() => {}), de = !1;
 		}
 		async function bn(e) {
 			if (!s.value || ye.has(e)) return;
-			ye.add(e), O.greet(e), k.win(), a("feel", "success");
-			let t = Tv.find((t) => t.id === e), n = j.value?.met[e] ?? 0;
+			ye.add(e), k.greet(e), A.win(), a("feel", "success");
+			let t = av.find((t) => t.id === e), n = M.value?.met[e] ?? 0;
 			try {
-				j.value = await i.api.meet(s.value.round, e), (j.value.met[e] ?? 0) > n && rn(n ? `${t.name} again!` : `${t.name} joins your crew!`);
+				M.value = await i.api.meet(s.value.round, e), (M.value.met[e] ?? 0) > n && rn(n ? `${t.name} again!` : `${t.name} joins your crew!`);
 			} catch {}
 		}
 		function xn(e) {
@@ -8414,7 +8090,7 @@ var h6 = {
 				}, x.value?.setPointerCapture(e.pointerId);
 				return;
 			}
-			let { left: t, top: n } = x.value.getBoundingClientRect(), r = O.at(e.clientX - t, e.clientY - n);
+			let { left: t, top: n } = x.value.getBoundingClientRect(), r = k.at(e.clientX - t, e.clientY - n);
 			r && "friend" in r ? bn(r.friend) : r && vn();
 		}
 		function Sn(e) {
@@ -8432,15 +8108,15 @@ var h6 = {
 		function Tn(e) {
 			if (R) {
 				if (R.t < 1) {
-					if (g2(R, R.round, _e ? ge : Number(ve.right) - Number(ve.left), e), R.t < 1) return;
-					let t = iy(R.x), n = t.points * ay(R.height);
-					rn(n ? `${t.text} +${n}` : t.text), t.points === 10 ? (k.tone(900, 160, .35, .16, "sine"), k.win(!0)) : n ? k.win() : k.tone(260, 70, .4, .16, "sawtooth"), a("feel", n ? "success" : "error");
+					if (Cy(R, R.round, _e ? ge : Number(ve.right) - Number(ve.left), e), R.t < 1) return;
+					let t = dv(R.x), n = t.points * fv(R.height);
+					rn(n ? `${t.text} +${n}` : t.text), t.points === 10 ? (A.tone(900, 160, .35, .16, "sine"), A.win(!0)) : n ? A.win() : A.tone(260, 70, .4, .16, "sawtooth"), a("feel", n ? "success" : "error");
 				}
-				R.rest += e / 1e3, R.sent || (R.sent = !0, i.api.land(R.round, Math.round(R.x)).then((e) => j.value = e).catch(() => {})), R.rest > 1.5 && (R = void 0, he.value = !1, _e = void 0, ge = 0);
+				R.rest += e / 1e3, R.sent || (R.sent = !0, i.api.land(R.round, Math.round(R.x)).then((e) => M.value = e).catch(() => {})), R.rest > 1.5 && (R = void 0, he.value = !1, _e = void 0, ge = 0);
 			}
 		}
 		function En() {
-			ee.value = !1, localStorage.removeItem(`nullos.games.seen.${n8}`), te.value++;
+			ee.value = !1, localStorage.removeItem(`nullos.games.seen.${lb}`), te.value++;
 		}
 		function er() {
 			g.value = !0, clearTimeout(st), st = window.setTimeout(() => g.value = !1, 900);
@@ -8449,30 +8125,30 @@ var h6 = {
 			let n = s.value;
 			if (n && e.serverNow < n.serverNow) return;
 			let r = performance.now();
-			Se *= 1.05, r - t <= Se && (Se = r - t, xe = e.serverNow - (t + r) / 2, !n || Math.abs(xe - be) > 1e3) && (be = xe), s.value = e, L(), ue.value = N || de ? Math.max(ue.value, e.fuel ?? 0) : e.fuel ?? 0, ue.value === 1 && I !== e.round && e.crashedAt === void 0 && r + be < e.startAt && (I = e.round, rn("Full tank!"), k.win());
-			for (let { id: t, emoji: n, name: r, mine: i } of e.cheers) ft === void 0 || i || t <= ft || (an(n, r), k.tone(420, 700, .06, .03));
+			Se *= 1.05, r - t <= Se && (Se = r - t, xe = e.serverNow - (t + r) / 2, !n || Math.abs(xe - be) > 1e3) && (be = xe), s.value = e, L(), ue.value = N || de ? Math.max(ue.value, e.fuel ?? 0) : e.fuel ?? 0, ue.value === 1 && I !== e.round && e.crashedAt === void 0 && r + be < e.startAt && (I = e.round, rn("Full tank!"), A.win());
+			for (let { id: t, emoji: n, name: r, mine: i } of e.cheers) ft === void 0 || i || t <= ft || (an(n, r), A.tone(420, 700, .06, .03));
 			ft = Math.max(ft ?? 0, ...e.cheers.map((e) => e.id));
 			let o = n?.round !== e.round;
 			if (o) {
-				n?.players.some((e) => e.mine) && i.api.crew?.().then((e) => j.value = e).catch(() => {}), O.reset(), mn(), ye.clear(), N = 0, ue.value = e.fuel ?? 0, b.value = "";
-				let t = sy(r + be - e.startAt);
-				Ce = cy.filter((e) => e.at <= t).length, nt = 0, rt = !1, it = 1;
+				n?.players.some((e) => e.mine) && i.api.crew?.().then((e) => M.value = e).catch(() => {}), k.reset(), mn(), ye.clear(), N = 0, ue.value = e.fuel ?? 0, b.value = "";
+				let t = mv(r + be - e.startAt);
+				Ce = hv.filter((e) => e.at <= t).length, nt = 0, rt = !1, it = 1;
 			}
 			if (n && !o && e.players.forEach((e, t) => {
-				e.mine || e.cashedAt === void 0 || n.players[t]?.cashedAt !== void 0 || (O.jump(e.name, `+${e.won}`), k.tone(700, 1e3, .1, .06));
+				e.mine || e.cashedAt === void 0 || n.players[t]?.cashedAt !== void 0 || (k.jump(e.name, `+${e.won}`), A.tone(700, 1e3, .1, .06));
 			}), e.crashedAt !== void 0 && (o || n?.crashedAt === void 0) && (we = r, Te = o ? e.crashedAt : u.value, B = Math.log(e.crashedAt), n && !document.hidden)) {
-				if (e.crashedAt === 50 ? hn(xt.value?.cashedAt === 50 && !R ? xt.value.won : void 0) : (O.crash(), _n()), er(), y.value = void 0, xt.value?.cashedAt !== void 0 && e.crashedAt < 50) {
-					let t = dy(e.crashedAt) - dy(xt.value.cashedAt);
-					t < 1e3 && (rn(`${(Math.max(10, t) / 1e3).toFixed(2)}s to spare!`), O.win(), k.win()), a("feel", "light");
-				} else xt.value && xt.value.cashedAt === void 0 && (k.tone(320, 35, .7, .16, "sawtooth", .25), a("feel", "error"));
+				if (e.crashedAt === 50 ? hn(xt.value?.cashedAt === 50 && !R ? xt.value.won : void 0) : (k.crash(), _n()), er(), y.value = void 0, xt.value?.cashedAt !== void 0 && e.crashedAt < 50) {
+					let t = vv(e.crashedAt) - vv(xt.value.cashedAt);
+					t < 1e3 && (rn(`${(Math.max(10, t) / 1e3).toFixed(2)}s to spare!`), k.win(), A.win()), a("feel", "light");
+				} else xt.value && xt.value.cashedAt === void 0 && (A.tone(320, 35, .7, .16, "sawtooth", .25), a("feel", "error"));
 			}
-			xt.value?.cashedAt !== void 0 && et !== e.round && (et = e.round, Ee = r, er(), p.value = 1, A.land && n && xt.value.cashedAt < 50 && !document.hidden ? (R = {
-				...h2(e.round),
+			xt.value?.cashedAt !== void 0 && et !== e.round && (et = e.round, Ee = r, er(), p.value = 1, j.land && n && xt.value.cashedAt < 50 && !document.hidden ? (R = {
+				...Sy(e.round),
 				round: e.round,
 				height: xt.value.cashedAt,
 				rest: 0,
 				sent: !1
-			}, he.value = !0, rn("Steer into the spa!")) : xt.value.cashedAt < 50 && O.jump("You", `+${xt.value.won}`, !0), pn.length || (O.win(), k.win(xt.value.cashedAt >= 5)), a("feel", "success"), ne?.refresh());
+			}, he.value = !0, rn("Steer into the spa!")) : xt.value.cashedAt < 50 && k.jump("You", `+${xt.value.won}`, !0), pn.length || (k.win(), A.win(xt.value.cashedAt >= 5)), a("feel", "success"), O?.refresh());
 		}
 		async function nr() {
 			if (!(gt || document.hidden)) {
@@ -8489,24 +8165,24 @@ var h6 = {
 		}
 		async function rr(e) {
 			if (!m.value && s.value) {
-				k.unlock(), m.value = !0, b.value = "", vt = !1, a("feel", "light");
+				A.unlock(), m.value = !0, b.value = "", vt = !1, a("feel", "light");
 				try {
 					let t = performance.now();
 					tr(await e(s.value.round), t);
 				} catch (e) {
 					b.value = e.message;
 				} finally {
-					m.value = !1, ne?.refresh();
+					m.value = !1, O?.refresh();
 				}
 			}
 		}
 		function ir() {
 			if (!g.value) {
-				if (!h.value && (b.value = ne?.refuse(l.value) ?? "", b.value)) return a("feel", "error");
-				if (k.unlock(), c.value === "betting") {
+				if (!h.value && (b.value = O?.refuse(l.value) ?? "", b.value)) return a("feel", "error");
+				if (A.unlock(), c.value === "betting") {
 					let e = l.value;
 					rr((t) => i.api.bet(t, e));
-				} else h.value = h.value ? 0 : l.value, k.tone(330, h.value ? 620 : 220, .1), a("feel", "light");
+				} else h.value = h.value ? 0 : l.value, A.tone(330, h.value ? 620 : 220, .1), a("feel", "light");
 			}
 		}
 		function ar(e) {
@@ -8526,32 +8202,32 @@ var h6 = {
 					let e = h.value;
 					h.value = 0, rr((t) => i.api.bet(t, e));
 				}
-				u.value = 1, B = 0, d.value = Math.min(xv / 1e3, Math.ceil(-r / 1e3)), r > -3e3 && k.crowd((1 + r / 3e3) * .07), d.value !== ot && (ot = d.value) <= 3 && (k.tone(440, 440, .12, .14), xt.value && a("feel", "light"));
+				u.value = 1, B = 0, d.value = Math.min(tv / 1e3, Math.ceil(-r / 1e3)), r > -3e3 && A.crowd((1 + r / 3e3) * .07), d.value !== ot && (ot = d.value) <= 3 && (A.tone(440, 440, .12, .14), xt.value && a("feel", "light"));
 			} else {
-				if (c.value === "betting" && (ot = 0, O.liftoff(ue.value), yn(), k.tone(120, 880, .5, .16), k.tone(60, 34, .9, .3, "sawtooth")), c.value !== "flying" && xt.value) {
-					let e = ne?.records[d2.title]?.best ?? 0;
-					nt = e >= 1.5 && e < 50 && sy(r) < e ? e : 0;
+				if (c.value === "betting" && (ot = 0, k.liftoff(ue.value), yn(), A.tone(120, 880, .5, .16), A.tone(60, 34, .9, .3, "sawtooth")), c.value !== "flying" && xt.value) {
+					let e = O?.records[vy.title]?.best ?? 0;
+					nt = e >= 1.5 && e < 50 && mv(r) < e ? e : 0;
 				}
-				c.value = "flying", B = oy(r), u.value = sy(r), k.hum(110 * Math.exp(B * .6), .05 + Math.min(.05, B * .02)), k.crowd(.08 + Math.min(.05, B * .02)), Ct.value && e > tt && (tt = e + Math.max(300, 950 - B * 260), k.heartbeat(), a("feel", "light"));
-				let t = cy[Ce];
+				c.value = "flying", B = pv(r), u.value = mv(r), A.hum(110 * Math.exp(B * .6), .05 + Math.min(.05, B * .02)), A.crowd(.08 + Math.min(.05, B * .02)), Ct.value && e > tt && (tt = e + Math.max(300, 950 - B * 260), A.heartbeat(), a("feel", "light"));
+				let t = hv[Ce];
 				if (t && u.value >= t.at) {
 					p.value = 1;
 					let e = o[t.at];
-					e && !(nt && ly(nt, t.at)) && rn(e), nt && ly(nt, t.at) || O.gate(t.color, t.at <= 10);
+					e && !(nt && gv(nt, t.at)) && rn(e), nt && gv(nt, t.at) || k.gate(t.color, t.at <= 10);
 					let n = 392 * 1.122 ** Ce++;
 					[
 						1,
 						1.26,
 						1.5,
 						2
-					].forEach((e, t) => k.tone(n * e, n * e, .34, .07, "triangle", t * .045)), k.tone(200, 900, .3, .05, "sawtooth"), Ct.value && a("feel", t.at <= 10 ? "success" : "light");
+					].forEach((e, t) => A.tone(n * e, n * e, .34, .07, "triangle", t * .045)), A.tone(200, 900, .3, .05, "sawtooth"), Ct.value && a("feel", t.at <= 10 ? "success" : "light");
 				}
-				Ct.value && nt && !rt && u.value > nt && (rt = !0, p.value = 1, rn("Past your best!"), O.gate("255,205,60", !0), [
+				Ct.value && nt && !rt && u.value > nt && (rt = !0, p.value = 1, rn("Past your best!"), k.gate("255,205,60", !0), [
 					784,
 					1047,
 					1319,
 					1568
-				].forEach((e, t) => k.tone(e, e, .26, .1, "triangle", t * .06)), a("feel", "success")), Ct.value && Math.floor(u.value) > it && e - at > 130 && (it = Math.floor(u.value), at = e, k.tick(Math.min(14, it), .045));
+				].forEach((e, t) => A.tone(e, e, .26, .1, "triangle", t * .06)), a("feel", "success")), Ct.value && Math.floor(u.value) > it && e - at > 130 && (it = Math.floor(u.value), at = e, A.tick(Math.min(14, it), .045));
 			}
 			xt.value?.won !== void 0 && (f.value = Math.round(xt.value.won * (1 - (1 - Math.min(1, Math.max(0, e - Ee) / 700)) ** 3)));
 		}
@@ -8569,7 +8245,7 @@ var h6 = {
 			let d = !u && n.clientHeight <= 640, f = u ? 24 : (C.value?.offsetHeight ?? 0) - (w.value?.offsetHeight ?? 0) + 6;
 			E.value = u || wt.value ? f : (C.value?.offsetHeight ?? 0) + 2;
 			let m = f + (u ? 130 : d ? 72 : 116), h = u ? 0 : (S.value?.offsetHeight ?? 0) - (T.value?.offsetTop ?? 0), g = s.value ? (s.value.startAt - e - be) / 1e3 : 9;
-			O.draw(r, n.clientWidth, n.clientHeight, {
+			k.draw(r, n.clientWidth, n.clientHeight, {
 				phase: l,
 				climb: B,
 				time: e,
@@ -8577,8 +8253,8 @@ var h6 = {
 				top: m,
 				bottom: h,
 				fuel: ue.value,
-				aboard: Ct.value && A.meet,
-				met: j.value?.met,
+				aboard: Ct.value && j.meet,
+				met: M.value?.met,
 				record: Ct.value ? nt : 0,
 				round: s.value?.round,
 				landing: R && {
@@ -8586,8 +8262,8 @@ var h6 = {
 					rest: R.rest,
 					x: R.x,
 					v: R.v,
-					wind: m2(R.round, R.t),
-					bonus: ay(R.height),
+					wind: xy(R.round, R.t),
+					bonus: fv(R.height),
 					others: (s.value?.landings ?? []).filter((e) => !e.mine)
 				}
 			});
@@ -8596,25 +8272,25 @@ var h6 = {
 			N && performance.now() - F > 400 && yn(), performance.now() - _t >= (c.value === "flying" ? 240 : c.value === "crashed" ? 400 : 1e3) && nr();
 		}
 		function ur() {
-			document.hidden ? (k.hush(), h.value = 0) : nr();
+			document.hidden ? (A.hush(), h.value = 0) : nr();
 		}
 		let dr;
 		return _o(() => {
-			if (dr = vv("#1f2560"), i.brand) {
+			if (dr = T0("#1f2560"), i.brand) {
 				let e = new Image();
-				e.onload = () => O.dress(e), e.src = i.brand;
+				e.onload = () => k.dress(e), e.src = i.brand;
 			}
 			i.spa?.forEach((e, t) => {
 				let n = new Image();
-				n.onload = () => O.join(t, n), n.src = e;
+				n.onload = () => k.join(t, n), n.src = e;
 			});
-			for (let [e, t] of Object.entries(A.meet ? i.crew ?? {} : {})) {
+			for (let [e, t] of Object.entries(j.meet ? i.crew ?? {} : {})) {
 				let n = new Image();
-				n.onload = () => O.meet(e, n), n.src = t;
+				n.onload = () => k.meet(e, n), n.src = t;
 			}
-			i.api.crew?.().then((e) => j.value ??= e).catch(() => {}), window.addEventListener("keydown", wn), window.addEventListener("keyup", wn), nr(), mt = requestAnimationFrame(cr), ht = window.setInterval(lr, 60), document.addEventListener("visibilitychange", ur);
+			i.api.crew?.().then((e) => M.value ??= e).catch(() => {}), window.addEventListener("keydown", wn), window.addEventListener("keyup", wn), nr(), mt = requestAnimationFrame(cr), ht = window.setInterval(lr, 60), document.addEventListener("visibilitychange", ur);
 		}), bo(() => {
-			mn(), dr?.(), cancelAnimationFrame(mt), clearInterval(ht), clearTimeout(st), clearTimeout(ct), document.removeEventListener("visibilitychange", ur), window.removeEventListener("keydown", wn), window.removeEventListener("keyup", wn), k.close();
+			mn(), dr?.(), cancelAnimationFrame(mt), clearInterval(ht), clearTimeout(st), clearTimeout(ct), document.removeEventListener("visibilitychange", ur), window.removeEventListener("keydown", wn), window.removeEventListener("keyup", wn), A.close();
 		}), (t, n) => (W(), G("div", {
 			ref_key: "root",
 			ref: S,
@@ -8627,12 +8303,12 @@ var h6 = {
 			}, [(W(), eu(e_, {
 				key: te.value,
 				class: "max-lg:[&_h1]:text-white [&>.h-11]:hidden",
-				sound: H(k),
+				sound: H(A),
 				game: {
-					...H(d2),
-					id: n8
+					...H(vy),
+					id: lb
 				},
-				"how-to": re,
+				"how-to": ne,
 				quiet: wt.value
 			}, {
 				default: ia(() => [as(t.$slots, "header", {}, () => [n[7] ||= K("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Nullo Crash", -1)])]),
@@ -8645,12 +8321,12 @@ var h6 = {
 				ref_key: "boxes",
 				ref: w,
 				class: P(["transition-opacity duration-300", wt.value && "max-lg:pointer-events-none max-lg:opacity-0"])
-			}, [H(ne)?.data ? (W(), eu(C6, {
+			}, [H(O)?.data ? (W(), eu(r6, {
 				key: 0,
-				coins: H(ne).coins,
+				coins: H(O).coins,
 				best: Et.value,
 				place: en.value,
-				of: H(ne).data.week.length,
+				of: H(O).data.week.length,
 				onClub: n[0] ||= (e) => ee.value = !0
 			}, null, 8, [
 				"coins",
@@ -8658,20 +8334,20 @@ var h6 = {
 				"place",
 				"of"
 			])) : Y("", !0)], 2)], 512),
-			ee.value && H(ne) ? (W(), eu(og, {
+			ee.value && H(O) ? (W(), eu(og, {
 				key: 0,
-				club: H(ne),
+				club: H(O),
 				onClose: n[1] ||= (e) => ee.value = !1,
 				onHowTo: En
 			}, null, 8, ["club"])) : Y("", !0),
-			ie.value && j.value ? (W(), eu(u2, {
+			re.value && M.value ? (W(), eu(_y, {
 				key: 1,
-				crew: j.value,
+				crew: M.value,
 				photos: i.crew ?? {},
-				album: A.meet,
-				landings: A.land,
+				album: j.meet,
+				landings: j.land,
 				progress: e.milestones ? ae.value : void 0,
-				onClose: n[2] ||= (e) => ie.value = !1
+				onClose: n[2] ||= (e) => re.value = !1
 			}, null, 8, [
 				"crew",
 				"photos",
@@ -8679,8 +8355,8 @@ var h6 = {
 				"landings",
 				"progress"
 			])) : Y("", !0),
-			q(rg, { keys: A.land ? "Space to bet and to bail out, arrows to steer" : "Space to bet and to bail out" }, null, 8, ["keys"]),
-			K("div", w6, [
+			q(rg, { keys: j.land ? "Space to bet and to bail out, arrows to steer" : "Space to bet and to bail out" }, null, 8, ["keys"]),
+			K("div", i6, [
 				K("canvas", {
 					ref_key: "canvas",
 					ref: x,
@@ -8692,23 +8368,23 @@ var h6 = {
 					onPointercancel: Cn,
 					"aria-label": "Brand in a homemade rocket, with his headlamp on"
 				}, null, 544),
-				K("div", T6, [(W(!0), G(U, null, is(v.value, (e) => aa((W(), G("span", {
+				K("div", a6, [(W(!0), G(U, null, is(v.value, (e) => aa((W(), G("span", {
 					key: e.key,
 					class: "absolute bottom-[36%] flex flex-col items-center lg:bottom-10",
 					style: ce({ left: `${e.left}%` })
-				}, [K("span", E6, z(e.emoji), 1), K("span", eb, z(e.name), 1)], 4)), [[on, e.key]])), 128))]),
+				}, [K("span", o6, z(e.emoji), 1), K("span", s6, z(e.name), 1)], 4)), [[on, e.key]])), 128))]),
 				K("div", {
 					class: "pointer-events-none absolute inset-x-0 text-center",
 					style: ce({ top: `${E.value}px` })
 				}, [
-					c.value === "betting" ? (W(), G(U, { key: 0 }, [s.value?.held && !pe.value ? (W(), G("div", tb, [
+					c.value === "betting" ? (W(), G(U, { key: 0 }, [s.value?.held && !pe.value ? (W(), G("div", c6, [
 						K("button", {
 							type: "button",
 							class: "rounded-2xl border-[3px] border-black bg-yellowy px-4 pt-[0.12em] font-tusker-7600 text-2xl leading-[1.5] uppercase shadow-cartoon active:translate-y-0.5",
 							disabled: m.value,
 							onClick: n[3] ||= (e) => rr(() => i.api.launch(fe.value || void 0))
-						}, "Launch", 8, nb),
-						K("label", rb, [
+						}, "Launch", 8, l6),
+						K("label", u6, [
 							n[8] ||= J(" to ", -1),
 							aa(K("input", {
 								"onUpdate:modelValue": n[4] ||= (e) => fe.value = e,
@@ -8720,7 +8396,7 @@ var h6 = {
 								placeholder: "random",
 								class: "w-18 [appearance:textfield] bg-transparent text-center outline-none select-text",
 								"aria-label": "Testing: how high it goes. Empty is random"
-							}, null, 8, ib), [[
+							}, null, 8, d6), [[
 								im,
 								fe.value,
 								void 0,
@@ -8734,7 +8410,7 @@ var h6 = {
 							class: "rounded-full border-[3px] border-black bg-white px-3 py-0.5 text-sm font-black active:translate-y-0.5",
 							onClick: me
 						}, "See the real game")
-					])) : (W(), G("div", ab, [n[11] ||= K("p", { class: "pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase" }, "Takeoff in", -1), aa((W(), G("p", { class: P(["-mt-[0.2em] pt-[0.3em] font-tusker-7600 text-7xl leading-none lg:text-8xl max-lg:[@media(max-height:760px)]:text-4xl", d.value <= 3 && "text-yellowy"]) }, [J(z(d.value), 1)], 2)), [[H(ih), d.value]])])), s.value?.history.length ? (W(), G("ol", ob, [(W(!0), G(U, null, is(s.value.history.slice(0, 5), (e, t) => (W(), G("li", {
+					])) : (W(), G("div", f6, [n[11] ||= K("p", { class: "pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase" }, "Takeoff in", -1), aa((W(), G("p", { class: P(["-mt-[0.2em] pt-[0.3em] font-tusker-7600 text-7xl leading-none lg:text-8xl max-lg:[@media(max-height:760px)]:text-4xl", d.value <= 3 && "text-yellowy"]) }, [J(z(d.value), 1)], 2)), [[H(ih), d.value]])])), s.value?.history.length ? (W(), G("ol", p6, [(W(!0), G(U, null, is(s.value.history.slice(0, 5), (e, t) => (W(), G("li", {
 						key: t,
 						class: P(["rounded-full border-2 border-black px-1.5 text-xs font-black", e >= 10 ? "bg-pinky" : e >= 2 ? "bg-greeny" : "bg-white"])
 					}, z(e.toFixed(2)) + "x ", 3))), 128))])) : Y("", !0)], 64)) : c.value === "loading" ? Y("", !0) : aa((W(), G("span", {
@@ -8752,12 +8428,12 @@ var h6 = {
 						class: "-mt-[0.1em] block pt-[0.25em] text-6xl tabular-nums lg:text-8xl",
 						"aria-label": `You won ${cn.value.won}`,
 						style: ce({ transform: `scale(${1 + p.value * .09})` })
-					}, "+" + z(ln.value.toLocaleString("en-CA")), 13, sb))])) : c.value === "crashed" && !y.value && !(Tt.value && pn.length) ? (W(), G("p", cb, [aa((W(), G("span", lb, [J(z(Tt.value ? "Brand landed on the Moon!" : "Kaboom! Brand is fine."), 1)])), [[H(ih), s.value?.round]])])) : Y("", !0),
+					}, "+" + z(ln.value.toLocaleString("en-CA")), 13, m6))])) : c.value === "crashed" && !y.value && !(Tt.value && pn.length) ? (W(), G("p", h6, [aa((W(), G("span", g6, [J(z(Tt.value ? "Brand landed on the Moon!" : "Kaboom! Brand is fine."), 1)])), [[H(ih), s.value?.round]])])) : Y("", !0),
 					y.value ? (W(), G("p", {
 						key: y.value.key,
 						class: "mt-6 max-lg:[@media(max-height:640px)]:mt-4 lg:mt-10",
 						"aria-live": "polite"
-					}, [aa((W(), G("span", ub, [J(z(y.value.text), 1)])), [[H(ih), y.value.key]])])) : Y("", !0)
+					}, [aa((W(), G("span", _6, [J(z(y.value.text), 1)])), [[H(ih), y.value.key]])])) : Y("", !0)
 				], 4)
 			]),
 			K("ul", {
@@ -8773,36 +8449,36 @@ var h6 = {
 				n[12] ||= K("br", null, null, -1),
 				J(" " + z(e.cashedAt === void 0 ? c.value === "crashed" ? `-${e.bet}` : e.bet : `${e.cashedAt.toFixed(2)}x +${e.won}`), 1)
 			], 2)), [[H(ih), e.cashedAt]])), 128))], 512),
-			K("div", db, [
+			K("div", v6, [
 				q(sh, { text: b.value }, null, 8, ["text"]),
 				c.value === "loading" ? Y("", !0) : (W(), G("div", {
 					key: 0,
 					class: P(["absolute right-3 bottom-full mb-14 flex flex-col gap-1.5 transition-opacity duration-300 lg:static lg:mb-2 lg:flex-row lg:justify-center", he.value && "max-lg:pointer-events-none max-lg:opacity-0"]),
 					role: "group",
 					"aria-label": "React to the flight"
-				}, [(W(!0), G(U, null, is(H(bv), (e) => (W(), G("button", {
+				}, [(W(!0), G(U, null, is(H(ev), (e) => (W(), G("button", {
 					key: e,
 					type: "button",
 					class: P(["size-11 rounded-full border-[3px] border-black bg-white text-xl leading-none active:scale-90", !_.value && "max-lg:hidden"]),
 					"aria-label": `React ${e}`,
 					onClick: (t) => sn(e)
-				}, z(e), 11, fb))), 128)), K("button", {
+				}, z(e), 11, y6))), 128)), K("button", {
 					type: "button",
 					class: "size-11 rounded-full border-[3px] border-black bg-white text-xl leading-none active:scale-90 lg:hidden",
 					"aria-expanded": _.value,
 					"aria-label": "React",
 					onClick: n[5] ||= (e) => _.value = !_.value
-				}, z(_.value ? "×" : "🙂"), 9, pb)], 2)),
-				j.value && (A.meet || A.land) ? (W(), G("button", {
+				}, z(_.value ? "×" : "🙂"), 9, b6)], 2)),
+				M.value && (j.meet || j.land) ? (W(), G("button", {
 					key: 1,
 					type: "button",
 					class: P(["absolute bottom-full left-3 mb-14 flex h-11 items-center gap-1.5 rounded-full border-[3px] border-black bg-white px-3 font-black text-black transition-opacity duration-300 active:scale-95 lg:static lg:mx-auto lg:mb-2", (wt.value || he.value) && "max-lg:pointer-events-none max-lg:opacity-0"]),
 					"aria-label": "Your crew, and the best landings",
-					onClick: n[6] ||= (e) => ie.value = !0
-				}, [q(v6, {
+					onClick: n[6] ||= (e) => re.value = !0
+				}, [q(T3, {
 					name: "crew",
 					class: "size-5"
-				}), J(z(A.meet ? `${M.value}/${H(Tv).length}` : "Landings"), 1)], 2)) : Y("", !0),
+				}), J(z(j.meet ? `${ie.value}/${H(av).length}` : "Landings"), 1)], 2)) : Y("", !0),
 				K("div", { class: P(["mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:p-2.5 lg:h-52", Ct.value ? "max-lg:border-transparent" : "max-lg:border-black max-lg:bg-white max-lg:shadow-cartoon"]) }, [Ct.value ? (W(), G("button", {
 					key: 0,
 					type: "button",
@@ -8811,13 +8487,13 @@ var h6 = {
 					"data-key": "Space",
 					onPointerdown: sm(or, ["prevent"]),
 					onClick: or
-				}, [K("span", hb, z(m.value ? "Jumping…" : "Bail out"), 1), aa((W(), G("span", gb, [q(v6, {
+				}, [K("span", S6, z(m.value ? "Jumping…" : "Bail out"), 1), aa((W(), G("span", C6, [q(T3, {
 					name: "coin",
 					class: "size-11"
-				}), J(z(Math.floor(xt.value.bet * u.value + 1e-9)), 1)])), [[H(ih), Math.floor(u.value)]])], 42, mb)) : xt.value && c.value === "betting" ? (W(), G(U, { key: 1 }, [
-					aa((W(), G("p", _b, [J("You're in for " + z(xt.value.bet) + "!", 1)])), [[H(ih), xt.value.bet]]),
-					K("p", vb, z(he.value ? "Slide on the picture to steer!" : A.pump ? ue.value < 1 ? "Tap the rocket to pump it up!" : "Full tank! Hold on tight." : "Hold on tight, and bail out in time."), 1),
-					A.pump ? (W(), G("div", {
+				}), J(z(Math.floor(xt.value.bet * u.value + 1e-9)), 1)])), [[H(ih), Math.floor(u.value)]])], 42, x6)) : xt.value && c.value === "betting" ? (W(), G(U, { key: 1 }, [
+					aa((W(), G("p", w6, [J("You're in for " + z(xt.value.bet) + "!", 1)])), [[H(ih), xt.value.bet]]),
+					K("p", T6, z(he.value ? "Slide on the picture to steer!" : j.pump ? ue.value < 1 ? "Tap the rocket to pump it up!" : "Full tank! Hold on tight." : "Hold on tight, and bail out in time."), 1),
+					j.pump ? (W(), G("div", {
 						key: 0,
 						class: P([he.value && "opacity-30", "mx-auto h-5 w-full max-w-60 overflow-hidden rounded-full border-[3px] border-black bg-white"]),
 						role: "progressbar",
@@ -8826,12 +8502,12 @@ var h6 = {
 					}, [K("div", {
 						class: P(["h-full origin-left transition-transform duration-150", ue.value < 1 ? "bg-pinky" : "bg-yellowy"]),
 						style: ce({ transform: `scaleX(${ue.value})` })
-					}, null, 6)], 10, yb)) : Y("", !0)
-				], 64)) : c.value === "loading" ? b.value ? Y("", !0) : (W(), G("p", t8, "Loading…")) : (W(), G(U, { key: 2 }, [
-					xt.value?.cashedAt === H(50) ? (W(), G("p", bb, "You reached the Moon!")) : xt.value?.cashedAt === void 0 ? xt.value ? (W(), G("p", Cb, "You lost " + z(xt.value.bet), 1)) : (W(), G("p", wb, z(c.value === "betting" ? "Get in before takeoff!" : "Get in on the next flight!"), 1)) : (W(), G("p", xb, [K("b", Sb, "+" + z(f.value), 1), J(" at " + z(xt.value.cashedAt.toFixed(2)) + "x. " + z(c.value === "crashed" ? Tt.value ? "All the way up!" : `It went to ${s.value?.crashedAt?.toFixed(2)}x.` : "How far will it go?"), 1)])),
+					}, null, 6)], 10, E6)) : Y("", !0)
+				], 64)) : c.value === "loading" ? b.value ? Y("", !0) : (W(), G("p", cb, "Loading…")) : (W(), G(U, { key: 2 }, [
+					xt.value?.cashedAt === H(50) ? (W(), G("p", eb, "You reached the Moon!")) : xt.value?.cashedAt === void 0 ? xt.value ? (W(), G("p", rb, "You lost " + z(xt.value.bet), 1)) : (W(), G("p", ib, z(c.value === "betting" ? "Get in before takeoff!" : "Get in on the next flight!"), 1)) : (W(), G("p", tb, [K("b", nb, "+" + z(f.value), 1), J(" at " + z(xt.value.cashedAt.toFixed(2)) + "x. " + z(c.value === "crashed" ? Tt.value ? "All the way up!" : `It went to ${s.value?.crashedAt?.toFixed(2)}x.` : "How far will it go?"), 1)])),
 					q(eh, {
 						"model-value": l.value,
-						bets: H(yv),
+						bets: H(E0),
 						disabled: m.value || g.value,
 						"onUpdate:modelValue": ar
 					}, null, 8, [
@@ -8845,28 +8521,873 @@ var h6 = {
 						disabled: m.value || g.value,
 						"data-key": "Space",
 						onClick: ir
-					}, [K("span", Eb, [q(v6, {
+					}, [K("span", ob, [q(T3, {
 						name: "rocket",
 						class: "size-6"
-					}), J(z(h.value ? `In for ${h.value}` : `Bet ${l.value}`), 1)]), K("span", e8, z(h.value ? "Next flight. Tap to cancel" : c.value === "betting" ? "On this flight" : "On the next flight"), 1)], 10, Tb)
+					}), J(z(h.value ? `In for ${h.value}` : `Bet ${l.value}`), 1)]), K("span", sb, z(h.value ? "Next flight. Tap to cancel" : c.value === "betting" ? "On this flight" : "On the next flight"), 1)], 10, ab)
 				], 64))], 2)
 			])
 		], 512));
 	}
-}), o8 = {
+}), pb = [
+	10,
+	20,
+	50,
+	100
+], mb = [
+	30,
+	6,
+	2.5,
+	1.2,
+	.5,
+	.3,
+	.5,
+	1.2,
+	2.5,
+	6,
+	30
+], hb = (e) => e.filter(Boolean).length;
+// new-games/bongaroo/backdrop.ts
+function gb(e) {
+	let t = [document.documentElement, document.body], n = t.map((e) => e.style.backgroundColor);
+	if (window.innerWidth < 1024) for (let n of t) n.style.backgroundColor = e;
+	return () => t.forEach((e, t) => e.style.backgroundColor = n[t]);
+}
+// new-games/bongaroo/milestones.ts
+var _b = (e, t, n, r, i) => ({
+	id: `roo-${e}-${t}`,
+	tier: n,
+	title: r,
+	detail: i,
+	of: e,
+	need: t
+}), vb = [
+	_b("drops", 100, "uncommon", "Hop Along", "Drop 100 kangaroos"),
+	_b("best", 6, "uncommon", "Big Hop", "Land in a 6x cup"),
+	_b("row", 4, "rare", "On the Bounce", "Make a profit 4 drops in a row"),
+	_b("sixes", 6, "rare", "Six Pack", "Hit 6x or better 6 times"),
+	_b("drops", 1e3, "rare", "Bongaroo Race", "Drop 1000 kangaroos"),
+	_b("best", 30, "epic", "Golden Kangaroo", "Land in a 30x cup"),
+	_b("row", 6, "epic", "Unstoppaboo", "Make a profit 6 drops in a row"),
+	_b("cups", mb.length, "lore", "Bottoms Up", `Land in all ${mb.length} cups`),
+	_b("thirties", 5, "gooner", "King of the Pouch", "Hit 30x 5 times")
+], yb = {
+	id: "roo-card",
+	tier: "crown",
+	title: "Jesse Card",
+	detail: "Reach every Bongaroo milestone",
+	card: "jesse-roo"
+}, bb = {
+	id: "secret-roo",
+	title: "Dizzy Kangaroo",
+	detail: "One went left, right, left, right, all the way down"
+}, xb = (e, t) => Math.min(e.need, Math.floor(t[e.of]));
+function Sb(e) {
+	let t = vb.filter((t) => xb(t, e) >= t.need).map((e) => e.id);
+	return t.length === vb.length ? [...t, yb.id] : t;
+}
+// new-games/bongaroo/roo.ts
+var Cb = 4;
+function wb(e, t) {
+	let n = document.createElement("canvas");
+	n.width = n.height = e * 2 * Cb;
+	let r = n.getContext("2d");
+	return r.scale(Cb, Cb), r.translate(e, e), r.lineJoin = r.lineCap = "round", r.strokeStyle = "#000", t(r), {
+		el: n,
+		half: e
+	};
+}
+var Tb = (e, t, n = 1) => e.drawImage(t.el, -t.half * n, -t.half * n, t.half * 2 * n, t.half * 2 * n);
+function Eb(e, t, n, r, i, a = i, o = 0, s = 0) {
+	e.beginPath(), e.ellipse(n, r, i, a, o, 0, Math.PI * 2), e.fillStyle = t, e.fill(), s && (e.lineWidth = s, e.stroke());
+}
+function e8(e, t, n, r = 0) {
+	let i = new Path2D(t);
+	e.fillStyle = n, e.fill(i), r && (e.lineWidth = r, e.stroke(i));
+}
+var t8 = (e) => wb(20, (t) => {
+	for (let e of [-1, 1]) Eb(t, "#c8793a", e * 5.4, -11, 3.1, 6.6, e * .28, 1.8), Eb(t, "#ffc9a0", e * 5.4, -10.6, 1.3, 4, e * .28);
+	Eb(t, "#e0954f", 0, 0, 10, 9.4, 0, 2), e8(t, "M-9 4.500 Q0 9.500 9 4.500 L6 9 L0 14.500 L-6 9 Z", e, 1.8), Eb(t, "#ffe0bd", 0, 3.2, 5.6, 4.3), Eb(t, "#2a1206", 0, .9, 2.3, 1.6);
+	for (let e of [-1, 1]) Eb(t, "#000", e * 4.5, -2.4, 1.7, 2.2), Eb(t, "#fff", e * 4.5 + .5, -3.1, .7);
+});
+function n8(e, t, n, r) {
+	e.save(), e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000", e.rotate(-.1 + r * .1);
+	let i = (t, n) => {
+		e.save(), e.translate(t, -26), e.rotate(r * .75), e8(e, "M-13 -8 Q6 -16 12 -2 Q12 8 2 14 L0 19 L24 21 Q30 25 24 28 L-6 28 Q-12 26 -9 19 L-6 12 Q-16 6 -13 -8 Z", n, 3), e.restore();
+	};
+	i(6, n), Eb(e, n, 30, -93, 4, 11, .35, 3), e8(e, "M-70 -12 Q-44 -8 -24 -34 Q-12 -56 14 -62 Q20 -68 21 -78 Q24 -90 36 -88 Q42 -86 53 -78 Q58 -73 51 -69 Q42 -66 37 -66 Q37 -46 24 -30 Q8 -12 -12 -18 Q-36 2 -68 -4 Q-76 -8 -70 -12 Z", t, 3), e8(e, "M33 -52 Q33 -38 20 -28 Q10 -20 4 -22 Q18 -36 21 -52 Z", "#fff0c2"), Eb(e, t, 24, -94, 4.4, 12, -.1, 3), Eb(e, "#ffc9a0", 24.5, -93, 1.7, 7.5, -.1);
+	for (let [n, r] of [[36, -44], [30, -38]]) Eb(e, t, n, r, 9, 4.6, -.35, 2.6);
+	Eb(e, "#000", 38, -79, 2.3, 3), Eb(e, "#fff", 38.8, -80.2, .9), Eb(e, "#2a1206", 53, -75, 2.8, 2.4), i(-8, t), e.restore();
+}
+var r8 = (e, t) => wb(8, (n) => {
+	n.beginPath();
+	for (let e = 0; e <= 42; e++) {
+		let t = e / 42 * Math.PI * 2, r = e % 3 == 0 ? 6.9 : 6;
+		n.lineTo(Math.cos(t) * r, Math.sin(t) * r);
+	}
+	n.closePath(), n.fillStyle = e, n.fill(), n.lineWidth = 1.5, n.stroke(), Eb(n, t, 0, 0, 3.7), Eb(n, "#ffffffcc", -1.6, -2, 1.2, .8, -.6);
+});
+function i8(e, t, n) {
+	let r = e.createLinearGradient(-34, 0, 40, 0);
+	for (let [e, t] of [
+		[0, "#a85a24"],
+		[.35, "#e79a55"],
+		[.6, "#d98540"],
+		[1, "#8f4a1c"]
+	]) r.addColorStop(e, t);
+	e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000";
+	let i = 1 - t * .12;
+	for (let [t, n] of [[35, .2], [47, .55]]) Eb(e, r, t, -88, 4.6, 12, n, 3), Eb(e, "#ffc9a0", t, -87, 1.9, 7.5, n);
+	e8(e, "M18 -58 Q22 -78 38 -80 Q56 -80 63 -68 Q66 -60 56 -58 Q46 -55 40 -44 Z", r, 3), Eb(e, "#2a1206", 62.5, -67, 3.2, 2.6), n ? (e.lineWidth = 2.4, e.beginPath(), e.arc(47, -70, 3.4, .2, Math.PI - .2), e.stroke()) : (Eb(e, "#000", 47, -70, 2.8, 3.6), Eb(e, "#fff", 48, -71.5, 1.1)), e.save(), e.scale(i, 1 + t * .05), e8(e, "M-10 0 C-9 -14 -14 -18 -24 -28 C-42 -46 -34 -78 -4 -80 C26 -82 44 -62 38 -42 C33 -24 14 -20 11 0 Z", r, 3.5), e.strokeStyle = "#ffffff99", e.lineWidth = 5, e.beginPath(), e.moveTo(-23, -52), e.quadraticCurveTo(-22, -66, -9, -71), e.stroke(), e.strokeStyle = "#000", Eb(e, "#d98540", 20, -44, 9, 5, .5, 2.6), Eb(e, "#c8793a", -22, -24, 9, 5.5, -.7, 2.6), Eb(e, "#3a1a08", 0, 0, 10.5, 3.6, 0, 2.6), e.restore();
+}
+function a8(e) {
+	e.save(), e.rotate(2.3), e.strokeStyle = "#000", e.lineJoin = "round";
+	let t = e.createLinearGradient(-13, 0, 13, 0);
+	for (let [e, n] of [
+		[0, "#9aa4b5"],
+		[.35, "#ffffff"],
+		[1, "#8a93a5"]
+	]) t.addColorStop(e, n);
+	e8(e, "M-9 0 H9 L13 6 V42 L10 47 H-10 L-13 42 V6 Z", t, 3), e8(e, "M-13 13 H13 V35 H-13 Z", "#ffe927", 2.5), e.font = "11px tusker-7600, Impact, sans-serif", e.textAlign = "center", e.textBaseline = "middle", e.fillStyle = "#000", e.rotate(Math.PI), e.fillText("ROO", 0, -24), e.restore();
+}
+// new-games/bongaroo/scene.ts
+var o8 = [
+	"#ffe927",
+	"#ff9cdd",
+	"#8fe8ff",
+	"#7dffb0",
+	"#ff6161"
+], s8 = [
+	"#ff3d6e",
+	"#ff7a3d",
+	"#ffc233",
+	"#5fd0b4",
+	"#70acfe",
+	"#b79bff"
+], c8 = (e) => s8[Math.min(e, 10 - e)], l8 = [
+	"#ff6161",
+	"#ffe927",
+	"#5fd0b4",
+	"#70acfe",
+	"#ff9cdd"
+], u8 = 2160, d8 = (e, t = 0, n = 1) => Math.min(n, Math.max(t, e)), f8 = (e) => Math.abs(Math.sin(e * 91.7 + 3.1) * 24634.6345 % 1);
+function p8(e, t, { top: n, bottom: r }) {
+	let i = d8((t - n - r) * .13, 38, 58), a = t - r - i - 10, o = d8((a - n) / 390, .62, 1.4), s = {
+		x: e / 2,
+		y: n + 128 * o
+	}, c = s.y + 27 * o, l = (a - c - 4) / 10, u = Math.min(e / 11.3, Math.max(34, l * 1.35), 66), d = d8(Math.min(u * .4, l * .62), 8, 19);
+	return {
+		gap: u,
+		cup: i,
+		slotTop: a,
+		radius: d,
+		k: o,
+		mouth: s,
+		peg: (t, n) => ({
+			x: e / 2 + (n - t / 2) * u,
+			y: c + t * l
+		}),
+		spot: (t, n) => ({
+			x: e / 2 + (n - t / 2) * u,
+			y: t === 10 ? a + 8 : c + t * l - d - 3
+		})
+	};
+}
+function m8(e, t, n, r, i, a) {
+	if (a <= 0) return;
+	let o = e.createRadialGradient(t, n, 0, t, n, r);
+	o.addColorStop(0, `rgba(${i},${a})`), o.addColorStop(1, `rgba(${i},0)`), e.save(), e.globalCompositeOperation = "lighter", e.fillStyle = o, e.fillRect(t - r, n - r, r * 2, r * 2), e.restore();
+}
+function h8(e, t, n, r, i) {
+	let a = e.createLinearGradient(0, 0, 0, i);
+	for (let [e, t] of [
+		[0, "#2a1250"],
+		[.35, "#7a2a7e"],
+		[.68, "#f0665f"],
+		[1, "#ffb655"]
+	]) a.addColorStop(e, t);
+	e.fillStyle = a, e.fillRect(0, 0, t, n), m8(e, t / 2, r - 30, Math.max(260, t * .45), "255,220,130", .7), e.fillStyle = "#fff";
+	for (let n = 0; n < 40; n++) e.globalAlpha = .2 + f8(n + 60) * .5, e.fillRect(f8(n) * t, f8(n + 30) * r * .45, 1.8, 1.8);
+	e.globalAlpha = 1;
+	for (let [n, i, a, o] of [[
+		"#a8406c",
+		90,
+		120,
+		1
+	], [
+		"#6e2b62",
+		58,
+		74,
+		4
+	]]) {
+		e.fillStyle = n, e.beginPath(), e.moveTo(0, r + 6);
+		for (let n = 0; n <= t + 8; n += 8) e.lineTo(n, r - i * (.6 + .4 * Math.sin(n / a + o)));
+		e.lineTo(t + 8, r + 6), e.fill();
+	}
+	for (let n = 0; n < t / 15; n++) {
+		let t = n * 15 + f8(n) * 9, i = 46 + f8(n + 12) * 50;
+		e.fillStyle = n % 2 ? "#3a1a4e" : "#451f55";
+		for (let n = 0; n < 3; n++) {
+			let a = r + 8 - i + n * i * .24;
+			e.beginPath(), e.moveTo(t, a), e.lineTo(t + 7 + n * 4, a + i * .42), e.lineTo(t - 7 - n * 4, a + i * .42), e.fill();
+		}
+	}
+	let o = e.createLinearGradient(0, r, 0, n);
+	o.addColorStop(0, "#4f8a4a"), o.addColorStop(.3, "#2c5a3c"), o.addColorStop(1, "#163226"), e.fillStyle = o, e.fillRect(0, r, t, n - r);
+}
+function g8(e, t, n, r, i, a, o) {
+	e.strokeStyle = "#000", e.lineJoin = "round", e.lineWidth = 2.5, e.fillStyle = o > .65 ? "#fff" : c8(t), e.beginPath(), e.moveTo(n - i, r + 3), e.lineTo(n + i, r + 3), e.lineTo(n + i * .76, r + a), e.lineTo(n - i * .76, r + a), e.closePath(), e.fill(), e.stroke(), e.fillStyle = "rgba(0,0,0,.16)";
+	for (let t of [.72, .84]) e.fillRect(n - i * (1 - .24 * t) + 1.5, r + a * t, i * 2 * (1 - .24 * t) - 3, 1.6);
+	e.beginPath();
+	for (let [t, a] of [
+		[-.62, .3],
+		[0, .36],
+		[.62, .3]
+	]) e.moveTo(n + t * i + a * i, r + 2), e.arc(n + t * i, r + 2, a * i * (1 + o * .5), 0, Math.PI * 2);
+	e.lineWidth = 3, e.stroke(), e.fillStyle = "#fff6dc", e.fill(), e.fillStyle = "#000", e.textAlign = "center", e.textBaseline = "middle";
+	let s = String(mb[t]);
+	e.font = `${Math.min(40, (i * 2 + 3) * (s.length > 2 ? .37 : .52))}px tusker-7600, Impact, sans-serif`, e.fillText(s, n, r + a * .54);
+}
+function _8(e) {
+	let t = new Map(o8.map((e) => [e, t8(e)])), n = [
+		r8("#ffc233", "#fff0a8"),
+		r8("#d5dbe8", "#ffffff"),
+		r8("#ff6161", "#ffc2c2")
+	], r = /* @__PURE__ */ new Map(), i = mb.map(() => 9), a = [], o = 0, s = 0, c = 0, l = 9, u = 0, d = 0, f, p = "", m, h;
+	function g(e, t, n, r) {
+		let { gap: i, slotTop: a, mouth: o, cup: s, k: c, radius: l } = p8(t, n, r), u = a - i * 1.4;
+		if (h8(e, t, n, u, a), h) {
+			let n = d8(t * .3, 150, 330);
+			e.drawImage(h, t > 700 ? t * .03 : -n * .3, u - n * .62, n, n * .7);
+		}
+		let [d, f] = [t > 700 ? t * .86 : t - 27, t > 700 ? 190 : 96], p = t > 700 ? 78 : 40;
+		e.lineWidth = 6, e.strokeStyle = "#2a1230";
+		for (let t of [-1, 1]) e.beginPath(), e.moveTo(d + t * p, u + 14), e.lineTo(d + t * p, u - f), e.stroke();
+		let m = p / 5;
+		for (let t = 0; t < 3; t++) for (let n = 0; n < 10; n++) e.fillStyle = (t + n) % 2 ? "#fff4e0" : "#2a1230", e.fillRect(d - p + n * m, u - f + t * m, m + .3, m + .3);
+		let g = (e) => i * (1.05 + 5 * d8((e - o.y) / (a - o.y))), [_, v] = [o.y - 6 * c, a + s * .55], y = (n) => {
+			e.beginPath(), e.moveTo(t / 2 - g(_) - n, _ - n), e.lineTo(t / 2 + g(_) + n, _ - n), e.lineTo(t / 2 + g(a) + n, a), e.lineTo(t / 2 + g(a) + n, v + n), e.lineTo(t / 2 - g(a) - n, v + n), e.lineTo(t / 2 - g(a) - n, a), e.closePath();
+		};
+		e.lineJoin = "round", y(5), e.fillStyle = "#000", e.fill(), y(2.5), e.fillStyle = "#c98244", e.fill(), e.save(), y(-3), e.fillStyle = "#4a2438", e.fill(), e.clip();
+		let b = Math.max(26, i * .95);
+		for (let n = 0, r = _; r < v; r += b, n++) {
+			e.fillStyle = [
+				"#54293c",
+				"#4a2338",
+				"#5b2e3f"
+			][n % 3], e.fillRect(0, r, t, b - 2), e.strokeStyle = "rgba(20,5,20,.35)", e.lineWidth = 1.4;
+			for (let i = 0; i < t / 60; i++) {
+				let a = f8(n * 9 + i) * t;
+				e.beginPath(), e.moveTo(a, r + b * (.3 + f8(i + n) * .4)), e.lineTo(a + 26 + f8(i) * 30, r + b * (.3 + f8(i + n) * .4)), e.stroke();
+			}
+		}
+		m8(e, t / 2, o.y + 40, i * 5, "255,190,120", .22), e.restore(), e.fillStyle = "rgba(15,3,18,.5)";
+		let { peg: x } = p8(t, n, r);
+		for (let t = 0; t < 10; t++) for (let n = 0; n <= t; n++) {
+			let r = x(t, n);
+			Eb(e, e.fillStyle, r.x + 1.5, r.y + 3, l * .5);
+		}
+	}
+	function _(t, n, r, i, o) {
+		if (!e) for (let e = 0; e < r && a.length < 260; e++) a.push({
+			x: t + (f8(e) - .5) * 16,
+			y: n,
+			vx: (f8(e + 300) - .5) * i * .75,
+			vy: -i * (.35 + f8(e + 600) * .75),
+			r: 1.6 + f8(e + 900) * 3.6,
+			age: 0,
+			life: .5 + f8(e + 1200) * .7,
+			color: e % 3 ? "#fff6dc" : o
+		});
+	}
+	return {
+		meet(e) {
+			m = document.createElement("canvas"), m.width = e.naturalWidth, m.height = e.naturalHeight;
+			let t = m.getContext("2d");
+			t.drawImage(e, 0, 0);
+			let n = t.createLinearGradient(0, m.height * .76, 0, m.height * .99);
+			n.addColorStop(0, "rgba(0,0,0,0)"), n.addColorStop(1, "#000"), t.globalCompositeOperation = "destination-out", t.fillStyle = n, t.fillRect(0, 0, m.width, m.height);
+		},
+		build(e) {
+			h = e, p = "";
+		},
+		hitPeg(e, t, n) {
+			r.set(e * 20 + t, {
+				age: 0,
+				color: n
+			});
+		},
+		hitSlot(e, t, n, r) {
+			let a = mb[e];
+			i[e] = 0, r && (u = Math.max(u, a >= 6 ? 1 : .45)), a >= 6 && (o = 1), a >= 30 && (l = 0), _(t, n + 6, a >= 30 ? 120 : a >= 6 ? 60 : a > 1 ? 18 : 7, a >= 6 ? 520 : a > 1 ? 260 : 150, c8(e));
+		},
+		release() {
+			s = 1, c = 1;
+		},
+		draw(h, _, v, y, b, x, S) {
+			let C = d8((b - d) / 1e3, 0, .05);
+			d = b;
+			let w = e ? 0 : b, T = (e) => Math.sin(w / u8 * e * Math.PI * 2), { gap: E, cup: ee, slotTop: te, radius: D, k: O, mouth: k, peg: A } = p8(_, v, S);
+			o = Math.max(0, o - C / 1.8), s = Math.max(0, s - C * 5), c = Math.max(0, c - C * 1.6), u = Math.max(0, u - C / 1.1), l += C;
+			let j = [
+				_,
+				v,
+				y,
+				Math.round(S.top),
+				Math.round(S.bottom)
+			].join();
+			if (!f || p !== j) {
+				p = j, f = document.createElement("canvas"), f.width = Math.round(_ * y), f.height = Math.round(v * y);
+				let e = f.getContext("2d");
+				e.scale(y, y), g(e, _, v, S);
+			}
+			if (h.drawImage(f, 0, 0, _, v), o > 0) {
+				h.save(), h.globalCompositeOperation = "lighter", h.translate(_ / 2, k.y), h.rotate(w / 1500), h.fillStyle = `rgba(255,205,90,${o * .2})`, h.beginPath();
+				for (let e = 0; e < 12; e++) {
+					let t = e / 12 * Math.PI * 2;
+					h.moveTo(0, 0), h.arc(0, 0, v, t, t + .24);
+				}
+				h.fill(), h.restore();
+			}
+			if (m) {
+				let t = _ / 2 - E * 1.6, n = Math.min(230 * O, (t + 26) * 1.12, te - S.top), r = n * m.width / m.height, i = e ? 0 : Math.abs(Math.sin((1 - u) * Math.PI * 3)) * u * 22 * O, a = _ > 700 ? _ / 2 - E * 2.6 - r : Math.min(-6, t - r), o = S.top + (_ > 700 ? 30 : 14) * O;
+				h.save(), h.beginPath(), h.moveTo(0, 0), h.lineTo(_ / 2 - E * 1.05 - 5, 0), h.lineTo(_ / 2 - E * 1.05 - 5, k.y - 6 * O), h.lineTo(_ / 2 - E * 6.05 - 5, te), h.lineTo(0, te), h.clip(), h.save(), h.translate(a + r / 2, o + n), h.rotate(e ? 0 : T(1) * .016 + u * .05 * T(6)), h.drawImage(m, -r / 2, -n - i, r, n), h.restore();
+				let s = e ? 0 : Math.max(0, T(1) * 6 - 5) + u, [c, l] = [a + r * .77, o + n * .31 - i];
+				m8(h, c, l, 24 * O, "255,255,240", Math.min(.9, s)), h.restore();
+			}
+			for (let e = 0; e < 13; e++) {
+				let t = e / 12, n = o > 0 ? Math.floor(w / 90 + e) % 2 == 0 : (Math.floor(w / 240) + e) % 3 == 0;
+				for (let r of [-1, 1]) {
+					let i = _ / 2 + r * E * (1.05 + 5 * t), a = k.y - 2 + (te - k.y) * t, o = l8[e % l8.length];
+					n && m8(h, i, a, 15, "255,226,150", .75), h.globalAlpha = n ? 1 : .6, Eb(h, o, i, a, 3.6), h.globalAlpha = 1, h.lineWidth = 1.5, h.strokeStyle = "#000", h.stroke();
+				}
+			}
+			for (let t = 0; t < 10; t++) for (let i = 0; i <= t; i++) {
+				let { x: a, y: o } = A(t, i), s = r.get(t * 20 + i), c = s ? s.age += C : 9, l = Math.max(0, 1 - c / .4);
+				l > 0 && s && (h.globalAlpha = l, h.strokeStyle = s.color, h.lineWidth = 2.5, h.beginPath(), h.arc(a, o, D * .6 + (e ? 4 : (1 - l) * 20), 0, Math.PI * 2), h.stroke(), h.globalAlpha = 1), h.save(), h.translate(a, o + (e ? 0 : Math.sin(l * Math.PI) * 3)), h.rotate(t * 1.3 + i * .7 + (e ? 0 : l * 1.4)), Tb(h, n[(t + i) % 3], D / 12.5 * (1 + l * .35)), h.restore();
+			}
+			h.lineCap = "round";
+			for (let e of x) {
+				let t = e.partner;
+				if (!t || !x.includes(t)) continue;
+				let n = Math.hypot(e.x - t.x, e.y - t.y);
+				if (!(n > E * 5.5)) for (let [r, i] of [["#000", 5.5], ["#fff4e0", 2.6]]) h.strokeStyle = r, h.lineWidth = i, h.beginPath(), h.moveTo(e.x, e.y + D * .6), h.quadraticCurveTo((e.x + t.x) / 2, (e.y + t.y) / 2 + Math.max(4, E * 1.3 - n * .2), t.x, t.y + D * .6), h.stroke();
+			}
+			for (let n of x) h.save(), h.translate(n.x, n.y), e || (h.rotate(n.side * (.3 - n.squash * .5)), h.scale(1 + n.squash * .24, 1 - n.squash * .24)), Tb(h, t.get(n.color) ?? [...t.values()][0], D / 10), h.restore();
+			h.textAlign = "center", h.textBaseline = "middle", mb.forEach((t, n) => {
+				let r = i[n] += C, a = Math.max(0, 1 - r / .8), o = _ / 2 + (n - 5) * E, s = E / 2 - 1.5, c = te + (e ? 0 : Math.sin(d8(r / .35) * Math.PI) * 9);
+				t >= 30 && m8(h, o, c + ee / 2, E * 1.15, "255,70,120", e ? .5 : .5 + T(2) * .25), a > 0 && m8(h, o, c, E * 1.5, "255,240,190", a * .8), g8(h, n, o, c, s, ee, a);
+			}), a = a.filter((e) => (e.age += C) < e.life);
+			for (let e of a) e.vy += 900 * C, e.x += e.vx * C, e.y += e.vy * C, h.globalAlpha = 1 - (e.age / e.life) ** 2, Eb(h, e.color, e.x, e.y, e.r);
+			h.globalAlpha = 1, h.save(), h.translate(k.x, k.y), h.scale(O, O);
+			let ne = e ? 0 : c;
+			if (ne > 0 && (h.strokeStyle = "#ffb52e", h.lineWidth = 5 * Math.min(1, ne * 2), h.beginPath(), h.moveTo(-13, -98), h.quadraticCurveTo(-6, -96, -4, -74), h.stroke()), h.rotate(e ? 0 : T(1) * .025 + s * T(11) * .05), i8(h, e ? 0 : s, !e && (w + 3e3) % 4320 < 130), h.restore(), h.save(), h.translate(k.x - 13 * O, k.y - 98 * O), h.scale(O * .72, O * .72), h.rotate(-.25 + ne * .3 + (e ? 0 : T(1) * .05)), a8(h), h.restore(), l < 2.2 && !e) {
+				let e = l / 2.2, [t, n] = [_ * (-.25 + e * 1.5), te - Math.sin(e * Math.PI) * (te - S.top) * .5], r = d8(_ / 210, 1.7, 3.4);
+				m8(h, t, n - 40 * r, 120 * r, "255,214,90", .7), h.save();
+				for (let t = 24; t > 0; t--) {
+					let n = e - t * .009;
+					n < 0 || (h.globalAlpha = (1 - t / 24) * .8, Eb(h, l8[t % 5], _ * (-.25 + n * 1.5) - 26 * r, te - Math.sin(n * Math.PI) * (te - S.top) * .5 - (14 + f8(t) * 40) * r, 3 + f8(t + 9) * 5));
+				}
+				h.globalAlpha = 1, h.translate(t, n), h.scale(r, r), h.rotate((e - .5) * .6), n8(h, "#ffc23a", "#d98a1c", Math.sin(e * Math.PI)), h.restore();
+			}
+		}
+	};
+}
+// new-games/bongaroo/StatIcon.vue?vue&type=script&setup=true&lang.ts
+var v8 = {
+	key: 0,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	class: "shrink-0",
+	"aria-hidden": "true"
+}, y8 = {
+	key: 1,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": "2.75",
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round",
+	class: "shrink-0",
+	"aria-hidden": "true"
+}, b8 = ["d"], x8 = /* @__PURE__ */ to({
+	__name: "StatIcon",
+	props: { name: {} },
+	setup(e) {
+		let t = {
+			trophy: "M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6",
+			crown: "M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5zM5 21h14",
+			crew: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750",
+			rocket: "M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.600-1.100 5 0 5 0M12 15v5s3-.6 4-2c1.100-1.600 0-5 0-5M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1z"
+		};
+		return (n, r) => e.name === "coin" ? (W(), G("svg", v8, [...r[0] ||= [
+			K("circle", {
+				cx: "12",
+				cy: "12",
+				r: "10",
+				fill: "#ffa24b",
+				stroke: "#000",
+				"stroke-width": "2"
+			}, null, -1),
+			K("circle", {
+				cx: "12",
+				cy: "12",
+				r: "7",
+				stroke: "#c2580a",
+				"stroke-width": "1.2"
+			}, null, -1),
+			K("path", {
+				d: "M15.3 9.3 A4.2 4.2 0 1 0 16.2 12.6 H12.6",
+				stroke: "#000",
+				"stroke-width": "2.4",
+				"stroke-linecap": "round",
+				"stroke-linejoin": "round"
+			}, null, -1)
+		]])) : (W(), G("svg", y8, [K("path", { d: t[e.name] }, null, 8, b8)]));
+	}
+}), S8 = {
+	role: "dialog",
+	"aria-label": "Milestones",
+	class: "max-h-[88svh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl border-[3px] border-b-0 border-black bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:rounded-3xl lg:border-b-[3px]"
+}, C8 = { class: "flex items-center justify-between" }, w8 = { class: "pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-xl" }, T8 = { class: "mt-3 space-y-2" }, E8 = { class: "flex items-center gap-2" }, ex = { class: "min-w-0 flex-1 leading-tight" }, tx = { class: "font-black" }, nx = { class: "block text-xs font-bold text-black/70" }, rx = { class: "shrink-0 text-sm font-black tabular-nums" }, ix = {
+	key: 0,
+	class: "mt-1.5 grid grid-cols-11 gap-0.5 text-center text-[10px] font-black",
+	"aria-label": "Cups"
+}, ax = {
+	key: 1,
+	class: "mt-1.5 block h-2 overflow-hidden rounded-full bg-black/10",
+	"aria-hidden": "true"
+}, ox = ["src"], sx = { class: "min-w-0 leading-tight" }, cx = { class: "font-black" }, lx = { class: "block text-xs font-bold text-black/70" }, ux = { class: "mt-2 rounded-2xl border-[3px] border-dashed border-black/40 px-3 py-2 text-sm leading-tight font-bold text-black/70" }, dx = { class: "font-black text-black" }, fx = /* @__PURE__ */ to({
+	__name: "MilestoneSheet",
+	props: {
+		progress: {},
+		card: {}
+	},
+	emits: ["close"],
+	setup(e) {
+		let t = e, n = {
+			uncommon: "bg-greeny",
+			rare: "bg-bluey",
+			epic: "bg-purpley",
+			lore: "bg-orangey",
+			gooner: "bg-pinky"
+		}, r = Sb(t.progress), i = vb.filter((e) => r.includes(e.id)).length, a = r.includes(yb.id), o = (e) => e === "best" ? "x" : "";
+		return (t, s) => (W(), G("div", {
+			class: "fixed inset-0 z-50 flex items-end justify-center bg-black/60 text-black lg:items-center",
+			onClick: s[1] ||= sm((e) => t.$emit("close"), ["self"])
+		}, [K("div", S8, [
+			K("div", C8, [K("h2", w8, "Milestones " + z(H(i)) + "/" + z(H(vb).length), 1), K("button", {
+				type: "button",
+				class: "min-h-11 rounded-xl border-[3px] border-black px-4 font-black",
+				onClick: s[0] ||= (e) => t.$emit("close")
+			}, "Close")]),
+			s[3] ||= K("p", { class: "mt-1 text-sm font-bold text-black/60" }, "A free Shack Pack for each. Collect them in your binder.", -1),
+			K("ul", T8, [(W(!0), G(U, null, is(H(vb), (t) => (W(), G("li", {
+				key: t.id,
+				class: P(["rounded-2xl border-[3px] border-black px-3 py-2", H(r).includes(t.id) ? n[t.tier] : "bg-white"])
+			}, [K("div", E8, [K("span", ex, [K("b", tx, z(t.title), 1), K("span", nx, z(t.detail), 1)]), K("b", rx, z(H(r).includes(t.id) ? "Done" : `${H(xb)(t, e.progress)}/${t.need}${o(t.of)}`), 1)]), t.of === "cups" ? (W(), G("ul", ix, [(W(!0), G(U, null, is(H(mb), (t, n) => (W(), G("li", {
+				key: n,
+				class: P(["rounded-md border-2 py-0.5", e.progress.slots.includes(n) ? "border-black" : "border-transparent bg-black/10 text-black/60"]),
+				style: ce(e.progress.slots.includes(n) ? { background: H(c8)(n) } : void 0)
+			}, z(t), 7))), 128))])) : H(r).includes(t.id) ? Y("", !0) : (W(), G("span", ax, [K("span", {
+				class: P(["block h-full origin-left rounded-full", n[t.tier]]),
+				style: ce({ transform: `scaleX(${H(xb)(t, e.progress) / t.need})` })
+			}, null, 6)]))], 2))), 128))]),
+			K("div", { class: P(["mt-2 flex items-center gap-3 rounded-2xl border-[3px] border-black p-2.5", H(a) ? "bg-yellowy" : "bg-black/5"]) }, [e.card ? (W(), G("img", {
+				key: 0,
+				src: e.card,
+				alt: "",
+				class: P(["h-20 w-14 shrink-0 rounded-lg border-2 border-black bg-[#ffb45e] object-cover object-top", !H(a) && "brightness-0"])
+			}, null, 10, ox)) : (W(), eu(x8, {
+				key: 1,
+				name: "crown",
+				class: "size-10"
+			})), K("span", sx, [K("b", cx, z(H(yb).title), 1), K("span", lx, z(H(yb).detail) + ", and this commemorative card is yours", 1)])], 2),
+			K("p", ux, [
+				K("b", dx, "Secret mission: " + z(e.progress.secret ? H(bb).title : "???"), 1),
+				s[2] ||= K("br", null, null, -1),
+				J(z(e.progress.secret ? H(bb).detail : "Find it by yourself"), 1)
+			])
+		])]));
+	}
+}), px = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, mx = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", hx = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", gx = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", _x = /* @__PURE__ */ to({
+	__name: "StatBoxes",
+	props: {
+		coins: {},
+		best: {},
+		place: {},
+		of: {},
+		goals: {}
+	},
+	emits: ["club", "goals"],
+	setup(e) {
+		let t = (e) => ({ fontSize: `min(1.5rem, calc((100cqw - 6px) / ${(String(e).length * .62 + .95).toFixed(2)}))` });
+		return (n, r) => (W(), G("div", px, [
+			K("div", { class: P([mx, "bg-yellowy"]) }, [aa((W(), G("span", {
+				class: P(hx),
+				style: ce(t(e.coins.toLocaleString("en-CA")))
+			}, [q(x8, {
+				name: "coin",
+				class: "size-[0.83em]"
+			}), J(z(e.coins.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.coins]]), K("span", { class: P(gx) }, "your coins")]),
+			(W(), eu(ts(e.goals ? "button" : "div"), {
+				type: e.goals && "button",
+				class: P([[mx, e.goals && "active:translate-y-0.5"], "bg-white"]),
+				"aria-label": e.goals && `Milestones: ${e.goals}. Best drop: ${e.best || "none yet"}`,
+				onClick: r[0] ||= (t) => e.goals && n.$emit("goals")
+			}, {
+				default: ia(() => [aa((W(), G("span", {
+					class: P(hx),
+					style: ce(t(e.best))
+				}, [q(x8, {
+					name: "trophy",
+					class: "size-[0.83em]"
+				}), J(z(e.best || "–"), 1)], 4)), [[H(ih), e.best]]), K("span", { class: P(gx) }, z(e.goals ? `best · ${e.goals} goals` : "best drop"), 1)]),
+				_: 1
+			}, 8, [
+				"type",
+				"class",
+				"aria-label"
+			])),
+			K("button", {
+				type: "button",
+				class: P([mx, "bg-white active:translate-y-0.5"]),
+				"aria-label": "The club: this week, and big wins",
+				onClick: r[1] ||= (e) => n.$emit("club")
+			}, [K("span", {
+				class: P(hx),
+				style: ce(t(`#${e.place}`))
+			}, [q(x8, {
+				name: "crown",
+				class: "size-[0.83em]"
+			}), J(z(e.place ? `#${e.place}` : "–"), 1)], 4), K("span", { class: P(gx) }, z(e.place ? `of ${e.of} this week` : "this week"), 1)])
+		]));
+	}
+}), vx = { class: "flex w-full max-w-xs items-center gap-3 rounded-2xl border-[3px] border-black bg-yellowy p-3 text-black shadow-cartoon" }, yx = { class: "flex size-13 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white" }, bx = { class: "min-w-0 leading-tight" }, xx = { class: "block text-xs font-black uppercase" }, Sx = { class: "block pt-[0.15em] font-tusker-7600 text-2xl leading-[1.1] uppercase" }, Cx = { class: "block text-xs font-bold" }, wx = { class: "mx-auto flex w-full max-w-sm flex-col gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-2.5 max-lg:shadow-cartoon lg:gap-3 lg:py-4" }, Tx = { class: "flex h-18 gap-2" }, Ex = ["aria-pressed"], e5 = { class: "block text-2xl tabular-nums" }, t5 = ["disabled"], n5 = 12, r5 = 25, i5 = 450, a5 = 700, o5 = /* @__PURE__ */ to({
+	__name: "BongarooPage",
+	props: {
+		api: {},
+		jesse: {},
+		shack: {},
+		card: {}
+	},
+	emits: ["feel"],
+	setup(e, { emit: t }) {
+		let n = {
+			id: "bongaroo",
+			title: "Bongaroo",
+			route: "/bongaroo"
+		}, r = [
+			"Pick a bet, and the Bongaroo lets a kangaroo out.",
+			"The cup it lands in multiplies your bet. The edges pay 30x.",
+			"Drop two fast and they race tied leg to leg. Only for show: each has its own bet.",
+			"Up to 12 at once, or let Auto drop 25 for you."
+		], i = e, a = t, o = /* @__PURE__ */ V(pb[0]), s = /* @__PURE__ */ V(0), c = /* @__PURE__ */ V(0), l = /* @__PURE__ */ V(0), u = /* @__PURE__ */ V(), d = /* @__PURE__ */ V([]), f = /* @__PURE__ */ V(""), p = /* @__PURE__ */ V(), m = /* @__PURE__ */ V(), h = /* @__PURE__ */ V(), g = /* @__PURE__ */ V(0), _ = /* @__PURE__ */ V(!1), v = /* @__PURE__ */ V(), y = /* @__PURE__ */ V(!1), b = /* @__PURE__ */ V(), x = /* @__PURE__ */ V(0), S = /* @__PURE__ */ V(), C = /* @__PURE__ */ V(), w = /* @__PURE__ */ V(), T = bm(), E = rd(() => T?.records[n.title]?.text ?? ""), ee = rd(() => v.value && vb.filter((e) => xb(e, v.value) >= e.need).length), te = rd(() => (T?.data?.week.findIndex((e) => e.mine) ?? -1) + 1), D = _8(th()), O = n_(), k = [], A = [], j = 0, ne = 0, M = 0, re = 0, ie = 0, ae = 0, oe = 0, se, le = 0, ue, N = [], de = 0, F = !1;
+		async function I() {
+			F = !1;
+			let e = (e) => [...Sb(e), ...e.secret ? [bb.id] : []];
+			try {
+				let t = await i.api.progress?.();
+				if (!t) return;
+				if (k.length) {
+					F = !0;
+					return;
+				}
+				if (v.value) {
+					let n = e(v.value);
+					N.push(...e(t).filter((e) => !n.includes(e) && !N.includes(e)));
+				}
+				v.value = t;
+			} catch {}
+		}
+		function fe() {
+			if (!N.length || b.value || u.value || y.value || _.value) return;
+			let e = [...vb, yb].filter((e) => N.includes(e.id)), t = ++ae;
+			e.length > 1 ? b.value = {
+				key: t,
+				over: `${e.length} milestones!`,
+				title: e.at(-1).title,
+				text: `Also ${e.slice(0, -1).map((e) => e.title).join(", ")}. ${e.length} free Shack Packs wait in your binder`
+			} : e[0] ? b.value = {
+				key: t,
+				over: "Milestone!",
+				title: e[0].title,
+				text: "A free Shack Pack waits in your binder"
+			} : b.value = {
+				key: t,
+				over: "Secret mission!",
+				title: bb.title,
+				text: bb.detail
+			}, N = e.length ? N.filter((e) => e === bb.id) : [], w.value?.burst(.5, .42, 220), O.win(!0), [
+				523,
+				659,
+				784,
+				1047
+			].forEach((e, t) => O.tone(e, e, .2, .09, "triangle", t * .09)), a("feel", "success"), clearTimeout(de), de = window.setTimeout(() => b.value = void 0, e.length > 1 ? 3600 : 2600);
+		}
+		let pe = 2, me = 16;
+		function L() {
+			_.value = !1, localStorage.removeItem(`nullos.games.seen.${n.id}`), x.value++;
+		}
+		function he(e, t = 1500) {
+			u.value = {
+				key: ++ae,
+				text: e
+			}, clearTimeout(ie), ie = window.setTimeout(() => u.value = void 0, t);
+		}
+		function R() {
+			c.value = c.value ? 0 : r5, oe = 0;
+		}
+		function ge() {
+			document.hidden && (c.value = 0);
+		}
+		async function _e() {
+			if (k.length >= n5) return;
+			if (O.unlock(), f.value = T?.refuse(o.value) ?? "", f.value) return c.value = 0, a("feel", "error");
+			let e = {
+				bet: o.value,
+				ticket: T?.play(n.title, o.value),
+				color: o8[re++ % o8.length],
+				hop: 0,
+				t: 0,
+				x: 0,
+				y: 0,
+				squash: 0,
+				side: 0
+			}, t = performance.now();
+			se && t - se.at < a5 ? (e.partner = se.ball, se.ball.partner = e, se = void 0) : se = {
+				ball: e,
+				at: t
+			}, k.push(e), l.value -= e.bet, s.value = k.length, O.tone(190, 260, .07, .12), O.tone(230, 330, .07, .12, "sine", .08), O.tone(300, 620, .12, .1, "triangle", .16), a("feel", "light");
+			let r = `${Date.now()}-${Math.random().toString(36).slice(2)}`, u = () => i.api.drop(r, e.bet);
+			try {
+				e.drop = await u().catch(() => new Promise((e) => setTimeout(e, 400)).then(u));
+			} catch (t) {
+				f.value = t.message, c.value = 0, l.value += e.bet, e.ticket?.cancel(), e.partner && (e.partner.partner = void 0), se?.ball === e && (se = void 0), k = k.filter((t) => t !== e), s.value = k.length;
+			}
+		}
+		function ve(e, t, n) {
+			let r = hb(e.drop.path), i = mb[r], o = e.drop.won, s = o - e.bet;
+			l.value += o, e.ticket?.win(o), e.ticket?.done(), e.net = s, D.hitSlot(r, t, n, s > 0), le = s > 0 ? le + 1 : 0;
+			let u = s > 0 && (e.partner?.net ?? 0) > 0;
+			d.value = [{
+				key: ++j,
+				slot: r
+			}, ...d.value].slice(0, 6), A.push({
+				x: t,
+				y: n - 26,
+				age: 0,
+				won: o,
+				up: s > 0
+			});
+			let [f, p] = [t / S.value.clientWidth, n / S.value.clientHeight];
+			if (i >= 6) {
+				if (he(i >= 30 ? "Bongaroo! 30x" : `${i}x!`, i >= 30 ? 2400 : 1500), w.value?.burst(f, p, i >= 30 ? 260 : 110), i >= 30 && w.value?.burst(.5, .3, 160), nh(S.value, i >= 30 ? 16 : 9), O.win(i >= 30), i >= 30) for (let e = 0; e < 7; e++) O.tone(260 * 1.19 ** e, 520 * 1.19 ** e, .16, .12, "triangle", .25 + e * .13);
+				a("feel", "success");
+			} else if (s > 0) {
+				w.value?.burst(f, p, u ? 60 : 18);
+				let e = 660 * 1.122 ** Math.min(6, le - 1);
+				O.tone(e, e * 1.5, .18, .14), u ? he("Team win!", 1100) : le >= 3 && !c.value && he(`${le} in a row!`, 1e3), a("feel", "success");
+			} else O.tone(190, 120, .15, .12);
+		}
+		function ye(e) {
+			ne = requestAnimationFrame(ye);
+			let t = Math.min(50, Math.max(0, e - M));
+			M = e, c.value && e >= oe && k.length < n5 && (oe = e + i5, c.value--, _e());
+			let n = C.value, r = n?.getContext("2d");
+			if (!n || !r) return;
+			let i = n.clientWidth, a = n.clientHeight;
+			t > 0 && t < 50 && (me += (t - me) * .05), me > 24 && pe > 1.4 && (pe = Math.max(1.4, pe - .3), me = 16);
+			let o = Math.min(pe, window.devicePixelRatio || 1), l = window.innerWidth >= 1024, u = {
+				top: l ? 16 : m.value?.offsetHeight ?? 0,
+				bottom: l ? 14 : (p.value?.offsetHeight ?? 0) - (h.value?.offsetTop ?? 0)
+			};
+			g.value = u.top, (n.width !== Math.round(i * o) || n.height !== Math.round(a * o)) && (n.width = Math.round(i * o), n.height = Math.round(a * o)), r.setTransform(o, 0, 0, o, 0, 0);
+			let { mouth: d, spot: f } = p8(i, a, u), _ = [];
+			for (let n of k) {
+				let r = n.drop?.path;
+				if (n.squash = Math.max(0, n.squash - t / 110), !r) {
+					n.x = d.x, n.y = d.y + Math.sin(e / 90) * 2;
+					continue;
+				}
+				let i = (e) => r.slice(0, e).filter(Boolean).length;
+				n.hop === 0 && n.t === 0 && D.release();
+				let a = i(Math.max(0, n.hop - 1)), o = Math.max(a, n.hop - 1 - a), s = n.hop >= 9 && o >= n.hop - 2 && !th();
+				for (n.t += t / (s ? 330 : 150); n.t >= 1 && n.hop <= 10;) --n.t, n.hop < 10 && (n.side = r[n.hop] ? 1 : -1, D.hitPeg(n.hop, i(n.hop), n.color), n.squash = 1, O.tick(n.hop, .045)), n.hop++;
+				if (n.hop > 10) {
+					let e = f(10, hb(r));
+					_.push([
+						n,
+						e.x,
+						e.y
+					]);
+					continue;
+				}
+				let c = n.hop === 0 ? d : f(n.hop - 1, i(n.hop - 1)), l = f(n.hop, i(n.hop)), u = n.hop === 0 ? n.t ** 2 : 2.7 * n.t ** 2 - 1.7 * n.t;
+				n.x = c.x + (l.x - c.x) * n.t, n.y = c.y + (l.y - c.y) * u;
+			}
+			if (_.length) {
+				k = k.filter((e) => !_.some(([t]) => t === e)), s.value = k.length;
+				for (let [e, t, n] of _) ve(e, t, n);
+				F = !0;
+			}
+			!k.length && !c.value && (F && I(), fe()), D.draw(r, i, a, o, e, k, u), A = A.filter((e) => (e.age += t / 900) < 1), r.textAlign = "center", r.strokeStyle = "#000", r.lineJoin = "round", r.font = "26px tusker-7600, Impact, sans-serif", r.lineWidth = 6;
+			for (let e of A) {
+				let t = `+${e.won}`, n = Math.max(28, Math.min(i - 28, e.x));
+				r.globalAlpha = Math.min(1, (1 - e.age) * 2), r.strokeText(t, n, e.y - e.age * 46), r.fillStyle = e.up ? "#5fd0b4" : "#d5dce4", r.fillText(t, n, e.y - e.age * 46);
+			}
+			r.globalAlpha = 1;
+		}
+		return _o(() => {
+			ue = gb("#2a1250"), I();
+			for (let [e, t] of [[i.jesse, D.meet], [i.shack, D.build]]) {
+				if (!e) continue;
+				let n = new Image();
+				n.onload = () => t(n), n.src = e;
+			}
+			ne = requestAnimationFrame(ye), document.addEventListener("visibilitychange", ge);
+		}), bo(() => {
+			ue?.(), cancelAnimationFrame(ne), clearTimeout(ie), clearTimeout(de), document.removeEventListener("visibilitychange", ge);
+			for (let e of k) e.ticket?.leave();
+			O.close();
+		}), (t, i) => (W(), G("div", {
+			ref_key: "root",
+			ref: p,
+			class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col overflow-hidden bg-[#2a1250] lg:bg-white lg:pb-[env(safe-area-inset-bottom)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
+		}, [
+			K("div", {
+				ref_key: "bar",
+				ref: m,
+				class: "relative z-40 lg:col-start-2 lg:row-start-1 lg:bg-white"
+			}, [(W(), eu(e_, {
+				key: x.value,
+				class: "max-lg:[&_h1]:text-white [&>.h-11]:hidden",
+				sound: H(O),
+				game: n,
+				"how-to": r
+			}, {
+				default: ia(() => [as(t.$slots, "header", {}, () => [i[5] ||= K("h1", { class: "py-2 text-center font-tusker-7600 text-3xl uppercase" }, "Bongaroo", -1)])]),
+				_: 3
+			}, 8, ["sound"])), H(T)?.data ? (W(), eu(_x, {
+				key: 0,
+				coins: H(T).coins,
+				best: E.value,
+				place: te.value,
+				of: H(T).data.week.length,
+				goals: v.value && `${ee.value}/${H(vb).length}`,
+				onClub: i[0] ||= (e) => _.value = !0,
+				onGoals: i[1] ||= (e) => y.value = !0
+			}, null, 8, [
+				"coins",
+				"best",
+				"place",
+				"of",
+				"goals"
+			])) : Y("", !0)], 512),
+			_.value && H(T) ? (W(), eu(og, {
+				key: 0,
+				club: H(T),
+				onClose: i[2] ||= (e) => _.value = !1,
+				onHowTo: L
+			}, null, 8, ["club"])) : Y("", !0),
+			y.value && v.value ? (W(), eu(fx, {
+				key: 1,
+				progress: v.value,
+				card: e.card,
+				onClose: i[3] ||= (e) => y.value = !1
+			}, null, 8, ["progress", "card"])) : Y("", !0),
+			q(rg, { keys: "Space to drop a kangaroo" }),
+			K("div", {
+				ref_key: "box",
+				ref: S,
+				class: "overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black"
+			}, [
+				K("canvas", {
+					ref_key: "canvas",
+					ref: C,
+					class: "absolute inset-0 block h-full w-full",
+					role: "img",
+					"aria-label": "A board full of bottle caps, with Jesse next to it. Little kangaroos hop down into the cups"
+				}, null, 512),
+				K("div", {
+					class: "pointer-events-none absolute right-2 flex w-16 flex-col items-end gap-1",
+					style: ce({ top: `${g.value + 6}px` })
+				}, [K("p", {
+					class: P(["max-w-full rounded-full border-[3px] border-black px-2.5 font-black whitespace-nowrap tabular-nums", [l.value > 0 ? "bg-greeny" : l.value < 0 ? "bg-reddy" : "invisible", String(l.value).length > 4 ? "text-xs" : "text-base"]]),
+					"aria-label": "Up or down so far"
+				}, z(l.value > 0 ? `+${l.value}` : l.value), 3), q(_p, {
+					tag: "ol",
+					class: "flex w-10 flex-col gap-1",
+					"enter-from-class": "-translate-y-3 scale-50 opacity-0",
+					"enter-active-class": "transition duration-200",
+					"move-class": "transition duration-200",
+					"aria-label": "Last drops"
+				}, {
+					default: ia(() => [(W(!0), G(U, null, is(d.value.slice(0, 4), (e) => (W(), G("li", {
+						key: e.key,
+						class: "rounded-lg border-2 border-black text-center text-xs font-black text-black",
+						style: ce({ background: H(c8)(e.slot) })
+					}, z(H(mb)[e.slot]) + "x", 5))), 128))]),
+					_: 1
+				})], 4),
+				u.value ? (W(), G("p", {
+					key: u.value.key,
+					class: "pointer-events-none absolute inset-x-2 top-[42%] z-30 text-center",
+					"aria-live": "polite"
+				}, [aa((W(), G("span", { class: P(["inline-block pt-[0.2em] font-tusker-7600 leading-[1.05] text-yellowy uppercase [-webkit-text-stroke:10px_#000] [paint-order:stroke_fill]", u.value.text.length > 9 ? "text-[min(3rem,13vw)] sm:text-7xl" : u.value.text.length > 5 ? "text-6xl" : "text-[7rem]"]) }, [J(z(u.value.text), 1)], 2)), [[H(ih), u.value.key]])])) : Y("", !0),
+				b.value ? (W(), G("div", {
+					key: b.value.key,
+					class: "pointer-events-none absolute inset-x-3 top-[36%] z-30 flex justify-center",
+					role: "status"
+				}, [aa((W(), G("div", vx, [K("span", yx, [q(x8, {
+					name: "trophy",
+					class: "size-7"
+				})]), K("span", bx, [
+					K("b", xx, z(b.value.over), 1),
+					K("span", Sx, z(b.value.title), 1),
+					K("span", Cx, z(b.value.text), 1)
+				])])), [[H(ih), b.value.key]])])) : Y("", !0),
+				q(ah, {
+					ref_key: "confetti",
+					ref: w
+				}, null, 512)
+			], 512),
+			K("div", {
+				ref_key: "panel",
+				ref: h,
+				class: "relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:px-4"
+			}, [q(sh, { text: f.value }, null, 8, ["text"]), K("div", wx, [q(eh, {
+				modelValue: o.value,
+				"onUpdate:modelValue": i[4] ||= (e) => o.value = e,
+				bets: H(pb)
+			}, null, 8, ["modelValue", "bets"]), K("div", Tx, [K("button", {
+				type: "button",
+				class: P(["w-18 shrink-0 rounded-2xl border-[3px] border-black leading-tight font-black text-black shadow-cartoon active:translate-y-0.5", c.value ? "bg-reddy" : "bg-white"]),
+				"aria-pressed": c.value > 0,
+				onClick: R
+			}, [c.value ? (W(), G(U, { key: 0 }, [K("span", e5, z(c.value), 1), i[6] ||= K("span", { class: "text-xs" }, "Stop auto", -1)], 64)) : (W(), G(U, { key: 1 }, [i[7] ||= J("Auto", -1), K("span", { class: "block text-xs" }, z(r5) + " drops")], 64))], 10, Ex), K("button", {
+				type: "button",
+				class: "min-w-0 flex-1 rounded-2xl border-[3px] border-black bg-yellowy pt-[0.12em] font-tusker-7600 text-4xl leading-[1.1] text-black uppercase shadow-cartoon active:translate-y-0.5 disabled:opacity-50",
+				disabled: s.value >= n5,
+				"data-key": "Space",
+				onClick: _e
+			}, " Drop " + z(o.value), 9, t5)])])], 512)
+		], 512));
+	}
+}), s5 = {
 	id: "shack-street",
 	title: "Shack Street",
 	route: "/shack-street"
-}, s8 = [
+}, c5 = [
 	20,
 	50,
 	100,
 	200
-], c8 = 5e4, l8 = .03, u8 = 1.5, d8 = [
+], l5 = 5e4, u5 = .03, d5 = 1.5, f5 = [
 	10,
 	25,
 	50
-], f8 = (e, t, n) => e === "up" ? n / t : 2 - n / t, p8 = (e, t, n, r) => Math.max(0, Math.floor(t * f8(e, n, r) * .97 + 1e-9)), m8 = [
+], p5 = (e, t, n) => e === "up" ? n / t : 2 - n / t, m5 = (e, t, n, r) => Math.max(0, Math.floor(t * p5(e, n, r) * .97 + 1e-9)), h5 = [
 	{
 		ticker: "PEEP",
 		name: "Peep Airlines"
@@ -8891,15 +9412,15 @@ var h6 = {
 		ticker: "GOON",
 		name: "Goon Coin Bank"
 	}
-], h8 = (e) => m8[e % m8.length];
+], g5 = (e) => h5[e % h5.length];
 // new-games/shack-street/backdrop.ts
-function g8(e) {
+function _5(e) {
 	let t = [document.documentElement, document.body], n = t.map((e) => e.style.backgroundColor);
 	if (window.innerWidth < 1024) for (let n of t) n.style.backgroundColor = e;
 	return () => t.forEach((e, t) => e.style.backgroundColor = n[t]);
 }
 // new-games/shack-street/goals.ts
-var _8 = [
+var v5 = [
 	{
 		at: 1.25,
 		text: "+25%",
@@ -8925,7 +9446,7 @@ var _8 = [
 		text: "5 times",
 		shout: "To the moon!"
 	}
-], v8 = {
+], y5 = {
 	PEEP: {
 		name: "Peep Airlines",
 		up: [
@@ -9018,47 +9539,47 @@ var _8 = [
 			"miners tripped on the plug"
 		]
 	}
-}, y8 = (e) => h8(e).ticker, b8 = (e) => v8[y8(e)].name, x8 = (e, t, n, r, i) => ({
+}, b5 = (e) => g5(e).ticker, x5 = (e) => y5[b5(e)].name, S5 = (e, t, n, r, i) => ({
 	id: `street-${e}-${t}`,
 	tier: n,
 	title: r,
 	detail: i,
 	of: e,
 	need: t
-}), S8 = [
-	x8("gain", 25, "uncommon", "Stonks", "Sell at +25% or better"),
-	x8("gain", 50, "uncommon", "Bull Run", "Sell at +50% or better"),
-	x8("short", 25, "rare", "Bear Hug", "Make 25% or more on a short"),
-	x8("stocks", m8.length, "rare", "Portfolio", `Make money on all ${m8.length} stocks`),
-	x8("gain", 100, "rare", "Diamond Hands", "Double your coins in one trade"),
-	x8("bell", 5, "epic", "Closing Bell", "Win 5 trades that you hold until the bell"),
-	x8("row", 7, "epic", "BK Listened", "Win 7 trades in a row"),
-	x8("gain", 200, "lore", "Wolf of Shack Street", "Triple your coins in one trade"),
-	x8("profit", 5e3, "gooner", "Shack Tycoon", "Make 5000 coins with winning trades")
-], C8 = {
+}), C5 = [
+	S5("gain", 25, "uncommon", "Stonks", "Sell at +25% or better"),
+	S5("gain", 50, "uncommon", "Bull Run", "Sell at +50% or better"),
+	S5("short", 25, "rare", "Bear Hug", "Make 25% or more on a short"),
+	S5("stocks", h5.length, "rare", "Portfolio", `Make money on all ${h5.length} stocks`),
+	S5("gain", 100, "rare", "Diamond Hands", "Double your coins in one trade"),
+	S5("bell", 5, "epic", "Closing Bell", "Win 5 trades that you hold until the bell"),
+	S5("row", 7, "epic", "BK Listened", "Win 7 trades in a row"),
+	S5("gain", 200, "lore", "Wolf of Shack Street", "Triple your coins in one trade"),
+	S5("profit", 5e3, "gooner", "Shack Tycoon", "Make 5000 coins with winning trades")
+], w5 = {
 	id: "street-card",
 	tier: "crown",
 	title: "Peep Card",
 	detail: "Reach every Shack Street milestone",
 	card: "peep-street"
-}, w8 = {
+}, T5 = {
 	id: "secret-street",
 	title: "Paper Hands",
 	detail: "Sold at a loss, then the price doubled before the bell",
 	times: 2
-}, T8 = (e, t) => Math.min(e.need, Math.floor(t[e.of]));
-function E8(e) {
-	let t = S8.filter((t) => T8(t, e) >= t.need).map((e) => e.id);
-	return t.length === S8.length ? [...t, C8.id] : t;
+}, E5 = (e, t) => Math.min(e.need, Math.floor(t[e.of]));
+function e7(e) {
+	let t = C5.filter((t) => E5(t, e) >= t.need).map((e) => e.id);
+	return t.length === C5.length ? [...t, w5.id] : t;
 }
 // new-games/shack-street/StatIcon.vue?vue&type=script&setup=true&lang.ts
-var ex = {
+var t7 = {
 	key: 0,
 	viewBox: "0 0 24 24",
 	fill: "none",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, tx = {
+}, n7 = {
 	key: 1,
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -9068,7 +9589,7 @@ var ex = {
 	"stroke-linejoin": "round",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, nx = ["d"], rx = /* @__PURE__ */ to({
+}, r7 = ["d"], i7 = /* @__PURE__ */ to({
 	__name: "StatIcon",
 	props: { name: {} },
 	setup(e) {
@@ -9078,7 +9599,7 @@ var ex = {
 			crew: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750",
 			rocket: "M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.600-1.100 5 0 5 0M12 15v5s3-.6 4-2c1.100-1.600 0-5 0-5M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1z"
 		};
-		return (n, r) => e.name === "coin" ? (W(), G("svg", ex, [...r[0] ||= [
+		return (n, r) => e.name === "coin" ? (W(), G("svg", t7, [...r[0] ||= [
 			K("circle", {
 				cx: "12",
 				cy: "12",
@@ -9101,21 +9622,21 @@ var ex = {
 				"stroke-linecap": "round",
 				"stroke-linejoin": "round"
 			}, null, -1)
-		]])) : (W(), G("svg", tx, [K("path", { d: t[e.name] }, null, 8, nx)]));
+		]])) : (W(), G("svg", n7, [K("path", { d: t[e.name] }, null, 8, r7)]));
 	}
-}), ix = {
+}), a7 = {
 	role: "dialog",
 	"aria-label": "Milestones",
 	class: "max-h-[88svh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl border-[3px] border-b-0 border-black bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:rounded-3xl lg:border-b-[3px]"
-}, ax = { class: "flex items-center justify-between" }, ox = { class: "pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-xl" }, sx = { class: "mt-3 space-y-2" }, cx = { class: "flex items-center gap-2" }, lx = { class: "min-w-0 flex-1 leading-tight" }, ux = { class: "font-black" }, dx = { class: "block text-xs font-bold text-black/70" }, fx = { class: "shrink-0 text-sm font-black tabular-nums" }, px = {
+}, o7 = { class: "flex items-center justify-between" }, s7 = { class: "pt-[0.12em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-xl" }, c7 = { class: "mt-3 space-y-2" }, l7 = { class: "flex items-center gap-2" }, u7 = { class: "min-w-0 flex-1 leading-tight" }, d7 = { class: "font-black" }, f7 = { class: "block text-xs font-bold text-black/70" }, p7 = { class: "shrink-0 text-sm font-black tabular-nums" }, m7 = {
 	key: 0,
 	class: "mt-1.5 grid grid-cols-6 gap-1 text-center text-[11px] font-black",
 	"aria-label": "Stocks"
-}, mx = {
+}, h7 = {
 	key: 1,
 	class: "mt-1.5 block h-2 overflow-hidden rounded-full bg-black/10",
 	"aria-hidden": "true"
-}, hx = ["src"], gx = { class: "min-w-0 leading-tight" }, _x = { class: "font-black" }, vx = { class: "block text-xs font-bold text-black/70" }, yx = { class: "mt-2 rounded-2xl border-[3px] border-dashed border-black/40 px-3 py-2 text-sm leading-tight font-bold text-black/70" }, bx = { class: "font-black text-black" }, xx = /* @__PURE__ */ to({
+}, g7 = ["src"], _7 = { class: "min-w-0 leading-tight" }, v7 = { class: "font-black" }, y7 = { class: "block text-xs font-bold text-black/70" }, b7 = { class: "mt-2 rounded-2xl border-[3px] border-dashed border-black/40 px-3 py-2 text-sm leading-tight font-bold text-black/70" }, x7 = { class: "font-black text-black" }, S7 = /* @__PURE__ */ to({
 	__name: "MilestoneSheet",
 	props: {
 		progress: {},
@@ -9129,127 +9650,127 @@ var ex = {
 			epic: "bg-purpley",
 			lore: "bg-orangey",
 			gooner: "bg-pinky"
-		}, r = E8(t.progress), i = S8.filter((e) => r.includes(e.id)).length, a = r.includes(C8.id), o = (e) => e === "gain" || e === "short" ? "%" : "";
+		}, r = e7(t.progress), i = C5.filter((e) => r.includes(e.id)).length, a = r.includes(w5.id), o = (e) => e === "gain" || e === "short" ? "%" : "";
 		return (t, s) => (W(), G("div", {
 			class: "fixed inset-0 z-50 flex items-end justify-center bg-black/60 text-black lg:items-center",
 			onClick: s[1] ||= sm((e) => t.$emit("close"), ["self"])
-		}, [K("div", ix, [
-			K("div", ax, [K("h2", ox, "Milestones " + z(H(i)) + "/" + z(H(S8).length), 1), K("button", {
+		}, [K("div", a7, [
+			K("div", o7, [K("h2", s7, "Milestones " + z(H(i)) + "/" + z(H(C5).length), 1), K("button", {
 				type: "button",
 				class: "min-h-11 rounded-xl border-[3px] border-black px-4 font-black",
 				onClick: s[0] ||= (e) => t.$emit("close")
 			}, "Close")]),
 			s[3] ||= K("p", { class: "mt-1 text-sm font-bold text-black/60" }, "A free Shack Pack for each. Collect them in your binder.", -1),
-			K("ul", sx, [(W(!0), G(U, null, is(H(S8), (t) => (W(), G("li", {
+			K("ul", c7, [(W(!0), G(U, null, is(H(C5), (t) => (W(), G("li", {
 				key: t.id,
 				class: P(["rounded-2xl border-[3px] border-black px-3 py-2", H(r).includes(t.id) ? n[t.tier] : "bg-white"])
-			}, [K("div", cx, [K("span", lx, [K("b", ux, z(t.title), 1), K("span", dx, z(t.detail), 1)]), K("b", fx, z(H(r).includes(t.id) ? "Done" : `${H(T8)(t, e.progress)}/${t.need}${o(t.of)}`), 1)]), t.of === "stocks" ? (W(), G("ul", px, [(W(!0), G(U, null, is(Object.keys(H(v8)), (t) => (W(), G("li", {
+			}, [K("div", l7, [K("span", u7, [K("b", d7, z(t.title), 1), K("span", f7, z(t.detail), 1)]), K("b", p7, z(H(r).includes(t.id) ? "Done" : `${H(E5)(t, e.progress)}/${t.need}${o(t.of)}`), 1)]), t.of === "stocks" ? (W(), G("ul", m7, [(W(!0), G(U, null, is(Object.keys(H(y5)), (t) => (W(), G("li", {
 				key: t,
 				class: P(["rounded-md py-0.5", e.progress.tickers.includes(t) ? "bg-black text-white" : "bg-black/10 text-black/60"])
-			}, z(t), 3))), 128))])) : H(r).includes(t.id) ? Y("", !0) : (W(), G("span", mx, [K("span", {
+			}, z(t), 3))), 128))])) : H(r).includes(t.id) ? Y("", !0) : (W(), G("span", h7, [K("span", {
 				class: P(["block h-full origin-left rounded-full", n[t.tier]]),
-				style: ce({ transform: `scaleX(${H(T8)(t, e.progress) / t.need})` })
+				style: ce({ transform: `scaleX(${H(E5)(t, e.progress) / t.need})` })
 			}, null, 6)]))], 2))), 128))]),
 			K("div", { class: P(["mt-2 flex items-center gap-3 rounded-2xl border-[3px] border-black p-2.5", H(a) ? "bg-yellowy" : "bg-black/5"]) }, [e.card ? (W(), G("img", {
 				key: 0,
 				src: e.card,
 				alt: "",
 				class: P(["h-20 w-14 shrink-0 rounded-lg border-2 border-black bg-[#6a1f8c] object-cover object-top", !H(a) && "brightness-0"])
-			}, null, 10, hx)) : (W(), eu(rx, {
+			}, null, 10, g7)) : (W(), eu(i7, {
 				key: 1,
 				name: "crown",
 				class: "size-10"
-			})), K("span", gx, [K("b", _x, z(H(C8).title), 1), K("span", vx, z(H(C8).detail) + ", and this commemorative card is yours", 1)])], 2),
-			K("p", yx, [
-				K("b", bx, "Secret mission: " + z(e.progress.secret ? H(w8).title : "???"), 1),
+			})), K("span", _7, [K("b", v7, z(H(w5).title), 1), K("span", y7, z(H(w5).detail) + ", and this commemorative card is yours", 1)])], 2),
+			K("p", b7, [
+				K("b", x7, "Secret mission: " + z(e.progress.secret ? H(T5).title : "???"), 1),
 				s[2] ||= K("br", null, null, -1),
-				J(z(e.progress.secret ? H(w8).detail : "Find it by yourself"), 1)
+				J(z(e.progress.secret ? H(T5).detail : "Find it by yourself"), 1)
 			])
 		])]));
 	}
 }), $ = (e) => Math.abs(Math.sin(e * 91.7 + 3.1) * 24634.6345 % 1);
-function Sx(e, t, ...n) {
+function C7(e, t, ...n) {
 	e.fillStyle = t, e.beginPath();
 	for (let t = 0; t < n.length; t += 2) e.lineTo(n[t], n[t + 1]);
 	e.closePath(), e.fill();
 }
-function Cx(e, t, n, r, i, a, o = 0) {
+function w7(e, t, n, r, i, a, o = 0) {
 	e.fillStyle = t, e.beginPath(), e.roundRect(n, r, i, a, o), e.fill();
 }
-function wx(e, t, n, r, i, a = i) {
+function T7(e, t, n, r, i, a = i) {
 	e.fillStyle = t, e.beginPath(), e.ellipse(n, r, i, a, 0, 0, Math.PI * 2), e.fill();
 }
-function Tx(e, t, n, ...r) {
+function E7(e, t, n, ...r) {
 	e.strokeStyle = t, e.lineWidth = n, e.lineCap = e.lineJoin = "round", e.beginPath();
 	for (let t = 0; t < r.length; t += 2) e.lineTo(r[t], r[t + 1]);
 	e.stroke();
 }
-function Ex(e, t, n, r, i, a = 1) {
+function e9(e, t, n, r, i, a = 1) {
 	let o = e.createRadialGradient(t, n, 0, t, n, r);
 	o.addColorStop(0, `rgba(${i},${a})`), o.addColorStop(1, `rgba(${i},0)`), e.fillStyle = o, e.fillRect(t - r, n - r, r * 2, r * 2);
 }
-function e5(e, t, n, r, i, a) {
+function t9(e, t, n, r, i, a) {
 	e.font = `${i}px tusker-7600, Impact, sans-serif`, e.textAlign = "center", e.textBaseline = "middle", e.fillStyle = a, e.fillText(t, n, r + i * .06);
 }
-function t5(e, t, n, r, i, a = !1) {
+function n9(e, t, n, r, i, a = !1) {
 	e.save(), e.translate(t, n), e.scale(a ? -r : r, r), i(), e.restore();
 }
-function n5(e, t, n, r = 0) {
+function r9(e, t, n, r = 0) {
 	e.fillStyle = "#fff";
 	for (let i = 0; i < 50; i++) e.globalAlpha = .12 + $(i + 90 + r) * .45, e.fillRect($(i + r) * t, $(i + 40 + r) * n * .5, 1.6, 1.6);
 	e.globalAlpha = 1;
 }
-function r5(e, t, n, r, i, a, o) {
+function i9(e, t, n, r, i, a, o) {
 	e.fillStyle = t, e.beginPath(), e.moveTo(0, r + 2);
 	for (let t = 0; t <= n + 8; t += 8) e.lineTo(t, r - i * (.55 + .3 * Math.sin(t / a + o) + .15 * Math.sin(t / (a * .37) + o * 2)));
 	e.lineTo(n + 8, r + 2), e.fill();
 }
-function i5(e, t, n, r, i) {
+function a9(e, t, n, r, i) {
 	for (let a = 0; a < 4; a++) {
 		let o = r - i + a * i * .2, s = i * (.1 + a * .055);
-		Sx(e, t, n, o, n + s, o + i * .34, n - s, o + i * .34);
+		C7(e, t, n, o, n + s, o + i * .34, n - s, o + i * .34);
 	}
 }
-function a5(e) {
-	Sx(e, "#b9486a", -62, -4, -80, -34, -64, -34, -44, -8), Cx(e, "#e9e4f7", -70, -13, 138, 25, 13), Cx(e, "#ffb03b", -66, 3, 128, 4, 2), Sx(e, "#2b1c58", 50, -9, 60, -9, 66, -2, 50, -2);
-	for (let t = 0; t < 7; t++) Cx(e, "#2b1c58", -40 + t * 11, -7, 5, 6, 2);
-	Sx(e, "#a79fd0", -12, 4, 16, 4, -22, 34, -36, 34), Cx(e, "#7f76b0", -14, 14, 22, 9, 4);
+function o9(e) {
+	C7(e, "#b9486a", -62, -4, -80, -34, -64, -34, -44, -8), w7(e, "#e9e4f7", -70, -13, 138, 25, 13), w7(e, "#ffb03b", -66, 3, 128, 4, 2), C7(e, "#2b1c58", 50, -9, 60, -9, 66, -2, 50, -2);
+	for (let t = 0; t < 7; t++) w7(e, "#2b1c58", -40 + t * 11, -7, 5, 6, 2);
+	C7(e, "#a79fd0", -12, 4, 16, 4, -22, 34, -36, 34), w7(e, "#7f76b0", -14, 14, 22, 9, 4);
 }
-function o5(e, t, n, r) {
-	e.save(), e.translate(0, -r * 26), e.rotate(-.12 + r * .2), Tx(e, t, 8, -14, -20, -34, -10, -52, -14 + r * 6), e.fillStyle = t, e.beginPath(), e.ellipse(-2, -28, 22, 14, -.65, 0, Math.PI * 2), e.fill(), Tx(e, t, 11, 10, -40, 17, -56), wx(e, t, 23, -60, 9, 6), Sx(e, t, 14, -62, 10, -80, 19, -65), Sx(e, t, 18, -63, 19, -80, 24, -65), Tx(e, t, 5, 11, -36, 22, -30), Tx(e, t, 9, -8, -20, 4 - r * 14, -10), Tx(e, t, 6, 4 - r * 14, -10, -8 - r * 14, 0, 10 - r * 12, 1), wx(e, "#ffe9c4", -1, -29, 8), e5(e, n, -1, -29, 12, "#2a0f1a"), e.restore();
+function s9(e, t, n, r) {
+	e.save(), e.translate(0, -r * 26), e.rotate(-.12 + r * .2), E7(e, t, 8, -14, -20, -34, -10, -52, -14 + r * 6), e.fillStyle = t, e.beginPath(), e.ellipse(-2, -28, 22, 14, -.65, 0, Math.PI * 2), e.fill(), E7(e, t, 11, 10, -40, 17, -56), T7(e, t, 23, -60, 9, 6), C7(e, t, 14, -62, 10, -80, 19, -65), C7(e, t, 18, -63, 19, -80, 24, -65), E7(e, t, 5, 11, -36, 22, -30), E7(e, t, 9, -8, -20, 4 - r * 14, -10), E7(e, t, 6, 4 - r * 14, -10, -8 - r * 14, 0, 10 - r * 12, 1), T7(e, "#ffe9c4", -1, -29, 8), t9(e, n, -1, -29, 12, "#2a0f1a"), e.restore();
 }
-var s5 = (e, t, n) => {
+var c9 = (e, t, n) => {
 	let r = Math.min(1, Math.max(0, (e - t) / (n - t)));
 	return r * r * (3 - 2 * r);
-}, c5 = (e, t) => {
+}, l9 = (e, t) => {
 	e.save(), e.globalCompositeOperation = "lighter", t(), e.restore();
 };
-function l5(e, t, n, r, i, a) {
-	i < 0 || i > 1.5 || c5(e, () => {
-		i < .25 && Ex(e, t, n, r, a, .6 * (1 - i / .25)), e.lineCap = "round";
+function u9(e, t, n, r, i, a) {
+	i < 0 || i > 1.5 || l9(e, () => {
+		i < .25 && e9(e, t, n, r, a, .6 * (1 - i / .25)), e.lineCap = "round";
 		let o = (e, i) => {
 			let a = e / 26 * Math.PI * 2 + t, o = r * (1 - Math.exp(-Math.max(0, i) * 3.4)) * (e % 2 ? 1 : .6);
 			return [t + Math.cos(a) * o, n + Math.sin(a) * o + 40 * i * i];
 		};
-		e.strokeStyle = `rgba(${a},${1 - s5(i, .6, 1.5)})`, e.lineWidth = 3, e.beginPath();
+		e.strokeStyle = `rgba(${a},${1 - c9(i, .6, 1.5)})`, e.lineWidth = 3, e.beginPath();
 		for (let t = 0; t < 26; t++) e.moveTo(...o(t, i - .1)), e.lineTo(...o(t, i));
 		e.stroke();
 	});
 }
-function u5(e, t) {
-	Sx(e, "#8ff3ff", -t, -t * .25, -t * .55, -t * .8, t * .55, -t * .8, t, -t * .25, 0, t), Sx(e, "#e4fdff", -t * .4, -t * .25, 0, -t * .8, t * .4, -t * .25), Sx(e, "#3fb9e8", t * .4, -t * .25, t, -t * .25, 0, t), Sx(e, "#c0f8ff", -t * .4, -t * .25, t * .4, -t * .25, 0, t);
+function d9(e, t) {
+	C7(e, "#8ff3ff", -t, -t * .25, -t * .55, -t * .8, t * .55, -t * .8, t, -t * .25, 0, t), C7(e, "#e4fdff", -t * .4, -t * .25, 0, -t * .8, t * .4, -t * .25), C7(e, "#3fb9e8", t * .4, -t * .25, t, -t * .25, 0, t), C7(e, "#c0f8ff", -t * .4, -t * .25, t * .4, -t * .25, 0, t);
 }
-var d5 = () => typeof document < "u" && document.fonts.check("20px tusker-7600"), f5 = () => d5() ? "letters" : "", p5 = 200, m5, h5 = "-";
-function g5() {
-	if (m5 && h5 === f5()) return m5;
-	h5 = f5(), m5 = document.createElement("canvas"), m5.width = m5.height = 400;
-	let e = m5.getContext("2d");
-	e.translate(p5, p5);
+var f9 = () => typeof document < "u" && document.fonts.check("20px tusker-7600"), p9 = () => f9() ? "letters" : "", m9 = 200, h9, g9 = "-";
+function _9() {
+	if (h9 && g9 === p9()) return h9;
+	g9 = p9(), h9 = document.createElement("canvas"), h9.width = h9.height = 400;
+	let e = h9.getContext("2d");
+	e.translate(m9, m9);
 	let t = (t, n, r) => {
 		let i = e.createLinearGradient(-138.6, t, 138.6, n);
 		return r.forEach((e, t) => i.addColorStop(t / (r.length - 1), e)), i;
 	};
-	wx(e, t(-198, 198, [
+	T7(e, t(-198, 198, [
 		"#fff3b8",
 		"#ffc53d",
 		"#b8620b",
@@ -9258,32 +9779,32 @@ function g5() {
 	]), 0, 0, 198);
 	for (let t = 0; t < 72; t++) {
 		let n = t / 72 * Math.PI * 2;
-		Tx(e, t % 2 ? "#8f4a0566" : "#fff0b066", 5, Math.cos(n) * 198 * .92, Math.sin(n) * 198 * .92, Math.cos(n) * 198 * .98, Math.sin(n) * 198 * .98);
+		E7(e, t % 2 ? "#8f4a0566" : "#fff0b066", 5, Math.cos(n) * 198 * .92, Math.sin(n) * 198 * .92, Math.cos(n) * 198 * .98, Math.sin(n) * 198 * .98);
 	}
-	wx(e, "#8a4606", 0, 0, 172.26), wx(e, t(-198, 198, [
+	T7(e, "#8a4606", 0, 0, 172.26), T7(e, t(-198, 198, [
 		"#c4700c",
 		"#ffbe35",
 		"#ffdf7c",
 		"#f59f1c",
 		"#c4700c"
 	]), 0, 0, 166.32);
-	for (let t = 0; t < 16; t++) e.save(), e.rotate(t / 16 * Math.PI * 2), Tx(e, "#a85a08", 5, 0, -158.4, 0, -198 * (t % 2 ? .7 : .66), 198 * .07, -120.78), wx(e, "#a85a08", 198 * .07, -120.78, 7), wx(e, "#ffe9a0", 198 * .07, -120.78, 3), e.restore();
-	return wx(e, "#a85a08", 0, 0, 108.9), wx(e, t(-99, 99, [
+	for (let t = 0; t < 16; t++) e.save(), e.rotate(t / 16 * Math.PI * 2), E7(e, "#a85a08", 5, 0, -158.4, 0, -198 * (t % 2 ? .7 : .66), 198 * .07, -120.78), T7(e, "#a85a08", 198 * .07, -120.78, 7), T7(e, "#ffe9a0", 198 * .07, -120.78, 3), e.restore();
+	return T7(e, "#a85a08", 0, 0, 108.9), T7(e, t(-99, 99, [
 		"#ffe48a",
 		"#ffb52e",
 		"#e58a12"
-	]), 0, 0, 198 * .52), e5(e, "G", 5, 8, 170.28, "#8a4606"), e5(e, "G", -3, -4, 170.28, "#fff6c9"), e5(e, "G", 0, 0, 170.28, "#c96f0a"), m5;
+	]), 0, 0, 198 * .52), t9(e, "G", 5, 8, 170.28, "#8a4606"), t9(e, "G", -3, -4, 170.28, "#fff6c9"), t9(e, "G", 0, 0, 170.28, "#c96f0a"), h9;
 }
-function _5(e, t, n, r, i) {
+function v9(e, t, n, r, i) {
 	let a = Math.cos(n), o = Math.sin(n) * t * .17, s = Math.max(.03, Math.abs(a));
-	for (let n = 0; n <= 7; n++) wx(e, n % 2 ? "#b8650c" : "#8a4606", (n / 7 - .5) * o, 0, t * s, t);
-	let c = o / 2 * (a < 0 ? -1 : 1), l = g5(), u = r > .05 ? 9 : 1;
+	for (let n = 0; n <= 7; n++) T7(e, n % 2 ? "#b8650c" : "#8a4606", (n / 7 - .5) * o, 0, t * s, t);
+	let c = o / 2 * (a < 0 ? -1 : 1), l = _9(), u = r > .05 ? 9 : 1;
 	for (let n = 0; n < u; n++) {
 		let a = u > 1 ? Math.sin(Math.floor(i / 90) * 7.3 + n * 2.1) ** 5 * r * t * .3 : 0, o = 400 / u;
 		e.drawImage(l, 0, n * o, 400, o, c - t * s + a, -t + n * 2 * t / u, t * 2 * s, 2 * t / u + .6);
 	}
 }
-var v5 = {
+var y9 = {
 	PEEP: {
 		sky: [
 			"#101a4d",
@@ -9292,13 +9813,13 @@ var v5 = {
 		],
 		ground: "#151334",
 		still(e, t, n, r) {
-			n5(e, t, n * .7), Ex(e, t * .7, n, 210 * r, "255,190,120", .55);
+			r9(e, t, n * .7), e9(e, t * .7, n, 210 * r, "255,190,120", .55);
 			for (let [i, a] of [
 				[150, .1],
 				[104, .14],
 				[66, .2]
-			]) e.globalAlpha = a, wx(e, "#ffd9a0", t * .52, n - 58 * r, i * r);
-			e.globalAlpha = 1, wx(e, "#ffe3a6", t * .52, n - 58 * r, 44 * r);
+			]) e.globalAlpha = a, T7(e, "#ffd9a0", t * .52, n - 58 * r, i * r);
+			e.globalAlpha = 1, T7(e, "#ffe3a6", t * .52, n - 58 * r, 44 * r);
 			for (let [i, a, o] of [
 				[
 					.12,
@@ -9338,33 +9859,33 @@ var v5 = {
 						5,
 						30
 					]
-				]) wx(e, "#ffc7c0", i * t + s * o * r, n * a + c * o * r, l * o * r * 1.15, l * o * r * .6);
+				]) T7(e, "#ffc7c0", i * t + s * o * r, n * a + c * o * r, l * o * r * 1.15, l * o * r * .6);
 				e.globalAlpha = 1;
 			}
-			r5(e, "#4a2f78", t, n, 46 * r, 90 * r, 1);
+			i9(e, "#4a2f78", t, n, 46 * r, 90 * r, 1);
 			let i = t * .42;
-			Cx(e, "#221d52", i, n - 44 * r, t - i + 10, 46 * r, 8);
-			for (let a = i + 10 * r; a < t; a += 17 * r) Cx(e, "#ffcf7a66", a, n - 33 * r, 11 * r, 17 * r, 2);
-			t5(e, t * .2, n, r, () => {
-				Sx(e, "#2b2461", -10, 0, -7, -112, 7, -112, 10, 0), Sx(e, "#3a3180", -25, -134, 25, -134, 17, -110, -17, -110), Sx(e, "#9fe3ff", -21, -131, 21, -131, 16, -117, -16, -117), Cx(e, "#2b2461", -23, -141, 46, 8, 3), Tx(e, "#2b2461", 3, 0, -141, 0, -160);
+			w7(e, "#221d52", i, n - 44 * r, t - i + 10, 46 * r, 8);
+			for (let a = i + 10 * r; a < t; a += 17 * r) w7(e, "#ffcf7a66", a, n - 33 * r, 11 * r, 17 * r, 2);
+			n9(e, t * .2, n, r, () => {
+				C7(e, "#2b2461", -10, 0, -7, -112, 7, -112, 10, 0), C7(e, "#3a3180", -25, -134, 25, -134, 17, -110, -17, -110), C7(e, "#9fe3ff", -21, -131, 21, -131, 16, -117, -16, -117), w7(e, "#2b2461", -23, -141, 46, 8, 3), E7(e, "#2b2461", 3, 0, -141, 0, -160);
 			});
 		},
 		moves(e, t, n, r, { time: i, trend: a, heat: o, party: s, level: c }) {
 			let l = t + 260 * r, u = i / 42 % l - 130 * r, d = n * .62 - u / t * n * .12, f = e.createLinearGradient(u - 170 * r, 0, u - 60 * r, 0);
-			f.addColorStop(0, "#ffffff00"), f.addColorStop(1, "#ffffff55"), e.fillStyle = f, e.fillRect(u - 170 * r, d - 1, 110 * r, 5 * r), t5(e, u, d, r * .8, () => {
-				e.rotate(-.1), a5(e);
-			}), o > .03 && c5(e, () => {
+			f.addColorStop(0, "#ffffff00"), f.addColorStop(1, "#ffffff55"), e.fillStyle = f, e.fillRect(u - 170 * r, d - 1, 110 * r, 5 * r), n9(e, u, d, r * .8, () => {
+				e.rotate(-.1), o9(e);
+			}), o > .03 && l9(e, () => {
 				for (let a = 0; a < 4; a++) {
 					e.save(), e.translate(t * (.44 + a * .17), n - 40 * r), e.rotate(Math.sin(i / 1500 + a * 1.7) * .42);
 					let s = e.createLinearGradient(0, 0, 0, -n * .62);
-					s.addColorStop(0, `rgba(${a % 2 ? "255,190,120" : "140,200,255"},${Math.min(.55, o * 1.3)})`), s.addColorStop(1, "rgba(140,140,255,0)"), Sx(e, s, -3 * r, 0, -30 * r, -n * .62, 30 * r, -n * .62, 3 * r, 0), e.restore();
+					s.addColorStop(0, `rgba(${a % 2 ? "255,190,120" : "140,200,255"},${Math.min(.55, o * 1.3)})`), s.addColorStop(1, "rgba(140,140,255,0)"), C7(e, s, -3 * r, 0, -30 * r, -n * .62, 30 * r, -n * .62, 3 * r, 0), e.restore();
 				}
 			});
 			let p = t * .71, m = a >= -.05;
-			Cx(e, "#0c0a24", p - 62 * r, n - 71 * r, 124 * r, 24 * r, 4), e5(e, m ? "PEEP AIR  ON TIME" : "PEEP AIR  DELAYED", p, n - 59 * r, 14 * r, m ? "#7dffc4" : "#ff8a7a");
+			w7(e, "#0c0a24", p - 62 * r, n - 71 * r, 124 * r, 24 * r, 4), t9(e, m ? "PEEP AIR  ON TIME" : "PEEP AIR  DELAYED", p, n - 59 * r, 14 * r, m ? "#7dffc4" : "#ff8a7a");
 			for (let a = 0; a < 1 + Math.round(o * 4); a++) {
 				let [o, s] = [t * (1.05 - (i / 15e3 + $(a + 7)) % 1 * 1.1), n * (.34 + $(a + 3) * .2)];
-				wx(e, "#ffffffcc", o, s, 1.8 * r), i % 900 < 450 && Ex(e, o, s, 9 * r, a % 2 ? "255,90,90" : "120,255,190", .9);
+				T7(e, "#ffffffcc", o, s, 1.8 * r), i % 900 < 450 && e9(e, o, s, 9 * r, a % 2 ? "255,90,90" : "120,255,190", .9);
 			}
 			s < 3.2 && [
 				"255,120,190",
@@ -9372,19 +9893,19 @@ var v5 = {
 				"110,230,255"
 			].forEach((i, a) => {
 				let o = (e) => [t * (-.15 + e * .62), n * (.93 - .1 * e * e) - (a + 1) * 13 * r - e * e * n * .12], c = Math.min(s, 2.2);
-				c5(e, () => {
+				l9(e, () => {
 					for (let t = 0; t < 60; t++) {
 						let n = c - t * .017;
 						if (n < 0) break;
 						let [a, l] = o(n);
-						e.globalAlpha = (1 - t / 60) * .3 * (1 - s5(s, 2.1, 3.2)), wx(e, `rgb(${i})`, a, l, (3 + t * .2) * r);
+						e.globalAlpha = (1 - t / 60) * .3 * (1 - c9(s, 2.1, 3.2)), T7(e, `rgb(${i})`, a, l, (3 + t * .2) * r);
 					}
 				});
 				let [l, u] = o(s);
-				t5(e, l, u, r, () => Sx(e, "#fff", 13, 0, -8, -7, -4, 0, -8, 7));
-			}), i % 1400 < 700 && Ex(e, t * .2, n - 161 * r, 16 * r, "255,80,90", 1);
+				n9(e, l, u, r, () => C7(e, "#fff", 13, 0, -8, -7, -4, 0, -8, 7));
+			}), i % 1400 < 700 && e9(e, t * .2, n - 161 * r, 16 * r, "255,80,90", 1);
 			let h = 26 * r;
-			for (let a = 0; a * h < t + h; a++) wx(e, (a - Math.floor(i / 130)) % 6 == 0 ? "#fff4c4" : "#ffb03b66", a * h + 8, n + 7, 2.6 * r);
+			for (let a = 0; a * h < t + h; a++) T7(e, (a - Math.floor(i / 130)) % 6 == 0 ? "#fff4c4" : "#ffb03b66", a * h + 8, n + 7, 2.6 * r);
 		}
 	},
 	PINT: {
@@ -9401,8 +9922,8 @@ var v5 = {
 				for (let n = a % 2 ? 0 : 20 * r; n < t; n += 40 * r) e.moveTo(n, i), e.lineTo(n, i + 16 * r);
 				e.stroke();
 			}
-			Ex(e, t * .5, n * .75, 260 * r, "255,170,60", .35);
-			let i = (t, i) => t5(e, t, n, r * i, () => {
+			e9(e, t * .5, n * .75, 260 * r, "255,170,60", .35);
+			let i = (t, i) => n9(e, t, n, r * i, () => {
 				let t = e.createLinearGradient(-52, 0, 52, 0);
 				for (let [e, n] of [
 					[0, "#6b2c10"],
@@ -9412,28 +9933,28 @@ var v5 = {
 					[1, "#4f1e0a"]
 				]) t.addColorStop(e, n);
 				e.fillStyle = t, e.beginPath(), e.moveTo(-52, -18), e.lineTo(-52, -70), e.bezierCurveTo(-50, -112, -16, -112, -11, -142), e.lineTo(11, -142), e.bezierCurveTo(16, -112, 50, -112, 52, -70), e.lineTo(52, -18), e.closePath(), e.fill();
-				for (let t of [-70, -30]) Cx(e, "#3d1707", -53, t, 106, 4);
-				wx(e, "#3d1707", 0, -50, 14), wx(e, "#ffcf6a", 0, -50, 10), Tx(e, "#3d1707", 7, -34, -16, -38, 0), Tx(e, "#3d1707", 7, 34, -16, 38, 0);
+				for (let t of [-70, -30]) w7(e, "#3d1707", -53, t, 106, 4);
+				T7(e, "#3d1707", 0, -50, 14), T7(e, "#ffcf6a", 0, -50, 10), E7(e, "#3d1707", 7, -34, -16, -38, 0), E7(e, "#3d1707", 7, 34, -16, 38, 0);
 			});
-			Tx(e, "#a8561f", 9 * r, t * .21, n - 140 * r, t * .21, n - 172 * r, t * .52, n - 172 * r, t * .52, n - 116 * r), i(t * .21, 1), i(t * .52, .82);
+			E7(e, "#a8561f", 9 * r, t * .21, n - 140 * r, t * .21, n - 172 * r, t * .52, n - 172 * r, t * .52, n - 116 * r), i(t * .21, 1), i(t * .52, .82);
 		},
 		moves(e, t, n, r, { time: i, trend: a, heat: o, party: s, level: c }) {
 			let l = Math.sin(i / 173) + Math.sin(i / 61) > -1.7;
-			if (t >= 360 && c5(e, () => {
-				l && Ex(e, t * .52, n - 226 * r, 84 * r, "90,255,170", .2 + o * .25), e5(e, "SPLIT THE G", t * .52, n - 226 * r, 23 * r, l ? "#6dffb4" : "#1f5a40");
-			}), t5(e, t - 55 * r, n, r * 1.05, () => {
+			if (t >= 360 && l9(e, () => {
+				l && e9(e, t * .52, n - 226 * r, 84 * r, "90,255,170", .2 + o * .25), t9(e, "SPLIT THE G", t * .52, n - 226 * r, 23 * r, l ? "#6dffb4" : "#1f5a40");
+			}), n9(e, t - 55 * r, n, r * 1.05, () => {
 				let t = -8 - 88 * (.12 + .88 * c), n = (e) => 19 - e / 100 * 8;
-				Sx(e, "#ffffff22", -19, -4, -n(-104), -104, n(-104), -104, 19, -4), Sx(e, "#1d0b07", -18, -6, -n(t) + 2, t, n(t) - 2, t, 18, -6), Sx(e, "#7a3512", -18, -6, -n(-24) + 2, -24, n(-24) - 2, -24, 18, -6), e.globalAlpha = .8;
+				C7(e, "#ffffff22", -19, -4, -n(-104), -104, n(-104), -104, 19, -4), C7(e, "#1d0b07", -18, -6, -n(t) + 2, t, n(t) - 2, t, 18, -6), C7(e, "#7a3512", -18, -6, -n(-24) + 2, -24, n(-24) - 2, -24, 18, -6), e.globalAlpha = .8;
 				for (let n = 0; n < 12; n++) {
 					let r = (i / 1500 + $(n)) % 1;
-					wx(e, "#c98a50", ($(n + 9) - .5) * 34, -10 + r * (t + 12), 1.3);
+					T7(e, "#c98a50", ($(n + 9) - .5) * 34, -10 + r * (t + 12), 1.3);
 				}
-				e.globalAlpha = 1, Cx(e, "#fff3d6", -n(t) + 1, t - 11, n(t) * 2 - 2, 13, 5), Tx(e, "#ffcf6a", 2, -n(-58) + 2, -58, n(-58) - 2, -58), e5(e, "G", 0, -58, 24, "#ffcf6a"), Tx(e, "#ffffff77", 3, -n(-92) + 5, -92, -15, -16), Sx(e, "#d9c7b0", -20, 0, -19, -6, 19, -6, 20, 0);
+				e.globalAlpha = 1, w7(e, "#fff3d6", -n(t) + 1, t - 11, n(t) * 2 - 2, 13, 5), E7(e, "#ffcf6a", 2, -n(-58) + 2, -58, n(-58) - 2, -58), t9(e, "G", 0, -58, 24, "#ffcf6a"), E7(e, "#ffffff77", 3, -n(-92) + 5, -92, -15, -16), C7(e, "#d9c7b0", -20, 0, -19, -6, 19, -6, 20, 0);
 			}), s < 2.4) {
-				let i = s5(s, 0, .34) - s5(s, 1.7, 2.4), a = s > .34 ? Math.exp(-(s - .34) * 6) : 0, [o, c] = [t * .5, n - 118 * r];
-				for (let n of [-1, 1]) t5(e, o + n * (t * .75 * (1 - i) + 31 * r + a * 9 * r), c, r * 1.35, () => {
-					e.rotate(-n * (.34 - a * .3)), e.lineWidth = 7, e.strokeStyle = "#e8d8c4", e.beginPath(), e.arc(n * 23, 0, 14, 0, Math.PI * 2), e.stroke(), Cx(e, "#e8d8c4", -24, -34, 48, 70, 6), Cx(e, "#d98a1e", -19, -20, 38, 50, 4);
-					for (let t of [-9, 4]) Cx(e, "#ffb84a", t, -14, 5, 38, 2);
+				let i = c9(s, 0, .34) - c9(s, 1.7, 2.4), a = s > .34 ? Math.exp(-(s - .34) * 6) : 0, [o, c] = [t * .5, n - 118 * r];
+				for (let n of [-1, 1]) n9(e, o + n * (t * .75 * (1 - i) + 31 * r + a * 9 * r), c, r * 1.35, () => {
+					e.rotate(-n * (.34 - a * .3)), e.lineWidth = 7, e.strokeStyle = "#e8d8c4", e.beginPath(), e.arc(n * 23, 0, 14, 0, Math.PI * 2), e.stroke(), w7(e, "#e8d8c4", -24, -34, 48, 70, 6), w7(e, "#d98a1e", -19, -20, 38, 50, 4);
+					for (let t of [-9, 4]) w7(e, "#ffb84a", t, -14, 5, 38, 2);
 					for (let [t, n, r] of [
 						[
 							-17,
@@ -9450,18 +9971,18 @@ var v5 = {
 							-32,
 							11
 						]
-					]) wx(e, "#fffaf0", t, n, r);
+					]) T7(e, "#fffaf0", t, n, r);
 				});
 				let l = s - .3;
 				if (l > 0) for (let t = 0; t < 34; t++) {
 					let n = -Math.PI * (.08 + $(t) * .84), i = (120 + $(t + 50) * 210) * r;
-					e.globalAlpha = Math.max(0, 1 - l / 1.5), wx(e, t % 3 ? "#ffc65c" : "#fffaf0", o + Math.cos(n) * i * l, c - 45 * r + Math.sin(n) * i * l + 260 * r * l * l, (2.5 + $(t + 80) * 5) * r);
+					e.globalAlpha = Math.max(0, 1 - l / 1.5), T7(e, t % 3 ? "#ffc65c" : "#fffaf0", o + Math.cos(n) * i * l, c - 45 * r + Math.sin(n) * i * l + 260 * r * l * l, (2.5 + $(t + 80) * 5) * r);
 				}
 				e.globalAlpha = 1;
 			}
 			for (let a = 0; a < 5; a++) {
 				let o = (i / 3600 + a / 5) % 1;
-				e.globalAlpha = .16 * Math.sin(o * Math.PI), wx(e, "#ffe6c4", t * .21 + Math.sin(o * 5 + a) * 10 * r, n - 175 * r - o * 90 * r, (9 + o * 22) * r);
+				e.globalAlpha = .16 * Math.sin(o * Math.PI), T7(e, "#ffe6c4", t * .21 + Math.sin(o * 5 + a) * 10 * r, n - 175 * r - o * 90 * r, (9 + o * 22) * r);
 			}
 			for (let a = 0; a < 22 + o * 60; a++) {
 				let o = (i / (4200 + $(a) * 3800) + $(a + 30)) % 1;
@@ -9478,20 +9999,20 @@ var v5 = {
 		],
 		ground: "#6e2413",
 		still(e, t, n, r) {
-			n5(e, t, n * .6, 7), Ex(e, t * .5, n - 50 * r, 190 * r, "255,220,130", .7), wx(e, "#ffd06a", t * .5, n - 48 * r, 56 * r);
-			let i = (t, i, a, o) => t5(e, t, n, r * i, () => {
-				Sx(e, a, -150, 0, -132, -44, -104, -66, -30, -76, 48, -72, 104, -58, 134, -28, 150, 0);
+			r9(e, t, n * .6, 7), e9(e, t * .5, n - 50 * r, 190 * r, "255,220,130", .7), T7(e, "#ffd06a", t * .5, n - 48 * r, 56 * r);
+			let i = (t, i, a, o) => n9(e, t, n, r * i, () => {
+				C7(e, a, -150, 0, -132, -44, -104, -66, -30, -76, 48, -72, 104, -58, 134, -28, 150, 0);
 				for (let t of [
 					-96,
 					-58,
 					-14,
 					34,
 					78
-				]) Tx(e, o, 5, t, -56, t - 8, -18);
+				]) E7(e, o, 5, t, -56, t - 8, -18);
 			});
 			i(t * .8, 1.15, "#a03a26", "#7c2a1c"), i(t * .04, .62, "#86301f", "#692417");
 			let a = t * .5;
-			Sx(e, "#4a1a2c", a - 20 * r, n, a - 8 * r, n - 52 * r, t, n - 74 * r, t, n), Sx(e, "#fbeeda", a - 20 * r, n - 66 * r, t, n - 98 * r, t, n - 91 * r, a - 16 * r, n - 60 * r);
+			C7(e, "#4a1a2c", a - 20 * r, n, a - 8 * r, n - 52 * r, t, n - 74 * r, t, n), C7(e, "#fbeeda", a - 20 * r, n - 66 * r, t, n - 98 * r, t, n - 91 * r, a - 16 * r, n - 60 * r);
 			let o = [
 				"#ffcf5a",
 				"#ff7aa8",
@@ -9502,29 +10023,29 @@ var v5 = {
 			];
 			for (let i = 0; i < 4; i++) for (let s = a - 6 * r, c = i * 40; s < t; s += 9 * r, c++) {
 				let l = n - (22 + i * 11) * r - (s - a) / (t - a) * 12 * r;
-				wx(e, o[Math.floor($(c) * 6)], s + i % 2 * 4 * r, l, 4 * r, 4.5 * r), wx(e, "#d99a6c", s + i % 2 * 4 * r, l - 6 * r, 2.7 * r);
+				T7(e, o[Math.floor($(c) * 6)], s + i % 2 * 4 * r, l, 4 * r, 4.5 * r), T7(e, "#d99a6c", s + i % 2 * 4 * r, l - 6 * r, 2.7 * r);
 			}
-			t5(e, t * .24, n, r, () => {
-				Cx(e, "#3a1424", -46, -112, 6, 114), Cx(e, "#3a1424", 40, -112, 6, 114);
-				for (let t = 0; t < 12; t++) for (let n = 0; n < 3; n++) Cx(e, (t + n) % 2 ? "#fbeeda" : "#26101c", -48 + t * 8, -122 + n * 8, 8, 8);
+			n9(e, t * .24, n, r, () => {
+				w7(e, "#3a1424", -46, -112, 6, 114), w7(e, "#3a1424", 40, -112, 6, 114);
+				for (let t = 0; t < 12; t++) for (let n = 0; n < 3; n++) w7(e, (t + n) % 2 ? "#fbeeda" : "#26101c", -48 + t * 8, -122 + n * 8, 8, 8);
 			});
-			for (let i of [-17, -7]) Cx(e, "#fbeedaaa", 0, n + i * r, t, 3 * r);
-			for (let i = 6; i < t; i += 46 * r) Cx(e, "#fbeedaaa", i, n - 19 * r, 4 * r, 21 * r);
+			for (let i of [-17, -7]) w7(e, "#fbeedaaa", 0, n + i * r, t, 3 * r);
+			for (let i = 6; i < t; i += 46 * r) w7(e, "#fbeedaaa", i, n - 19 * r, 4 * r, 21 * r);
 		},
 		moves(e, t, n, r, { time: i, trend: a, heat: o, party: s, level: c }) {
-			c5(e, () => {
+			l9(e, () => {
 				let a = 3 + o * 12 + (s < 2.5 ? 34 : 0);
 				for (let s = 0; s < a; s++) {
 					let a = i / 260 + $(s) * 9;
 					if (a % 9 > .7 + o * 1.6) continue;
 					let c = s + Math.floor(a / 9) * 13;
-					Ex(e, t * (.52 + $(c) * .46), n - (24 + $(c + 5) * 46) * r, 17 * r, "255,255,240", 1);
+					e9(e, t * (.52 + $(c) * .46), n - (24 + $(c + 5) * 46) * r, 17 * r, "255,255,240", 1);
 				}
 			});
 			for (let a = 0; a < Math.round(o * 60); a++) {
 				let o = (i / (3e3 + $(a) * 2600) + $(a + 11)) % 1;
-				e.globalAlpha = Math.sin(o * Math.PI), t5(e, t * $(a + 30) + Math.sin(o * 9 + a) * 9 * r, n * (.4 + o * .62), r, () => {
-					e.scale(1, Math.cos(i / 130 + a)), Cx(e, [
+				e.globalAlpha = Math.sin(o * Math.PI), n9(e, t * $(a + 30) + Math.sin(o * 9 + a) * 9 * r, n * (.4 + o * .62), r, () => {
+					e.scale(1, Math.cos(i / 130 + a)), w7(e, [
 						"#ff7aa8",
 						"#ffe45a",
 						"#6fd8c0",
@@ -9534,20 +10055,20 @@ var v5 = {
 			}
 			if (e.globalAlpha = 1, s < 2.3) {
 				let i = s / 2.3, [a, o] = [t * (-.2 + i * 1.4), n - Math.sin(i * Math.PI) * n * .42];
-				c5(e, () => Ex(e, a, o - 60 * r, 130 * r, "255,214,90", .55));
+				l9(e, () => e9(e, a, o - 60 * r, 130 * r, "255,214,90", .55));
 				for (let a = 0; a < 70; a++) {
 					let o = a * .007;
 					if (i < o) break;
 					let s = i - o;
-					e.globalAlpha = (1 - a / 70) * .9, Cx(e, [
+					e.globalAlpha = (1 - a / 70) * .9, w7(e, [
 						"#ff7aa8",
 						"#ffe45a",
 						"#6fd8c0",
 						"#8fb4ff"
 					][a % 4], t * (-.2 + s * 1.4) - 34 * r, n - Math.sin(s * Math.PI) * n * .42 - (20 + $(a) * 60) * r + a * 2, 8 * r, 5 * r, 1);
 				}
-				e.globalAlpha = 1, t5(e, a, o, r * 1.9, () => {
-					e.rotate((i - .5) * .5), o5(e, "#ffc23a", "1", .4), Sx(e, "#fff3b0", 10, -80, 8, -92, 14, -86, 18, -95, 22, -86, 28, -92, 26, -80);
+				e.globalAlpha = 1, n9(e, a, o, r * 1.9, () => {
+					e.rotate((i - .5) * .5), s9(e, "#ffc23a", "1", .4), C7(e, "#fff3b0", 10, -80, 8, -92, 14, -86, 18, -95, 22, -86, 28, -92, 26, -80);
 				});
 			}
 			[
@@ -9571,8 +10092,8 @@ var v5 = {
 				]
 			].forEach(([a, o, s, c], l) => {
 				let u = t + 140 * r, d = (i / c + s * u) % u - 70 * r, f = Math.abs(Math.sin(i / 230 + l * 1.3));
-				for (let t = 0; t < 3; t++) e.globalAlpha = .24 * (1 - t / 3), wx(e, "#ffb07a", d - (26 + t * 13) * r, n + (5 - t * 4) * r, (5 + t * 4) * r);
-				e.globalAlpha = .3, wx(e, "#2a0a0a", d, n + 9 * r, (24 - f * 8) * r, 4 * r), e.globalAlpha = 1, t5(e, d, n + (6 + l) * r, r * .95, () => o5(e, a, o, f));
+				for (let t = 0; t < 3; t++) e.globalAlpha = .24 * (1 - t / 3), T7(e, "#ffb07a", d - (26 + t * 13) * r, n + (5 - t * 4) * r, (5 + t * 4) * r);
+				e.globalAlpha = .3, T7(e, "#2a0a0a", d, n + 9 * r, (24 - f * 8) * r, 4 * r), e.globalAlpha = 1, n9(e, d, n + (6 + l) * r, r * .95, () => s9(e, a, o, f));
 			});
 		}
 	},
@@ -9584,30 +10105,30 @@ var v5 = {
 		],
 		ground: "#221a26",
 		still(e, t, n, r) {
-			n5(e, t, n, 3);
+			r9(e, t, n, 3);
 			let [i, a] = [t * .74, n - 178 * r];
-			Ex(e, i, a, 110 * r, "255,240,200", .4), wx(e, "#f3e6c0", i, a, 47 * r), wx(e, "#dfcfa4", i - 14 * r, a - 10 * r, 9 * r), wx(e, "#dfcfa4", i + 17 * r, a + 14 * r, 6 * r), r5(e, "#2a2c52", t, n, 74 * r, 70 * r, 4), t5(e, i, n, r, () => {
-				Sx(e, "#151227", -78, 0, -50, -46, -34, -88, -6, -124, 22, -126, 40, -92, 62, -50, 86, 0), e.translate(0, -124), Sx(e, "#151227", -30, 2, -26, -24, -8, -38, 4, -50, 0, -64, 10, -60, 30, -84, 34, -76, 24, -56, 22, -40, 24, 2, 16, 2, 13, -20, 6, 2), Tx(e, "#151227", 9, -26, -4, -44, 0, -50, -14);
-			}), t5(e, t * .42, n, r, () => {
-				Sx(e, "#b98a35", -34, 0, -28, -20, -14, -9, -4, -30, 8, -8, 20, -17, 32, 0);
-				for (let t = 0; t < 9; t++) Tx(e, "#dcb155", 2, -28 + t * 7, -2, -34 + t * 8, -12 - $(t) * 14);
-			}), t5(e, t * .12, n, r, () => {
-				Cx(e, "#e0a21c", -26, -36, 50, 26, 5), Cx(e, "#ffe7a8", 4, -32, 15, 13, 2), Cx(e, "#1a1420", -34, -12, 68, 14, 7);
+			e9(e, i, a, 110 * r, "255,240,200", .4), T7(e, "#f3e6c0", i, a, 47 * r), T7(e, "#dfcfa4", i - 14 * r, a - 10 * r, 9 * r), T7(e, "#dfcfa4", i + 17 * r, a + 14 * r, 6 * r), i9(e, "#2a2c52", t, n, 74 * r, 70 * r, 4), n9(e, i, n, r, () => {
+				C7(e, "#151227", -78, 0, -50, -46, -34, -88, -6, -124, 22, -126, 40, -92, 62, -50, 86, 0), e.translate(0, -124), C7(e, "#151227", -30, 2, -26, -24, -8, -38, 4, -50, 0, -64, 10, -60, 30, -84, 34, -76, 24, -56, 22, -40, 24, 2, 16, 2, 13, -20, 6, 2), E7(e, "#151227", 9, -26, -4, -44, 0, -50, -14);
+			}), n9(e, t * .42, n, r, () => {
+				C7(e, "#b98a35", -34, 0, -28, -20, -14, -9, -4, -30, 8, -8, 20, -17, 32, 0);
+				for (let t = 0; t < 9; t++) E7(e, "#dcb155", 2, -28 + t * 7, -2, -34 + t * 8, -12 - $(t) * 14);
+			}), n9(e, t * .12, n, r, () => {
+				w7(e, "#e0a21c", -26, -36, 50, 26, 5), w7(e, "#ffe7a8", 4, -32, 15, 13, 2), w7(e, "#1a1420", -34, -12, 68, 14, 7);
 				for (let t of [
 					-24,
 					-8,
 					8,
 					24
-				]) wx(e, "#55506a", t, -5, 5);
-				Tx(e, "#e0a21c", 6, -4, -34, 64, -190), Tx(e, "#e0a21c", 3, 12, -34, 72, -186);
-				for (let t = .1; t < .95; t += .12) Tx(e, "#e0a21c", 2, -4 + 68 * t, -34 - 156 * t, 12 + 60 * t, -34 - 152 * (t + .06));
+				]) T7(e, "#55506a", t, -5, 5);
+				E7(e, "#e0a21c", 6, -4, -34, 64, -190), E7(e, "#e0a21c", 3, 12, -34, 72, -186);
+				for (let t = .1; t < .95; t += .12) E7(e, "#e0a21c", 2, -4 + 68 * t, -34 - 156 * t, 12 + 60 * t, -34 - 152 * (t + .06));
 			});
-			for (let i = -10; i < t; i += 20 * r) Sx(e, Math.round(i / (20 * r)) & 1 ? "#2b2130" : "#c99a1a", i, n + 12 * r, i + 20 * r, n + 12 * r, i + 13 * r, n + 21 * r, i - 7 * r, n + 21 * r);
+			for (let i = -10; i < t; i += 20 * r) C7(e, Math.round(i / (20 * r)) & 1 ? "#2b2130" : "#c99a1a", i, n + 12 * r, i + 20 * r, n + 12 * r, i + 13 * r, n + 21 * r, i - 7 * r, n + 21 * r);
 		},
 		moves(e, t, n, r, { time: i, trend: a, heat: o, party: s, level: c }) {
 			let [l, u] = [t * .74, n - 178 * r];
-			if (c5(e, () => {
-				Ex(e, t * .74, n - 178 * r, (120 + o * 130) * r, "255,190,70", o * .75), Ex(e, l + 17 * r, u + 1 * r, (7 + o * 9) * r, o > .1 ? "255,214,80" : "255,90,80", 1), e.lineWidth = 2.5 * r;
+			if (l9(e, () => {
+				e9(e, t * .74, n - 178 * r, (120 + o * 130) * r, "255,190,70", o * .75), e9(e, l + 17 * r, u + 1 * r, (7 + o * 9) * r, o > .1 ? "255,214,80" : "255,90,80", 1), e.lineWidth = 2.5 * r;
 				for (let t = 0; t < 3; t++) {
 					let n = (i / 2600 + t / 3) % 1;
 					e.strokeStyle = `rgba(255,240,200,${(.16 + o * .35) * (1 - n)})`, e.beginPath(), e.arc(l + 32 * r, u - 34 * r, (8 + n * 70) * r, -1.5, .15), e.stroke();
@@ -9616,32 +10137,32 @@ var v5 = {
 				let o = (i / 900 + $(n)) % 1;
 				e.globalAlpha = Math.min(.5, -a) * Math.sin(o * Math.PI);
 				let [s, c] = [l - o * t * .7, u + ($(n + 4) - .3) * 120 * r];
-				Tx(e, "#dfe6ff", 2.5 * r, s, c, s + 40 * r, c - 3 * r, s + 58 * r, c + 3 * r);
+				E7(e, "#dfe6ff", 2.5 * r, s, c, s + 40 * r, c - 3 * r, s + 58 * r, c + 3 * r);
 			}
 			e.globalAlpha = 1;
-			let d = t * .93, f = s < 3 ? s5(s, 2.4, 3) : 1;
-			if (f > 0 && t5(e, d, n, r, () => {
-				e.scale(1, f), Cx(e, "#8c3b30", -32, -58, 64, 60);
-				for (let t = 0; t < 6; t++) for (let n = 0; n < 4; n++) Cx(e, "#6b2a24", -31 + n * 16 + t % 2 * 6, -56 + t * 10, 8, 2);
-				Sx(e, "#4a2028", -42, -56, 0, -90, 42, -56), Cx(e, "#ffcf7a", -20, -44, 15, 16, 2), Cx(e, "#2a1420", 6, -34, 17, 36, 2);
+			let d = t * .93, f = s < 3 ? c9(s, 2.4, 3) : 1;
+			if (f > 0 && n9(e, d, n, r, () => {
+				e.scale(1, f), w7(e, "#8c3b30", -32, -58, 64, 60);
+				for (let t = 0; t < 6; t++) for (let n = 0; n < 4; n++) w7(e, "#6b2a24", -31 + n * 16 + t % 2 * 6, -56 + t * 10, 8, 2);
+				C7(e, "#4a2028", -42, -56, 0, -90, 42, -56), w7(e, "#ffcf7a", -20, -44, 15, 16, 2), w7(e, "#2a1420", 6, -34, 17, 36, 2);
 			}), s < 2.2) {
-				c5(e, () => Ex(e, d, n - 40 * r, 170 * r, "255,190,90", Math.max(0, .9 - s * 2.4)));
-				for (let t = 0; t < 12; t++) e.globalAlpha = .5 * (1 - s5(s, .5, 2)), wx(e, t % 2 ? "#d8b59a" : "#a98a86", d + ($(t) - .62) * 230 * r * (1 - Math.exp(-s * 2.4)), n - $(t + 9) * 80 * r * (1 - Math.exp(-s * 2)), (10 + s * 13 + $(t + 3) * 9) * r);
+				l9(e, () => e9(e, d, n - 40 * r, 170 * r, "255,190,90", Math.max(0, .9 - s * 2.4)));
+				for (let t = 0; t < 12; t++) e.globalAlpha = .5 * (1 - c9(s, .5, 2)), T7(e, t % 2 ? "#d8b59a" : "#a98a86", d + ($(t) - .62) * 230 * r * (1 - Math.exp(-s * 2.4)), n - $(t + 9) * 80 * r * (1 - Math.exp(-s * 2)), (10 + s * 13 + $(t + 3) * 9) * r);
 				for (let t = 0; t < 40; t++) {
 					let i = ($(t + 20) - .72) * 380 * r, a = -(130 + $(t + 70) * 330) * r, o = n - 34 * r + a * s + 330 * r * s * s;
-					o > n + 14 * r || (e.globalAlpha = 1, t5(e, d + i * s, o, r, () => {
-						e.rotate(s * (4 + $(t) * 8) + t), Cx(e, t % 3 ? "#c4553f" : "#8c3b30", -7, -4, 14, 8, 1);
+					o > n + 14 * r || (e.globalAlpha = 1, n9(e, d + i * s, o, r, () => {
+						e.rotate(s * (4 + $(t) * 8) + t), w7(e, t % 3 ? "#c4553f" : "#8c3b30", -7, -4, 14, 8, 1);
 					}));
 				}
 				e.globalAlpha = 1;
 			}
 			let p = t * .12 + 66 * r, m = n - 189 * r, h = Math.sin(i / 950) * (.46 + o * .3) + (s < .8 ? Math.sin(s * 8) * (.8 - s) * 1.3 : 0);
-			t5(e, p, m, r, () => {
-				e.rotate(-h), Tx(e, "#0e0b18", 3, 0, 0, 0, 112), wx(e, "#0e0b18", 0, 128, 21), wx(e, "#3d3a58", -6, 121, 7);
+			n9(e, p, m, r, () => {
+				e.rotate(-h), E7(e, "#0e0b18", 3, 0, 0, 0, 112), T7(e, "#0e0b18", 0, 128, 21), T7(e, "#3d3a58", -6, 121, 7);
 			});
 			for (let a = 0; a < 6; a++) {
 				let o = (i / (Math.PI * 950) + a * .04) % 1;
-				e.globalAlpha = .22 * (1 - o), wx(e, "#d8b59a", t * .42 + ($(a) - .5) * 70 * r * (.5 + o), n - o * 34 * r, (5 + o * 15) * r);
+				e.globalAlpha = .22 * (1 - o), T7(e, "#d8b59a", t * .42 + ($(a) - .5) * 70 * r * (.5 + o), n - o * 34 * r, (5 + o * 15) * r);
 			}
 			e.globalAlpha = 1;
 		}
@@ -9654,9 +10175,9 @@ var v5 = {
 		],
 		ground: "#1c3142",
 		still(e, t, n, r, i) {
-			n5(e, t, n, 11), wx(e, "#fff2cc", t * .86, n - 215 * r, 17 * r), Ex(e, t * .86, n - 215 * r, 60 * r, "255,240,200", .4), r5(e, "#4d4a86", t, n, 78 * r, 120 * r, 2);
-			for (let i = -10, a = 0; i < t + 20; i += 17 * r, a++) i5(e, "#22335a", i, n, (76 + $(a) * 58) * r);
-			for (let i = -4, a = 0; i < t + 20; i += 27 * r, a++) (i < t * .1 || i > t * .68) && i5(e, "#182746", i, n + 3, (100 + $(a + 20) * 60) * r);
+			r9(e, t, n, 11), T7(e, "#fff2cc", t * .86, n - 215 * r, 17 * r), e9(e, t * .86, n - 215 * r, 60 * r, "255,240,200", .4), i9(e, "#4d4a86", t, n, 78 * r, 120 * r, 2);
+			for (let i = -10, a = 0; i < t + 20; i += 17 * r, a++) a9(e, "#22335a", i, n, (76 + $(a) * 58) * r);
+			for (let i = -4, a = 0; i < t + 20; i += 27 * r, a++) (i < t * .1 || i > t * .68) && a9(e, "#182746", i, n + 3, (100 + $(a + 20) * 60) * r);
 			if (i) {
 				let a = Math.min(t * .66, 290 * r);
 				e.drawImage(i, t * .38 - a / 2, n - a * .645, a, a * .7);
@@ -9666,14 +10187,14 @@ var v5 = {
 			e.fillStyle = "#23462f", e.beginPath(), e.moveTo(0, n - 4 * r);
 			for (let i = 0; i <= t + 6; i += 6) e.lineTo(i, n - (3 + $(i) * 5) * r);
 			e.lineTo(t + 6, n + 8 * r), e.lineTo(0, n + 8 * r), e.fill();
-			for (let i = 0, a = 0; i < t + 10; i += (11 + $(a) * 9) * r, a++) wx(e, [
+			for (let i = 0, a = 0; i < t + 10; i += (11 + $(a) * 9) * r, a++) T7(e, [
 				"#5a5f78",
 				"#474b64",
 				"#6b6f86"
 			][a % 3], i, n + 9 * r, (8 + $(a + 5) * 5) * r, (4 + $(a + 9) * 3) * r);
 		},
 		moves(e, t, n, r, { time: i, trend: a, heat: o, party: s, level: c }) {
-			c5(e, () => {
+			l9(e, () => {
 				let a = 5 * r;
 				for (let s = 0; s < 2; s++) {
 					let c = e.createLinearGradient(0, -1, 0, 0);
@@ -9687,16 +10208,16 @@ var v5 = {
 			let l = Math.min(t * .66, 290 * r), u = l / 314, [d, f] = [t * .38 - l / 2, n - l * .645 + l * .7], p = (e, t) => [d + (e + 164) * u, f - (15 - t) * u];
 			for (let t = 0; t < 5; t++) {
 				let n = (i / 4200 + t / 5) % 1, [a, o] = p(66, -146);
-				e.globalAlpha = .24 * Math.sin(n * Math.PI), wx(e, "#e6e2ff", a + Math.sin(n * 4 + t) * 7 * r + n * 24 * r, o - n * 66 * r, (3 + n * 13) * r);
+				e.globalAlpha = .24 * Math.sin(n * Math.PI), T7(e, "#e6e2ff", a + Math.sin(n * 4 + t) * 7 * r + n * 24 * r, o - n * 66 * r, (3 + n * 13) * r);
 			}
 			e.globalAlpha = 1;
 			let [m, h] = p(-128, -44), [g, _] = p(128, -44), v = (e) => [m + (g - m) * e, h + (_ - h) * e + Math.abs(Math.sin(e * Math.PI * 4)) * 8 * r];
 			e.strokeStyle = "#1a1430", e.lineWidth = 1.5, e.beginPath();
 			for (let t = 0; t <= 40; t++) e.lineTo(...v(t / 40));
-			e.stroke(), c5(e, () => {
+			e.stroke(), l9(e, () => {
 				for (let t = 0; t < 17; t++) {
 					let n = (t + Math.floor(i / 240)) % 4 == 0, [a, s] = v((t + .5) / 17);
-					Ex(e, a, s + 2, (n ? 11 + o * 7 : 6) * r, [
+					e9(e, a, s + 2, (n ? 11 + o * 7 : 6) * r, [
 						"255,120,150",
 						"255,226,110",
 						"110,240,200",
@@ -9705,8 +10226,8 @@ var v5 = {
 				}
 			});
 			let y = o >= .25;
-			if (t5(e, t * .87, n, r, () => {
-				Cx(e, "#5c3a26", -3, -72, 6, 76), y && s < 1 && e.rotate(Math.sin(s * 22) * .12 * (1 - s)), Cx(e, y ? "#5fd0b4" : "#f3ead6", -31, -72, 62, 36, 3), y ? e5(e, "SOLD!", 0, -54, 23, "#0d2b26") : (e5(e, "FOR SALE", 0, -60, 14, "#c03040"), e5(e, "as is", 0, -45, 11, "#2b2140"));
+			if (n9(e, t * .87, n, r, () => {
+				w7(e, "#5c3a26", -3, -72, 6, 76), y && s < 1 && e.rotate(Math.sin(s * 22) * .12 * (1 - s)), w7(e, y ? "#5fd0b4" : "#f3ead6", -31, -72, 62, 36, 3), y ? t9(e, "SOLD!", 0, -54, 23, "#0d2b26") : (t9(e, "FOR SALE", 0, -60, 14, "#c03040"), t9(e, "as is", 0, -45, 11, "#2b2140"));
 			}), s < 3) for (let [i, [a, o, c]] of [
 				[
 					.2,
@@ -9734,15 +10255,15 @@ var v5 = {
 					"190,140,255"
 				]
 			].entries()) {
-				l5(e, t * a, n * o, 84 * r, s - i * .28, c);
+				u9(e, t * a, n * o, 84 * r, s - i * .28, c);
 				let l = s - i * .28;
-				l > 0 && l < 1 && c5(e, () => Ex(e, t * a, n + 24 * r, 60 * r, c, .35 * (1 - l)));
+				l > 0 && l < 1 && l9(e, () => e9(e, t * a, n + 24 * r, 60 * r, c, .35 * (1 - l)));
 			}
 			for (let a = 0; a < 12; a++) {
 				let o = (i / 5200 + $(a)) % 1;
-				e.globalAlpha = .35 * Math.sin(o * Math.PI), Cx(e, "#ffd9c4", $(a + 20) * t + o * 26, n + (17 + $(a + 40) * 34) * r, (16 + $(a) * 30) * r, 2);
+				e.globalAlpha = .35 * Math.sin(o * Math.PI), w7(e, "#ffd9c4", $(a + 20) * t + o * 26, n + (17 + $(a + 40) * 34) * r, (16 + $(a) * 30) * r, 2);
 			}
-			for (let a = 0; a < 9; a++) e.globalAlpha = .5 + .5 * Math.sin(i / 420 + a * 2), wx(e, "#fff2a0", $(a + 60) * t + Math.sin(i / 1300 + a) * 14, n - (10 + $(a + 70) * 80) * r + Math.cos(i / 1e3 + a * 2) * 9, 1.8 * r);
+			for (let a = 0; a < 9; a++) e.globalAlpha = .5 + .5 * Math.sin(i / 420 + a * 2), T7(e, "#fff2a0", $(a + 60) * t + Math.sin(i / 1300 + a) * 14, n - (10 + $(a + 70) * 80) * r + Math.cos(i / 1e3 + a * 2) * 9, 1.8 * r);
 			e.globalAlpha = 1;
 		}
 	},
@@ -9754,16 +10275,16 @@ var v5 = {
 		],
 		ground: "#070418",
 		still(e, t, n, r) {
-			c5(e, () => {
-				Ex(e, t * .1, n * .42, 210 * r, "40,120,255", .3), Ex(e, t * .95, n * .36, 230 * r, "255,60,190", .26), Ex(e, t * .5, n, 300 * r, "255,90,200", .5);
-			}), n5(e, t, n * 1.25, 5);
+			l9(e, () => {
+				e9(e, t * .1, n * .42, 210 * r, "40,120,255", .3), e9(e, t * .95, n * .36, 230 * r, "255,60,190", .26), e9(e, t * .5, n, 300 * r, "255,90,200", .5);
+			}), r9(e, t, n * 1.25, 5);
 			for (let [i, a] of [[0, .4], [1, 1]]) {
 				let o = (i ? 31 : 23) * r;
 				for (let s = -4 * r, c = i * 50; s < t; s += o, c++) {
 					let l = (20 + (Math.abs((s + o / 2) / t - .5) * 2) ** 1.5 * (i ? 104 : 150) + $(c + 3) * 40) * r, u = o - (i ? 9 : 5) * r, d = $(c + 31) > .4, f = d ? "#2effb0" : "#ff3d86";
 					e.globalAlpha = a;
 					let p = e.createLinearGradient(0, n - l, 0, n);
-					if (p.addColorStop(0, d ? "#0f6a5c" : "#7a1747"), p.addColorStop(1, "#0c0628"), Tx(e, f, 2 * r, s + u / 2, n - l - 17 * r, s + u / 2, n - l), Cx(e, p, s, n - l, u, l + 2, 3 * r), e.strokeStyle = f, e.lineWidth = 1.6, e.beginPath(), e.roundRect(s, n - l, u, l + 6, 3 * r), e.stroke(), i) for (let t = n - l + 8 * r; t < n - 6 * r; t += 9 * r) for (let n = 0; n < 2; n++) $(c * 13 + t + n) > .45 && Cx(e, d ? "#b6ffe6aa" : "#ffc4dcaa", s + (4 + n * 9) * r, t, 5 * r, 3.5 * r);
+					if (p.addColorStop(0, d ? "#0f6a5c" : "#7a1747"), p.addColorStop(1, "#0c0628"), E7(e, f, 2 * r, s + u / 2, n - l - 17 * r, s + u / 2, n - l), w7(e, p, s, n - l, u, l + 2, 3 * r), e.strokeStyle = f, e.lineWidth = 1.6, e.beginPath(), e.roundRect(s, n - l, u, l + 6, 3 * r), e.stroke(), i) for (let t = n - l + 8 * r; t < n - 6 * r; t += 9 * r) for (let n = 0; n < 2; n++) $(c * 13 + t + n) > .45 && w7(e, d ? "#b6ffe6aa" : "#ffc4dcaa", s + (4 + n * 9) * r, t, 5 * r, 3.5 * r);
 				}
 			}
 			e.globalAlpha = 1;
@@ -9777,17 +10298,17 @@ var v5 = {
 			}
 			e.globalAlpha = 1;
 			let d = t + 300 * r, f = t + 130 * r - i / 34 % d, p = n * .47 + Math.sin(i / 1500) * 9 * r;
-			c5(e, () => t5(e, f, p, r * .82, () => {
+			l9(e, () => n9(e, f, p, r * .82, () => {
 				let t = Math.sin(i / 420) * 9;
-				Ex(e, 0, 0, 100, "60,170,255", .22), e.strokeStyle = "#6fd6ff", e.fillStyle = "#1f5fd033", e.lineWidth = 2.6, e.lineJoin = "round", e.beginPath(), e.moveTo(-62, 4), e.bezierCurveTo(-60, -30, -8, -36, 30, -14), e.bezierCurveTo(48, -6, 58, -4 + t / 2, 70, -8 + t), e.bezierCurveTo(74, -22 + t, 84, -28 + t, 94, -26 + t), e.bezierCurveTo(90, -14 + t, 84, -8 + t, 80, -3 + t), e.bezierCurveTo(88, 2 + t, 92, 8 + t, 92, 16 + t), e.bezierCurveTo(80, 14 + t, 72, 8 + t, 66, 2 + t), e.bezierCurveTo(40, 22, -4, 30, -36, 24), e.bezierCurveTo(-52, 21, -62, 16, -62, 4), e.fill(), e.stroke(), e.beginPath();
+				e9(e, 0, 0, 100, "60,170,255", .22), e.strokeStyle = "#6fd6ff", e.fillStyle = "#1f5fd033", e.lineWidth = 2.6, e.lineJoin = "round", e.beginPath(), e.moveTo(-62, 4), e.bezierCurveTo(-60, -30, -8, -36, 30, -14), e.bezierCurveTo(48, -6, 58, -4 + t / 2, 70, -8 + t), e.bezierCurveTo(74, -22 + t, 84, -28 + t, 94, -26 + t), e.bezierCurveTo(90, -14 + t, 84, -8 + t, 80, -3 + t), e.bezierCurveTo(88, 2 + t, 92, 8 + t, 92, 16 + t), e.bezierCurveTo(80, 14 + t, 72, 8 + t, 66, 2 + t), e.bezierCurveTo(40, 22, -4, 30, -36, 24), e.bezierCurveTo(-52, 21, -62, 16, -62, 4), e.fill(), e.stroke(), e.beginPath();
 				for (let t of [
 					0,
 					6,
 					12
 				]) e.moveTo(-58 + t, 10 + t * .5), e.lineTo(-14 + t, 12 + t * .6);
-				e.moveTo(-14, 18), e.bezierCurveTo(-8, 34, 4, 40, 14, 40), e.bezierCurveTo(14, 30, 8, 22, 2, 18), e.stroke(), wx(e, "#fff", -40, -4, 3);
-			})), c5(e, () => {
-				Ex(e, c, u, l * (2.3 + o), "255,180,60", .42 + o * .3), e.save(), e.translate(c, u), e.rotate(i / 4200);
+				e.moveTo(-14, 18), e.bezierCurveTo(-8, 34, 4, 40, 14, 40), e.bezierCurveTo(14, 30, 8, 22, 2, 18), e.stroke(), T7(e, "#fff", -40, -4, 3);
+			})), l9(e, () => {
+				e9(e, c, u, l * (2.3 + o), "255,180,60", .42 + o * .3), e.save(), e.translate(c, u), e.rotate(i / 4200);
 				let t = e.createRadialGradient(0, 0, l * .8, 0, 0, l * (2.6 + o * 1.4));
 				t.addColorStop(0, `rgba(255,206,100,${.2 + o * .2})`), t.addColorStop(1, "rgba(255,120,220,0)"), e.fillStyle = t, e.beginPath();
 				for (let t = 0; t < 12; t++) {
@@ -9808,36 +10329,36 @@ var v5 = {
 					let [i, a] = [m(n), m(n + 1)];
 					if (i.near >= 0 !== t) continue;
 					let o = (7 + i.near * 2.6) * r;
-					e.globalAlpha = .65 + i.near * .35, Tx(e, "#58e6ff", 1.8 * r, i.px, i.py, a.px, a.py), Sx(e, "#1c86c9", i.px - o, i.py - o * .5, i.px, i.py, i.px, i.py + o, i.px - o, i.py + o * .5), Sx(e, "#0f5aa0", i.px + o, i.py - o * .5, i.px, i.py, i.px, i.py + o, i.px + o, i.py + o * .5), Sx(e, "#a5f4ff", i.px, i.py - o, i.px + o, i.py - o * .5, i.px, i.py, i.px - o, i.py - o * .5);
+					e.globalAlpha = .65 + i.near * .35, E7(e, "#58e6ff", 1.8 * r, i.px, i.py, a.px, a.py), C7(e, "#1c86c9", i.px - o, i.py - o * .5, i.px, i.py, i.px, i.py + o, i.px - o, i.py + o * .5), C7(e, "#0f5aa0", i.px + o, i.py - o * .5, i.px, i.py, i.px, i.py + o, i.px + o, i.py + o * .5), C7(e, "#a5f4ff", i.px, i.py - o, i.px + o, i.py - o * .5, i.px, i.py, i.px - o, i.py - o * .5);
 				}
 				e.globalAlpha = 1;
 			};
 			h(!1);
 			let g = s < 2 ? (1 - (1 - s / 2) ** 3) * Math.PI * 6 : 0;
-			t5(e, c, u, 1 + (s < .6 ? Math.sin(s / .6 * Math.PI) * .22 : 0), () => _5(e, l, Math.sin(i / 1700) * .62 + g, Math.max(0, -a - .35) * 1.4, i)), c5(e, () => {
+			n9(e, c, u, 1 + (s < .6 ? Math.sin(s / .6 * Math.PI) * .22 : 0), () => v9(e, l, Math.sin(i / 1700) * .62 + g, Math.max(0, -a - .35) * 1.4, i)), l9(e, () => {
 				let t = i / 2300 % 1, n = Math.sin(Math.min(1, t * 3) * Math.PI), [a, o] = [c - l * .52, u - l * .62];
-				n > 0 && (Ex(e, a, o, l * .42 * n, "255,255,235", .95), Tx(e, `rgba(255,255,240,${n})`, 2 * r, a - l * .4 * n, o, a + l * .4 * n, o), Tx(e, `rgba(255,255,240,${n})`, 2 * r, a, o - l * .4 * n, a, o + l * .4 * n));
+				n > 0 && (e9(e, a, o, l * .42 * n, "255,255,235", .95), E7(e, `rgba(255,255,240,${n})`, 2 * r, a - l * .4 * n, o, a + l * .4 * n, o), E7(e, `rgba(255,255,240,${n})`, 2 * r, a, o - l * .4 * n, a, o + l * .4 * n));
 			}), h(!0);
 			let _ = Math.min(130, 90 * r);
-			e.save(), e.beginPath(), e.rect(0, n, t, _ + 200), e.clip(), c5(e, () => Ex(e, c, n + 8 * r, t * .5, "255,170,70", .35)), e.strokeStyle = a < -.15 ? "#ff3d86" : "#a24dff", e.lineWidth = 1.6, e.beginPath();
+			e.save(), e.beginPath(), e.rect(0, n, t, _ + 200), e.clip(), l9(e, () => e9(e, c, n + 8 * r, t * .5, "255,170,70", .35)), e.strokeStyle = a < -.15 ? "#ff3d86" : "#a24dff", e.lineWidth = 1.6, e.beginPath();
 			for (let r = -12; r <= 12; r++) e.moveTo(t / 2 + r * t * .055, n), e.lineTo(t / 2 + r * t * .4, n + _ * 1.6);
 			for (let r = 0; r < 9; r++) {
 				let a = ((r + i / 700 % 1) / 9) ** 2.2;
 				e.moveTo(0, n + a * _ * 1.6), e.lineTo(t, n + a * _ * 1.6);
 			}
-			e.stroke(), e.restore(), Cx(e, "#ffd0f6", 0, n - 1, t, 2);
+			e.stroke(), e.restore(), w7(e, "#ffd0f6", 0, n - 1, t, 2);
 			let v = Math.round(o * 16);
 			for (let a = 0; a < v; a++) {
 				let o = (i / (3400 + $(a) * 2200) + $(a + 40)) % 1;
-				e.globalAlpha = Math.sin(o * Math.PI), t5(e, $(a + 60) * t, n * (.25 + o * .75), r, () => {
-					e.scale(Math.max(.2, Math.abs(Math.cos(i / 500 + a))), 1), u5(e, 6 + $(a + 9) * 4);
+				e.globalAlpha = Math.sin(o * Math.PI), n9(e, $(a + 60) * t, n * (.25 + o * .75), r, () => {
+					e.scale(Math.max(.2, Math.abs(Math.cos(i / 500 + a))), 1), d9(e, 6 + $(a + 9) * 4);
 				});
 			}
 			if (e.globalAlpha = 1, s < 2.4) {
 				for (let t = 0; t < 26; t++) {
 					let n = $(t + 5) * Math.PI * 2, i = (90 + $(t + 45) * 250) * r, a = (1 - Math.exp(-s * 2.2)) / 2.2;
-					e.globalAlpha = 1 - s5(s, 1.2, 2.4), t5(e, c + Math.cos(n) * i * a * 2.2, u + Math.sin(n) * i * a * 2.2 + 70 * r * s * s, r, () => {
-						e.rotate(s * 3 + t), u5(e, 6 + $(t + 85) * 7);
+					e.globalAlpha = 1 - c9(s, 1.2, 2.4), n9(e, c + Math.cos(n) * i * a * 2.2, u + Math.sin(n) * i * a * 2.2 + 70 * r * s * s, r, () => {
+						e.rotate(s * 3 + t), d9(e, 6 + $(t + 85) * 7);
 					});
 				}
 				e.globalAlpha = 1;
@@ -9845,18 +10366,18 @@ var v5 = {
 					let o = s - .12 - (a + 1) * .12;
 					if (o < 0) continue;
 					let l = 60 * o + 330 * o * o, [u, d] = [c + a * t * .31, n - l * r];
-					c5(e, () => {
-						for (let t = 0; t < 12; t++) wx(e, `rgba(${t < 4 ? "255,240,170" : t < 8 ? "255,140,80" : "200,90,255"},${.7 * (1 - t / 12)})`, u + Math.sin(t * 2 + i / 40) * t * .5, d + (12 + t * 8) * r, (6 - t * .35) * r);
-					}), t5(e, u, d, r, () => {
-						Sx(e, "#ff3d86", -13, 12, -6, -2, 6, -2, 13, 12), e.fillStyle = "#f4f1ff", e.beginPath(), e.moveTo(-8, 10), e.bezierCurveTo(-10, -12, -4, -22, 0, -28), e.bezierCurveTo(4, -22, 10, -12, 8, 10), e.fill(), wx(e, "#3fb9e8", 0, -8, 4);
+					l9(e, () => {
+						for (let t = 0; t < 12; t++) T7(e, `rgba(${t < 4 ? "255,240,170" : t < 8 ? "255,140,80" : "200,90,255"},${.7 * (1 - t / 12)})`, u + Math.sin(t * 2 + i / 40) * t * .5, d + (12 + t * 8) * r, (6 - t * .35) * r);
+					}), n9(e, u, d, r, () => {
+						C7(e, "#ff3d86", -13, 12, -6, -2, 6, -2, 13, 12), e.fillStyle = "#f4f1ff", e.beginPath(), e.moveTo(-8, 10), e.bezierCurveTo(-10, -12, -4, -22, 0, -28), e.bezierCurveTo(4, -22, 10, -12, 8, 10), e.fill(), T7(e, "#3fb9e8", 0, -8, 4);
 					});
 				}
 			}
 		}
 	}
 };
-function y5(e, t, n, r, i, a, o) {
-	let s = v5[t] ?? v5.GOON, c = e.createLinearGradient(0, 0, 0, i);
+function b9(e, t, n, r, i, a, o) {
+	let s = y9[t] ?? y9.GOON, c = e.createLinearGradient(0, 0, 0, i);
 	s.sky.forEach((e, t) => c.addColorStop([
 		0,
 		.55,
@@ -9864,28 +10385,32 @@ function y5(e, t, n, r, i, a, o) {
 	][t], e)), e.fillStyle = c, e.fillRect(0, 0, n, r), s.still(e, n, i, a, o), e.fillStyle = "rgba(10,5,30,.2)", e.fillRect(0, 0, n, i), e.fillStyle = s.ground, e.fillRect(0, i, n, r), s.shore?.(e, n, i, a);
 }
 // new-games/shack-street/peep.ts
-var b5 = [
+var x9 = [
 	{
 		at: 0,
+		is: "none"
+	},
+	{
+		at: 230,
 		is: "shut"
 	},
 	{
-		at: 320,
-		is: "wide"
+		at: 330,
+		is: "ee"
 	},
 	{
 		at: 430,
-		is: "open"
+		is: "ah"
 	},
 	{
 		at: 510,
-		is: "wide"
+		is: "ee"
 	},
 	{
-		at: 570,
+		at: 580,
 		is: "shut"
 	}
-], x5 = [[
+], S9 = [[
 	320,
 	250,
 	330,
@@ -9897,7 +10422,7 @@ var b5 = [
 	260,
 	.13,
 	.13
-]], S5 = {
+]], C9 = {
 	up: {
 		label: "Peep yells: BK, buy this!",
 		words: [
@@ -9916,38 +10441,42 @@ var b5 = [
 		],
 		color: "#0a8f5b",
 		mouths: [
-			...b5,
+			...x9,
 			{
 				at: 660,
-				is: "open"
+				is: "ah"
 			},
 			{
-				at: 830,
-				is: "wide"
+				at: 820,
+				is: "ee"
 			},
 			{
-				at: 960,
-				is: "shut"
+				at: 950,
+				is: "th"
 			},
 			{
 				at: 1080,
-				is: "wide"
+				is: "eh"
 			},
 			{
-				at: 1170,
-				is: "open"
+				at: 1150,
+				is: "ah"
 			},
 			{
-				at: 1450,
-				is: "wide"
+				at: 1430,
+				is: "ee"
 			},
 			{
-				at: 1540,
+				at: 1600,
 				is: "shut"
+			},
+			{
+				at: 1700,
+				is: "none"
 			}
 		],
 		voice: [
-			...x5,
+			...S9,
 			[
 				640,
 				260,
@@ -9982,46 +10511,50 @@ var b5 = [
 		],
 		color: "#e01e37",
 		mouths: [
-			...b5,
+			...x9,
 			{
 				at: 640,
-				is: "wide"
+				is: "ee"
 			},
 			{
 				at: 700,
-				is: "open"
+				is: "eh"
 			},
 			{
 				at: 790,
-				is: "round"
+				is: "th"
 			},
 			{
-				at: 850,
-				is: "wide"
+				at: 860,
+				is: "eh"
 			},
 			{
-				at: 1e3,
+				at: 930,
+				is: "ee"
+			},
+			{
+				at: 1030,
+				is: "sh"
+			},
+			{
+				at: 1150,
+				is: "ah"
+			},
+			{
+				at: 1450,
+				is: "ee"
+			},
+			{
+				at: 1600,
 				is: "shut"
 			},
 			{
-				at: 1080,
-				is: "round"
-			},
-			{
-				at: 1170,
-				is: "open"
-			},
-			{
-				at: 1470,
-				is: "wide"
-			},
-			{
-				at: 1540,
-				is: "shut"
+				at: 1700,
+				is: "none"
 			}
 		],
 		voice: [
-			...x5,
+			...S9,
 			[
 				640,
 				300,
@@ -10045,42 +10578,145 @@ var b5 = [
 			]
 		]
 	}
-}, C5 = 2700, w5 = ["aria-label"], T5 = ["src"], E5 = ["opacity"], e7 = /* @__PURE__ */ to({
+}, w9 = 2700, T9 = {
+	shut: {
+		wide: 40,
+		up: .5,
+		down: .5,
+		bite: 1,
+		tongue: 0
+	},
+	ee: {
+		wide: 45,
+		up: 10,
+		down: 13,
+		bite: 1,
+		tongue: 0
+	},
+	th: {
+		wide: 39,
+		up: 10,
+		down: 16,
+		bite: 0,
+		tongue: 1
+	},
+	eh: {
+		wide: 43,
+		up: 13,
+		down: 25,
+		bite: 0,
+		tongue: 0
+	},
+	ah: {
+		wide: 46,
+		up: 19,
+		down: 48,
+		bite: 0,
+		tongue: 0
+	},
+	sh: {
+		wide: 27,
+		up: 15,
+		down: 20,
+		bite: .8,
+		tongue: 0
+	}
+}, E9 = 75, eS = (e) => e * e * (3 - 2 * e);
+function tS(e, t) {
+	let n = e.filter((e) => e.at <= t).length - 1, r = e[n];
+	if (!r) return;
+	let i = e[n - 1], a = eS(Math.min(1, (t - r.at) / E9));
+	if (r.is === "none") return i && i.is !== "none" && a < 1 ? {
+		...T9[i.is],
+		size: 1 - a
+	} : void 0;
+	let o = T9[r.is];
+	if (!i || i.is === "none") return {
+		...o,
+		size: a
+	};
+	let s = T9[i.is], c = (e) => s[e] + (o[e] - s[e]) * a, l = r.is === "ah" || r.is === "eh" ? Math.sin((t - r.at) / 17) * 2.2 * a : 0;
+	return {
+		wide: c("wide") - l * .4,
+		up: c("up"),
+		down: c("down") + l,
+		bite: c("bite"),
+		tongue: c("tongue"),
+		size: 1
+	};
+}
+var nS = {
+	...T9.ah,
+	size: 1
+};
+function rS(e, { wide: t, up: n, down: r, bite: i, tongue: a, size: o }) {
+	if (o <= .02) return;
+	e.save(), e.translate(60, 41), e.scale(o, o), e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000";
+	let s = Math.max(54, t + 9), c = Math.max(17, n + 9), l = Math.max(24, r + 10), u = new Path2D();
+	u.moveTo(-s, 0), u.bezierCurveTo(-s * .72, -c * .5, -s * .42, -c * 1.16, -s * .17, -c), u.quadraticCurveTo(0, -c * .82, s * .17, -c), u.bezierCurveTo(s * .42, -c * 1.16, s * .72, -c * .5, s, 0), u.bezierCurveTo(s * .9, l * .72, s * .52, l, 0, l), u.bezierCurveTo(-s * .52, l, -s * .9, l * .72, -s, 0), u.closePath();
+	let d = e.createLinearGradient(0, -c, 0, l);
+	d.addColorStop(0, "#bf6257"), d.addColorStop(c / (c + l), "#d47a6b"), d.addColorStop(1, "#ee9c88"), e.fillStyle = d, e.fill(u);
+	let f = new Path2D();
+	f.moveTo(-t, 0), f.bezierCurveTo(-t * .72, -n * .95, -t * .35, -n * 1.08, 0, -n * .9), f.bezierCurveTo(t * .35, -n * 1.08, t * .72, -n * .95, t, 0), f.bezierCurveTo(t * .92, r * .72, t * .55, r, 0, r), f.bezierCurveTo(-t * .55, r, -t * .92, r * .72, -t, 0), f.closePath(), e.save(), e.clip(f), e.fillStyle = "#5a0f1f", e.fillRect(-60, -60, 120, 140);
+	let p = (t, n, r, i, a) => {
+		e.fillStyle = a, e.beginPath(), e.ellipse(t, n, r, i, 0, 0, Math.PI * 2), e.fill();
+	};
+	p(0, r * .42, t * .6, r * .5, "#2c0610");
+	let m = r * (.5 - a * .5);
+	p(0, m + r * .62, t * .68, r * .62, "#000"), p(0, m + r * .62 + 3, t * .68 - 3, r * .62, "#ff5f7c"), r > 20 && (e.lineWidth = 2.5, e.strokeStyle = "#c93458", e.beginPath(), e.moveTo(0, m + 9), e.lineTo(0, r), e.stroke());
+	let h = (r - n) / 2, g = i * h + (1 - i) * (n > 14 ? -1 : -n * .25), _ = i * h + (1 - i) * (r * .84 + a * 9), v = (t, n, r) => {
+		e.beginPath(), e.moveTo(-60, r), e.lineTo(-60, t - n), e.quadraticCurveTo(0, t + n, 60, t - n), e.lineTo(60, r), e.closePath(), e.fillStyle = "#fff", e.fill(), e.strokeStyle = "#000", e.lineWidth = 3, e.stroke();
+	};
+	v(_, 3 - i * 3, 90), v(g, 3 - i * 3, -60), e.strokeStyle = "rgba(40,20,60,.28)", e.lineWidth = 2, e.beginPath();
+	for (let r of [
+		-26,
+		-13,
+		0,
+		13,
+		26
+	]) e.moveTo(t / 44 * r, -n), e.lineTo(t / 44 * r, g - 3);
+	e.stroke(), e.restore(), e.strokeStyle = "#000", e.lineWidth = 4, e.stroke(f), e.strokeStyle = "rgba(255,255,255,.6)", e.lineWidth = 3.5, e.beginPath();
+	let y = (l + r) / 2 - .5;
+	e.moveTo(-t * .34, y - 1.5), e.quadraticCurveTo(-t * .2, y, -t * .02, y), e.stroke(), e.strokeStyle = "#000", e.lineWidth = 5, e.stroke(u), e.restore();
+}
+// new-games/shack-street/PeepCall.vue?vue&type=script&setup=true&lang.ts
+var iS = ["aria-label"], aS = ["src"], oS = /* @__PURE__ */ to({
 	__name: "PeepCall",
 	props: {
 		photo: {},
 		side: {}
 	},
 	setup(e) {
-		let t = S5[e.side], n = /* @__PURE__ */ V(), r = /* @__PURE__ */ V(), i = /* @__PURE__ */ V(), a = /* @__PURE__ */ V(), o = /* @__PURE__ */ V([]), s = /* @__PURE__ */ V(), c = [
-			"wide",
-			"open",
-			"round"
-		], l = /* @__PURE__ */ V([]), u = th();
+		let t = e, n = C9[t.side], r = /* @__PURE__ */ V(), i = /* @__PURE__ */ V(), a = /* @__PURE__ */ V(), o = /* @__PURE__ */ V(), s = /* @__PURE__ */ V([]), c = /* @__PURE__ */ V(), l = th(), u = 0;
+		function d(e) {
+			let t = c.value?.getContext("2d");
+			t && (t.setTransform(1, 0, 0, 1, 0, 0), t.clearRect(0, 0, t.canvas.width, t.canvas.height), t.setTransform(2, 0, 0, 2, 20, 20), e && rS(t, e));
+		}
 		return _o(() => {
-			let e = C5, d = (t) => t / e;
-			u || (n.value?.animate([
+			let e = w9, c = (t) => t / e;
+			if (l) return d(nS);
+			let f = r.value?.animate([
 				{ transform: "translateY(110%) rotate(9deg)" },
 				{
 					transform: "translateY(-5%) rotate(-4deg)",
-					offset: d(210)
+					offset: c(210)
 				},
 				{
 					transform: "none",
-					offset: d(300)
+					offset: c(300)
 				},
-				...t.words.flatMap(({ at: e }) => [
+				...n.words.flatMap(({ at: e }) => [
 					{
 						transform: "none",
-						offset: d(e)
+						offset: c(e)
 					},
 					{
 						transform: "translateY(-5%) rotate(-3deg) scale(1.05, 1.03)",
-						offset: d(e + 80)
+						offset: c(e + 80)
 					},
 					{
 						transform: "translateY(1%) rotate(1deg)",
-						offset: d(e + 190)
+						offset: c(e + 190)
 					}
 				]),
 				...[
@@ -10092,46 +10728,30 @@ var b5 = [
 					5
 				].map((e) => ({
 					transform: `translateX(${e % 2 ? -1.6 : 1.6}%) rotate(${e % 2 ? -1.5 : 1.5}deg)`,
-					offset: d(1290 + e * 55)
+					offset: c(1290 + e * 55)
 				})),
 				{
 					transform: "none",
-					offset: d(1640)
+					offset: c(1640)
 				},
 				{
 					transform: "none",
-					offset: d(e - 230)
+					offset: c(e - 230)
 				},
 				{ transform: "translateY(110%) rotate(6deg)" }
 			], {
 				duration: e,
 				fill: "both"
-			}), l.value.forEach((n, r) => n.animate([...t.mouths.map((e) => ({
-				opacity: +(e.is === c[r]),
-				offset: d(e.at),
-				easing: "step-end"
-			})), { opacity: 0 }], {
-				duration: e,
-				fill: "both"
-			})), s.value?.animate([
-				{ transform: "none" },
-				...t.mouths.slice(1).flatMap((e) => [{
-					transform: "scale(.86, .7)",
-					offset: d(e.at)
-				}, {
-					transform: e.is === "open" ? "scale(1.06, 1.14)" : "none",
-					offset: d(e.at + 45)
-				}]),
-				{ transform: "none" }
-			], {
-				duration: e,
-				fill: "both"
-			}), r.value?.animate([{ transform: "rotate(-5deg)" }, { transform: "rotate(5deg) scale(1.1)" }], {
+			}), p = n.mouths.at(-1).at + 100, m = () => {
+				let e = Number(f?.currentTime ?? 0);
+				d(tS(n.mouths, e)), e < p && (u = requestAnimationFrame(m));
+			};
+			t.photo && m(), i.value?.animate([{ transform: "rotate(-5deg)" }, { transform: "rotate(5deg) scale(1.1)" }], {
 				duration: 130,
 				iterations: 14,
 				direction: "alternate",
 				delay: 280
-			}), i.value?.animate([
+			}), a.value?.animate([
 				{
 					transform: "rotate(0) scale(.6)",
 					opacity: 0
@@ -10151,29 +10771,29 @@ var b5 = [
 			], {
 				duration: e,
 				fill: "both"
-			}), a.value?.animate([
+			}), o.value?.animate([
 				{ transform: "scale(0)" },
 				{
 					transform: "scale(0)",
-					offset: d(t.words[0].at - 60)
+					offset: c(n.words[0].at - 60)
 				},
 				{
 					transform: "scale(1.12)",
-					offset: d(t.words[0].at + 60)
+					offset: c(n.words[0].at + 60)
 				},
 				{
 					transform: "none",
-					offset: d(t.words[0].at + 150)
+					offset: c(n.words[0].at + 150)
 				},
 				{
 					transform: "none",
-					offset: d(e - 230)
+					offset: c(e - 230)
 				},
 				{ transform: "scale(0)" }
 			], {
 				duration: e,
 				fill: "both"
-			}), o.value.forEach((e, n) => e.animate([
+			}), s.value.forEach((e, t) => e.animate([
 				{
 					transform: "scale(0) rotate(-14deg)",
 					opacity: 0
@@ -10189,23 +10809,23 @@ var b5 = [
 				}
 			], {
 				duration: 230,
-				delay: t.words[n].at,
+				delay: n.words[t].at,
 				fill: "both",
 				easing: "ease-out"
-			})));
-		}), (d, f) => (W(), G("div", {
+			}));
+		}), xo(() => cancelAnimationFrame(u)), (t, l) => (W(), G("div", {
 			class: "absolute bottom-0 left-0 aspect-[10/9] h-[min(78%,19rem)] max-w-[25rem]",
 			role: "status",
-			"aria-label": H(t).label
+			"aria-label": H(n).label
 		}, [
 			K("div", {
 				ref_key: "rays",
-				ref: i,
+				ref: a,
 				class: "absolute -bottom-[12%] -left-[14%] aspect-square h-[118%] rounded-full bg-[repeating-conic-gradient(#ffe927_0_12deg,#ff9c2e_12deg_24deg)] [mask-image:radial-gradient(#000_25%,transparent_68%)]"
 			}, null, 512),
 			K("div", {
 				ref_key: "body",
-				ref: n,
+				ref: r,
 				class: "absolute -bottom-[6%] -left-[7%] h-[88%] origin-bottom"
 			}, [
 				e.photo ? (W(), G("img", {
@@ -10214,80 +10834,19 @@ var b5 = [
 					alt: "",
 					class: "block h-full w-auto max-w-none",
 					draggable: "false"
-				}, null, 8, T5)) : Y("", !0),
-				e.photo ? (W(), G("svg", {
+				}, null, 8, aS)) : Y("", !0),
+				e.photo ? (W(), G("canvas", {
 					key: 1,
 					ref_key: "mouth",
-					ref: s,
-					viewBox: "0 0 120 96",
-					class: "absolute top-[52.4%] left-[34.7%] w-[24%] origin-[50%_40%] overflow-visible",
-					stroke: "#000",
-					"stroke-width": "5",
-					"stroke-linejoin": "round",
+					ref: c,
+					width: "280",
+					height: "240",
+					class: "absolute top-[50.4%] left-[32.7%] w-[28%]",
 					"aria-hidden": "true"
-				}, [(W(), G(U, null, is(c, (e) => K("g", {
-					key: e,
-					ref_for: !0,
-					ref_key: "shapes",
-					ref: l,
-					opacity: H(u) && e === "open" ? 1 : 0
-				}, [e === "wide" ? (W(), G(U, { key: 0 }, [
-					f[0] ||= K("path", {
-						d: "M5 40 Q30 14 60 21 Q90 14 115 40 Q90 68 60 68 Q30 68 5 40 Z",
-						fill: "#ff7d8f"
-					}, null, -1),
-					f[1] ||= K("path", {
-						d: "M18 40 Q38 28 60 31 Q82 28 102 40 Q82 56 60 56 Q38 56 18 40 Z",
-						fill: "#fff",
-						"stroke-width": "4"
-					}, null, -1),
-					f[2] ||= K("path", {
-						d: "M22 42 H98 M46 31 V55 M60 31 V56 M74 31 V55",
-						fill: "none",
-						"stroke-width": "2.5"
-					}, null, -1)
-				], 64)) : e === "open" ? (W(), G(U, { key: 1 }, [
-					f[3] ||= K("path", {
-						d: "M6 36 Q30 8 60 15 Q90 8 114 36 Q104 94 60 94 Q16 94 6 36 Z",
-						fill: "#ff7d8f"
-					}, null, -1),
-					f[4] ||= K("path", {
-						d: "M18 37 Q38 22 60 26 Q82 22 102 37 Q94 82 60 82 Q26 82 18 37 Z",
-						fill: "#5a0f1f",
-						"stroke-width": "4"
-					}, null, -1),
-					f[5] ||= K("path", {
-						d: "M20 36 Q38 24 60 27 Q82 24 100 36 L95 45 H25 Z",
-						fill: "#fff",
-						"stroke-width": "3"
-					}, null, -1),
-					f[6] ||= K("path", {
-						d: "M35 74 Q44 58 60 62 Q76 58 85 74 Q74 82 60 82 Q46 82 35 74 Z",
-						fill: "#ff5470",
-						"stroke-width": "3"
-					}, null, -1)
-				], 64)) : (W(), G(U, { key: 2 }, [
-					f[7] ||= K("path", {
-						d: "M8 42 Q20 8 60 10 Q100 8 112 42 Q100 78 60 78 Q20 78 8 42 Z",
-						fill: "#ff7d8f"
-					}, null, -1),
-					f[8] ||= K("ellipse", {
-						cx: "60",
-						cy: "44",
-						rx: "25",
-						ry: "20",
-						fill: "#5a0f1f",
-						"stroke-width": "4"
-					}, null, -1),
-					f[9] ||= K("path", {
-						d: "M42 33 Q60 26 78 33 L76 39 H44 Z",
-						fill: "#fff",
-						"stroke-width": "3"
-					}, null, -1)
-				], 64))], 8, E5)), 64))], 512)) : Y("", !0),
+				}, null, 512)) : Y("", !0),
 				(W(), G("svg", {
 					ref_key: "horn",
-					ref: r,
+					ref: i,
 					viewBox: "0 0 100 80",
 					class: "absolute bottom-[8%] left-[62%] w-[46%] origin-[10%_60%] overflow-visible",
 					fill: "none",
@@ -10296,16 +10855,16 @@ var b5 = [
 					"stroke-linejoin": "round",
 					"stroke-linecap": "round",
 					"aria-hidden": "true"
-				}, [...f[10] ||= [function(e, t) {
+				}, [...l[0] ||= [function(e, t) {
 					let n = q(bl, null, e);
 					return n.staticCount = t, n;
 				}("<path d=\"M22 46 L28 74 L40 71 L35 43\" fill=\"#c9c9d6\"></path><path d=\"M12 32 L66 6 L78 58 L18 50 Z\" fill=\"#ff6161\"></path><path d=\"M12 32 L18 50 L8 50 L4 36 Z\" fill=\"#fff\"></path><ellipse cx=\"72\" cy=\"32\" rx=\"9\" ry=\"27\" transform=\"rotate(-13 72 32)\" fill=\"#ffe927\"></ellipse><path d=\"M89 20 L98 14 M92 33 L104 32 M90 46 L99 52\" stroke=\"#fff\"></path>", 5)]], 512))
 			], 512),
 			K("div", {
 				ref_key: "balloon",
-				ref: a,
+				ref: o,
 				class: "absolute top-0 left-[56%] origin-[15%_110%] rounded-[1.4rem] border-[3px] border-black bg-white px-3.5 pt-2.5 pb-1.5 text-center font-tusker-7600 leading-[1.05] whitespace-nowrap text-black uppercase shadow-cartoon"
-			}, [f[11] ||= K("svg", {
+			}, [l[1] ||= K("svg", {
 				viewBox: "0 0 30 26",
 				class: "absolute top-[calc(100%-3px)] left-4 w-7",
 				"aria-hidden": "true"
@@ -10319,66 +10878,66 @@ var b5 = [
 				d: "M4.600 -2 H22",
 				stroke: "#fff",
 				"stroke-width": "5"
-			})], -1), (W(!0), G(U, null, is(H(t).words, (e, n) => (W(), G("span", {
-				key: n,
+			})], -1), (W(!0), G(U, null, is(H(n).words, (e, t) => (W(), G("span", {
+				key: t,
 				ref_for: !0,
 				ref_key: "words",
-				ref: o,
-				class: P(["-mt-[0.15em] block pt-[0.25em]", n === 2 ? "text-[2.6rem]" : n ? "text-2xl" : "text-4xl"]),
-				style: ce(n === 2 && { color: H(t).color })
+				ref: s,
+				class: P(["-mt-[0.15em] block pt-[0.25em]", t === 2 ? "text-[2.6rem]" : t ? "text-2xl" : "text-4xl"]),
+				style: ce(t === 2 && { color: H(n).color })
 			}, z(e.text), 7))), 128))], 512)
-		], 8, w5));
+		], 8, iS));
 	}
-}), t7 = 72, n7 = 3;
-function r7(e) {
+}), sS = 72, cS = 3;
+function lS(e) {
 	let t = document.createElement("canvas");
 	t.width = t.height = 432;
 	let n = t.getContext("2d");
-	return n.scale(n7, n7), n.translate(t7, t7), n.lineWidth = 5, n.lineJoin = n.lineCap = "round", n.strokeStyle = "#000", e(n), t;
+	return n.scale(cS, cS), n.translate(sS, sS), n.lineWidth = 5, n.lineJoin = n.lineCap = "round", n.strokeStyle = "#000", e(n), t;
 }
-function i7(e, t, n) {
+function uS(e, t, n) {
 	let r = new Path2D(t);
 	n && (e.fillStyle = n, e.fill(r)), e.stroke(r);
 }
-function a7(e, t, n, r, i, a, o = !1) {
+function dS(e, t, n, r, i, a, o = !1) {
 	e.beginPath(), e.ellipse(t, n, r, i, 0, 0, Math.PI * 2), e.fillStyle = a, e.fill(), o && e.stroke();
 }
-function o7(e, t) {
+function fS(e, t) {
 	for (let n of [1, -1]) e.save(), e.scale(n, 1), t(), e.restore();
 }
-var s7 = () => r7((e) => {
-	o7(e, () => {
-		i7(e, "M22 -22 C44 -20 54 -34 50 -60 C70 -42 68 -4 28 -4 Z", "#fff3d6"), i7(e, "M30 -6 C48 -14 60 -6 62 4 C50 12 38 10 30 4 Z", "#e0812a");
-	}), i7(e, "M-34 -14 C-34 -40 34 -40 34 -14 C34 6 30 22 24 34 C18 52 -18 52 -24 34 C-30 22 -34 6 -34 -14 Z", "#ffa733"), i7(e, "M-13 -33 C-9 -22 -3 -24 0 -15 C4 -24 10 -22 13 -33 C6 -40 -6 -40 -13 -33 Z", "#8a4412"), i7(e, "M-28 28 C-28 10 28 10 28 28 C28 52 -28 52 -28 28 Z", "#ffdcae"), o7(e, () => {
-		a7(e, 14, -6, 8, 9, "#fff", !0), a7(e, 12, -4, 4, 5, "#000"), e.lineWidth = 6, i7(e, "M4 -14 L24 -21"), e.lineWidth = 5, a7(e, 11, 26, 4.5, 5.5, "#000");
-	}), e.strokeStyle = "#000", e.lineWidth = 9, i7(e, "M-7 33 C-9 47 9 47 7 33"), e.strokeStyle = "#ffe927", e.lineWidth = 4, i7(e, "M-7 33 C-9 47 9 47 7 33");
-}), c7 = () => r7((e) => {
-	o7(e, () => {
-		a7(e, 32, -32, 16, 16, "#7a4a2e", !0), a7(e, 32, -31, 7.5, 7.5, "#e8a98a");
-	}), i7(e, "M-46 2 C-46 -44 46 -44 46 2 C46 34 26 46 0 46 C-26 46 -46 34 -46 2 Z", "#96603c"), i7(e, "M-23 20 C-23 2 23 2 23 20 C23 40 -23 40 -23 20 Z", "#f1cfa5"), a7(e, 0, 12, 9.5, 6.5, "#000"), i7(e, "M-12 29 C-7 21 7 21 12 29 C7 35 -7 35 -12 29 Z", "#8c1626"), e.lineWidth = 3, i7(e, "M-8 25 L-5 30 L-2 24.500 M8 25 L5 30 L2 24.500", "#fff"), e.lineWidth = 5, o7(e, () => {
-		a7(e, 20, -7, 7.5, 8, "#fff", !0), a7(e, 18, -5, 4, 4.5, "#000"), e.lineWidth = 6, i7(e, "M9 -15 L31 -22"), e.lineWidth = 5;
+var pS = () => lS((e) => {
+	fS(e, () => {
+		uS(e, "M22 -22 C44 -20 54 -34 50 -60 C70 -42 68 -4 28 -4 Z", "#fff3d6"), uS(e, "M30 -6 C48 -14 60 -6 62 4 C50 12 38 10 30 4 Z", "#e0812a");
+	}), uS(e, "M-34 -14 C-34 -40 34 -40 34 -14 C34 6 30 22 24 34 C18 52 -18 52 -24 34 C-30 22 -34 6 -34 -14 Z", "#ffa733"), uS(e, "M-13 -33 C-9 -22 -3 -24 0 -15 C4 -24 10 -22 13 -33 C6 -40 -6 -40 -13 -33 Z", "#8a4412"), uS(e, "M-28 28 C-28 10 28 10 28 28 C28 52 -28 52 -28 28 Z", "#ffdcae"), fS(e, () => {
+		dS(e, 14, -6, 8, 9, "#fff", !0), dS(e, 12, -4, 4, 5, "#000"), e.lineWidth = 6, uS(e, "M4 -14 L24 -21"), e.lineWidth = 5, dS(e, 11, 26, 4.5, 5.5, "#000");
+	}), e.strokeStyle = "#000", e.lineWidth = 9, uS(e, "M-7 33 C-9 47 9 47 7 33"), e.strokeStyle = "#ffe927", e.lineWidth = 4, uS(e, "M-7 33 C-9 47 9 47 7 33");
+}), mS = () => lS((e) => {
+	fS(e, () => {
+		dS(e, 32, -32, 16, 16, "#7a4a2e", !0), dS(e, 32, -31, 7.5, 7.5, "#e8a98a");
+	}), uS(e, "M-46 2 C-46 -44 46 -44 46 2 C46 34 26 46 0 46 C-26 46 -46 34 -46 2 Z", "#96603c"), uS(e, "M-23 20 C-23 2 23 2 23 20 C23 40 -23 40 -23 20 Z", "#f1cfa5"), dS(e, 0, 12, 9.5, 6.5, "#000"), uS(e, "M-12 29 C-7 21 7 21 12 29 C7 35 -7 35 -12 29 Z", "#8c1626"), e.lineWidth = 3, uS(e, "M-8 25 L-5 30 L-2 24.500 M8 25 L5 30 L2 24.500", "#fff"), e.lineWidth = 5, fS(e, () => {
+		dS(e, 20, -7, 7.5, 8, "#fff", !0), dS(e, 18, -5, 4, 4.5, "#000"), e.lineWidth = 6, uS(e, "M9 -15 L31 -22"), e.lineWidth = 5;
 	});
 });
-function l7() {
+function hS() {
 	let e = {
-		bull: s7(),
-		bear: c7()
+		bull: pS(),
+		bear: mS()
 	};
 	return (t, n, r) => {
-		let i = t7 / 44 * r;
+		let i = sS / 44 * r;
 		t.drawImage(e[n], -i, -i, i * 2, i * 2);
 	};
 }
 // new-games/shack-street/scene.ts
-var u7 = "95,208,180", d7 = "255,97,97", f7 = "255,213,74", p7 = (e, t = 0, n = 1) => Math.min(n, Math.max(t, e));
-function m7(e, t, n, r, i, a = "#fff", o = "center") {
+var gS = "95,208,180", _S = "255,97,97", vS = "255,213,74", yS = (e, t = 0, n = 1) => Math.min(n, Math.max(t, e));
+function bS(e, t, n, r, i, a = "#fff", o = "center") {
 	e.font = `${i}px tusker-7600, Impact, sans-serif`, e.textAlign = o, e.textBaseline = "middle", e.lineJoin = "round", e.lineWidth = i * .26, e.strokeStyle = "#000", e.strokeText(t, n, r), e.fillStyle = a, e.fillText(t, n, r);
 }
-function h7(e) {
-	let t = 80, n = 125, r, i = "", a, o = 0, s, c = l7(), l = "bull", u = "bull", d = 0, f = [], p = {
+function xS(e) {
+	let t = 80, n = 125, r, i = "", a, o = 0, s, c = hS(), l = "bull", u = "bull", d = 0, f = [], p = {
 		x: 0,
 		y: 0
-	}, m = 0, h = f7, g = 0, _ = 0, v = 0, y = 0, b = 9;
+	}, m = 0, h = vS, g = 0, _ = 0, v = 0, y = 0, b = 9;
 	function x(t, n, c, l, u, d) {
 		let f = [
 			t,
@@ -10387,12 +10946,12 @@ function h7(e) {
 			Math.round(l),
 			d,
 			!!s,
-			f5()
+			p9()
 		].join();
 		if (r && i === f) return r;
 		r && !i.startsWith(`${t},`) && (a = r, o = +!e), i = f, r = document.createElement("canvas"), r.width = Math.round(n * d), r.height = Math.round(c * d);
 		let p = r.getContext("2d");
-		return p.scale(d, d), y5(p, t, n, c, l, u, s), r;
+		return p.scale(d, d), b9(p, t, n, c, l, u, s), r;
 	}
 	function S(t, n, r) {
 		if (!e) {
@@ -10420,12 +10979,12 @@ function h7(e) {
 		f = f.filter((e) => e.kind !== n || (e.age += t) < e.life);
 		for (let i of f) {
 			if (i.kind !== n || i.age < 0) continue;
-			let a = p7(i.age / i.life);
+			let a = yS(i.age / i.life);
 			if (i.kind === "spark") {
 				i.vx *= Math.exp(-t * 2.5), i.vy = i.vy * Math.exp(-t * 2.5) + 260 * t, i.x += i.vx * t, i.y += i.vy * t, e.globalAlpha = 1 - a * a, e.fillStyle = i.color, e.beginPath(), e.arc(i.x, i.y, i.size * (1 - a * .6), 0, Math.PI * 2), e.fill();
 				continue;
 			}
-			let o = Math.min(1, a / .35), s = p7((a - .35) / .65) ** 2.2, c = i.from.x + i.vx * o, l = i.from.y + i.vy * Math.sin(o * Math.PI / 2), u = c + (r.x - c) * s, d = l + (r.y - l) * s, f = i.size * (1 - s * .35);
+			let o = Math.min(1, a / .35), s = yS((a - .35) / .65) ** 2.2, c = i.from.x + i.vx * o, l = i.from.y + i.vy * Math.sin(o * Math.PI / 2), u = c + (r.x - c) * s, d = l + (r.y - l) * s, f = i.size * (1 - s * .35);
 			e.save(), e.translate(u, d), e.scale(Math.max(.2, Math.abs(Math.cos(i.age * 9 + i.vx))), 1), e.fillStyle = "#ffa24b", e.strokeStyle = "#000", e.lineWidth = 2, e.beginPath(), e.arc(0, 0, f, 0, Math.PI * 2), e.fill(), e.stroke(), e.strokeStyle = "#c2580a", e.lineWidth = 1.4, e.beginPath(), e.arc(0, 0, f * .6, 0, Math.PI * 2), e.stroke(), e.restore();
 		}
 		e.globalAlpha = 1;
@@ -10435,10 +10994,10 @@ function h7(e) {
 			s = e;
 		},
 		smash(e) {
-			b = 0, m = 1, h = f7, S(e ? 60 : 36, f7, e ? 460 : 340);
+			b = 0, m = 1, h = vS, S(e ? 60 : 36, vS, e ? 460 : 340);
 		},
 		jolt(e) {
-			m = 1, h = e ? u7 : d7, S(26, h, 380);
+			m = 1, h = e ? gS : _S, S(26, h, 380);
 		},
 		pay(t) {
 			if (!e) for (let e = 0; e < t; e++) {
@@ -10461,26 +11020,26 @@ function h7(e) {
 			b = 9, f = f.filter((e) => e.kind === "coin"), m = 0;
 		},
 		draw(r, i, s, f, w, T, E) {
-			let { prices: ee, tick: te, price: D, trades: ne, mine: O, roi: k, goal: A, time: re } = T, j = s - T.bottom, ie = j - (T.bottom ? 24 : 70), M = p7(Math.min(i / 390, ie / 440), .66, 1.8);
-			r.drawImage(x(T.ticker, i, s, ie, M, f), 0, 0, i, s);
-			let ae = O ? p7(parseFloat(k) / 100) : 0;
-			if (y += (ae - y) * (1 - Math.exp(-w / 500)), v += w * (1 + y * 1.4), b += w / 1e3, v5[T.ticker]?.moves(r, i, ie, M, {
+			let { prices: ee, tick: te, price: D, trades: O, mine: k, roi: A, goal: j, time: ne } = T, M = s - T.bottom, re = M - (T.bottom ? 24 : 70), ie = yS(Math.min(i / 390, re / 440), .66, 1.8);
+			r.drawImage(x(T.ticker, i, s, re, ie, f), 0, 0, i, s);
+			let ae = k ? yS(parseFloat(A) / 100) : 0;
+			if (y += (ae - y) * (1 - Math.exp(-w / 500)), v += w * (1 + y * 1.4), b += w / 1e3, y9[T.ticker]?.moves(r, i, re, ie, {
 				time: e ? 9e3 : v,
 				trend: _,
 				heat: y,
 				party: e ? 9 : b,
-				level: p7(Math.log(D / 55) / Math.log(4))
+				level: yS(Math.log(D / 55) / Math.log(4))
 			}), o > 0 && a && (o = Math.max(0, o - w / 700), r.globalAlpha = o, r.drawImage(a, 0, 0, i, s), r.globalAlpha = 1), !ee.length) return;
 			let oe = w / 1e3;
 			m = Math.max(0, m - oe * 1.9), g += (+!!T.rush - g) * (1 - Math.exp(-oe * 3));
-			let se = !!O && k.startsWith("+");
+			let se = !!k && A.startsWith("+");
 			if (g > .02) {
-				let t = e ? .7 : .6 + .4 * Math.sin(re / 190), n = r.createRadialGradient(i / 2, j * .55, i * .2, i / 2, j * .55, Math.max(i, j) * .75);
+				let t = e ? .7 : .6 + .4 * Math.sin(ne / 190), n = r.createRadialGradient(i / 2, M * .55, i * .2, i / 2, M * .55, Math.max(i, M) * .75);
 				n.addColorStop(0, "rgba(255,60,90,0)"), n.addColorStop(1, `rgba(255,60,90,${.42 * g * t})`), r.fillStyle = n, r.fillRect(0, 0, i, s);
 			}
 			let ce = 1 - Math.exp(-w / 220), le = [...ee, D];
-			A && Math.abs(Math.log(A.price / D)) < .22 && le.push(A.price), t += (Math.min(...le, 88) * .93 - t) * ce, n += (Math.max(...le, 114) * 1.07 - n) * ce;
-			let ue = T.top + 26, N = j - 34, de = Math.max(30, Math.min(100, te * 1.1 + 5)), P = (e) => 8 + e / de * (i - 74), F = (e) => N - Math.log(e / t) / Math.log(n / t) * (N - ue);
+			j && Math.abs(Math.log(j.price / D)) < .22 && le.push(j.price), t += (Math.min(...le, 88) * .93 - t) * ce, n += (Math.max(...le, 114) * 1.07 - n) * ce;
+			let ue = T.top + 26, N = M - 34, de = Math.max(30, Math.min(100, te * 1.1 + 5)), P = (e) => 8 + e / de * (i - 74), F = (e) => N - Math.log(e / t) / Math.log(n / t) * (N - ue);
 			r.font = "700 11px sans-serif", r.textAlign = "right", r.textBaseline = "bottom";
 			for (let e of [
 				5,
@@ -10499,7 +11058,7 @@ function h7(e) {
 				1500,
 				2500
 			]) e < t || e > n || (r.fillStyle = "#ffffff18", r.fillRect(0, F(e), i, 1), r.fillStyle = "#ffffff80", r.fillText(String(e), i - 6, F(e) - 2));
-			let I = O ? se ? u7 : d7 : "255,233,39", fe = `rgb(${I})`, pe = (e = 0) => {
+			let I = k ? se ? gS : _S : "255,233,39", fe = `rgb(${I})`, pe = (e = 0) => {
 				r.beginPath();
 				for (let t = e; t < ee.length; t++) r.lineTo(P(t), F(ee[t]));
 				r.lineTo(P(te), F(D));
@@ -10508,8 +11067,8 @@ function h7(e) {
 				x: me,
 				y: L
 			};
-			let he = r.createLinearGradient(0, Math.min(L, F(Math.max(...ee))), 0, j);
-			he.addColorStop(0, `rgba(${I},.42)`), he.addColorStop(1, `rgba(${I},0)`), pe(), r.lineTo(me, j), r.lineTo(P(0), j), r.closePath(), r.fillStyle = he, r.fill(), O && (pe(O.openedAt), r.lineTo(me, F(O.price)), r.lineTo(P(O.openedAt), F(O.price)), r.closePath(), r.fillStyle = `rgba(${I},.4)`, r.fill()), r.lineJoin = r.lineCap = "round";
+			let he = r.createLinearGradient(0, Math.min(L, F(Math.max(...ee))), 0, M);
+			he.addColorStop(0, `rgba(${I},.42)`), he.addColorStop(1, `rgba(${I},0)`), pe(), r.lineTo(me, M), r.lineTo(P(0), M), r.closePath(), r.fillStyle = he, r.fill(), k && (pe(k.openedAt), r.lineTo(me, F(k.price)), r.lineTo(P(k.openedAt), F(k.price)), r.closePath(), r.fillStyle = `rgba(${I},.4)`, r.fill()), r.lineJoin = r.lineCap = "round";
 			for (let [e, t, n] of [
 				[
 					18,
@@ -10534,48 +11093,48 @@ function h7(e) {
 			]) pe(), r.globalAlpha = n, r.lineWidth = e, r.strokeStyle = t, r.stroke();
 			r.globalAlpha = 1;
 			let R = (t, n, a, o, s = !1) => {
-				let c = p7(F(t), ue - 12, N + 14);
-				s ? (r.globalAlpha = e ? .35 : .3 + .12 * Math.sin(re / 160), r.lineWidth = 12, r.strokeStyle = n, r.beginPath(), r.moveTo(0, c), r.lineTo(i, c), r.stroke(), r.globalAlpha = 1) : r.setLineDash([7, 7]), r.lineWidth = s ? 3 : 2, r.strokeStyle = n, r.beginPath(), r.moveTo(0, c), r.lineTo(i, c), r.stroke(), r.setLineDash([]), m7(r, a, 12, c + o * 13, s ? 17 : 13, n, "left");
+				let c = yS(F(t), ue - 12, N + 14);
+				s ? (r.globalAlpha = e ? .35 : .3 + .12 * Math.sin(ne / 160), r.lineWidth = 12, r.strokeStyle = n, r.beginPath(), r.moveTo(0, c), r.lineTo(i, c), r.stroke(), r.globalAlpha = 1) : r.setLineDash([7, 7]), r.lineWidth = s ? 3 : 2, r.strokeStyle = n, r.beginPath(), r.moveTo(0, c), r.lineTo(i, c), r.stroke(), r.setLineDash([]), bS(r, a, 12, c + o * 13, s ? 17 : 13, n, "left");
 			};
-			if (O) {
-				let e = O.side === "up";
-				R(O.price, "#ffffffc0", e ? "You bought here" : "You shorted here", D >= O.price ? 1 : -1);
-				let r = O.price * u8;
-				!e && r < n * 1.1 && R(r, "#ff6161", "Your short ends here", -1), A && A.price > t && A.price < n && R(A.price, `rgb(${f7})`, A.text, e ? -1 : 1, !0);
+			if (k) {
+				let e = k.side === "up";
+				R(k.price, "#ffffffc0", e ? "You bought here" : "You shorted here", D >= k.price ? 1 : -1);
+				let r = k.price * d5;
+				!e && r < n * 1.1 && R(r, "#ff6161", "Your short ends here", -1), j && j.price > t && j.price < n && R(j.price, `rgb(${vS})`, j.text, e ? -1 : 1, !0);
 			}
-			for (let e of ne) for (let [t, n] of [[e.openedAt, e.price], [e.closedAt, e.closedPrice]]) {
+			for (let e of O) for (let [t, n] of [[e.openedAt, e.price], [e.closedAt, e.closedPrice]]) {
 				if (t === void 0 || n === void 0) continue;
 				let [a, o] = [P(t), F(n)], s = t === e.closedAt && n === e.closedPrice;
 				r.fillStyle = e.side === "up" ? "#5fd0b4" : "#ff6161";
 				let c = e.side === "up" ? 1 : -1;
 				if (r.beginPath(), s ? r.arc(a, o, 5, 0, Math.PI * 2) : (r.moveTo(a, o + c * 7), r.lineTo(a - 7, o + c * 18), r.lineTo(a + 7, o + c * 18), r.closePath()), r.fill(), e.mine && s && e.won !== void 0 && t !== 100) {
 					let t = e.won - e.amount;
-					m7(r, t > 0 ? `+${t}` : String(t), p7(a, 24, i - 60), o + 17, 14, t > 0 ? `rgb(${u7})` : t < 0 ? `rgb(${d7})` : "#fff");
+					bS(r, t > 0 ? `+${t}` : String(t), yS(a, 24, i - 60), o + 17, 14, t > 0 ? `rgb(${gS})` : t < 0 ? `rgb(${_S})` : "#fff");
 				}
-				e.mine || te - t > 8 || t === 100 || m7(r, `${e.name} ${s ? "out" : e.side === "up" ? "bought" : "shorted"}`, p7(a, 46, i - 60), o + c * 29, 13);
+				e.mine || te - t > 8 || t === 100 || bS(r, `${e.name} ${s ? "out" : e.side === "up" ? "bought" : "shorted"}`, yS(a, 46, i - 60), o + c * 29, 13);
 			}
-			let ge = O ? p7(parseFloat(k) / 100, 0, 1) : 0;
-			if (T.open && !e && ge > .1 && Math.random() < oe * (10 + ge * 40) && S(1, ge > .5 ? f7 : u7, 140), m > 0 && !e) {
+			let ge = k ? yS(parseFloat(A) / 100, 0, 1) : 0;
+			if (T.open && !e && ge > .1 && Math.random() < oe * (10 + ge * 40) && S(1, ge > .5 ? vS : gS, 140), m > 0 && !e) {
 				let e = 1 - m;
 				r.globalAlpha = m, r.strokeStyle = `rgb(${h})`;
 				for (let [t, n] of [[1, 9], [.65, 4]]) r.lineWidth = n * m, r.beginPath(), r.arc(me, L, 22 + Math.sqrt(e) * 150 * t, 0, Math.PI * 2), r.stroke();
 				r.globalAlpha = 1;
 			}
 			C(r, oe, "spark");
-			let _e = ee[Math.max(0, ee.length - 5)], ve = p7(Math.log(D / _e) * 4, -1, 1);
+			let _e = ee[Math.max(0, ee.length - 5)], ve = yS(Math.log(D / _e) * 4, -1, 1);
 			_ += (ve - _) * (1 - Math.exp(-oe * 7)), Math.abs(ve) > .08 && (u = ve > 0 ? "bull" : "bear"), u !== l && !d && (d = 1), d && (d = e ? 0 : Math.max(0, d - oe * 3.6)) < .5 && (l = u);
-			let z = e ? .4 : re % 900 / 900, ye = 24 + ge * 5 + (e ? 0 : m * 6);
+			let z = e ? .4 : ne % 900 / 900, ye = 24 + ge * 5 + (e ? 0 : m * 6);
 			(function(e, t, n, r, i) {
 				let a = e.createRadialGradient(t, n, 0, t, n, r);
 				a.addColorStop(.3, `rgba(${i},.55)`), a.addColorStop(1, `rgba(${i},0)`), e.fillStyle = a, e.fillRect(t - r, n - r, r * 2, r * 2);
-			})(r, me, L, ye * 2.1, I), r.globalAlpha = (1 - z) * .8, r.strokeStyle = fe, r.lineWidth = 4, r.beginPath(), r.arc(me, L, ye + 8 + z * 24, 0, Math.PI * 2), r.stroke(), r.globalAlpha = 1, r.save(), r.translate(me, L - (e ? 0 : Math.abs(Math.sin(re / 210)) * 3)), r.rotate(e ? 0 : -_ * .4);
+			})(r, me, L, ye * 2.1, I), r.globalAlpha = (1 - z) * .8, r.strokeStyle = fe, r.lineWidth = 4, r.beginPath(), r.arc(me, L, ye + 8 + z * 24, 0, Math.PI * 2), r.stroke(), r.globalAlpha = 1, r.save(), r.translate(me, L - (e ? 0 : Math.abs(Math.sin(ne / 210)) * 3)), r.rotate(e ? 0 : -_ * .4);
 			let be = Math.sin(d * Math.PI);
-			r.scale(Math.max(.06, Math.abs(Math.cos(d * Math.PI))) * (1 + be * .25), 1 + be * .25), c(r, l, ye), r.restore(), O && m7(r, k, Math.min(me, i - 44), L - ye * 1.4 - 18 < ue - 26 ? L + ye + 24 : L - ye * 1.4 - 18, 27 + ge * 9, ge > .5 ? `rgb(${f7})` : fe), C(r, oe, "coin", E);
+			r.scale(Math.max(.06, Math.abs(Math.cos(d * Math.PI))) * (1 + be * .25), 1 + be * .25), c(r, l, ye), r.restore(), k && bS(r, A, Math.min(me, i - 44), L - ye * 1.4 - 18 < ue - 26 ? L + ye + 24 : L - ye * 1.4 - 18, 27 + ge * 9, ge > .5 ? `rgb(${vS})` : fe), C(r, oe, "coin", E);
 		}
 	};
 }
 // new-games/shack-street/StatBoxes.vue?vue&type=script&setup=true&lang.ts
-var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, _7 = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", v7 = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", y7 = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", b7 = /* @__PURE__ */ to({
+var SS = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, CS = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", wS = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", TS = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", ES = /* @__PURE__ */ to({
 	__name: "StatBoxes",
 	props: {
 		coins: {},
@@ -10587,27 +11146,27 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 	emits: ["club", "goals"],
 	setup(e) {
 		let t = (e) => ({ fontSize: `min(1.5rem, calc((100cqw - 6px) / ${(String(e).length * .62 + .95).toFixed(2)}))` });
-		return (n, r) => (W(), G("div", g7, [
-			K("div", { class: P([_7, "bg-yellowy"]) }, [aa((W(), G("span", {
-				class: P(v7),
+		return (n, r) => (W(), G("div", SS, [
+			K("div", { class: P([CS, "bg-yellowy"]) }, [aa((W(), G("span", {
+				class: P(wS),
 				style: ce(t(e.coins.toLocaleString("en-CA")))
-			}, [q(rx, {
+			}, [q(i7, {
 				name: "coin",
 				class: "size-[0.83em]"
-			}), J(z(e.coins.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.coins]]), K("span", { class: P(y7) }, "your coins")]),
+			}), J(z(e.coins.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.coins]]), K("span", { class: P(TS) }, "your coins")]),
 			(W(), eu(ts(e.goals ? "button" : "div"), {
 				type: e.goals && "button",
-				class: P([[_7, e.goals && "active:translate-y-0.5"], "bg-white"]),
+				class: P([[CS, e.goals && "active:translate-y-0.5"], "bg-white"]),
 				"aria-label": e.goals && `Milestones: ${e.goals}. Best trade: ${e.best || "none yet"}`,
 				onClick: r[0] ||= (t) => e.goals && n.$emit("goals")
 			}, {
 				default: ia(() => [aa((W(), G("span", {
-					class: P(v7),
+					class: P(wS),
 					style: ce(t(e.best))
-				}, [q(rx, {
+				}, [q(i7, {
 					name: "trophy",
 					class: "size-[0.83em]"
-				}), J(z(e.best || "–"), 1)], 4)), [[H(ih), e.best]]), K("span", { class: P(y7) }, z(e.goals ? `best · ${e.goals} goals` : "best trade"), 1)]),
+				}), J(z(e.best || "–"), 1)], 4)), [[H(ih), e.best]]), K("span", { class: P(TS) }, z(e.goals ? `best · ${e.goals} goals` : "best trade"), 1)]),
 				_: 1
 			}, 8, [
 				"type",
@@ -10616,47 +11175,47 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			])),
 			K("button", {
 				type: "button",
-				class: P([_7, "bg-white active:translate-y-0.5"]),
+				class: P([CS, "bg-white active:translate-y-0.5"]),
 				"aria-label": "The club: this week, and big wins",
 				onClick: r[1] ||= (e) => n.$emit("club")
 			}, [K("span", {
-				class: P(v7),
+				class: P(wS),
 				style: ce(t(`#${e.place}`))
-			}, [q(rx, {
+			}, [q(i7, {
 				name: "crown",
 				class: "size-[0.83em]"
-			}), J(z(e.place ? `#${e.place}` : "–"), 1)], 4), K("span", { class: P(y7) }, z(e.place ? `of ${e.of} this week` : "this week"), 1)])
+			}), J(z(e.place ? `#${e.place}` : "–"), 1)], 4), K("span", { class: P(TS) }, z(e.place ? `of ${e.of} this week` : "this week"), 1)])
 		]));
 	}
-}), x7 = { class: "text-xs font-bold text-white/80 max-lg:[@media(max-height:600px)]:hidden" }, S7 = {
+}), eC = { class: "text-xs font-bold text-white/80 max-lg:[@media(max-height:600px)]:hidden" }, tC = {
 	"data-price": "",
 	class: "pt-[0.12em] font-tusker-7600 text-4xl leading-[1.15] tabular-nums [-webkit-text-stroke:6px_#000] [paint-order:stroke_fill] lg:text-6xl"
-}, C7 = { class: "flex justify-center gap-1.5 text-sm font-black tabular-nums" }, w7 = { class: "relative" }, T7 = {
+}, nC = { class: "flex justify-center gap-1.5 text-sm font-black tabular-nums" }, rC = { class: "relative" }, iC = {
 	key: 0,
 	class: "mt-1.5",
 	role: "status"
-}, E7 = { class: "font-bold opacity-70" }, e9 = { class: "flex w-full max-w-xs items-center gap-3 rounded-2xl border-[3px] border-black bg-yellowy p-3 text-black shadow-cartoon" }, t9 = { class: "flex size-13 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white" }, n9 = { class: "min-w-0 leading-tight" }, r9 = { class: "block text-xs font-black uppercase" }, i9 = { class: "block pt-[0.15em] font-tusker-7600 text-2xl leading-[1.1] uppercase" }, a9 = { class: "block text-xs font-bold" }, o9 = { class: "max-h-full w-full max-w-xs overflow-hidden rounded-2xl border-[3px] border-black bg-white p-3 text-center shadow-cartoon" }, s9 = { class: "mt-1 space-y-1" }, c9 = { class: "truncate" }, l9 = {
+}, aC = { class: "font-bold opacity-70" }, oC = { class: "flex w-full max-w-xs items-center gap-3 rounded-2xl border-[3px] border-black bg-yellowy p-3 text-black shadow-cartoon" }, sC = { class: "flex size-13 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white" }, cC = { class: "min-w-0 leading-tight" }, lC = { class: "block text-xs font-black uppercase" }, uC = { class: "block pt-[0.15em] font-tusker-7600 text-2xl leading-[1.1] uppercase" }, dC = { class: "block text-xs font-bold" }, fC = { class: "max-h-full w-full max-w-xs overflow-hidden rounded-2xl border-[3px] border-black bg-white p-3 text-center shadow-cartoon" }, pC = { class: "mt-1 space-y-1" }, mC = { class: "truncate" }, hC = {
 	key: 0,
 	class: "text-sm font-bold"
-}, u9 = {
+}, gC = {
 	key: 0,
 	class: "mt-2 border-t-2 border-black/10 pt-1.5 text-left text-xs leading-tight font-bold"
-}, d9 = { class: "font-black" }, f9 = {
+}, _C = { class: "font-black" }, vC = {
 	class: "mt-1 block h-2 overflow-hidden rounded-full bg-black/10",
 	"aria-hidden": "true"
-}, p9 = {
+}, yC = {
 	key: 0,
 	class: "flex gap-1.5 overflow-x-auto pb-2 max-lg:absolute max-lg:inset-x-3 max-lg:bottom-full",
 	"aria-label": "Who's in"
-}, m9 = ["disabled"], h9 = { class: "block pt-[0.12em] text-2xl leading-[1.15]" }, g9 = { class: "-mt-[0.2em] flex items-center justify-center gap-2 pt-[0.32em] text-6xl leading-[1.1] tabular-nums" }, _9 = { class: "block text-lg leading-tight tabular-nums" }, v9 = { "data-roi": "" }, y9 = { class: "leading-tight font-bold" }, b9 = { class: "grid h-18 shrink-0 grid-cols-2 gap-2" }, x9 = [
+}, bC = ["disabled"], xC = { class: "block pt-[0.12em] text-2xl leading-[1.15]" }, SC = { class: "-mt-[0.2em] flex items-center justify-center gap-2 pt-[0.32em] text-6xl leading-[1.1] tabular-nums" }, CC = { class: "block text-lg leading-tight tabular-nums" }, wC = { "data-roi": "" }, TC = { class: "leading-tight font-bold" }, EC = { class: "grid h-18 shrink-0 grid-cols-2 gap-2" }, ew = [
 	"aria-pressed",
 	"disabled",
 	"data-key",
 	"onClick"
-], S9 = { class: "block pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] whitespace-nowrap uppercase max-[359px]:text-2xl" }, C9 = { class: "block text-xs leading-tight font-bold max-[359px]:text-[0.68rem]" }, w9 = {
+], tw = { class: "block pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] whitespace-nowrap uppercase max-[359px]:text-2xl" }, nw = { class: "block text-xs leading-tight font-bold max-[359px]:text-[0.68rem]" }, rw = {
 	key: 2,
 	class: "font-bold"
-}, T9 = "shack-street-peep", E9 = /* @__PURE__ */ to({
+}, iw = "shack-street-peep", aw = /* @__PURE__ */ to({
 	__name: "ShackStreetPage",
 	props: {
 		api: {},
@@ -10671,7 +11230,7 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			"Sell while your number is green. It costs 3%.",
 			"A short ends by itself if the price climbs 50%.",
 			"Rush hour is twice as wild, then the bell closes everything."
-		], r = e, i = t, a = /* @__PURE__ */ V(), o = /* @__PURE__ */ V(s8[0]), s = /* @__PURE__ */ V(0), c = /* @__PURE__ */ V(100), l = /* @__PURE__ */ V("loading"), u = /* @__PURE__ */ V(!1), d = /* @__PURE__ */ V(0), f = /* @__PURE__ */ V(!1), p = /* @__PURE__ */ V(!1), m = /* @__PURE__ */ V(0), h = /* @__PURE__ */ V(), g = /* @__PURE__ */ V(), _ = /* @__PURE__ */ V(), v = /* @__PURE__ */ V(""), y = /* @__PURE__ */ V(), b = /* @__PURE__ */ V(), x = /* @__PURE__ */ V(), S = /* @__PURE__ */ V(), C = /* @__PURE__ */ V(), w = /* @__PURE__ */ V(), T = /* @__PURE__ */ V(0), E = /* @__PURE__ */ V(0), ee = /* @__PURE__ */ V(!1), te = /* @__PURE__ */ V(0), D = /* @__PURE__ */ V(0), ne = /* @__PURE__ */ V(), O = /* @__PURE__ */ V(), k = /* @__PURE__ */ V(!1), A = /* @__PURE__ */ V(), re = /* @__PURE__ */ V(), j = bm(), ie = h7(window.matchMedia("(prefers-reduced-motion: reduce)").matches), M = n_(), ae = 0, oe = 0, se = 1e400, le = 0, ue = 0, N = 0, de = 0, F = "down", I, fe = 2, pe = 16, me, L = 1, he = [], R = 0, ge = 0, _e = 0, ve = 0, ye = 0, be = 0, xe = 0, Se = 0, B = 0, Ce = 0, we = !1, Te = !1, Ee = rd(() => a.value?.prices.at(-1) ?? 100), et = rd(() => a.value?.trades.find((e) => e.mine && e.closedAt === void 0)), tt = (e) => e.won ?? p8(e.side, e.amount, e.price, Ee.value), nt = rd(() => et.value ? tt(et.value) : 0), rt = rd(() => {
+		], r = e, i = t, a = /* @__PURE__ */ V(), o = /* @__PURE__ */ V(c5[0]), s = /* @__PURE__ */ V(0), c = /* @__PURE__ */ V(100), l = /* @__PURE__ */ V("loading"), u = /* @__PURE__ */ V(!1), d = /* @__PURE__ */ V(0), f = /* @__PURE__ */ V(!1), p = /* @__PURE__ */ V(!1), m = /* @__PURE__ */ V(0), h = /* @__PURE__ */ V(), g = /* @__PURE__ */ V(), _ = /* @__PURE__ */ V(), v = /* @__PURE__ */ V(""), y = /* @__PURE__ */ V(), b = /* @__PURE__ */ V(), x = /* @__PURE__ */ V(), S = /* @__PURE__ */ V(), C = /* @__PURE__ */ V(), w = /* @__PURE__ */ V(), T = /* @__PURE__ */ V(0), E = /* @__PURE__ */ V(0), ee = /* @__PURE__ */ V(!1), te = /* @__PURE__ */ V(0), D = /* @__PURE__ */ V(0), O = /* @__PURE__ */ V(), k = /* @__PURE__ */ V(), A = /* @__PURE__ */ V(!1), j = /* @__PURE__ */ V(), ne = /* @__PURE__ */ V(), M = bm(), re = xS(window.matchMedia("(prefers-reduced-motion: reduce)").matches), ie = n_(), ae = 0, oe = 0, se = 1e400, le = 0, ue = 0, N = 0, de = 0, F = "down", I, fe = 2, pe = 16, me, L = 1, he = [], R = 0, ge = 0, _e = 0, ve = 0, ye = 0, be = 0, xe = 0, Se = 0, B = 0, Ce = 0, we = !1, Te = !1, Ee = rd(() => a.value?.prices.at(-1) ?? 100), et = rd(() => a.value?.trades.find((e) => e.mine && e.closedAt === void 0)), tt = (e) => e.won ?? m5(e.side, e.amount, e.price, Ee.value), nt = rd(() => et.value ? tt(et.value) : 0), rt = rd(() => {
 			let e = et.value;
 			return e ? `${ut(Math.round((nt.value / e.amount - 1) * 100))}%` : "";
 		}), it = rd(() => {
@@ -10685,9 +11244,9 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 				trades: e.length,
 				profit: e.reduce((e, t) => e + tt(t) - t.amount, 0)
 			};
-		}), ot = rd(() => j?.records[o8.title]?.text ?? ""), st = rd(() => (j?.data?.week.findIndex((e) => e.mine) ?? -1) + 1), ct = rd(() => Math.round((Ee.value / 100 - 1) * 100)), lt = rd(() => ({
-			ticker: y8(a.value?.day ?? 0),
-			name: b8(a.value?.day ?? 0)
+		}), ot = rd(() => M?.records[s5.title]?.text ?? ""), st = rd(() => (M?.data?.week.findIndex((e) => e.mine) ?? -1) + 1), ct = rd(() => Math.round((Ee.value / 100 - 1) * 100)), lt = rd(() => ({
+			ticker: b5(a.value?.day ?? 0),
+			name: x5(a.value?.day ?? 0)
 		})), ut = (e) => e > 0 ? `+${e}` : String(e), dt = rd(() => {
 			let e = a.value;
 			if (!e) return [];
@@ -10707,52 +11266,52 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 				...e,
 				place: t + 1
 			})).filter((e) => e.place <= 3 || e.mine);
-		}), pt = rd(() => O.value && S8.filter((e) => T8(e, O.value) >= e.need).length), mt = rd(() => {
-			let e = O.value;
+		}), pt = rd(() => k.value && C5.filter((e) => E5(e, k.value) >= e.need).length), mt = rd(() => {
+			let e = k.value;
 			if (!e) return;
-			let t = (t) => T8(t, e) / t.need;
-			return S8.filter((e) => t(e) < 1).map((e) => ({
+			let t = (t) => E5(t, e) / t.need;
+			return C5.filter((e) => t(e) < 1).map((e) => ({
 				title: e.title,
 				detail: e.detail,
 				part: t(e)
 			})).sort((e, t) => t.part - e.part)[0];
 		});
 		async function ht() {
-			let e = (e) => [...E8(e), ...e.secret ? [w8.id] : []];
+			let e = (e) => [...e7(e), ...e.secret ? [T5.id] : []];
 			try {
 				let t = await r.api.progress?.();
 				if (!t) return;
-				if (O.value) {
-					let n = e(O.value);
+				if (k.value) {
+					let n = e(k.value);
 					he.push(...e(t).filter((e) => !n.includes(e) && !he.includes(e)));
 				}
-				O.value = t;
+				k.value = t;
 			} catch {}
 		}
 		function gt() {
-			if (!he.length || A.value || g.value || D.value || et.value || k.value || ee.value) return;
-			let e = [...S8, C8].filter((e) => he.includes(e.id)), t = ++_e;
-			e.length > 1 ? A.value = {
+			if (!he.length || j.value || g.value || D.value || et.value || A.value || ee.value) return;
+			let e = [...C5, w5].filter((e) => he.includes(e.id)), t = ++_e;
+			e.length > 1 ? j.value = {
 				key: t,
 				over: `${e.length} milestones!`,
 				title: e.at(-1).title,
 				text: `Also ${e.slice(0, -1).map((e) => e.title).join(", ")}. ${e.length} free Shack Packs wait in your binder`
-			} : e[0] ? A.value = {
+			} : e[0] ? j.value = {
 				key: t,
 				over: "Milestone!",
 				title: e[0].title,
-				text: e[0].id === C8.id ? "His card waits in your binder" : "A free Shack Pack waits in your binder"
-			} : A.value = {
+				text: e[0].id === w5.id ? "His card waits in your binder" : "A free Shack Pack waits in your binder"
+			} : j.value = {
 				key: t,
 				over: "Secret mission!",
-				title: w8.title,
-				text: w8.detail
-			}, he = e.length ? he.filter((e) => e === w8.id) : [], re.value?.burst(.5, .42, 220), M.win(!0), [
+				title: T5.title,
+				text: T5.detail
+			}, he = e.length ? he.filter((e) => e === T5.id) : [], ne.value?.burst(.5, .42, 220), ie.win(!0), [
 				523,
 				659,
 				784,
 				1047
-			].forEach((e, t) => M.tone(e, e, .2, .09, "triangle", t * .09)), i("feel", "success"), clearTimeout(R), R = window.setTimeout(() => A.value = void 0, e.length > 1 ? 3600 : 2600);
+			].forEach((e, t) => ie.tone(e, e, .2, .09, "triangle", t * .09)), i("feel", "success"), clearTimeout(R), R = window.setTimeout(() => j.value = void 0, e.length > 1 ? 3600 : 2600);
 		}
 		function _t(e) {
 			g.value = {
@@ -10762,29 +11321,29 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 		}
 		function vt(e) {
 			D.value || Math.random() >= .3333333333333333 || (D.value = ++de, F = e, g.value = void 0, function(e, t) {
-				for (let [n, r, i, a, o] of S5[t].voice) e.tone(r, i, a, o, "sawtooth", n / 1e3), e.tone(r * 1.5, i * 1.5, a, o * .45, "square", n / 1e3);
-			}(M, e), i("feel", "success"), clearTimeout(N), N = window.setTimeout(() => D.value = 0, C5));
+				for (let [n, r, i, a, o] of C9[t].voice) e.tone(r, i, a, o, "sawtooth", n / 1e3), e.tone(r * 1.5, i * 1.5, a, o * .45, "square", n / 1e3);
+			}(ie, e), i("feel", "success"), clearTimeout(N), N = window.setTimeout(() => D.value = 0, w9));
 		}
 		function yt() {
-			ee.value = !1, localStorage.removeItem(`nullos.games.seen.${T9}`), te.value++;
+			ee.value = !1, localStorage.removeItem(`nullos.games.seen.${iw}`), te.value++;
 		}
 		function bt() {
 			p.value = !0, clearTimeout(be), be = window.setTimeout(() => p.value = !1, 600);
 		}
 		function xt(e) {
 			let t = e.won - e.amount;
-			if (j?.refresh(), ht(), bt(), M.hush(), t > 0) {
+			if (M?.refresh(), ht(), bt(), ie.hush(), t > 0) {
 				m.value++;
 				let n = e.won / e.amount;
-				_t(L < .75 ? `Diamond hands! +${t}` : m.value > 2 ? `${m.value} in a row! +${t}` : `Sold! +${t}`), ie.pay(Math.min(26, 7 + Math.round((n - 1) * 26))), re.value?.burst(.5, .4, Math.min(320, 40 + n * 60)), n >= 1.5 && nh(y.value, 14), M.win(n >= 1.4);
-				for (let e = 0; e < 8; e++) M.tone(1250 + e * 60, 1500 + e * 60, .05, .05, "triangle", .6 + e * .05);
+				_t(L < .75 ? `Diamond hands! +${t}` : m.value > 2 ? `${m.value} in a row! +${t}` : `Sold! +${t}`), re.pay(Math.min(26, 7 + Math.round((n - 1) * 26))), ne.value?.burst(.5, .4, Math.min(320, 40 + n * 60)), n >= 1.5 && nh(y.value, 14), ie.win(n >= 1.4);
+				for (let e = 0; e < 8; e++) ie.tone(1250 + e * 60, 1500 + e * 60, .05, .05, "triangle", .6 + e * .05);
 				i("feel", "success"), e.closedAt < 92 && (I = {
 					at: e.closedAt,
 					price: e.closedPrice,
 					side: e.side,
 					day: a.value.day
 				});
-			} else m.value = 0, e.forced ? (_t(e.side === "down" ? "Short squeezed!" : "Wiped out!"), nh(y.value, 16), M.lose(), i("feel", "error")) : (M.tone(300, 140, .35, .12), i("feel", "light"));
+			} else m.value = 0, e.forced ? (_t(e.side === "down" ? "Short squeezed!" : "Wiped out!"), nh(y.value, 16), ie.lose(), i("feel", "error")) : (ie.tone(300, 140, .35, .12), i("feel", "light"));
 		}
 		function St(e, t) {
 			let n = a.value;
@@ -10792,35 +11351,35 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			let r = performance.now();
 			se *= 1.02, r - t <= se && (se = r - t, oe = e.serverNow - (t + r) / 2, !n || Math.abs(oe - ae) > 1e3) && (ae = oe);
 			let i = et.value, o = n?.day !== e.day;
-			o && (c.value = n ? 100 : e.prices.at(-1), _.value = void 0, v.value = "", I = void 0, ie.reset(), n && ht()), a.value = e;
+			o && (c.value = n ? 100 : e.prices.at(-1), _.value = void 0, v.value = "", I = void 0, re.reset(), n && ht()), a.value = e;
 			let s = [...e.yesterday, ...e.trades], l = e.prices.length - 1;
 			if (n && !o && !document.hidden) for (let t = Math.max(n.prices.length, l - 3); t <= l; t++) {
 				let n = e.prices[t] / e.prices[t - 1];
-				n > 1.2 || n < .8 ? Ct(t, n > 1) : t === l && M.tone(n > 1 ? 620 : 380, n > 1 ? 760 : 310, .06, et.value ? .07 : .03);
+				n > 1.2 || n < .8 ? Ct(t, n > 1) : t === l && ie.tone(n > 1 ? 620 : 380, n > 1 ? 760 : 310, .06, et.value ? .07 : .03);
 			}
 			let u = et.value;
-			u && u.id !== i?.id && (ue = _8.filter((e) => nt.value / u.amount >= e.at).length, L = 1, I = void 0);
+			u && u.id !== i?.id && (ue = v5.filter((e) => nt.value / u.amount >= e.at).length, L = 1, I = void 0);
 			let d = i && s.find((e) => e.id === i.id && e.closedAt !== void 0);
 			if (d && xt(d), I && !et.value && l >= I.at + 7) {
 				let t = Math.round((e.prices[l] / I.price - 1) * 100);
-				(I.side === "up" ? t <= -8 : t >= 8) && (_t(`Good call! It ${t < 0 ? "fell" : "rose"} ${Math.abs(t)}% since`), M.win()), I = void 0;
+				(I.side === "up" ? t <= -8 : t >= 8) && (_t(`Good call! It ${t < 0 ? "fell" : "rose"} ${Math.abs(t)}% since`), ie.win()), I = void 0;
 			}
 		}
 		function Ct(e, t) {
 			_.value = {
 				key: e,
 				text: function(e, t, n) {
-					let r = y8(e), i = v8[r][n ? "up" : "down"];
+					let r = b5(e), i = y5[r][n ? "up" : "down"];
 					return `${r} ${i[(e * 7 + t * 5) % i.length]}`;
 				}(a.value.day, e, t),
 				up: t
 			}, clearTimeout(ye), ye = window.setTimeout(() => _.value = void 0, 3200);
 			let n = et.value && et.value.side === "up" === t;
-			nh(y.value, et.value ? 14 : 5), ie.jolt(t), t ? [
+			nh(y.value, et.value ? 14 : 5), re.jolt(t), t ? [
 				523,
 				659,
 				784
-			].forEach((e, t) => M.tone(e, e * 1.2, .14, .12, "square", t * .06)) : M.tone(420, 60, .5, .2, "sawtooth"), et.value && i("feel", n ? "success" : "error");
+			].forEach((e, t) => ie.tone(e, e * 1.2, .14, .12, "square", t * .06)) : ie.tone(420, 60, .5, .2, "sawtooth"), et.value && i("feel", n ? "success" : "error");
 		}
 		async function wt() {
 			if (!(we || document.hidden)) {
@@ -10837,7 +11396,7 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 		}
 		async function Tt(e) {
 			if (f.value || p.value || !a.value) return;
-			M.unlock(), f.value = !0, v.value = "", Te = !1, i("feel", "light");
+			ie.unlock(), f.value = !0, v.value = "", Te = !1, i("feel", "light");
 			let t = et.value;
 			try {
 				let t = performance.now();
@@ -10845,12 +11404,12 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			} catch (e) {
 				await wt(), et.value?.id === t?.id && (v.value = e.message);
 			} finally {
-				f.value = !1, j?.refresh();
+				f.value = !1, M?.refresh();
 			}
 		}
 		async function Et(e) {
-			if (v.value = j?.refuse(o.value) ?? "", v.value) return i("feel", "error");
-			await Tt(() => r.api.open(e, o.value, s.value || void 0)), et.value && (bt(), e === "up" ? M.tone(300, 900, .18, .14) : M.tone(700, 240, .18, .14), vt(e));
+			if (v.value = M?.refuse(o.value) ?? "", v.value) return i("feel", "error");
+			await Tt(() => r.api.open(e, o.value, s.value || void 0)), et.value && (bt(), e === "up" ? ie.tone(300, 900, .18, .14) : ie.tone(700, 240, .18, .14), vt(e));
 		}
 		function en() {
 			let e = et.value;
@@ -10867,28 +11426,28 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 					0,
 					.22,
 					.44
-				]) M.tone(1300, 1250, .5, .12, "triangle", e);
-				M.hush(), bt();
+				]) ie.tone(1300, 1250, .5, .12, "triangle", e);
+				ie.hush(), bt();
 			}
 			l.value = o ? "open" : "closed", le = Math.min(100, Math.max(n.prices.length - 1, (r - n.openAt) / 500)), c.value += (Ee.value - c.value) * (1 - Math.exp(-t / 110));
 			let s = Math.max(0, Math.ceil(((o ? n.closeAt : n.nextAt) - r) / 1e3));
-			o && s !== d.value && s <= 5 && M.tone(660, 660, .09, .12), d.value = s;
+			o && s !== d.value && s <= 5 && ie.tone(660, 660, .09, .12), d.value = s;
 			let m = o && le > 70;
 			if (m && !u.value && (_t("Rush hour!"), [
 				440,
 				554,
 				659,
 				880
-			].forEach((e, t) => M.tone(e, e, .14, .12, "square", t * .08))), u.value = m, o && h.value && !f.value && !p.value) {
+			].forEach((e, t) => ie.tone(e, e, .14, .12, "square", t * .08))), u.value = m, o && h.value && !f.value && !p.value) {
 				let e = h.value;
 				h.value = void 0, et.value || Et(e);
 			}
 			if (!o) return;
 			let g = et.value;
 			if (!g) return;
-			let _ = f8(g.side, g.price, c.value), v = _ * (1 - l8);
-			L = Math.min(L, _), M.hum(150 * Math.min(4, Math.max(.5, _)), .035);
-			let b = _8[ue];
+			let _ = p5(g.side, g.price, c.value), v = _ * (1 - u5);
+			L = Math.min(L, _), ie.hum(150 * Math.min(4, Math.max(.5, _)), .035);
+			let b = v5[ue];
 			if (b && v >= b.at) {
 				let e = 440 * 1.122 ** ue++;
 				[
@@ -10896,27 +11455,27 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 					1.26,
 					1.5,
 					2
-				].forEach((t, n) => M.tone(e * t, e * t, .32, .08, "triangle", n * .045)), ie.smash(ue > 1), nh(y.value, 6), D.value || _t(b.shout), i("feel", "success");
+				].forEach((t, n) => ie.tone(e * t, e * t, .32, .08, "triangle", n * .045)), re.smash(ue > 1), nh(y.value, 6), D.value || _t(b.shout), i("feel", "success");
 			}
 			let x = g.side === "down" ? c.value / g.price > 1.3 : _ < .4;
-			(u.value || _ > 1.4 || x) && e > ge && (ge = e + (x ? 420 : 750), M.heartbeat(), i("feel", "light"));
+			(u.value || _ > 1.4 || x) && e > ge && (ge = e + (x ? 420 : 750), ie.heartbeat(), i("feel", "light"));
 		}
 		function nn(e) {
 			xe = requestAnimationFrame(nn);
 			let t = Math.min(100, Math.max(0, e - B));
 			B = e, tn(e, t);
-			let n = ne.value, r = n?.getContext("2d");
+			let n = O.value, r = n?.getContext("2d");
 			if (!n || !r) return;
 			t > 0 && t < 100 && (pe += (t - pe) * .05), pe > 24 && fe > 1.4 && (fe = Math.max(1.4, fe - .3), pe = 16);
 			let i = Math.min(fe, window.devicePixelRatio || 1), o = Math.round(n.clientWidth * i), s = Math.round(n.clientHeight * i);
 			(n.width !== o || n.height !== s) && (n.width = o, n.height = s), r.setTransform(i, 0, 0, i, 0, 0);
 			let d = window.innerWidth >= 1024, f = d ? 14 : (x.value?.offsetHeight ?? 0) - (S.value?.offsetHeight ?? 0) + 2;
 			T.value = d || et.value ? f : x.value?.offsetHeight ?? 0, E.value = d ? 0 : (b.value?.offsetHeight ?? 0) - (C.value?.offsetTop ?? 0);
-			let p = et.value, m = p && _8[ue], h = m && function(e, t, n) {
-				let r = n / (1 - l8), i = t * (e === "up" ? r : 2 - r);
+			let p = et.value, m = p && v5[ue], h = m && function(e, t, n) {
+				let r = n / (1 - u5), i = t * (e === "up" ? r : 2 - r);
 				return i > 0 ? i : void 0;
 			}(p.side, p.price, m.at);
-			ie.draw(r, n.clientWidth, n.clientHeight, i, t, {
+			re.draw(r, n.clientWidth, n.clientHeight, i, t, {
 				ticker: lt.value.ticker,
 				prices: a.value?.prices ?? [],
 				tick: le,
@@ -10946,15 +11505,15 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			performance.now() - Ce >= (t ? 200 : l.value === "closed" ? 1e3 : 350) && wt();
 		}
 		function an() {
-			document.hidden ? (M.hush(), h.value = void 0) : wt();
+			document.hidden ? (ie.hush(), h.value = void 0) : wt();
 		}
 		function on() {
-			me?.(), me = g8(v5[lt.value.ticker].sky[0]);
+			me?.(), me = _5(y9[lt.value.ticker].sky[0]);
 		}
 		return da(() => lt.value.ticker, on), _o(() => {
 			if (on(), r.shack) {
 				let e = new Image();
-				e.onload = () => ie.build(e), e.src = r.shack;
+				e.onload = () => re.build(e), e.src = r.shack;
 			}
 			r.peep && (new Image().src = r.peep), wt(), ht(), xe = requestAnimationFrame(nn), Se = window.setInterval(rn, 60), document.addEventListener("visibilitychange", an);
 		}), bo(() => {
@@ -10966,7 +11525,7 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 				N,
 				R
 			]) clearTimeout(e);
-			document.removeEventListener("visibilitychange", an), M.close();
+			document.removeEventListener("visibilitychange", an), ie.close();
 		}), (t, r) => (W(), G("div", {
 			ref_key: "root",
 			ref: b,
@@ -10979,10 +11538,10 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			}, [(W(), eu(e_, {
 				key: te.value,
 				class: "max-lg:[&_h1]:text-white [&>.h-11]:hidden",
-				sound: H(M),
+				sound: H(ie),
 				game: {
-					...H(o8),
-					id: T9
+					...H(s5),
+					id: iw
 				},
 				"how-to": n,
 				quiet: !!et.value
@@ -10997,15 +11556,15 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 				ref_key: "boxes",
 				ref: S,
 				class: P(["transition-opacity duration-300", et.value && "max-lg:pointer-events-none max-lg:opacity-0"])
-			}, [H(j)?.data ? (W(), eu(b7, {
+			}, [H(M)?.data ? (W(), eu(ES, {
 				key: 0,
-				coins: H(j).coins,
+				coins: H(M).coins,
 				best: ot.value,
 				place: st.value,
-				of: H(j).data.week.length,
-				goals: O.value && `${pt.value}/${H(S8).length}`,
+				of: H(M).data.week.length,
+				goals: k.value && `${pt.value}/${H(C5).length}`,
 				onClub: r[0] ||= (e) => ee.value = !0,
-				onGoals: r[1] ||= (e) => k.value = !0
+				onGoals: r[1] ||= (e) => A.value = !0
 			}, null, 8, [
 				"coins",
 				"best",
@@ -11013,17 +11572,17 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 				"of",
 				"goals"
 			])) : Y("", !0)], 2)], 512),
-			ee.value && H(j) ? (W(), eu(og, {
+			ee.value && H(M) ? (W(), eu(og, {
 				key: 0,
-				club: H(j),
+				club: H(M),
 				onClose: r[2] ||= (e) => ee.value = !1,
 				onHowTo: yt
 			}, null, 8, ["club"])) : Y("", !0),
-			k.value && O.value ? (W(), eu(xx, {
+			A.value && k.value ? (W(), eu(S7, {
 				key: 1,
-				progress: O.value,
+				progress: k.value,
 				card: e.card,
-				onClose: r[3] ||= (e) => k.value = !1
+				onClose: r[3] ||= (e) => A.value = !1
 			}, null, 8, ["progress", "card"])) : Y("", !0),
 			q(rg, { keys: "↑ to buy, ↓ to short, Space to close" }),
 			K("div", {
@@ -11033,7 +11592,7 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 			}, [
 				K("canvas", {
 					ref_key: "canvas",
-					ref: ne,
+					ref: O,
 					class: "absolute inset-0 block h-full w-full",
 					role: "img",
 					"aria-label": "Price chart, with a bull on the tip of the line while it climbs, and a bear while it falls"
@@ -11045,9 +11604,9 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 					class: "pointer-events-none absolute inset-x-0 text-center text-white transition-[top] duration-300",
 					style: ce({ top: `${T.value}px` })
 				}, [
-					K("p", x7, z(lt.value.name), 1),
-					K("p", S7, z(lt.value.ticker) + " " + z(c.value.toFixed(1)), 1),
-					K("p", C7, [K("span", {
+					K("p", eC, z(lt.value.name), 1),
+					K("p", tC, z(lt.value.ticker) + " " + z(c.value.toFixed(1)), 1),
+					K("p", nC, [K("span", {
 						class: P(["min-w-14 rounded-full px-2 text-black", ct.value > 0 ? "bg-greeny" : ct.value < 0 ? "bg-reddy" : "bg-white"]),
 						"aria-label": "Change today"
 					}, z(ut(ct.value)) + "%", 3), l.value === "open" ? aa((W(), G("span", {
@@ -11056,14 +11615,14 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 					}, [K("span", {
 						class: "absolute inset-0 origin-left bg-white/25",
 						style: ce({
-							transform: `scaleX(${d.value * 1e3 / H(c8)})`,
+							transform: `scaleX(${d.value * 1e3 / H(l5)})`,
 							transition: "transform 1s linear"
 						})
-					}, null, 4), K("span", w7, z(u.value ? `Rush hour! ${d.value}` : `Closes in ${d.value}`), 1)], 2)), [[H(ih), u.value ? d.value : 0]]) : Y("", !0)]),
-					at.value.trades ? (W(), G("p", T7, [aa((W(), G("span", {
+					}, null, 4), K("span", rC, z(u.value ? `Rush hour! ${d.value}` : `Closes in ${d.value}`), 1)], 2)), [[H(ih), u.value ? d.value : 0]]) : Y("", !0)]),
+					at.value.trades ? (W(), G("p", iC, [aa((W(), G("span", {
 						"data-run": "",
 						class: P(["inline-block rounded-full border-[3px] border-black px-3 text-base leading-[1.45] font-black text-black tabular-nums", at.value.profit > 0 ? "bg-greeny" : at.value.profit < 0 ? "bg-reddy" : "bg-white"])
-					}, [J("Your run " + z(ut(at.value.profit)), 1), K("span", E7, " · " + z(at.value.trades) + " " + z(at.value.trades === 1 ? "trade" : "trades"), 1)], 2)), [[H(ih), at.value.trades]])])) : Y("", !0),
+					}, [J("Your run " + z(ut(at.value.profit)), 1), K("span", aC, " · " + z(at.value.trades) + " " + z(at.value.trades === 1 ? "trade" : "trades"), 1)], 2)), [[H(ih), at.value.trades]])])) : Y("", !0),
 					_.value && l.value === "open" ? aa((W(), G("p", {
 						key: _.value.key,
 						class: P(["mx-auto mt-1.5 w-fit max-w-[94%] rounded-xl px-3 py-1 text-sm leading-tight font-black text-black", _.value.up ? "bg-greeny" : "bg-reddy"]),
@@ -11081,44 +11640,44 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 						top: `${T.value + 40}px`,
 						bottom: `${Math.max(0, E.value - 16)}px`
 					})
-				}, [D.value ? (W(), eu(e7, {
+				}, [D.value ? (W(), eu(oS, {
 					key: D.value,
 					side: H(F),
 					photo: e.peep
 				}, null, 8, ["side", "photo"])) : Y("", !0)], 4),
-				A.value ? (W(), G("div", {
-					key: A.value.key,
+				j.value ? (W(), G("div", {
+					key: j.value.key,
 					class: "pointer-events-none absolute inset-x-3 top-[36%] z-30 flex justify-center",
 					role: "status"
-				}, [aa((W(), G("div", e9, [K("span", t9, [q(rx, {
+				}, [aa((W(), G("div", oC, [K("span", sC, [q(i7, {
 					name: "trophy",
 					class: "size-7"
-				})]), K("span", n9, [
-					K("b", r9, z(A.value.over), 1),
-					K("span", i9, z(A.value.title), 1),
-					K("span", a9, z(A.value.text), 1)
-				])])), [[H(ih), A.value.key]])])) : Y("", !0),
+				})]), K("span", cC, [
+					K("b", lC, z(j.value.over), 1),
+					K("span", uC, z(j.value.title), 1),
+					K("span", dC, z(j.value.text), 1)
+				])])), [[H(ih), j.value.key]])])) : Y("", !0),
 				q(ah, {
 					ref_key: "confetti",
-					ref: re
+					ref: ne
 				}, null, 512),
-				l.value === "closed" && a.value && !D.value && !A.value ? (W(), G("div", {
+				l.value === "closed" && a.value && !D.value && !j.value ? (W(), G("div", {
 					key: 3,
 					class: "absolute inset-x-3 flex items-center justify-center",
 					style: ce({
 						top: `${T.value + (w.value?.offsetHeight ?? 70) + 4}px`,
 						bottom: `${E.value + 8}px`
 					})
-				}, [K("div", o9, [
+				}, [K("div", fC, [
 					r[8] ||= K("h2", { class: "pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase" }, "Closing bell!", -1),
-					K("ol", s9, [(W(!0), G(U, null, is(ft.value, (e) => (W(), G("li", {
+					K("ol", pC, [(W(!0), G(U, null, is(ft.value, (e) => (W(), G("li", {
 						key: e.name,
 						class: P(["flex justify-between rounded-lg px-2.5 py-0.5 text-sm font-black", e.mine ? "bg-yellowy" : "bg-black/5"])
-					}, [K("span", c9, z(e.place) + ". " + z(e.name), 1), K("span", { class: P(["tabular-nums", e.profit > 0 ? "text-emerald-700" : "text-red-700"]) }, z(ut(e.profit)), 3)], 2))), 128)), ft.value.length ? Y("", !0) : (W(), G("li", l9, "Nobody traded today."))]),
-					mt.value ? (W(), G("p", u9, [
-						K("b", d9, "Next: " + z(mt.value.title) + ".", 1),
+					}, [K("span", mC, z(e.place) + ". " + z(e.name), 1), K("span", { class: P(["tabular-nums", e.profit > 0 ? "text-emerald-700" : "text-red-700"]) }, z(ut(e.profit)), 3)], 2))), 128)), ft.value.length ? Y("", !0) : (W(), G("li", hC, "Nobody traded today."))]),
+					mt.value ? (W(), G("p", gC, [
+						K("b", _C, "Next: " + z(mt.value.title) + ".", 1),
 						J(" " + z(mt.value.detail) + " ", 1),
-						K("span", f9, [K("span", {
+						K("span", vC, [K("span", {
 							class: "block h-full origin-left rounded-full bg-greeny",
 							style: ce({ transform: `scaleX(${mt.value.part})` })
 						}, null, 4)])
@@ -11131,7 +11690,7 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 				class: "relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:px-4"
 			}, [
 				q(sh, { text: v.value }, null, 8, ["text"]),
-				dt.value.length ? (W(), G("ul", p9, [(W(!0), G(U, null, is(dt.value, (e) => (W(), G("li", {
+				dt.value.length ? (W(), G("ul", yC, [(W(!0), G(U, null, is(dt.value, (e) => (W(), G("li", {
 					key: e.id,
 					class: P(["shrink-0 rounded-xl px-2 py-0.5 text-center text-xs leading-tight font-bold tabular-nums", [tt(e) > e.amount ? "bg-greeny" : "bg-reddy", e.closedAt !== void 0 && "opacity-50"]])
 				}, [
@@ -11154,22 +11713,22 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 					onPointerdown: sm(en, ["prevent"]),
 					onClick: en
 				}, [
-					K("span", h9, z(f.value ? "Selling…" : et.value.side === "up" ? "Sell for" : "Close short for"), 1),
-					aa((W(), G("span", g9, [q(rx, {
+					K("span", xC, z(f.value ? "Selling…" : et.value.side === "up" ? "Sell for" : "Close short for"), 1),
+					aa((W(), G("span", SC, [q(i7, {
 						name: "coin",
 						class: "size-11"
 					}), J(z(nt.value), 1)])), [[H(ih), it.value]]),
-					K("span", _9, [K("span", v9, z(rt.value), 1), J(" on " + z(et.value.amount) + z(et.value.target ? ` · Auto +${et.value.target}%` : ""), 1)])
-				], 42, m9)) : a.value ? (W(), G(U, { key: 1 }, [
-					K("p", y9, z(l.value === "closed" ? `Opens in ${d.value}. Get in early?` : "Will it go up or down?"), 1),
+					K("span", CC, [K("span", wC, z(rt.value), 1), J(" on " + z(et.value.amount) + z(et.value.target ? ` · Auto +${et.value.target}%` : ""), 1)])
+				], 42, bC)) : a.value ? (W(), G(U, { key: 1 }, [
+					K("p", TC, z(l.value === "closed" ? `Opens in ${d.value}. Get in early?` : "Will it go up or down?"), 1),
 					q(eh, {
 						modelValue: o.value,
 						"onUpdate:modelValue": r[4] ||= (e) => o.value = e,
 						auto: s.value,
 						"onUpdate:auto": [r[5] ||= (e) => s.value = e, r[6] ||= (e) => i("feel", "light")],
-						bets: H(s8),
+						bets: H(c5),
 						disabled: f.value,
-						autos: H(d8),
+						autos: H(f5),
 						"auto-text": (e) => `+${e}%`,
 						"auto-label": "Close by itself at"
 					}, null, 8, [
@@ -11180,7 +11739,7 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 						"autos",
 						"auto-text"
 					]),
-					K("div", b9, [(W(), G(U, null, is([{
+					K("div", EC, [(W(), G(U, null, is([{
 						side: "up",
 						name: "Buy",
 						hint: "Wins if it goes up",
@@ -11198,29 +11757,29 @@ var g7 = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, 
 						disabled: l.value === "open" && (f.value || p.value),
 						"data-key": e.side === "up" ? "ArrowUp" : "ArrowDown",
 						onClick: (t) => l.value === "open" ? Et(e.side) : function(e) {
-							M.unlock(), h.value = h.value === e ? void 0 : e, M.tone(330, h.value ? 620 : 220, .1), i("feel", "light");
+							ie.unlock(), h.value = h.value === e ? void 0 : e, ie.tone(330, h.value ? 620 : 220, .1), i("feel", "light");
 						}(e.side)
-					}, [K("span", S9, z(e.name) + " " + z(e.side === "up" ? "▲" : "▼"), 1), K("span", C9, z(h.value === e.side ? `In for ${o.value}! Tap to cancel` : e.hint), 1)], 10, x9)), 64))])
-				], 64)) : v.value ? Y("", !0) : (W(), G("p", w9, "Loading…"))], 2)
+					}, [K("span", tw, z(e.name) + " " + z(e.side === "up" ? "▲" : "▼"), 1), K("span", nw, z(h.value === e.side ? `In for ${o.value}! Tap to cancel` : e.hint), 1)], 10, ew)), 64))])
+				], 64)) : v.value ? Y("", !0) : (W(), G("p", rw, "Loading…"))], 2)
 			], 512)
 		], 512));
 	}
 });
 // new-games/split-the-g/backdrop.ts
-function eS(e) {
+function ow(e) {
 	let t = [document.documentElement, document.body], n = t.map((e) => e.style.backgroundColor);
 	if (window.innerWidth < 1024) for (let n of t) n.style.backgroundColor = e;
 	return () => t.forEach((e, t) => e.style.backgroundColor = n[t]);
 }
 // new-games/split-the-g/game.ts
-var tS = {
+var sw = {
 	id: "split-the-g",
 	title: "Split the G",
 	route: "/split-the-g"
-}, nS = 88.7, rS = 1e3, iS = 84, aS = 7e3, oS = 180, sS = 500, cS = (e, t, n) => {
+}, cw = 88.7, lw = 1e3, uw = 84, dw = 7e3, fw = 180, pw = 500, mw = (e, t, n) => {
 	let r = Math.max(0, Math.min(1, (n - e) / (t - e)));
 	return r * r * (3 - 2 * r);
-}, lS = [
+}, hw = [
 	{
 		name: "Tulip",
 		base: 2.7,
@@ -11306,7 +11865,7 @@ var tS = {
 			1
 		]
 	}
-], uS = 577, dS = 75, fS = 15 / dS, pS = (e) => Math.max(.03, Math.tan(e * Math.PI / 180)), mS = lS.map(function({ name: e, base: t, cone: n = 0, belly: r = [
+], gw = 577, _w = 75, vw = 15 / _w, yw = (e) => Math.max(.03, Math.tan(e * Math.PI / 180)), bw = hw.map(function({ name: e, base: t, cone: n = 0, belly: r = [
 	0,
 	0,
 	1
@@ -11319,7 +11878,7 @@ var tS = {
 	0,
 	1
 ] }) {
-	let o = (e) => t + n * e + r[0] * cS(r[1], r[2], e) + i[0] * cS(i[1], i[2], e) + a[0] * Math.exp(-(((e - a[1]) / a[2]) ** 2)), s = Array.from({ length: dS }, (e, t) => (t + .5) / dS), c = Math.sqrt(uS / s.reduce((e, t) => e + Math.PI * o(t) ** 2 * fS, 0)), l = (e) => c * o(Math.max(0, Math.min(1, e / 15))), u = s.map((e) => c * o(e)), d = u.reduce((e, t) => [...e, e.at(-1) + Math.PI * t * t * fS], [0]), f = l(15);
+	let o = (e) => t + n * e + r[0] * mw(r[1], r[2], e) + i[0] * mw(i[1], i[2], e) + a[0] * Math.exp(-(((e - a[1]) / a[2]) ** 2)), s = Array.from({ length: _w }, (e, t) => (t + .5) / _w), c = Math.sqrt(gw / s.reduce((e, t) => e + Math.PI * o(t) ** 2 * vw, 0)), l = (e) => c * o(Math.max(0, Math.min(1, e / 15))), u = s.map((e) => c * o(e)), d = u.reduce((e, t) => [...e, e.at(-1) + Math.PI * t * t * vw], [0]), f = l(15);
 	return {
 		name: e,
 		radiusAt: l,
@@ -11340,44 +11899,44 @@ var tS = {
 			f
 		],
 		volumeOf(e) {
-			let t = Math.max(0, Math.min(dS, e / 100 * dS)), n = Math.min(74, Math.floor(t));
+			let t = Math.max(0, Math.min(_w, e / 100 * _w)), n = Math.min(74, Math.floor(t));
 			return d[n] + (d[n + 1] - d[n]) * (t - n);
 		},
 		levelOf(e) {
 			let t = 0;
 			for (; t < 74 && d[t + 1] < e;) t++;
-			return 100 * (t + (e - d[t]) / (d[t + 1] - d[t])) / dS;
+			return 100 * (t + (e - d[t]) / (d[t + 1] - d[t])) / _w;
 		},
 		surfaceOf(e, t, n = 7.5) {
-			let r = pS(t), i = n;
+			let r = yw(t), i = n;
 			for (let t = 0; t < 12; t++) {
 				let t = 0, n = 0;
-				for (let e = 0; e < dS; e++) {
-					let a = u[e], o = ((e + .5) * fS - i) / r;
+				for (let e = 0; e < _w; e++) {
+					let a = u[e], o = ((e + .5) * vw - i) / r;
 					if (o >= a) continue;
 					if (o <= -a) {
-						t += Math.PI * a * a * fS;
+						t += Math.PI * a * a * vw;
 						continue;
 					}
 					let s = Math.sqrt(a * a - o * o);
-					t += (a * a * Math.acos(o / a) - o * s) * fS, n += 2 * s / r * fS;
+					t += (a * a * Math.acos(o / a) - o * s) * vw, n += 2 * s / r * vw;
 				}
 				let a = Math.max(-2, Math.min(2, (e - t) / Math.max(4, n)));
 				if (i += a, Math.abs(a) < 1e-4) break;
 			}
 			return i;
 		},
-		headOf: (e, t) => 10 * (e + f * pS(t) - 15) * Math.cos(t * Math.PI / 180)
+		headOf: (e, t) => 10 * (e + f * yw(t) - 15) * Math.cos(t * Math.PI / 180)
 	};
-}), hS = (e = 0) => mS[(e % mS.length + mS.length) % mS.length];
-function gS(e, t = 0) {
+}), xw = (e = 0) => bw[(e % bw.length + bw.length) % bw.length];
+function Sw(e, t = 0) {
 	let n = e >>> 0, r = () => {
 		n = n + 0x6d2b79f5 >>> 0;
 		let e = n;
 		return e = Math.imul(e ^ e >>> 15, e | 1), (((e ^= e + Math.imul(e ^ e >>> 7, e | 61)) ^ e >>> 14) >>> 0) / 2 ** 32;
 	};
 	return {
-		shape: hS(t),
+		shape: xw(t),
 		grip: .82 + r() * .4,
 		thirst: .85 + r() * .35,
 		rhythm: 6.3 + r() * 2.1,
@@ -11386,12 +11945,12 @@ function gS(e, t = 0) {
 		swayRhythm: 2 + r() * 2
 	};
 }
-var _S = (e) => ({
+var Cw = (e) => ({
 	ticks: 0,
-	beer: e.volumeOf(nS),
-	level: nS,
-	middle: nS / 100 * 15,
-	foam: 15 * (1 - nS / 100),
+	beer: e.volumeOf(cw),
+	level: cw,
+	middle: cw / 100 * 15,
+	foam: 15 * (1 - cw / 100),
 	angle: 0,
 	flow: 0,
 	drank: 0,
@@ -11399,20 +11958,20 @@ var _S = (e) => ({
 	breath: 0,
 	dry: 0,
 	over: !1
-}), vS = (e, t) => Math.min(iS, t / rS * 80 * e.grip);
-function yS(e, t, n) {
+}), ww = (e, t) => Math.min(uw, t / lw * 80 * e.grip);
+function Tw(e, t, n) {
 	if (t.over) return;
 	let { shape: r } = e, i = .02, a = ++t.ticks * i;
-	t.letGo === void 0 ? n === 0 && t.drank > 0 && (t.letGo = 0) : t.letGo += 20, t.letGo === void 0 ? t.angle += (vS(e, n) - t.angle) * (1 - Math.exp(-.125)) : t.letGo > oS && (t.angle *= Math.exp(-.02 / .3));
+	t.letGo === void 0 ? n === 0 && t.drank > 0 && (t.letGo = 0) : t.letGo += 20, t.letGo === void 0 ? t.angle += (ww(e, n) - t.angle) * (1 - Math.exp(-.125)) : t.letGo > fw && (t.angle *= Math.exp(-.02 / .3));
 	let o = t.drank > 0 ? e.sway * Math.sin(e.swayRhythm * a + e.phase) : 0, s = Math.max(0, t.angle + o);
 	t.middle = r.surfaceOf(t.beer, s, t.middle);
 	let c = r.headOf(t.middle, s), l = c > 0 ? 1.8 * c ** 1.5 * e.thirst * (.75 + .25 * Math.sin(e.rhythm * a)) : 0;
-	t.flow = Math.min(t.beer / i, l), t.beer -= t.flow * i, t.drank += t.flow * i, t.level = r.levelOf(t.beer), t.foam = Math.max(.5, t.foam - t.flow * i * .003), t.shirt += Math.max(0, t.flow - 60) * i, t.drank > 0 && (t.breath += 20, t.dry = t.flow > 0 ? 0 : t.dry + 20, t.breath >= 7e3 || t.dry >= sS) && (t.letGo ??= 0), t.over = t.letGo !== void 0 && t.letGo > oS && t.flow === 0;
+	t.flow = Math.min(t.beer / i, l), t.beer -= t.flow * i, t.drank += t.flow * i, t.level = r.levelOf(t.beer), t.foam = Math.max(.5, t.foam - t.flow * i * .003), t.shirt += Math.max(0, t.flow - 60) * i, t.drank > 0 && (t.breath += 20, t.dry = t.flow > 0 ? 0 : t.dry + 20, t.breath >= 7e3 || t.dry >= pw) && (t.letGo ??= 0), t.over = t.letGo !== void 0 && t.letGo > fw && t.flow === 0;
 }
-var bS = (e, t) => t ? e.breath >= 7e3 ? "breath" : "dry" : "you", xS = 360, SS = 470, CS = 310, wS = 100 / 15, TS = 9, ES = "#f3b98a", eC = "#fff1cf", tC = "#21100a", nC = (e, t, n) => e + (t - e) * n, rC = (e) => {
+var Ew = (e, t) => t ? e.breath >= 7e3 ? "breath" : "dry" : "you", eT = 360, tT = 470, nT = 310, rT = 100 / 15, iT = 9, aT = "#f3b98a", oT = "#fff1cf", sT = "#21100a", cT = (e, t, n) => e + (t - e) * n, lT = (e) => {
 	let t = Math.sin(e * 127.1) * 43758.5453;
 	return t - Math.floor(t);
-}, iC = (() => {
+}, uT = (() => {
 	let e = 100 / 330, t = [[19, 23]], n = (e, n, r, i) => {
 		for (let a = 0; a <= 10; a++) {
 			let o = a / 10, s = 1 - o;
@@ -11421,7 +11980,7 @@ var bS = (e, t) => t ? e.breath >= 7e3 ? "breath" : "dry" : "you", xS = 360, SS 
 	};
 	return n([19, 27], [19, 52], [-19, 52], [-19, 27]), n([-19, -27], [-19, -52], [19, -52], [19, -27]), t.push([19, -7.5], [-1, -7.5]), t.map(([t, n]) => [t * e, n * e]);
 })();
-function aC(e) {
+function dT(e) {
 	let t = [...e].sort((e, t) => e[0] - t[0] || e[1] - t[1]), n = (e) => {
 		let t = [];
 		for (let n of e) {
@@ -11436,19 +11995,19 @@ function aC(e) {
 	};
 	return [...n(t), ...n(t.reverse())];
 }
-function oC(e, t) {
+function fT(e, t) {
 	e.beginPath();
 	for (let [n, r] of t) e.lineTo(n, r);
 	e.closePath();
 }
-function sC(e, t, n, r, i, a) {
+function pT(e, t, n, r, i, a) {
 	let o = e.createLinearGradient(0, 0, 0, n);
 	o.addColorStop(0, "#3a1430"), o.addColorStop(.55, "#7a3022"), o.addColorStop(1, "#3b1a12"), e.fillStyle = o, e.fillRect(0, 0, t, n);
 	let s = n * .42 + i * 90 * r, c = Math.ceil(t / r / 62) + 2;
 	for (let [n, i] of [-120, -40].entries()) {
 		e.fillStyle = "#00000038", e.fillRect(0, s + i * r, t, 9 * r);
 		for (let t = 0; t < c * 2; t++) {
-			let a = rC(t + n * 50), o = (t * 31 + a * 8) * r, c = (30 + a * 22) * r;
+			let a = lT(t + n * 50), o = (t * 31 + a * 8) * r, c = (30 + a * 22) * r;
 			e.fillStyle = [
 				"#5fd0b430",
 				"#ffc23338",
@@ -11458,7 +12017,7 @@ function sC(e, t, n, r, i, a) {
 		}
 	}
 	for (let t = 0; t < c * 3; t++) {
-		let n = rC(t + 200), i = t * 27 * r + n * 20 * r, o = s + (-200 + rC(t + 300) * 190) * r, c = (9 + n * 17) * r;
+		let n = lT(t + 200), i = t * 27 * r + n * 20 * r, o = s + (-200 + lT(t + 300) * 190) * r, c = (9 + n * 17) * r;
 		e.globalAlpha = .16 + .1 * Math.sin(a / 900 + t * 2), e.fillStyle = [
 			"#ffe927",
 			"#ffc233",
@@ -11469,46 +12028,46 @@ function sC(e, t, n, r, i, a) {
 	}
 	e.globalAlpha = 1, e.fillStyle = "#5c2c17", e.fillRect(0, s + 90 * r, t, n * 2), e.fillStyle = "#ffffff18", e.fillRect(0, s + 90 * r, t, 7 * r);
 }
-function cC(e, t) {
-	let n = (e) => t.shape.radiusAt(e / wS) * wS, r = t.shape.lip * wS, { width: i, height: a, level: o, middle: s, raise: c, time: l } = t, u = Math.min(i / xS, a / SS), d = t.angle * Math.PI / 180, [f, p, m] = [
+function mT(e, t) {
+	let n = (e) => t.shape.radiusAt(e / rT) * rT, r = t.shape.lip * rT, { width: i, height: a, level: o, middle: s, raise: c, time: l } = t, u = Math.min(i / eT, a / tT), d = t.angle * Math.PI / 180, [f, p, m] = [
 		Math.cos(d),
 		Math.sin(d),
 		Math.tan(d)
-	], h = t.calm ? 0 : t.dizzy ** 2, g = nC(.4, .42 - .12 * Math.min(1, t.angle / 60), c), [_, v] = [Math.cos(g), Math.sin(g)], y = nC(-12, -44, c) + (t.calm ? 0 : Math.sin(l / 900) * nC(1.2, .3, c)), b = nC(112, 30, c), x = (e, t) => Math.max(6, t * _ - e * v), S = (e, t, o = 0) => {
-		let s = n(t) + o, c = s * Math.cos(e) - r, l = y + (t - 100) * f - c * p, d = b - (t - 100) * p - c * f, m = CS * u / x(l, d);
+	], h = t.calm ? 0 : t.dizzy ** 2, g = cT(.4, .42 - .12 * Math.min(1, t.angle / 60), c), [_, v] = [Math.cos(g), Math.sin(g)], y = cT(-12, -44, c) + (t.calm ? 0 : Math.sin(l / 900) * cT(1.2, .3, c)), b = cT(112, 30, c), x = (e, t) => Math.max(6, t * _ - e * v), S = (e, t, o = 0) => {
+		let s = n(t) + o, c = s * Math.cos(e) - r, l = y + (t - 100) * f - c * p, d = b - (t - 100) * p - c * f, m = nT * u / x(l, d);
 		return [i / 2 + s * Math.sin(e) * m, a / 2 - (l * _ + d * v) * m];
 	}, C = (e, t) => {
 		let i = n(t) * Math.cos(e) - r;
-		return CS * u / x(y + (t - 100) * f - i * p, b - (t - 100) * p - i * f);
+		return nT * u / x(y + (t - 100) * f - i * p, b - (t - 100) * p - i * f);
 	}, w = Array.from({ length: 48 }, (e, t) => t / 48 * Math.PI * 2), T = (e, t) => {
 		let r = t;
 		for (let i = 0; i < 5; i++) r = Math.max(0, Math.min(100, t + n(r) * Math.cos(e) * m));
 		return r;
-	}, E = (e, t = 0) => w.map((n) => S(n, e(n), t)), ee = E(() => 100), te = E(() => 0), D = Math.min(TS, o * .6) * nC(1, .3, c);
-	e.save(), h && (e.translate(i / 2, a / 2), e.rotate(Math.sin(l / 420) * .035 * h), e.scale(1 + .06 * h, 1 + .06 * h), e.translate(-i / 2, -a / 2)), sC(e, i, a, u, nC(0, -.2, c) + c * Math.min(1, t.angle / 60), l), e.lineJoin = e.lineCap = "round";
-	let ne = (t, n, r) => {
+	}, E = (e, t = 0) => w.map((n) => S(n, e(n), t)), ee = E(() => 100), te = E(() => 0), D = Math.min(iT, o * .6) * cT(1, .3, c);
+	e.save(), h && (e.translate(i / 2, a / 2), e.rotate(Math.sin(l / 420) * .035 * h), e.scale(1 + .06 * h, 1 + .06 * h), e.translate(-i / 2, -a / 2)), pT(e, i, a, u, cT(0, -.2, c) + c * Math.min(1, t.angle / 60), l), e.lineJoin = e.lineCap = "round";
+	let O = (t, n, r) => {
 		for (let [i, a] of [[n + 8 * u, "#000"], [n, r]]) {
 			e.strokeStyle = a, e.lineWidth = i, e.beginPath();
 			for (let [n, r] of t) e.lineTo(n, r);
 			e.stroke();
 		}
-	}, O = S(Math.PI / 2, 36, 6);
-	ne([[i / 2 + 215 * u, a + 60 * u], [O[0] + 14 * u, O[1] + 12 * u]], C(Math.PI / 2, 36) * 24, ES);
+	}, k = S(Math.PI / 2, 36, 6);
+	O([[i / 2 + 215 * u, a + 60 * u], [k[0] + 14 * u, k[1] + 12 * u]], C(Math.PI / 2, 36) * 24, aT);
 	for (let e of [
 		22,
 		32,
 		42,
 		52
-	]) ne([
+	]) O([
 		1.5,
 		1.9,
 		2.3,
 		2.7,
 		3.05 + e % 4 * .08
-	].map((t) => S(t, e, 4)), C(2.4, e) * 8.5, ES);
-	let k = aC([...ee, ...te]);
-	oC(e, k), e.fillStyle = "#dcebff66", e.fill();
-	let A = (t) => {
+	].map((t) => S(t, e, 4)), C(2.4, e) * 8.5, aT);
+	let A = dT([...ee, ...te]);
+	fT(e, A), e.fillStyle = "#dcebff66", e.fill();
+	let j = (t) => {
 		let r = ([e, r]) => {
 			let i = e / n(62);
 			return S(t > 0 ? i : Math.PI - i, 62 + r);
@@ -11523,9 +12082,9 @@ function cC(e, t) {
 			0
 		]]) {
 			e.fillStyle = e.strokeStyle = n, e.lineWidth = 1;
-			for (let n = 1; n < iC.length; n++) {
-				let [a, o] = [iC[n - 1], iC[n]], s = Math.hypot(o[0] - a[0], o[1] - a[1]) || 1, [c, l] = [(o[0] - a[0]) / s, (o[1] - a[1]) / s], u = n === 1 ? i : .5, d = n === iC.length - 1 ? i : n === iC.length - 2 ? t / 2 : .5, f = t / 2;
-				oC(e, [
+			for (let n = 1; n < uT.length; n++) {
+				let [a, o] = [uT[n - 1], uT[n]], s = Math.hypot(o[0] - a[0], o[1] - a[1]) || 1, [c, l] = [(o[0] - a[0]) / s, (o[1] - a[1]) / s], u = n === 1 ? i : .5, d = n === uT.length - 1 ? i : n === uT.length - 2 ? t / 2 : .5, f = t / 2;
+				fT(e, [
 					r([a[0] - c * u - l * f, a[1] - l * u + c * f]),
 					r([o[0] + c * d - l * f, o[1] + l * d + c * f]),
 					r([o[0] + c * d + l * f, o[1] + l * d - c * f]),
@@ -11533,36 +12092,36 @@ function cC(e, t) {
 				]), e.fill(), e.stroke();
 			}
 		}
-	}, re = b * f + y * p > 0;
-	re || A(-1), e.fillStyle = eC;
+	}, ne = b * f + y * p > 0;
+	ne || j(-1), e.fillStyle = oT;
 	for (let t = 0; t < 46; t++) {
-		let n = Math.PI + (rC(t) - .5) * 2.6, r = 98 - rC(t + 70) * 66, i = r - T(n, s + D);
+		let n = Math.PI + (lT(t) - .5) * 2.6, r = 98 - lT(t + 70) * 66, i = r - T(n, s + D);
 		if (i < 0) continue;
-		let a = (1.6 + rC(t + 140) * 3.4) * Math.max(.45, 1 - i / 130), [o, l] = S(n, r - Math.min(5, i * .12)), u = C(n, r);
-		e.globalAlpha = .88, e.beginPath(), e.ellipse(o, l, a * u, a * u * nC(1, .7, c), 0, 0, Math.PI * 2), e.fill();
+		let a = (1.6 + lT(t + 140) * 3.4) * Math.max(.45, 1 - i / 130), [o, l] = S(n, r - Math.min(5, i * .12)), u = C(n, r);
+		e.globalAlpha = .88, e.beginPath(), e.ellipse(o, l, a * u, a * u * cT(1, .7, c), 0, 0, Math.PI * 2), e.fill();
 	}
 	e.globalAlpha = 1;
-	let j = E((e) => T(e, s + D));
+	let M = E((e) => T(e, s + D));
 	if (o > 0) {
-		oC(e, aC([...E((e) => T(e, s)), ...te])), e.fillStyle = tC, e.fill(), oC(e, aC([...E((e) => T(e, s)), ...j])), e.fillStyle = eC, e.fill(), oC(e, j), e.fillStyle = "#ffe9b8", e.fill(), e.save(), e.clip();
+		fT(e, dT([...E((e) => T(e, s)), ...te])), e.fillStyle = sT, e.fill(), fT(e, dT([...E((e) => T(e, s)), ...M])), e.fillStyle = oT, e.fill(), fT(e, M), e.fillStyle = "#ffe9b8", e.fill(), e.save(), e.clip();
 		let n = C(Math.PI / 2, o);
 		for (let t = 0; t < 30; t++) {
-			let r = rC(t + 400) * Math.PI * 2, i = Math.sqrt(rC(t + 500)), [a, o] = [S(r, T(r, s + D)), S(r + Math.PI, T(r + Math.PI, s + D))], c = .5 - i / 2;
-			e.fillStyle = t % 3 ? "#fff8e4" : "#e9c98f", e.beginPath(), e.ellipse(nC(a[0], o[0], c), nC(a[1], o[1], c), (1 + rC(t) * 2) * n, (.4 + rC(t) * .8) * n, 0, 0, Math.PI * 2), e.fill();
+			let r = lT(t + 400) * Math.PI * 2, i = Math.sqrt(lT(t + 500)), [a, o] = [S(r, T(r, s + D)), S(r + Math.PI, T(r + Math.PI, s + D))], c = .5 - i / 2;
+			e.fillStyle = t % 3 ? "#fff8e4" : "#e9c98f", e.beginPath(), e.ellipse(cT(a[0], o[0], c), cT(a[1], o[1], c), (1 + lT(t) * 2) * n, (.4 + lT(t) * .8) * n, 0, 0, Math.PI * 2), e.fill();
 		}
 		if (t.flow > 0) {
 			let n = S(0, 100);
-			e.fillStyle = tC, e.beginPath(), e.ellipse(n[0], n[1], (26 + 40 * t.flow + Math.sin(l / 60) * 3) * u, (16 + 62 * t.flow) * u, 0, 0, Math.PI * 2), e.fill();
+			e.fillStyle = sT, e.beginPath(), e.ellipse(n[0], n[1], (26 + 40 * t.flow + Math.sin(l / 60) * 3) * u, (16 + 62 * t.flow) * u, 0, 0, Math.PI * 2), e.fill();
 		}
 		e.restore();
 	}
-	if (re) {
-		A(1), ne([
+	if (ne) {
+		j(1), O([
 			1.5,
 			1.15,
 			.8,
 			.5
-		].map((e) => S(e, 40 + (1.5 - e) * 8, 4)), C(.6, 45) * 9.5, ES), e.strokeStyle = "#ffffff70", e.lineWidth = 5 * u, e.beginPath();
+		].map((e) => S(e, 40 + (1.5 - e) * 8, 4)), C(.6, 45) * 9.5, aT), e.strokeStyle = "#ffffff70", e.lineWidth = 5 * u, e.beginPath();
 		for (let t of [
 			90,
 			70,
@@ -11570,26 +12129,26 @@ function cC(e, t) {
 		]) e.lineTo(...S(-.95, t));
 		e.stroke();
 	}
-	e.strokeStyle = "#000", e.lineWidth = 4 * u, oC(e, k), e.stroke();
-	for (let [t, n] of [[nC(8, 13, c), "#000"], [nC(3, 6, c), "#eef6ff"]]) e.strokeStyle = n, e.lineWidth = t * u, oC(e, ee), e.stroke();
+	e.strokeStyle = "#000", e.lineWidth = 4 * u, fT(e, A), e.stroke();
+	for (let [t, n] of [[cT(8, 13, c), "#000"], [cT(3, 6, c), "#eef6ff"]]) e.strokeStyle = n, e.lineWidth = t * u, fT(e, ee), e.stroke();
 	if (t.spill > 0) for (let n of [-1, 1]) {
 		let r = S(n * .55, 100), i = (7 + 16 * t.spill) * u;
-		e.fillStyle = tC, e.beginPath(), e.moveTo(r[0] - i / 2, r[1]), e.quadraticCurveTo(r[0] + n * 14 * u, (r[1] + a) / 2 + Math.sin(l / 50) * 4, r[0] + n * 20 * u - i, a + 20), e.lineTo(r[0] + n * 20 * u + i, a + 20), e.quadraticCurveTo(r[0] + n * 22 * u, (r[1] + a) / 2, r[0] + i / 2, r[1]), e.fill();
+		e.fillStyle = sT, e.beginPath(), e.moveTo(r[0] - i / 2, r[1]), e.quadraticCurveTo(r[0] + n * 14 * u, (r[1] + a) / 2 + Math.sin(l / 50) * 4, r[0] + n * 20 * u - i, a + 20), e.lineTo(r[0] + n * 20 * u + i, a + 20), e.quadraticCurveTo(r[0] + n * 22 * u, (r[1] + a) / 2, r[0] + i / 2, r[1]), e.fill();
 	}
 	e.restore();
-	let ie = .25 * c + .65 * t.dizzy ** 2, M = e.createRadialGradient(i / 2, a / 2, Math.min(i, a) * nC(.5, .22, t.dizzy), i / 2, a / 2, Math.hypot(i, a) * .56);
-	M.addColorStop(0, "#0000"), M.addColorStop(1, `rgba(0,0,0,${ie})`), e.fillStyle = M, e.fillRect(0, 0, i, a);
+	let re = .25 * c + .65 * t.dizzy ** 2, ie = e.createRadialGradient(i / 2, a / 2, Math.min(i, a) * cT(.5, .22, t.dizzy), i / 2, a / 2, Math.hypot(i, a) * .56);
+	ie.addColorStop(0, "#0000"), ie.addColorStop(1, `rgba(0,0,0,${re})`), e.fillStyle = ie, e.fillRect(0, 0, i, a);
 }
-var lC = 440, uC = 180, dC = (e) => lC - e / 100 * 330, fC = dC(62);
-function pC(e, t) {
-	let n = Array.from({ length: 41 }, (e, n) => [t.radiusAt(n / 40 * 15) * 330 / 15, dC(n * 2.5)]);
+var hT = 440, gT = 180, _T = (e) => hT - e / 100 * 330, vT = _T(62);
+function yT(e, t) {
+	let n = Array.from({ length: 41 }, (e, n) => [t.radiusAt(n / 40 * 15) * 330 / 15, _T(n * 2.5)]);
 	e.beginPath();
-	for (let [t, r] of n) e.lineTo(uC - t, r);
-	for (let [t, r] of n.reverse()) e.lineTo(uC + t, r);
+	for (let [t, r] of n) e.lineTo(gT - t, r);
+	for (let [t, r] of n.reverse()) e.lineTo(gT + t, r);
 	e.closePath();
 }
-function mC(e, t, n, r = 0) {
-	let [i, a] = [r + 22, 432], o = (e) => fC + (dC(e.level) - fC) * n, s = (e) => Math.max(i, Math.min(a, e)), c = [...t].sort((e, t) => t.level - e.level);
+function bT(e, t, n, r = 0) {
+	let [i, a] = [r + 22, 432], o = (e) => vT + (_T(e.level) - vT) * n, s = (e) => Math.max(i, Math.min(a, e)), c = [...t].sort((e, t) => t.level - e.level);
 	e.lineJoin = e.lineCap = "round", e.textAlign = "center", e.textBaseline = "middle";
 	for (let t of [-1, 1]) {
 		let n = c.filter((e, n) => n % 2 == (t < 0 ? 0 : 1)), r = n.map((e) => s(o(e)));
@@ -11619,20 +12178,20 @@ function mC(e, t, n, r = 0) {
 	}
 	e.globalAlpha = 1;
 }
-function hC(e, t) {
-	let { level: n, stir: r, reveal: i, time: a } = t, o = dC(n), s = Math.min(30, n * .6), c = (e) => o + Math.sin(e / 13 + a / 70) * 2.6 * r + Math.sin(e / 29 - a / 110) * 2 * r, l = () => {
+function xT(e, t) {
+	let { level: n, stir: r, reveal: i, time: a } = t, o = _T(n), s = Math.min(30, n * .6), c = (e) => o + Math.sin(e / 13 + a / 70) * 2.6 * r + Math.sin(e / 29 - a / 110) * 2 * r, l = () => {
 		e.beginPath();
 		for (let t = 60; t <= 300; t += 6) e.lineTo(t, c(t));
 	};
-	if (e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000", e.fillStyle = "#c98a4b", e.fillRect(-3600, lC, 7560, 470), e.lineWidth = 5, e.beginPath(), e.moveTo(-3600, lC), e.lineTo(3960, lC), e.stroke(), pC(e, t.shape), e.fillStyle = "#ffffffb0", e.fill(), e.save(), e.clip(), n > 0) {
-		e.fillStyle = "#fff1cf", e.fillRect(0, o - s, 360, s + 6), e.fillStyle = "#21100a", l(), e.lineTo(300, lC), e.lineTo(60, lC), e.fill(), e.fillStyle = "#b98a5a";
+	if (e.lineJoin = e.lineCap = "round", e.strokeStyle = "#000", e.fillStyle = "#c98a4b", e.fillRect(-3600, hT, 7560, 470), e.lineWidth = 5, e.beginPath(), e.moveTo(-3600, hT), e.lineTo(3960, hT), e.stroke(), yT(e, t.shape), e.fillStyle = "#ffffffb0", e.fill(), e.save(), e.clip(), n > 0) {
+		e.fillStyle = "#fff1cf", e.fillRect(0, o - s, 360, s + 6), e.fillStyle = "#21100a", l(), e.lineTo(300, hT), e.lineTo(60, hT), e.fill(), e.fillStyle = "#b98a5a";
 		for (let t = 0; t < 26; t++) {
-			let n = lC - (t * 47 + a * (.02 + t % 5 * .006)) % 330;
+			let n = hT - (t * 47 + a * (.02 + t % 5 * .006)) % 330;
 			n < o + 5 || (e.beginPath(), e.arc(95 + t * 61 % 170, n, 1 + t % 3 * .6, 0, Math.PI * 2), e.fill());
 		}
 	}
 	e.restore();
-	let u = fC, d = u + 7.5;
+	let u = vT, d = u + 7.5;
 	e.save(), e.lineCap = "butt", e.lineJoin = "miter";
 	for (let [t, n, r] of [[
 		27,
@@ -11643,13 +12202,13 @@ function hC(e, t) {
 		"#ffc233",
 		0
 	]]) e.strokeStyle = n, e.lineWidth = t, e.beginPath(), e.moveTo(199, u - 23 + r), e.lineTo(199, u - 27), e.bezierCurveTo(199, u - 52, 161, u - 52, 161, u - 27), e.lineTo(161, u + 27), e.bezierCurveTo(161, u + 52, 199, u + 52, 199, u + 27), e.lineTo(199, d), e.lineTo(179 - r, d), e.stroke();
-	e.restore(), n > 0 && (e.save(), pC(e, t.shape), e.clip(), e.strokeStyle = "#fff1cf", e.lineWidth = 3, l(), e.stroke(), e.restore()), e.strokeStyle = "#ffffffa0", e.lineWidth = 7, e.beginPath(), e.moveTo(98, 138), e.quadraticCurveTo(96, 220, 114, 285), e.stroke(), e.strokeStyle = "#000", e.lineWidth = 5, pC(e, t.shape), e.stroke(), i && gC(e);
+	e.restore(), n > 0 && (e.save(), yT(e, t.shape), e.clip(), e.strokeStyle = "#fff1cf", e.lineWidth = 3, l(), e.stroke(), e.restore()), e.strokeStyle = "#ffffffa0", e.lineWidth = 7, e.beginPath(), e.moveTo(98, 138), e.quadraticCurveTo(96, 220, 114, 285), e.stroke(), e.strokeStyle = "#000", e.lineWidth = 5, yT(e, t.shape), e.stroke(), i && ST(e);
 }
-function gC(e) {
-	e.strokeStyle = "#ff6161", e.lineWidth = 2, e.setLineDash([7, 6]), e.beginPath(), e.moveTo(55, fC), e.lineTo(305, fC), e.stroke(), e.setLineDash([]);
+function ST(e) {
+	e.strokeStyle = "#ff6161", e.lineWidth = 2, e.setLineDash([7, 6]), e.beginPath(), e.moveTo(55, vT), e.lineTo(305, vT), e.stroke(), e.setLineDash([]);
 }
 // new-games/split-the-g/session.ts
-var _C = 155, vC = {
+var CT = 155, wT = {
 	D: 293.66,
 	E: 329.63,
 	G: 392,
@@ -11662,8 +12221,8 @@ var _C = 155, vC = {
 	g: 783.99,
 	a: 880,
 	b: 987.77
-}, yC = [..."BGGDGGBGBdcBcAAEAAcAcedcBGGDGGBGBdcBcBcAdcBGGG..gdggdggdgbagfdffdffdfagfeggdggcggBggcBcAdcBGGG.."];
-function bC(e) {
+}, TT = [..."BGGDGGBGBdcBcAAEAAcAcedcBGGDGGBGBdcBcBcAdcBGGG..gdggdggdgbagfdffdffdfagfeggdggcggBggcBcAdcBGGG.."];
+function ET(e) {
 	let t = 0, n = 0, r = 0, i = 0;
 	return {
 		cheer(t) {
@@ -11672,20 +12231,20 @@ function bC(e) {
 		},
 		play(a, o) {
 			for (r *= Math.exp(-Math.min(200, a - i) / 900), i = a, e.crowd(.03 * o + r * .3), t < a - 60 && (t = a + 80); t < a + 180;) {
-				let r = yC[n % yC.length], i = n % 3 == 0, s = Math.max(0, (t - a) / 1e3);
-				r !== "." && e.tone(vC[r], vC[r] * .998, i ? .2 : .14, (i ? .034 : .022) * o, "triangle", s), i && e.tone(n % 6 ? 105 : 84, 58, .1, .05 * o, "sine", s), n++, t += _C;
+				let r = TT[n % TT.length], i = n % 3 == 0, s = Math.max(0, (t - a) / 1e3);
+				r !== "." && e.tone(wT[r], wT[r] * .998, i ? .2 : .14, (i ? .034 : .022) * o, "triangle", s), i && e.tone(n % 6 ? 105 : 84, 58, .1, .05 * o, "sine", s), n++, t += CT;
 			}
 		}
 	};
 }
 // new-games/split-the-g/StatIcon.vue?vue&type=script&setup=true&lang.ts
-var xC = {
+var eE = {
 	key: 0,
 	viewBox: "0 0 24 24",
 	fill: "none",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, SC = {
+}, tE = {
 	key: 1,
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -11695,7 +12254,7 @@ var xC = {
 	"stroke-linejoin": "round",
 	class: "shrink-0",
 	"aria-hidden": "true"
-}, CC = ["d"], wC = /* @__PURE__ */ to({
+}, nE = ["d"], rE = /* @__PURE__ */ to({
 	__name: "StatIcon",
 	props: { name: {} },
 	setup(e) {
@@ -11705,7 +12264,7 @@ var xC = {
 			play: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
 			again: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"
 		};
-		return (n, r) => e.name === "coin" ? (W(), G("svg", xC, [...r[0] ||= [
+		return (n, r) => e.name === "coin" ? (W(), G("svg", eE, [...r[0] ||= [
 			K("circle", {
 				cx: "12",
 				cy: "12",
@@ -11728,9 +12287,9 @@ var xC = {
 				"stroke-linecap": "round",
 				"stroke-linejoin": "round"
 			}, null, -1)
-		]])) : (W(), G("svg", SC, [K("path", { d: t[e.name] }, null, 8, CC)]));
+		]])) : (W(), G("svg", tE, [K("path", { d: t[e.name] }, null, 8, nE)]));
 	}
-}), TC = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, EC = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", ew = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", tw = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", nw = /* @__PURE__ */ to({
+}), iE = { class: "mx-auto grid w-full max-w-sm grid-cols-3 gap-2 px-2 pb-2" }, aE = "flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]", oE = "flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6", sE = "-mx-2 text-[11px] leading-tight whitespace-nowrap font-bold text-black/60", cE = /* @__PURE__ */ to({
 	__name: "StatBoxes",
 	props: {
 		pot: {},
@@ -11741,43 +12300,43 @@ var xC = {
 	emits: ["club"],
 	setup(e) {
 		let t = (e) => ({ fontSize: `min(1.5rem, calc((100cqw - 6px) / ${(String(e).length * .62 + .95).toFixed(2)}))` });
-		return (n, r) => (W(), G("div", TC, [
-			K("div", { class: P([EC, "bg-yellowy"]) }, [aa((W(), G("span", {
-				class: P(ew),
+		return (n, r) => (W(), G("div", iE, [
+			K("div", { class: P([aE, "bg-yellowy"]) }, [aa((W(), G("span", {
+				class: P(oE),
 				style: ce(t(e.pot.toLocaleString("en-CA")))
-			}, [q(wC, {
+			}, [q(rE, {
 				name: "coin",
 				class: "size-[0.83em]"
-			}), J(z(e.pot.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.pot]]), K("span", { class: P(tw) }, "jackpot today")]),
-			K("div", { class: P([EC, "bg-white"]) }, [K("span", {
-				class: P(ew),
+			}), J(z(e.pot.toLocaleString("en-CA")), 1)], 4)), [[H(ih), e.pot]]), K("span", { class: P(sE) }, "jackpot today")]),
+			K("div", { class: P([aE, "bg-white"]) }, [K("span", {
+				class: P(oE),
 				style: ce(t(`${Math.floor(e.best * 10) / 10}%%`))
-			}, [q(wC, {
+			}, [q(rE, {
 				name: "trophy",
 				class: "size-[0.83em]"
-			}), J(z(e.best ? `${Math.floor(e.best * 10) / 10}%` : "–"), 1)], 4), K("span", { class: P(tw) }, "best ever")]),
+			}), J(z(e.best ? `${Math.floor(e.best * 10) / 10}%` : "–"), 1)], 4), K("span", { class: P(sE) }, "best ever")]),
 			K("button", {
 				type: "button",
-				class: P([EC, "bg-white active:translate-y-0.5"]),
+				class: P([aE, "bg-white active:translate-y-0.5"]),
 				"aria-label": "The club: this week, and big wins",
 				onClick: r[0] ||= (e) => n.$emit("club")
 			}, [K("span", {
-				class: P(ew),
+				class: P(oE),
 				style: ce(t(e.place ? `#${e.place}` : e.poured))
-			}, [q(wC, {
+			}, [q(rE, {
 				name: "crown",
 				class: "size-[0.83em]"
-			}), J(z(e.place ? `#${e.place}` : e.poured), 1)], 4), K("span", { class: P(tw) }, z(e.place ? `of ${e.poured} today` : "drank today"), 1)])
+			}), J(z(e.place ? `#${e.place}` : e.poured), 1)], 4), K("span", { class: P(sE) }, z(e.place ? `of ${e.poured} today` : "drank today"), 1)])
 		]));
 	}
-}), rw = {
+}), lE = {
 	side: .95,
 	low: -.55,
 	high: .65
-}, iw = 88, aw = Math.round(rw.side * 2 * iw), ow = Math.round((rw.high - rw.low) * iw), sw = (e, t, n = 0) => Math.sin((e / t + n) * Math.PI * 2), cw = (e, t, n, r) => {
+}, uE = 88, dE = Math.round(lE.side * 2 * uE), fE = Math.round((lE.high - lE.low) * uE), pE = (e, t, n = 0) => Math.sin((e / t + n) * Math.PI * 2), mE = (e, t, n, r) => {
 	let i = ((e / t + n) % 1 + 1) % 1;
 	return i < r ? Math.sin(i / r * Math.PI) ** .6 : 0;
-}, lw = (e) => e % 3 == 0, uw = [
+}, hE = (e) => e % 3 == 0, gE = [
 	[
 		-.8,
 		1.05,
@@ -11821,9 +12380,9 @@ var xC = {
 		11
 	]
 ];
-function dw() {
+function _E() {
 	let e = document.createElement("canvas");
-	e.width = aw, e.height = ow;
+	e.width = dE, e.height = fE;
 	let t = e.getContext("2d", { willReadFrequently: !0 }), n = (e, n, r, i, a = i) => {
 		t.fillStyle = e, t.beginPath(), t.ellipse(n, r, i, a, 0, 0, Math.PI * 2), t.fill();
 	}, r = (e, n, r, i, a) => {
@@ -11843,11 +12402,11 @@ function dw() {
 	return {
 		el: e,
 		draw(e, a = 0) {
-			t.setTransform(1, 0, 0, 1, 0, 0), t.clearRect(0, 0, aw, ow), t.translate(aw / 2, rw.high * iw), t.lineCap = t.lineJoin = "round";
-			let s = .75 + .14 * sw(e, .53) + .09 * sw(e, .21, .3) + .06 * sw(e, 1.9);
+			t.setTransform(1, 0, 0, 1, 0, 0), t.clearRect(0, 0, dE, fE), t.translate(dE / 2, lE.high * uE), t.lineCap = t.lineJoin = "round";
+			let s = .75 + .14 * pE(e, .53) + .09 * pE(e, .21, .3) + .06 * pE(e, 1.9);
 			r(56, 8, 40, "255,120,40", .42 * s), r(57, 14, 17, "255,190,90", .6 * s);
-			let c = (1 + sw(e, 5.6)) / 2;
-			t.save(), t.translate(19 + sw(e, 8.3) * 1.5, 15), t.scale(.92, .92), o("#d8cdb8", "#3a2415", Math.max(c * .5, a), 1), t.fillStyle = "#1f4a34", t.fillRect(-5, -9, 10, 12), t.restore();
+			let c = (1 + pE(e, 5.6)) / 2;
+			t.save(), t.translate(19 + pE(e, 8.3) * 1.5, 15), t.scale(.92, .92), o("#d8cdb8", "#3a2415", Math.max(c * .5, a), 1), t.fillStyle = "#1f4a34", t.fillRect(-5, -9, 10, 12), t.restore();
 			for (let [e, t] of [
 				26,
 				31,
@@ -11857,20 +12416,20 @@ function dw() {
 				"#2f9e5b",
 				"#c23b2e"
 			][e], t + (e ? 0 : c * 2.8), 6.6, 1.8, 2.4);
-			uw.forEach(([n, r, i, s, c], l) => {
-				t.save(), t.translate(n * iw + sw(e, 6 + l * .8, l * .37) * 1.3, 26 + Math.abs(sw(e, 3.4 + l * .3, l * .2)) * .6 - a * (2.4 + (lw(l) ? 0 : Math.abs(sw(e, .62, l * .17)) * 2))), t.rotate(sw(e, 7.1 + l, l * .21) * .05), t.scale(r, r), o(i, s, Math.max(cw(e, c, l * .31, .26), a), l % 2 ? 1 : -1), t.restore();
-			}), t.save(), t.translate(-57, 25), t.rotate(sw(e, 2.48, .3) * .05), o("#5a3a22", "#c9b48a", 0, -1), n("#5b3418", 3, -7, 7, 7.4), n("#e6d3ac", 3.4, -7, 5.8, 6.2);
-			let l = sw(e, .465) * 2.6;
-			i("#5a3a22", 3.2, [8, -10], [11, -5], [6 + l, -7 - l]), t.restore(), t.save(), t.translate(-34, 23 - Math.abs(sw(e, .62)) * 1.1), t.rotate(sw(e, 2.48) * .06), t.scale(1.1, 1.1), o("#23563a", "#a8481c", 0, 1), t.save(), t.translate(-5, -12), t.rotate(.35), n("#a8501c", -3, 0, 4.2, 2.6), n("#a8501c", 1.4, 0, 3, 2), i("#3a1a0a", 1.2, [2, 0], [9, 0]), t.restore();
-			let u = sw(e, .31) * 3.6 + sw(e, 1.24) * 2;
+			gE.forEach(([n, r, i, s, c], l) => {
+				t.save(), t.translate(n * uE + pE(e, 6 + l * .8, l * .37) * 1.3, 26 + Math.abs(pE(e, 3.4 + l * .3, l * .2)) * .6 - a * (2.4 + (hE(l) ? 0 : Math.abs(pE(e, .62, l * .17)) * 2))), t.rotate(pE(e, 7.1 + l, l * .21) * .05), t.scale(r, r), o(i, s, Math.max(mE(e, c, l * .31, .26), a), l % 2 ? 1 : -1), t.restore();
+			}), t.save(), t.translate(-57, 25), t.rotate(pE(e, 2.48, .3) * .05), o("#5a3a22", "#c9b48a", 0, -1), n("#5b3418", 3, -7, 7, 7.4), n("#e6d3ac", 3.4, -7, 5.8, 6.2);
+			let l = pE(e, .465) * 2.6;
+			i("#5a3a22", 3.2, [8, -10], [11, -5], [6 + l, -7 - l]), t.restore(), t.save(), t.translate(-34, 23 - Math.abs(pE(e, .62)) * 1.1), t.rotate(pE(e, 2.48) * .06), t.scale(1.1, 1.1), o("#23563a", "#a8481c", 0, 1), t.save(), t.translate(-5, -12), t.rotate(.35), n("#a8501c", -3, 0, 4.2, 2.6), n("#a8501c", 1.4, 0, 3, 2), i("#3a1a0a", 1.2, [2, 0], [9, 0]), t.restore();
+			let u = pE(e, .31) * 3.6 + pE(e, 1.24) * 2;
 			i("#23563a", 3.4, [7, -10], [9, -5], [3 + u, -9]), i("#f0dcb4", .9, [6 + u, -7], [-9 + u, -14]), t.restore();
 			let d = e / 11 % 1;
 			if (d < .55) {
 				let n = d / .55, r = Math.floor(e / 11) % 2 ? 1 : -1;
-				t.save(), t.translate(r * (n * 2 - 1) * (aw / 2 + 34), 50 - Math.abs(sw(e, .74)) * 2.2), t.scale(2.1, 2.1), t.globalAlpha = .88, o(r > 0 ? "#2a1d1a" : "#1d2630", r > 0 ? "#160d08" : "#5b3418", .12, r), t.restore();
+				t.save(), t.translate(r * (n * 2 - 1) * (dE / 2 + 34), 50 - Math.abs(pE(e, .74)) * 2.2), t.scale(2.1, 2.1), t.globalAlpha = .88, o(r > 0 ? "#2a1d1a" : "#1d2630", r > 0 ? "#160d08" : "#5b3418", .12, r), t.restore();
 			}
-			t.globalCompositeOperation = "source-atop", t.fillStyle = "rgba(30,12,5,0.24)", t.fillRect(-aw, -ow, aw * 2, ow * 2), t.globalCompositeOperation = "source-over";
-			let f = cw(e, 7.3, .2, .05) > 0 ? .45 + .4 * sw(e, .09) ** 2 : .92 + .08 * sw(e, 1.7);
+			t.globalCompositeOperation = "source-atop", t.fillStyle = "rgba(30,12,5,0.24)", t.fillRect(-dE, -fE, dE * 2, fE * 2), t.globalCompositeOperation = "source-over";
+			let f = mE(e, 7.3, .2, .05) > 0 ? .45 + .4 * pE(e, .09) ** 2 : .92 + .08 * pE(e, 1.7);
 			for (let [e, a, o] of [[
 				-31,
 				-14,
@@ -11895,7 +12454,7 @@ function dw() {
 				t.globalAlpha = 1;
 			}
 			for (let n = -2; n < 2; n++) for (let r = 0; r < 7; r++) {
-				let i = (r + .5) / 7, a = (n + i) * 44, o = -39 + Math.sin(i * Math.PI) * 6, s = sw(e, 3.1, a / 60) * 1.2;
+				let i = (r + .5) / 7, a = (n + i) * 44, o = -39 + Math.sin(i * Math.PI) * 6, s = pE(e, 3.1, a / 60) * 1.2;
 				t.fillStyle = [
 					"#2f9e5b",
 					"#e9e0cc",
@@ -11909,15 +12468,15 @@ function dw() {
 				22,
 				64
 			].entries()) {
-				let a = i + sw(e, 5.2 + t * .7, t * .3) * 1.6, o = .86 + .09 * sw(e, 1.3 + t * .37, t) + .05 * sw(e, .41, t * .6);
+				let a = i + pE(e, 5.2 + t * .7, t * .3) * 1.6, o = .86 + .09 * pE(e, 1.3 + t * .37, t) + .05 * pE(e, .41, t * .6);
 				r(a, -24, 15, "255,176,92", .5 * o), n(`rgba(255,226,170,${o})`, a, -25, 2.6);
 			}
 		}
 	};
 }
 // new-games/split-the-g/view.ts
-var fw = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}", pw = "\nprecision highp float;\nuniform vec2 size;\nuniform vec3 eye, right, up, ahead;\nuniform vec4 lens; // zoom, spread, cm per pixel, y of the middle\nuniform vec4 beer; // middle, lean, foam, cos\nuniform vec4 mood; // flow, lace, stir, dizzy\nuniform vec3 world; // sin, cos, seconds\nuniform float spin, hand, drift, near, spill, rock;\n/* Seen from outside, thick glass bends the light so the beer seems to fill it to its edge. From inside, it's where it is. */\nfloat swell;\nuniform vec4 bones[22]; // four fingers of 4 (knuckle to tip), thumb of 4, wrist, elbow\nuniform vec4 ball; // everything but the sleeve fits in it\nuniform sampler2D pub, label;\n\nfloat hash(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }\nfloat noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }\nfloat cloud(vec2 p){ return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.2; }\n/* Around the glass. The front and the back are alike, so it has no seam. */\nfloat turnOf(vec3 p){ return abs(atan(p.z,-p.x)); }\n/* The line of the glass: see \"Line\" in sim.ts. */\nuniform vec4 line[3]; uniform float widest;\nfloat inside(float y){ float t=clamp(y/15.,0.,1.),k=(t-line[2].y)/line[2].z;\n  return line[0].x+line[0].y*t+line[0].z*smoothstep(line[0].w,line[1].x,t)+line[1].y*smoothstep(line[1].z,line[1].w,t)+line[2].x*exp(-k*k); }\nvec3 toWorld(vec3 d){ return vec3(d.x,d.y*world.y-d.z*world.x,-d.y*world.x-d.z*world.y); }\nvec3 room(vec3 d){ vec3 w=normalize(toWorld(d)); return pow(texture2D(pub,vec2(atan(w.x,w.z)/6.28318+.5,asin(clamp(w.y,-1.,1.))/3.14159+.5)).rgb,vec3(2.2)); }\n/* The same, with everyone in it. Only for what you look at: the glass keeps mirroring the empty room, so the beer never changes colour. */\nuniform sampler2D life; uniform vec3 stage; // half its width, its bottom, its height\nvec3 live(vec3 d){ vec3 w=normalize(toWorld(d)); vec2 at=vec2(atan(w.x,w.z),asin(clamp(w.y,-1.,1.)));\n  vec3 col=texture2D(pub,vec2(at.x/6.28318+.5,at.y/3.14159+.5)).rgb;\n  vec2 u=vec2(at.x/stage.x*.5+.5,(at.y-stage.y)/stage.z);\n  vec2 e=smoothstep(vec2(0.),vec2(.06),u)*smoothstep(vec2(0.),vec2(.06),1.-u);\n  if(e.x*e.y>0.){ vec4 m=vec4(0.); vec2 o=vec2(.0066,.0104);\n    m+=texture2D(life,u)*.28+(texture2D(life,u+o)+texture2D(life,u-o)+texture2D(life,u+vec2(o.x,-o.y))+texture2D(life,u+vec2(-o.x,o.y)))*.18;\n    m*=e.x*e.y*.92; col=m.rgb+col*(1.-m.a); }\n  return pow(col,vec3(2.2)); }\n\nfloat shell(vec3 p){ float r=length(p.xz); float foot=inside(p.y)+.2-.25*smoothstep(-.6,-1.1,p.y);\n  return max((r-foot)*.94,max(-1.1-p.y,p.y-15.)); }\nfloat above(vec3 p){ return p.y-(beer.x+p.z*beer.y+p.x*rock); }\nfloat drink(vec3 p){ return max(max((length(p.xz)-inside(p.y)-swell)*.94,(above(p)-beer.z)*beer.w),-p.y); }\n\nfloat bone(vec3 p,vec4 a,vec4 b){ vec3 ab=b.xyz-a.xyz; float t=clamp(dot(p-a.xyz,ab)/dot(ab,ab),0.,1.); return length(p-a.xyz-ab*t)-mix(a.w,b.w,t); }\nfloat melt(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }\n/* Slimmer between the joints, fuller at the tip */\nfloat finger(vec3 p,vec4 a,vec4 b,vec4 c,vec4 d){ return melt(melt(bone(p,a,b),bone(p,b,c),.22),bone(p,c,d),.16); }\nvec4 four(vec3 p){ return vec4(finger(p,bones[0],bones[1],bones[2],bones[3]),finger(p,bones[4],bones[5],bones[6],bones[7]),finger(p,bones[8],bones[9],bones[10],bones[11]),finger(p,bones[12],bones[13],bones[14],bones[15])); }\nfloat thumb(vec3 p){ return melt(melt(bone(p,bones[16],bones[17]),bone(p,bones[17],bones[18]),.5),bone(p,bones[18],bones[19]),.2); }\nfloat glass(vec3 p){ return max(length(p.xz)-inside(p.y)-.2,-1.1-p.y); }\nfloat hands(vec3 p){\n  vec4 f=four(p);\n  // Side by side, with a fold between them\n  float d=melt(melt(f.x,f.y,.12),melt(f.z,f.w,.12),.12);\n  // The back of the hand, from the wrist to each knuckle\n  vec4 w=vec4(bones[20].xyz,bones[20].w*.86);\n  float palm=melt(melt(bone(p,w,bones[0]),bone(p,w,bones[4]),.5),melt(bone(p,w,bones[8]),bone(p,w,bones[12]),.5),.5);\n  palm=melt(palm,bone(p,bones[20],bones[21]),.5);\n  d=melt(d,palm,.35);\n  // The ball of the thumb, and the web of skin up to the index finger\n  vec4 web=vec4(mix(bones[0].xyz,bones[17].xyz,.35),.5);\n  d=melt(d,melt(thumb(p),bone(p,web,vec4(bones[17].xyz,.72)),1.),1.);\n  // Soft where it presses on the glass\n  return d<.4?max(d,-glass(p)):d; }\nfloat sleeve(vec3 p){ vec3 ab=bones[21].xyz-bones[20].xyz; float l=length(ab); vec3 u=ab/l; float t=dot(p-bones[20].xyz,u);\n  float r=length(p-bones[20].xyz-u*t);\n  float cuff=smoothstep(3.6,3.3,t);\n  float wide=mix(1.95+.05*t+(.1*sin(t*1.15+p.x*.7+1.)+.05*sin(t*2.3-p.z*1.1+p.x*.5))*smoothstep(3.6,5.,t),2.02+.05*sin((t-1.7)*1.9),cuff);\n  return max((r-wide)*.85,1.7-t); }\nfloat arm(vec3 p){ float b=length(p-ball.xyz)-ball.w; return min(b<-ball.w*.35&&dot(p-bones[20].xyz,bones[21].xyz-bones[20].xyz)<0.?9.:sleeve(p),b>.25?b:hands(p)); }\nvec3 slopeOf(vec3 p){ vec2 e=vec2(.025,-.025);\n  return normalize(e.xyy*arm(p+e.xyy)+e.yyx*arm(p+e.yyx)+e.yxy*arm(p+e.yxy)+e.xxx*arm(p+e.xxx)); }\n\nconst vec3 LAMP=vec3(-.45,.75,.5);\n\n/* A nail on the last joint: x is how much of it is nail, y is its edge */\nvec2 nailOn(vec3 p,vec4 a,vec4 b,vec3 out2){ vec3 along=normalize(b.xyz-a.xyz); out2=normalize(out2-along*dot(out2,along)); vec3 side=cross(along,out2);\n  vec3 q=p-b.xyz; float x=dot(q,side)/(b.w*.6),y=(dot(q,along)-b.w*.16)/(b.w*.74); float k=pow(pow(abs(x),2.6)+pow(abs(y),2.6),1./2.6);\n  float faces=smoothstep(.25,.45,dot(q,out2)/b.w); return vec2(smoothstep(1.,.93,k),smoothstep(1.16,1.02,k)*smoothstep(.86,.98,k))*faces; }\n\nvec3 cloth(vec3 p,vec3 n,vec3 d,vec3 l){\n  vec3 u=normalize(bones[21].xyz-bones[20].xyz); vec3 q=p-bones[20].xyz; float t=dot(q,u);\n  vec3 across=normalize(cross(u,vec3(0.,0.,1.))); float a=atan(dot(q,across),dot(q,cross(u,across)));\n  float cuff=smoothstep(3.6,3.45,t);\n  // Ribs on the cuff, knitted rows above it\n  float ribs=.5+.5*cos(a*34.); float knit=.5+.5*cos(a*46.+sin(t*15.)*1.1); knit=mix(knit,noise(vec2(a*20.,t*9.)),.4);\n  float lit=max(0.,dot(n,l)*.62+.38); lit*=lit;\n  vec3 c=vec3(.016,.058,.044)*mix(.6+.6*knit,.45+.8*ribs,cuff);\n  c*=1.-.6*smoothstep(.3,.0,abs(t-3.55));\n  return c*(lit*2.5+.3)+vec3(.05,.08,.065)*pow(1.-max(0.,dot(n,-d)),3.)*.7; }\n\nvec3 skin(vec3 p,vec3 d){\n  vec3 n=slopeOf(p); vec3 l=normalize(LAMP);\n  float bodyD=hands(p);\n  float cover=sleeve(p);\n  if(cover<bodyD) return cloth(p,n,d,l);\n  vec4 f=four(p); float th=thumb(p);\n  // Pores and fine lines\n  vec2 grain=vec2(p.x+p.z*.7,p.y+p.z*.4);\n  n=normalize(n+(vec3(noise(grain*11.),noise(grain*11.+40.),noise(grain*11.+80.))-.5)*.09);\n  // Folds across the joints\n  float folds=0.,red=0.;\n  for(int i=0;i<5;i++){\n    vec4 a=i==0?bones[1]:i==1?bones[5]:i==2?bones[9]:i==3?bones[13]:bones[18];\n    vec4 b=i==0?bones[2]:i==1?bones[6]:i==2?bones[10]:i==3?bones[14]:bones[19];\n    vec4 z=i==0?bones[0]:i==1?bones[4]:i==2?bones[8]:i==3?bones[12]:bones[17];\n    vec3 u=normalize(b.xyz-z.xyz); vec3 q=p-a.xyz; float t=dot(q,u)/a.w; float close=smoothstep(1.7,1.,length(q)/a.w); if(close<=0.) continue;\n    vec3 away=normalize(vec3(a.x,i==4?3.:0.,a.z)); float back=smoothstep(-.1,.5,dot(q,away)/a.w);\n    float wob=(noise(grain*4.+float(i)*9.)-.5)*.16;\n    float line1=smoothstep(.055,.0,abs(t+wob))+.7*smoothstep(.045,.0,abs(t-.24+wob*1.3))+.7*smoothstep(.045,.0,abs(t+.24+wob*.7));\n    folds+=line1*close*back; red+=smoothstep(1.5,.4,length(q)/a.w)*back; }\n  float lit=dot(n,l); float soft=max(0.,lit*.62+.38); soft*=soft;\n  // Light goes a little way into skin: shadows start out red\n  vec3 light=vec3(soft)+vec3(.2,.045,.02)*smoothstep(-.35,.1,lit)*smoothstep(.6,.1,lit);\n  float tone=cloud(grain*.9),spots=noise(grain*3.1+5.);\n  vec3 c=mix(vec3(.56,.29,.185),vec3(.68,.39,.265),tone);\n  c=mix(c,vec3(.64,.25,.175),.3*spots+.32*min(1.,red));\n  // Tips have more blood in them\n  float tips=min(min(length(p-bones[3].xyz)-bones[3].w,length(p-bones[7].xyz)-bones[7].w),min(length(p-bones[11].xyz)-bones[11].w,length(p-bones[19].xyz)-bones[19].w));\n  c=mix(c,vec3(.7,.27,.2),.38*smoothstep(.55,0.,tips));\n  c*=1.-.3*min(1.,folds);\n  // Dark between the fingers, under the thumb, by the glass and in the cuff\n  float a1=min(min(f.x,f.y),min(f.z,f.w)); vec4 g=f-a1; float next=min(min(max(g.x,g.y),max(g.y,g.z)),max(g.z,g.w));\n  float shade=mix(.34,1.,smoothstep(0.,.34,next+max(0.,a1)*1.6));\n  shade*=mix(.5,1.,smoothstep(.0,.5,abs(th-a1)+max(0.,min(th,a1))*2.));\n  shade*=.5+.5*smoothstep(0.,.75,glass(p));\n  shade*=.45+.55*smoothstep(0.,.55,cover);\n  // The nail of the thumb. Those of the fingers are behind the glass, facing away\n  vec2 nail=nailOn(p,bones[18],bones[19],normalize(vec3(bones[19].x,0.,bones[19].z))+vec3(0.,.75,.1));\n  c=mix(c,vec3(.74,.42,.335),nail.x); c=mix(c,vec3(.5,.2,.15),.5*nail.y);\n  vec3 h=normalize(l-d); float nh=max(0.,dot(n,h));\n  vec3 col=c*(light*1.7+vec3(.15,.12,.12))*shade;\n  col+=vec3(.4,.13,.06)*pow(1.-max(0.,dot(n,-d)),3.)*.3*shade;\n  // Skin shines a little, twice: wide and narrow\n  col+=vec3(1.,.87,.74)*(pow(nh,9.)*.045+pow(nh,42.)*.06)*shade*(.6+.8*spots);\n  return col+vec3(1.,.94,.86)*(pow(nh,70.)*.4+pow(1.-max(0.,dot(n,-d)),4.)*.12)*nail.x;\n}\n\n/** Small round bubbles: how far to the middle of the closest one. */\nfloat bubble(vec2 p){ vec2 i=floor(p),f=fract(p); float d=1.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec2 o=vec2(float(x),float(y)); vec2 c=o+vec2(hash(i+o),hash(i+o+31.))-f; d=min(d,dot(c,c)); } return sqrt(d); }\nvec3 head(vec3 p,bool top){\n  vec2 q=top?p.xz-vec2(0.,drift):vec2(turnOf(p)*3.8,p.y);\n  float fine=noise(q*17.)*.5+noise(q*34.)*.5, soft=cloud(q*1.3);\n  vec3 c=mix(vec3(.86,.66,.4),vec3(1.,.86,.62),soft*.6+.4);\n  c*=.93+.1*fine;\n  float size=noise(q*1.7+9.);\n  float big=bubble(q*4.5),tiny=bubble(q*15.);\n  float rare=step(.86,hash(floor(q*1.9)));\n  c*=1.-.11*smoothstep(.42,.05,tiny)*(.4+size);\n  c*=1.-.2*smoothstep(.2,.1,big)*smoothstep(.55,.8,size)+.1*smoothstep(.1,.04,big)*rare;\n  return c;\n}\n\nvec3 stout(vec3 p,vec3 n,vec3 d,float h){\n  float edge=pow(1.-abs(dot(n,d)),3.);\n  vec3 c=vec3(.0065,.0028,.002)+vec3(.16,.022,.006)*edge*.55;\n  // Nitrogen settling: pale waves that sink along the glass\n  float a=turnOf(p);\n  float wave=cloud(vec2(a*9.,p.y*.5+world.z*1.3))*.6+noise(vec2(a*34.,p.y*.9+world.z*2.4))*.4;\n  c+=vec3(.11,.055,.024)*mood.z*smoothstep(.3,.85,wave)*(.15+.85*smoothstep(-11.,0.,h));\n  // The line under the head is a little soft, as in a real pint\n  float soft=h+.05*(noise(vec2(a*26.,2.))-.5);\n  return mix(c,vec3(.2,.1,.045),smoothstep(-.2,0.,soft)*.8);\n}\n\n/** Foam left on the glass, in rings and flecks. */\nfloat lace(vec3 p){\n  float h=above(p)-beer.z; if(h<0.||p.y>14.7||p.y<0.) return 0.;\n  float a=turnOf(p);\n  // Torn, grainy patches with holes: nearly whole where the beer stood between two swallows, only flecks in between\n  float w=p.y+(cloud(vec2(a*1.7,2.))-.5)*1.3;\n  float stood=max(smoothstep(.35,.9,noise(vec2(w*1.3+2.,4.))),smoothstep(1.6,0.,h)*.8);\n  float torn=cloud(vec2(a*8.,p.y*2.3)+cloud(vec2(a*4.,p.y)+7.)*.8)*.6+noise(vec2(a*37.,p.y*10.))*.24+noise(vec2(a*83.,p.y*22.)+3.)*.16;\n  float edge=.66-.2*stood;\n  float web=smoothstep(edge,edge+.07,torn)*(.62+.38*smoothstep(edge+.03,edge+.2,torn));\n  // What runs back down, in thin streaks\n  float film=.02+.09*pow(noise(vec2(a*24.,p.y*.35)),3.);\n  float crest=h+.22*(cloud(vec2(a*7.,3.))-.5)+.08*noise(vec2(a*30.,5.));\n  return clamp(clamp(web*.9+film,0.,.9)*mix(1.,.6,smoothstep(1.,8.,h))*smoothstep(14.7,13.4,p.y)+.95*smoothstep(.2,.02,crest),0.,.97)*mood.y;\n}\nvec4 print(vec3 p){\n  float a=atan(p.x,p.z)-spin; vec2 uv=vec2((a*4.+1.2)/8.,(p.y-7.1)/5.);\n  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) return vec4(0.);\n  return texture2D(label,uv);\n}\n\n/** The bar top, when the glass stands on it. */\nvec3 wood(vec3 p){\n  vec2 q=vec2(p.x*.16,p.y*1.5+cloud(vec2(p.x*.07,p.y*.4))*3.);\n  vec3 c=mix(vec3(.13,.045,.016),vec3(.3,.12,.045),cloud(q*vec2(1.,2.6)));\n  c*=.45+.65*exp((p.y+1.1)*.28);\n  return c*(1.-.7*exp(-abs(p.y+1.1)*1.5)*smoothstep(4.6,2.,abs(p.x)));\n}\n\n/** Where you look through the rim: x and z there, and y is how far. */\nvec3 onRim(vec3 o,vec3 d){ float t=(15.-o.y)/d.y; return vec3(o.x+d.x*t,t,o.z+d.z*t); }\n/** What you can't swallow runs over the rim at the corners of your mouth. out0 is how far past the rim, in cm. */\nvec3 over(vec3 col,vec3 p,float a,float out0){\n  float s=world.z,at=abs(a)-1.12;\n  float wob=(noise(vec2(out0*1.3-s*7.,a*3.))-.5)*.16+(noise(vec2(out0*3.1-s*11.,a*7.))-.5)*.07;\n  float wide=(.1+.3*spill)*(1.+.12*max(0.,out0))*smoothstep(-.5-1.6*spill,.1,out0);\n  float reach0=.5+7.*spill;\n  float m=(wide-.05-abs(at+wob))*line[2].w; m=min(m,(reach0-out0)*.6);\n  if(m<=-.12) return col;\n  // Thin at its edges, where the light comes through\n  float deep=smoothstep(0.,.45,m);\n  vec3 c=mix(vec3(.3,.115,.03),vec3(.02,.008,.004),deep);\n  // Foam that comes along, torn into streaks\n  float streak=noise(vec2(a*26.,out0*1.4-s*9.))*.6+noise(vec2(a*60.,out0*3.-s*14.))*.4;\n  float foam=smoothstep(.6,.8,streak+.55*(1.-smoothstep(-.9,.5,out0))-.1*deep);\n  c=mix(c,vec3(.72,.56,.36),foam*.62);\n  // Wet: it shines where it bends\n  float bend=noise(vec2(a*14.+wob*8.,out0*2.2-s*8.));\n  c+=vec3(1.,.8,.55)*(smoothstep(.72,.86,bend)*.4*deep+(1.-smoothstep(.05,.16,abs(m-.14)))*.12);\n  return mix(col,c,smoothstep(-.12,.1,m)*mix(.8,.97,deep)); }\n\nvoid main(){\n  vec2 s=gl_FragCoord.xy-size*.5;\n  if(mood.w>0.){ float k=sin(world.z*2.4)*.035*mood.w; s=mat2(cos(k),-sin(k),sin(k),cos(k))*s*(1.-.06*mood.w); }\n  vec3 ro=eye, rd=ahead*lens.x+(right*s.x+up*(s.y-lens.w))*lens.y;\n  vec3 look=rd;\n  bool side=lens.z>0.;\n  if(side){ ro+=right*s.x*lens.z+up*(s.y*lens.z+lens.w); look=ahead*30.+right*s.x*lens.z+up*(s.y*lens.z*.8+3.); }\n  rd=normalize(rd); look=normalize(look);\n\n  float tHand=1e3;\n  float tGlass=1e3;\n  { float b=dot(ro.xz,rd.xz),a=dot(rd.xz,rd.xz)+1e-6,c=dot(ro.xz,ro.xz)-widest; float k=b*b-a*c;\n    if(k>0.){ float t=max(0.,(-b-sqrt(k))/a),end=(-b+sqrt(k))/a;\n      for(int i=0;i<90;i++){ float d=shell(ro+rd*t); if(d<.006||(i==89&&d<.05)){tGlass=t;break;} t+=max(d,.004); if(t>end+.5) break; } } }\n\n  // Through the glass, to the beer\n  vec3 p=ro+rd*tGlass,q=p; float t=tGlass+.03; bool wet=false,opening=p.y>14.97;\n  swell=opening?0.:.13;\n  if(tGlass<999.){ for(int i=0;i<64;i++){ q=ro+rd*t; float d=drink(q); if(d<.008){wet=true;break;}\n    float e=opening?(inside(q.y)-length(q.xz))*.94:-shell(q); if(e<.004&&i>2) break; t+=max(.02,min(d,max(e,.02)+.02)); } q=ro+rd*t; }\n\n  // The hand, in front of the glass or behind it. Nobody sees it behind beer\n  if(hand>.5){\n    // Most of the picture can't touch it: skip that\n    vec3 m=ro-ball.xyz; float b=dot(m,rd),k=b*b-dot(m,m)+(ball.w+.05)*(ball.w+.05);\n    vec3 u=normalize(bones[21].xyz-bones[20].xyz),o=ro-bones[20].xyz; float du=dot(rd,u),ou=dot(o,u);\n    float A=1.-du*du+1e-5,B=dot(o,rd)-ou*du,C=dot(o,o)-ou*ou-9.; float K=B*B-A*C;\n    float from=1e3,to=0.;\n    if(k>0.){ from=-b-sqrt(k); to=-b+sqrt(k); }\n    if(K>0.){ float t0=(-B-sqrt(K))/A,t1=(-B+sqrt(K))/A; from=min(from,t0); to=max(to,t1); }\n    float k0=max(.5,from); to=min(to,wet?tGlass:75.);\n    for(int i=0;i<72;i++){ if(k0>to) break; float d=arm(ro+rd*k0); if(d<.01||(i==71&&d<.12)){tHand=k0;break;} k0+=d*.95; } }\n\n  vec3 back=live(look);\n  if(side&&ro.y+rd.y*20.<-1.1) back=wood(ro);\n  vec3 col;\n  if(tHand<tGlass) col=skin(ro+rd*tHand,rd);\n  else if(tGlass>999.) { col=back;\n    if(tHand<999.) col=skin(ro+rd*tHand,rd); }\n  else {\n    float r=length(p.xz);\n    float bend=(inside(p.y+.05)-inside(p.y-.05))*10.;\n    vec3 n=normalize(vec3(p.x/r,-bend,p.z/r));\n    bool rim=opening&&r>inside(15.)-.03;\n    float facing=opening?1.:abs(dot(n,rd));\n    vec4 ink=vec4(0.); float cling=0.;\n    if(!opening){ ink=print(p); cling=lace(p); }\n\n    if(wet){\n      float h=above(q); bool brim=opening&&t<tGlass+.05; bool top=brim||((h-beer.z)*beer.w>(length(q.xz)-inside(q.y))*.94-.004&&dot(rd,vec3(0.,beer.w,-beer.w*beer.y))<0.);\n      vec3 m=top?normalize(vec3(0.,1.,-beer.y)):normalize(vec3(q.x,0.,q.z));\n      if(!brim) h=top?beer.z:h;\n      if(!top&&h<0.) col=stout(q,m,rd,h);\n      else {\n        float lit=.66+.5*max(0.,dot(m,normalize(LAMP)));\n        float wall=length(q.xz)-inside(q.y);\n        col=head(q,top)*lit;\n        // Round, so it turns away from the light at the sides, and a little darker where the beer starts\n        if(side) col*=(.38+.62*smoothstep(0.,.95,facing))*(.86+.14*smoothstep(0.,.45,h));\n        if(top){\n          // It climbs a little against the glass, and lies in its shadow\n          col*=.8+.2*smoothstep(0.,-1.1,wall); col*=mix(.93,1.06,cloud(q.xz*.8-vec2(0.,drift*.8)));\n          // At your lips it gets thin, and the beer shows through\n          float lip=length(vec2(q.x*.55,q.z-line[2].w)); float thin=smoothstep(1.5,.2,lip+(cloud((q.xz-vec2(0.,drift))*3.)-.5)*1.1)*min(1.,mood.x*2.);\n          col=mix(col,vec3(.27,.13,.055),thin*.6); }\n        else col=mix(col,vec3(.45,.27,.13),smoothstep(.12,0.,h)*.6);\n      }\n    } else {\n      vec3 bent=normalize(rd-(opening?vec3(0.):n*.3*pow(1.-facing,2.)));\n      col=side?(q.y<-.0?mix(wood(ro),vec3(.02,.01,.008),.6):live(normalize(look-n*.35*pow(1.-facing,2.)))):live(bent);\n      if(tHand<999.) col=skin(ro+rd*tHand,rd)*.88;\n      col*=vec3(.9,.93,.92);\n      // The far wall, seen from inside\n      vec3 w=vec3(q.x,0.,q.z)/max(.1,length(q.xz));\n      if(q.y>0.){ float film=lace(q); float f=pow(1.-abs(dot(w,rd)),4.);\n        col=mix(col,col*.72+vec3(.05),f*.7);\n        vec4 behind=print(q); col=mix(col,vec3(.12,.1,.08),behind.a*.75);\n        col=mix(col,vec3(.8,.66,.45)*(.6+.25*max(0.,dot(-w,LAMP))),film);\n        col+=room(reflect(rd,-w))*(.03+.4*f); }\n    }\n\n    if(opening&&!rim){ }\n    else if(rim){ float shine=pow(noise(p.xz*.9+4.),2.); float e=min(1.,abs(r-inside(15.)-.09)/.1); col=col*mix(.75,.4,e)+vec3(.75,.78,.76)*(1.-e)*(.12+shine*.9)+room(reflect(rd,vec3(0.,1.,0.)))*.35; }\n    else {\n      col=mix(col,vec3(.86,.7,.46)*.75,cling);\n      float light=.45+.6*max(0.,dot(n,normalize(LAMP)));\n      col=mix(col,ink.rgb*light,ink.a);\n      float fresnel=.035+.75*pow(1.-facing,4.5);\n      vec3 mirror=room(side?reflect(look,n):reflect(rd,n));\n      col=col*(1.-fresnel*.8)+mirror*fresnel*1.3;\n      // Windows and lamps along the glass\n      float a=atan(n.x,n.z);\n      float strip=smoothstep(.09,.03,abs(a+.95+p.y*.004))*smoothstep(2.,5.,p.y)*smoothstep(14.6,12.5,p.y);\n      float thin=smoothstep(.035,.01,abs(a-1.08))*smoothstep(3.,6.,p.y)*smoothstep(14.,11.,p.y);\n      col+=vec3(1.,.93,.82)*(strip*.2+thin*.16);\n      if(p.y<0.) col=mix(col,vec3(.05,.03,.02)+mirror*.9,.55)+vec3(.25)*smoothstep(.12,.0,abs(p.y+.55))*(1.-facing);\n      col*=1.-.5*smoothstep(.32,.05,facing);\n    }\n  }\n  if(!side){\n    // The rim again, as a line that never gets thinner than a pixel: from far, it would fall apart into dashes\n    float lip=line[2].w+.09; vec3 h0=onRim(ro,rd),h1=onRim(ro,rd+right/lens.x),h2=onRim(ro,rd+up/lens.x);\n    float r0=length(h0.xz); float per=length(vec2(length(h1.xz)-r0,length(h2.xz)-r0))+1e-5;\n    if(h0.y>0.&&h1.y>0.&&h2.y>0.&&r0<20.){\n      float wide=max(.7,.1/per),off=abs(r0-lip)/per; float a0=atan(h0.x,h0.z);\n      float line0=(1.-smoothstep(wide-.5,wide+.6,off))*(1.-smoothstep(1.2,2.6,wide))\n        // Not past the sides, where a coarse picture would smear it\n        *step(abs(h0.x),lip+.1+h0.y/lens.x);\n      col=mix(col,vec3(.3,.29,.27)+vec3(.5,.47,.42)*pow(noise(h0.xz*.9+4.),2.),line0*.8);\n      if(spill>0.) col=over(col,h0,a0,r0-line[2].w);\n    }\n  }\n  // Your own face keeps the light off what's right under it\n  col*=1.-near*.55*smoothstep(-.28,-.56,s.y/size.y);\n  vec2 v=(gl_FragCoord.xy-size*.5)/size; float far=dot(v,v);\n  col*=1.-smoothstep(.12,.62,far)*(.45+.5*mood.w);\n  col*=1.-.55*mood.w*smoothstep(.02,.3,far);\n  col=col*1.25/(1.+col*.32);\n  col=pow(max(col,0.),vec3(1./2.2));\n  gl_FragColor=vec4(col+(hash(gl_FragCoord.xy+world.z)-.5)*.018,1.);\n}";
-function mw() {
+var vE = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}", yE = "\nprecision highp float;\nuniform vec2 size;\nuniform vec3 eye, right, up, ahead;\nuniform vec4 lens; // zoom, spread, cm per pixel, y of the middle\nuniform vec4 beer; // middle, lean, foam, cos\nuniform vec4 mood; // flow, lace, stir, dizzy\nuniform vec3 world; // sin, cos, seconds\nuniform float spin, hand, drift, near, spill, rock;\n/* Seen from outside, thick glass bends the light so the beer seems to fill it to its edge. From inside, it's where it is. */\nfloat swell;\nuniform vec4 bones[22]; // four fingers of 4 (knuckle to tip), thumb of 4, wrist, elbow\nuniform vec4 ball; // everything but the sleeve fits in it\nuniform sampler2D pub, label;\n\nfloat hash(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }\nfloat noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }\nfloat cloud(vec2 p){ return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.2; }\n/* Around the glass. The front and the back are alike, so it has no seam. */\nfloat turnOf(vec3 p){ return abs(atan(p.z,-p.x)); }\n/* The line of the glass: see \"Line\" in sim.ts. */\nuniform vec4 line[3]; uniform float widest;\nfloat inside(float y){ float t=clamp(y/15.,0.,1.),k=(t-line[2].y)/line[2].z;\n  return line[0].x+line[0].y*t+line[0].z*smoothstep(line[0].w,line[1].x,t)+line[1].y*smoothstep(line[1].z,line[1].w,t)+line[2].x*exp(-k*k); }\nvec3 toWorld(vec3 d){ return vec3(d.x,d.y*world.y-d.z*world.x,-d.y*world.x-d.z*world.y); }\nvec3 room(vec3 d){ vec3 w=normalize(toWorld(d)); return pow(texture2D(pub,vec2(atan(w.x,w.z)/6.28318+.5,asin(clamp(w.y,-1.,1.))/3.14159+.5)).rgb,vec3(2.2)); }\n/* The same, with everyone in it. Only for what you look at: the glass keeps mirroring the empty room, so the beer never changes colour. */\nuniform sampler2D life; uniform vec3 stage; // half its width, its bottom, its height\nvec3 live(vec3 d){ vec3 w=normalize(toWorld(d)); vec2 at=vec2(atan(w.x,w.z),asin(clamp(w.y,-1.,1.)));\n  vec3 col=texture2D(pub,vec2(at.x/6.28318+.5,at.y/3.14159+.5)).rgb;\n  vec2 u=vec2(at.x/stage.x*.5+.5,(at.y-stage.y)/stage.z);\n  vec2 e=smoothstep(vec2(0.),vec2(.06),u)*smoothstep(vec2(0.),vec2(.06),1.-u);\n  if(e.x*e.y>0.){ vec4 m=vec4(0.); vec2 o=vec2(.0066,.0104);\n    m+=texture2D(life,u)*.28+(texture2D(life,u+o)+texture2D(life,u-o)+texture2D(life,u+vec2(o.x,-o.y))+texture2D(life,u+vec2(-o.x,o.y)))*.18;\n    m*=e.x*e.y*.92; col=m.rgb+col*(1.-m.a); }\n  return pow(col,vec3(2.2)); }\n\nfloat shell(vec3 p){ float r=length(p.xz); float foot=inside(p.y)+.2-.25*smoothstep(-.6,-1.1,p.y);\n  return max((r-foot)*.94,max(-1.1-p.y,p.y-15.)); }\nfloat above(vec3 p){ return p.y-(beer.x+p.z*beer.y+p.x*rock); }\nfloat drink(vec3 p){ return max(max((length(p.xz)-inside(p.y)-swell)*.94,(above(p)-beer.z)*beer.w),-p.y); }\n\nfloat bone(vec3 p,vec4 a,vec4 b){ vec3 ab=b.xyz-a.xyz; float t=clamp(dot(p-a.xyz,ab)/dot(ab,ab),0.,1.); return length(p-a.xyz-ab*t)-mix(a.w,b.w,t); }\nfloat melt(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }\n/* Slimmer between the joints, fuller at the tip */\nfloat finger(vec3 p,vec4 a,vec4 b,vec4 c,vec4 d){ return melt(melt(bone(p,a,b),bone(p,b,c),.22),bone(p,c,d),.16); }\nvec4 four(vec3 p){ return vec4(finger(p,bones[0],bones[1],bones[2],bones[3]),finger(p,bones[4],bones[5],bones[6],bones[7]),finger(p,bones[8],bones[9],bones[10],bones[11]),finger(p,bones[12],bones[13],bones[14],bones[15])); }\nfloat thumb(vec3 p){ return melt(melt(bone(p,bones[16],bones[17]),bone(p,bones[17],bones[18]),.5),bone(p,bones[18],bones[19]),.2); }\nfloat glass(vec3 p){ return max(length(p.xz)-inside(p.y)-.2,-1.1-p.y); }\nfloat hands(vec3 p){\n  vec4 f=four(p);\n  // Side by side, with a fold between them\n  float d=melt(melt(f.x,f.y,.12),melt(f.z,f.w,.12),.12);\n  // The back of the hand, from the wrist to each knuckle\n  vec4 w=vec4(bones[20].xyz,bones[20].w*.86);\n  float palm=melt(melt(bone(p,w,bones[0]),bone(p,w,bones[4]),.5),melt(bone(p,w,bones[8]),bone(p,w,bones[12]),.5),.5);\n  palm=melt(palm,bone(p,bones[20],bones[21]),.5);\n  d=melt(d,palm,.35);\n  // The ball of the thumb, and the web of skin up to the index finger\n  vec4 web=vec4(mix(bones[0].xyz,bones[17].xyz,.35),.5);\n  d=melt(d,melt(thumb(p),bone(p,web,vec4(bones[17].xyz,.72)),1.),1.);\n  // Soft where it presses on the glass\n  return d<.4?max(d,-glass(p)):d; }\nfloat sleeve(vec3 p){ vec3 ab=bones[21].xyz-bones[20].xyz; float l=length(ab); vec3 u=ab/l; float t=dot(p-bones[20].xyz,u);\n  float r=length(p-bones[20].xyz-u*t);\n  float cuff=smoothstep(3.6,3.3,t);\n  float wide=mix(1.95+.05*t+(.1*sin(t*1.15+p.x*.7+1.)+.05*sin(t*2.3-p.z*1.1+p.x*.5))*smoothstep(3.6,5.,t),2.02+.05*sin((t-1.7)*1.9),cuff);\n  return max((r-wide)*.85,1.7-t); }\nfloat arm(vec3 p){ float b=length(p-ball.xyz)-ball.w; return min(b<-ball.w*.35&&dot(p-bones[20].xyz,bones[21].xyz-bones[20].xyz)<0.?9.:sleeve(p),b>.25?b:hands(p)); }\nvec3 slopeOf(vec3 p){ vec2 e=vec2(.025,-.025);\n  return normalize(e.xyy*arm(p+e.xyy)+e.yyx*arm(p+e.yyx)+e.yxy*arm(p+e.yxy)+e.xxx*arm(p+e.xxx)); }\n\nconst vec3 LAMP=vec3(-.45,.75,.5);\n\n/* A nail on the last joint: x is how much of it is nail, y is its edge */\nvec2 nailOn(vec3 p,vec4 a,vec4 b,vec3 out2){ vec3 along=normalize(b.xyz-a.xyz); out2=normalize(out2-along*dot(out2,along)); vec3 side=cross(along,out2);\n  vec3 q=p-b.xyz; float x=dot(q,side)/(b.w*.6),y=(dot(q,along)-b.w*.16)/(b.w*.74); float k=pow(pow(abs(x),2.6)+pow(abs(y),2.6),1./2.6);\n  float faces=smoothstep(.25,.45,dot(q,out2)/b.w); return vec2(smoothstep(1.,.93,k),smoothstep(1.16,1.02,k)*smoothstep(.86,.98,k))*faces; }\n\nvec3 cloth(vec3 p,vec3 n,vec3 d,vec3 l){\n  vec3 u=normalize(bones[21].xyz-bones[20].xyz); vec3 q=p-bones[20].xyz; float t=dot(q,u);\n  vec3 across=normalize(cross(u,vec3(0.,0.,1.))); float a=atan(dot(q,across),dot(q,cross(u,across)));\n  float cuff=smoothstep(3.6,3.45,t);\n  // Ribs on the cuff, knitted rows above it\n  float ribs=.5+.5*cos(a*34.); float knit=.5+.5*cos(a*46.+sin(t*15.)*1.1); knit=mix(knit,noise(vec2(a*20.,t*9.)),.4);\n  float lit=max(0.,dot(n,l)*.62+.38); lit*=lit;\n  vec3 c=vec3(.016,.058,.044)*mix(.6+.6*knit,.45+.8*ribs,cuff);\n  c*=1.-.6*smoothstep(.3,.0,abs(t-3.55));\n  return c*(lit*2.5+.3)+vec3(.05,.08,.065)*pow(1.-max(0.,dot(n,-d)),3.)*.7; }\n\nvec3 skin(vec3 p,vec3 d){\n  vec3 n=slopeOf(p); vec3 l=normalize(LAMP);\n  float bodyD=hands(p);\n  float cover=sleeve(p);\n  if(cover<bodyD) return cloth(p,n,d,l);\n  vec4 f=four(p); float th=thumb(p);\n  // Pores and fine lines\n  vec2 grain=vec2(p.x+p.z*.7,p.y+p.z*.4);\n  n=normalize(n+(vec3(noise(grain*11.),noise(grain*11.+40.),noise(grain*11.+80.))-.5)*.09);\n  // Folds across the joints\n  float folds=0.,red=0.;\n  for(int i=0;i<5;i++){\n    vec4 a=i==0?bones[1]:i==1?bones[5]:i==2?bones[9]:i==3?bones[13]:bones[18];\n    vec4 b=i==0?bones[2]:i==1?bones[6]:i==2?bones[10]:i==3?bones[14]:bones[19];\n    vec4 z=i==0?bones[0]:i==1?bones[4]:i==2?bones[8]:i==3?bones[12]:bones[17];\n    vec3 u=normalize(b.xyz-z.xyz); vec3 q=p-a.xyz; float t=dot(q,u)/a.w; float close=smoothstep(1.7,1.,length(q)/a.w); if(close<=0.) continue;\n    vec3 away=normalize(vec3(a.x,i==4?3.:0.,a.z)); float back=smoothstep(-.1,.5,dot(q,away)/a.w);\n    float wob=(noise(grain*4.+float(i)*9.)-.5)*.16;\n    float line1=smoothstep(.055,.0,abs(t+wob))+.7*smoothstep(.045,.0,abs(t-.24+wob*1.3))+.7*smoothstep(.045,.0,abs(t+.24+wob*.7));\n    folds+=line1*close*back; red+=smoothstep(1.5,.4,length(q)/a.w)*back; }\n  float lit=dot(n,l); float soft=max(0.,lit*.62+.38); soft*=soft;\n  // Light goes a little way into skin: shadows start out red\n  vec3 light=vec3(soft)+vec3(.2,.045,.02)*smoothstep(-.35,.1,lit)*smoothstep(.6,.1,lit);\n  float tone=cloud(grain*.9),spots=noise(grain*3.1+5.);\n  vec3 c=mix(vec3(.56,.29,.185),vec3(.68,.39,.265),tone);\n  c=mix(c,vec3(.64,.25,.175),.3*spots+.32*min(1.,red));\n  // Tips have more blood in them\n  float tips=min(min(length(p-bones[3].xyz)-bones[3].w,length(p-bones[7].xyz)-bones[7].w),min(length(p-bones[11].xyz)-bones[11].w,length(p-bones[19].xyz)-bones[19].w));\n  c=mix(c,vec3(.7,.27,.2),.38*smoothstep(.55,0.,tips));\n  c*=1.-.3*min(1.,folds);\n  // Dark between the fingers, under the thumb, by the glass and in the cuff\n  float a1=min(min(f.x,f.y),min(f.z,f.w)); vec4 g=f-a1; float next=min(min(max(g.x,g.y),max(g.y,g.z)),max(g.z,g.w));\n  float shade=mix(.34,1.,smoothstep(0.,.34,next+max(0.,a1)*1.6));\n  shade*=mix(.5,1.,smoothstep(.0,.5,abs(th-a1)+max(0.,min(th,a1))*2.));\n  shade*=.5+.5*smoothstep(0.,.75,glass(p));\n  shade*=.45+.55*smoothstep(0.,.55,cover);\n  // The nail of the thumb. Those of the fingers are behind the glass, facing away\n  vec2 nail=nailOn(p,bones[18],bones[19],normalize(vec3(bones[19].x,0.,bones[19].z))+vec3(0.,.75,.1));\n  c=mix(c,vec3(.74,.42,.335),nail.x); c=mix(c,vec3(.5,.2,.15),.5*nail.y);\n  vec3 h=normalize(l-d); float nh=max(0.,dot(n,h));\n  vec3 col=c*(light*1.7+vec3(.15,.12,.12))*shade;\n  col+=vec3(.4,.13,.06)*pow(1.-max(0.,dot(n,-d)),3.)*.3*shade;\n  // Skin shines a little, twice: wide and narrow\n  col+=vec3(1.,.87,.74)*(pow(nh,9.)*.045+pow(nh,42.)*.06)*shade*(.6+.8*spots);\n  return col+vec3(1.,.94,.86)*(pow(nh,70.)*.4+pow(1.-max(0.,dot(n,-d)),4.)*.12)*nail.x;\n}\n\n/** Small round bubbles: how far to the middle of the closest one. */\nfloat bubble(vec2 p){ vec2 i=floor(p),f=fract(p); float d=1.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec2 o=vec2(float(x),float(y)); vec2 c=o+vec2(hash(i+o),hash(i+o+31.))-f; d=min(d,dot(c,c)); } return sqrt(d); }\nvec3 head(vec3 p,bool top){\n  vec2 q=top?p.xz-vec2(0.,drift):vec2(turnOf(p)*3.8,p.y);\n  float fine=noise(q*17.)*.5+noise(q*34.)*.5, soft=cloud(q*1.3);\n  vec3 c=mix(vec3(.86,.66,.4),vec3(1.,.86,.62),soft*.6+.4);\n  c*=.93+.1*fine;\n  float size=noise(q*1.7+9.);\n  float big=bubble(q*4.5),tiny=bubble(q*15.);\n  float rare=step(.86,hash(floor(q*1.9)));\n  c*=1.-.11*smoothstep(.42,.05,tiny)*(.4+size);\n  c*=1.-.2*smoothstep(.2,.1,big)*smoothstep(.55,.8,size)+.1*smoothstep(.1,.04,big)*rare;\n  return c;\n}\n\nvec3 stout(vec3 p,vec3 n,vec3 d,float h){\n  float edge=pow(1.-abs(dot(n,d)),3.);\n  vec3 c=vec3(.0065,.0028,.002)+vec3(.16,.022,.006)*edge*.55;\n  // Nitrogen settling: pale waves that sink along the glass\n  float a=turnOf(p);\n  float wave=cloud(vec2(a*9.,p.y*.5+world.z*1.3))*.6+noise(vec2(a*34.,p.y*.9+world.z*2.4))*.4;\n  c+=vec3(.11,.055,.024)*mood.z*smoothstep(.3,.85,wave)*(.15+.85*smoothstep(-11.,0.,h));\n  // The line under the head is a little soft, as in a real pint\n  float soft=h+.05*(noise(vec2(a*26.,2.))-.5);\n  return mix(c,vec3(.2,.1,.045),smoothstep(-.2,0.,soft)*.8);\n}\n\n/** Foam left on the glass, in rings and flecks. */\nfloat lace(vec3 p){\n  float h=above(p)-beer.z; if(h<0.||p.y>14.7||p.y<0.) return 0.;\n  float a=turnOf(p);\n  // Torn, grainy patches with holes: nearly whole where the beer stood between two swallows, only flecks in between\n  float w=p.y+(cloud(vec2(a*1.7,2.))-.5)*1.3;\n  float stood=max(smoothstep(.35,.9,noise(vec2(w*1.3+2.,4.))),smoothstep(1.6,0.,h)*.8);\n  float torn=cloud(vec2(a*8.,p.y*2.3)+cloud(vec2(a*4.,p.y)+7.)*.8)*.6+noise(vec2(a*37.,p.y*10.))*.24+noise(vec2(a*83.,p.y*22.)+3.)*.16;\n  float edge=.66-.2*stood;\n  float web=smoothstep(edge,edge+.07,torn)*(.62+.38*smoothstep(edge+.03,edge+.2,torn));\n  // What runs back down, in thin streaks\n  float film=.02+.09*pow(noise(vec2(a*24.,p.y*.35)),3.);\n  float crest=h+.22*(cloud(vec2(a*7.,3.))-.5)+.08*noise(vec2(a*30.,5.));\n  return clamp(clamp(web*.9+film,0.,.9)*mix(1.,.6,smoothstep(1.,8.,h))*smoothstep(14.7,13.4,p.y)+.95*smoothstep(.2,.02,crest),0.,.97)*mood.y;\n}\nvec4 print(vec3 p){\n  float a=atan(p.x,p.z)-spin; vec2 uv=vec2((a*4.+1.2)/8.,(p.y-7.1)/5.);\n  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) return vec4(0.);\n  return texture2D(label,uv);\n}\n\n/** The bar top, when the glass stands on it. */\nvec3 wood(vec3 p){\n  vec2 q=vec2(p.x*.16,p.y*1.5+cloud(vec2(p.x*.07,p.y*.4))*3.);\n  vec3 c=mix(vec3(.13,.045,.016),vec3(.3,.12,.045),cloud(q*vec2(1.,2.6)));\n  c*=.45+.65*exp((p.y+1.1)*.28);\n  return c*(1.-.7*exp(-abs(p.y+1.1)*1.5)*smoothstep(4.6,2.,abs(p.x)));\n}\n\n/** Where you look through the rim: x and z there, and y is how far. */\nvec3 onRim(vec3 o,vec3 d){ float t=(15.-o.y)/d.y; return vec3(o.x+d.x*t,t,o.z+d.z*t); }\n/** What you can't swallow runs over the rim at the corners of your mouth. out0 is how far past the rim, in cm. */\nvec3 over(vec3 col,vec3 p,float a,float out0){\n  float s=world.z,at=abs(a)-1.12;\n  float wob=(noise(vec2(out0*1.3-s*7.,a*3.))-.5)*.16+(noise(vec2(out0*3.1-s*11.,a*7.))-.5)*.07;\n  float wide=(.1+.3*spill)*(1.+.12*max(0.,out0))*smoothstep(-.5-1.6*spill,.1,out0);\n  float reach0=.5+7.*spill;\n  float m=(wide-.05-abs(at+wob))*line[2].w; m=min(m,(reach0-out0)*.6);\n  if(m<=-.12) return col;\n  // Thin at its edges, where the light comes through\n  float deep=smoothstep(0.,.45,m);\n  vec3 c=mix(vec3(.3,.115,.03),vec3(.02,.008,.004),deep);\n  // Foam that comes along, torn into streaks\n  float streak=noise(vec2(a*26.,out0*1.4-s*9.))*.6+noise(vec2(a*60.,out0*3.-s*14.))*.4;\n  float foam=smoothstep(.6,.8,streak+.55*(1.-smoothstep(-.9,.5,out0))-.1*deep);\n  c=mix(c,vec3(.72,.56,.36),foam*.62);\n  // Wet: it shines where it bends\n  float bend=noise(vec2(a*14.+wob*8.,out0*2.2-s*8.));\n  c+=vec3(1.,.8,.55)*(smoothstep(.72,.86,bend)*.4*deep+(1.-smoothstep(.05,.16,abs(m-.14)))*.12);\n  return mix(col,c,smoothstep(-.12,.1,m)*mix(.8,.97,deep)); }\n\nvoid main(){\n  vec2 s=gl_FragCoord.xy-size*.5;\n  if(mood.w>0.){ float k=sin(world.z*2.4)*.035*mood.w; s=mat2(cos(k),-sin(k),sin(k),cos(k))*s*(1.-.06*mood.w); }\n  vec3 ro=eye, rd=ahead*lens.x+(right*s.x+up*(s.y-lens.w))*lens.y;\n  vec3 look=rd;\n  bool side=lens.z>0.;\n  if(side){ ro+=right*s.x*lens.z+up*(s.y*lens.z+lens.w); look=ahead*30.+right*s.x*lens.z+up*(s.y*lens.z*.8+3.); }\n  rd=normalize(rd); look=normalize(look);\n\n  float tHand=1e3;\n  float tGlass=1e3;\n  { float b=dot(ro.xz,rd.xz),a=dot(rd.xz,rd.xz)+1e-6,c=dot(ro.xz,ro.xz)-widest; float k=b*b-a*c;\n    if(k>0.){ float t=max(0.,(-b-sqrt(k))/a),end=(-b+sqrt(k))/a;\n      for(int i=0;i<90;i++){ float d=shell(ro+rd*t); if(d<.006||(i==89&&d<.05)){tGlass=t;break;} t+=max(d,.004); if(t>end+.5) break; } } }\n\n  // Through the glass, to the beer\n  vec3 p=ro+rd*tGlass,q=p; float t=tGlass+.03; bool wet=false,opening=p.y>14.97;\n  swell=opening?0.:.13;\n  if(tGlass<999.){ for(int i=0;i<64;i++){ q=ro+rd*t; float d=drink(q); if(d<.008){wet=true;break;}\n    float e=opening?(inside(q.y)-length(q.xz))*.94:-shell(q); if(e<.004&&i>2) break; t+=max(.02,min(d,max(e,.02)+.02)); } q=ro+rd*t; }\n\n  // The hand, in front of the glass or behind it. Nobody sees it behind beer\n  if(hand>.5){\n    // Most of the picture can't touch it: skip that\n    vec3 m=ro-ball.xyz; float b=dot(m,rd),k=b*b-dot(m,m)+(ball.w+.05)*(ball.w+.05);\n    vec3 u=normalize(bones[21].xyz-bones[20].xyz),o=ro-bones[20].xyz; float du=dot(rd,u),ou=dot(o,u);\n    float A=1.-du*du+1e-5,B=dot(o,rd)-ou*du,C=dot(o,o)-ou*ou-9.; float K=B*B-A*C;\n    float from=1e3,to=0.;\n    if(k>0.){ from=-b-sqrt(k); to=-b+sqrt(k); }\n    if(K>0.){ float t0=(-B-sqrt(K))/A,t1=(-B+sqrt(K))/A; from=min(from,t0); to=max(to,t1); }\n    float k0=max(.5,from); to=min(to,wet?tGlass:75.);\n    for(int i=0;i<72;i++){ if(k0>to) break; float d=arm(ro+rd*k0); if(d<.01||(i==71&&d<.12)){tHand=k0;break;} k0+=d*.95; } }\n\n  vec3 back=live(look);\n  if(side&&ro.y+rd.y*20.<-1.1) back=wood(ro);\n  vec3 col;\n  if(tHand<tGlass) col=skin(ro+rd*tHand,rd);\n  else if(tGlass>999.) { col=back;\n    if(tHand<999.) col=skin(ro+rd*tHand,rd); }\n  else {\n    float r=length(p.xz);\n    float bend=(inside(p.y+.05)-inside(p.y-.05))*10.;\n    vec3 n=normalize(vec3(p.x/r,-bend,p.z/r));\n    bool rim=opening&&r>inside(15.)-.03;\n    float facing=opening?1.:abs(dot(n,rd));\n    vec4 ink=vec4(0.); float cling=0.;\n    if(!opening){ ink=print(p); cling=lace(p); }\n\n    if(wet){\n      float h=above(q); bool brim=opening&&t<tGlass+.05; bool top=brim||((h-beer.z)*beer.w>(length(q.xz)-inside(q.y))*.94-.004&&dot(rd,vec3(0.,beer.w,-beer.w*beer.y))<0.);\n      vec3 m=top?normalize(vec3(0.,1.,-beer.y)):normalize(vec3(q.x,0.,q.z));\n      if(!brim) h=top?beer.z:h;\n      if(!top&&h<0.) col=stout(q,m,rd,h);\n      else {\n        float lit=.66+.5*max(0.,dot(m,normalize(LAMP)));\n        float wall=length(q.xz)-inside(q.y);\n        col=head(q,top)*lit;\n        // Round, so it turns away from the light at the sides, and a little darker where the beer starts\n        if(side) col*=(.38+.62*smoothstep(0.,.95,facing))*(.86+.14*smoothstep(0.,.45,h));\n        if(top){\n          // It climbs a little against the glass, and lies in its shadow\n          col*=.8+.2*smoothstep(0.,-1.1,wall); col*=mix(.93,1.06,cloud(q.xz*.8-vec2(0.,drift*.8)));\n          // At your lips it gets thin, and the beer shows through\n          float lip=length(vec2(q.x*.55,q.z-line[2].w)); float thin=smoothstep(1.5,.2,lip+(cloud((q.xz-vec2(0.,drift))*3.)-.5)*1.1)*min(1.,mood.x*2.);\n          col=mix(col,vec3(.27,.13,.055),thin*.6); }\n        else col=mix(col,vec3(.45,.27,.13),smoothstep(.12,0.,h)*.6);\n      }\n    } else {\n      vec3 bent=normalize(rd-(opening?vec3(0.):n*.3*pow(1.-facing,2.)));\n      col=side?(q.y<-.0?mix(wood(ro),vec3(.02,.01,.008),.6):live(normalize(look-n*.35*pow(1.-facing,2.)))):live(bent);\n      if(tHand<999.) col=skin(ro+rd*tHand,rd)*.88;\n      col*=vec3(.9,.93,.92);\n      // The far wall, seen from inside\n      vec3 w=vec3(q.x,0.,q.z)/max(.1,length(q.xz));\n      if(q.y>0.){ float film=lace(q); float f=pow(1.-abs(dot(w,rd)),4.);\n        col=mix(col,col*.72+vec3(.05),f*.7);\n        vec4 behind=print(q); col=mix(col,vec3(.12,.1,.08),behind.a*.75);\n        col=mix(col,vec3(.8,.66,.45)*(.6+.25*max(0.,dot(-w,LAMP))),film);\n        col+=room(reflect(rd,-w))*(.03+.4*f); }\n    }\n\n    if(opening&&!rim){ }\n    else if(rim){ float shine=pow(noise(p.xz*.9+4.),2.); float e=min(1.,abs(r-inside(15.)-.09)/.1); col=col*mix(.75,.4,e)+vec3(.75,.78,.76)*(1.-e)*(.12+shine*.9)+room(reflect(rd,vec3(0.,1.,0.)))*.35; }\n    else {\n      col=mix(col,vec3(.86,.7,.46)*.75,cling);\n      float light=.45+.6*max(0.,dot(n,normalize(LAMP)));\n      col=mix(col,ink.rgb*light,ink.a);\n      float fresnel=.035+.75*pow(1.-facing,4.5);\n      vec3 mirror=room(side?reflect(look,n):reflect(rd,n));\n      col=col*(1.-fresnel*.8)+mirror*fresnel*1.3;\n      // Windows and lamps along the glass\n      float a=atan(n.x,n.z);\n      float strip=smoothstep(.09,.03,abs(a+.95+p.y*.004))*smoothstep(2.,5.,p.y)*smoothstep(14.6,12.5,p.y);\n      float thin=smoothstep(.035,.01,abs(a-1.08))*smoothstep(3.,6.,p.y)*smoothstep(14.,11.,p.y);\n      col+=vec3(1.,.93,.82)*(strip*.2+thin*.16);\n      if(p.y<0.) col=mix(col,vec3(.05,.03,.02)+mirror*.9,.55)+vec3(.25)*smoothstep(.12,.0,abs(p.y+.55))*(1.-facing);\n      col*=1.-.5*smoothstep(.32,.05,facing);\n    }\n  }\n  if(!side){\n    // The rim again, as a line that never gets thinner than a pixel: from far, it would fall apart into dashes\n    float lip=line[2].w+.09; vec3 h0=onRim(ro,rd),h1=onRim(ro,rd+right/lens.x),h2=onRim(ro,rd+up/lens.x);\n    float r0=length(h0.xz); float per=length(vec2(length(h1.xz)-r0,length(h2.xz)-r0))+1e-5;\n    if(h0.y>0.&&h1.y>0.&&h2.y>0.&&r0<20.){\n      float wide=max(.7,.1/per),off=abs(r0-lip)/per; float a0=atan(h0.x,h0.z);\n      float line0=(1.-smoothstep(wide-.5,wide+.6,off))*(1.-smoothstep(1.2,2.6,wide))\n        // Not past the sides, where a coarse picture would smear it\n        *step(abs(h0.x),lip+.1+h0.y/lens.x);\n      col=mix(col,vec3(.3,.29,.27)+vec3(.5,.47,.42)*pow(noise(h0.xz*.9+4.),2.),line0*.8);\n      if(spill>0.) col=over(col,h0,a0,r0-line[2].w);\n    }\n  }\n  // Your own face keeps the light off what's right under it\n  col*=1.-near*.55*smoothstep(-.28,-.56,s.y/size.y);\n  vec2 v=(gl_FragCoord.xy-size*.5)/size; float far=dot(v,v);\n  col*=1.-smoothstep(.12,.62,far)*(.45+.5*mood.w);\n  col*=1.-.55*mood.w*smoothstep(.02,.3,far);\n  col=col*1.25/(1.+col*.32);\n  col=pow(max(col,0.),vec3(1./2.2));\n  gl_FragColor=vec4(col+(hash(gl_FragCoord.xy+world.z)-.5)*.018,1.);\n}";
+function bE() {
 	let e = document.createElement("canvas");
 	e.width = 256, e.height = 128;
 	let t = e.getContext("2d"), n = 7, r = () => (n = n * 16807 % 0x7fffffff) / 0x7fffffff, i = (e, n, r, i, a) => {
@@ -11978,7 +12537,7 @@ function mw() {
 	}
 	return o;
 }
-function hw(e) {
+function xE(e) {
 	let t = (...t) => {
 		e.beginPath();
 		for (let [n, r] of t) e.lineTo(n, r);
@@ -12014,7 +12573,7 @@ function hw(e) {
 		e.beginPath(), e.ellipse(t * 157, -96, 4.6, 11, -t * .08, 0, Math.PI * 2), e.fill();
 	}
 }
-function gw() {
+function SE() {
 	let e = document.createElement("canvas");
 	e.width = 1024, e.height = 640;
 	let t = e.getContext("2d"), n = e.height - (9.3 - 7.1) * 128, [r, i] = [153.6, n + 96], a = "#c8922f";
@@ -12028,10 +12587,10 @@ function gw() {
 	let u = "OONNESS", d = 1024 - r - o * 1.35 - 20;
 	t.save(), t.translate(r + o * 1.35, i - 192 * .05), t.scale(Math.min(1, d / t.measureText(u).width), 1), t.fillText(u, 0, 0), t.restore();
 	let [f, p] = [r + 396.8, n - 130.56];
-	return t.save(), t.translate(f, p), t.scale(1.08, 1.08), t.fillStyle = t.strokeStyle = "#d9ab4a", hw(t), t.restore(), t.font = `600 ${192 * .2}px Georgia, "Times New Roman", serif`, t.textAlign = "center", t.fillStyle = a, t.fillText("EST. AT THE SHACK", f, i + 65.28), e;
+	return t.save(), t.translate(f, p), t.scale(1.08, 1.08), t.fillStyle = t.strokeStyle = "#d9ab4a", xE(t), t.restore(), t.font = `600 ${192 * .2}px Georgia, "Times New Roman", serif`, t.textAlign = "center", t.fillStyle = a, t.fillText("EST. AT THE SHACK", f, i + 65.28), e;
 }
-var _w = (e, t, n) => e + (t - e) * n;
-function vw(e) {
+var CE = (e, t, n) => e + (t - e) * n;
+function wE(e) {
 	let t = e.getContext("webgl", {
 		antialias: !1,
 		alpha: !1,
@@ -12039,7 +12598,7 @@ function vw(e) {
 	});
 	if (!t || !t.getShaderPrecisionFormat(t.FRAGMENT_SHADER, t.HIGH_FLOAT)?.precision) return;
 	let n = t.createProgram(), r = t.getExtension("KHR_parallel_shader_compile");
-	for (let [e, r] of [[t.VERTEX_SHADER, fw], [t.FRAGMENT_SHADER, pw]]) {
+	for (let [e, r] of [[t.VERTEX_SHADER, vE], [t.FRAGMENT_SHADER, yE]]) {
 		let i = t.createShader(e);
 		t.shaderSource(i, r), t.compileShader(i), t.attachShader(n, i);
 	}
@@ -12063,7 +12622,7 @@ function vw(e) {
 			-1,
 			3
 		]), e.STATIC_DRAW), e.enableVertexAttribArray(0), e.vertexAttribPointer(0, 2, e.FLOAT, !1, 0, 0);
-		for (let [t, [r, i]] of [["pub", mw()], ["label", gw()]].entries()) {
+		for (let [t, [r, i]] of [["pub", bE()], ["label", SE()]].entries()) {
 			e.activeTexture(e.TEXTURE0 + t), e.bindTexture(e.TEXTURE_2D, e.createTexture()), e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !0), e.texImage2D(e.TEXTURE_2D, 0, e.RGBA, e.RGBA, e.UNSIGNED_BYTE, i);
 			for (let [t, n] of [
 				[e.TEXTURE_MIN_FILTER, e.LINEAR],
@@ -12073,7 +12632,7 @@ function vw(e) {
 			e.uniform1i(e.getUniformLocation(n, r), t);
 		}
 	}
-	let s = dw(), c = -1e400;
+	let s = _E(), c = -1e400;
 	function l(e, t, r) {
 		if (!(t >= c && t - c < 45)) {
 			if (c === -1e400) {
@@ -12083,7 +12642,7 @@ function vw(e) {
 					[e.TEXTURE_WRAP_S, e.CLAMP_TO_EDGE],
 					[e.TEXTURE_WRAP_T, e.CLAMP_TO_EDGE]
 				]) e.texParameteri(e.TEXTURE_2D, t, n);
-				e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !0), e.uniform1i(e.getUniformLocation(n, "life"), 2), d("stage", rw.side, rw.low, rw.high - rw.low);
+				e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !0), e.uniform1i(e.getUniformLocation(n, "life"), 2), d("stage", lE.side, lE.low, lE.high - lE.low);
 			}
 			c = t, s.draw(t / 1e3, r), e.activeTexture(e.TEXTURE2), e.texImage2D(e.TEXTURE_2D, 0, e.RGBA, e.RGBA, e.UNSIGNED_BYTE, s.el);
 		}
@@ -12153,11 +12712,11 @@ function vw(e) {
 				let e = r.side.size * s;
 				d("eye", 0, 0, 30), d("right", 1, 0, 0), d("up", 0, 1, 0), d("ahead", 0, 0, -1), d("lens", 1, 0, 1 / e, 9.3 + (r.side.y * s - u / 2) / e);
 			} else {
-				let e = r.calm ? 0 : Math.sin(r.time / 900) * _w(.12, .04, r.raise), a = _w(-1.1, -6.3, r.raise) + e, o = _w(12.6, 3.6, r.raise), c = x([
+				let e = r.calm ? 0 : Math.sin(r.time / 900) * CE(.12, .04, r.raise), a = CE(-1.1, -6.3, r.raise) + e, o = CE(12.6, 3.6, r.raise), c = x([
 					0,
 					-a,
 					-o
-				]), l = _w(.36, .38 - .08 * Math.min(1, r.angle / 60), r.raise);
+				]), l = CE(.36, .38 - .08 * Math.min(1, r.angle / 60), r.raise);
 				d("eye", c[0], c[1] + 15, c[2] + i), d("right", 1, 0, 0), d("up", ...x([
 					0,
 					Math.cos(l),
@@ -12168,7 +12727,7 @@ function vw(e) {
 					Math.cos(l)
 				]));
 				let u = r.height - r.top - r.bottom, p = Math.max(.75, Math.min(1.45, u * s * .88 / (280 * S))), m = (r.height / 2 - r.top - u / 2) * s + (r.top || r.bottom ? 42 * S * p : 0);
-				d("lens", 310 * S * _w(p, 1, r.raise), 1, 0, m * (1 - r.raise));
+				d("lens", 310 * S * CE(p, 1, r.raise), 1, 0, m * (1 - r.raise));
 				let h = x([
 					13,
 					-22,
@@ -12176,7 +12735,7 @@ function vw(e) {
 				]), g = f(r.shape, r.calm ? 1 : r.grip), _ = g[20];
 				g.push([
 					h[0] + 2,
-					h[1] + _w(4, 6, r.raise),
+					h[1] + CE(4, 6, r.raise),
 					h[2] + i,
 					2.2
 				]), t.uniform4fv(t.getUniformLocation(n, "bones"), g.flat());
@@ -12198,50 +12757,50 @@ function vw(e) {
 	};
 }
 // new-games/split-the-g/SplitTheGPage.vue?vue&type=script&setup=true&lang.ts
-var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey" }, bw = ["aria-label"], xw = {
+var TE = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey" }, EE = ["aria-label"], eD = {
 	key: 0,
 	class: "pointer-events-none absolute inset-x-0 bottom-20 mx-auto lg:bottom-3 w-fit rounded-full border-[3px] border-black bg-yellowy px-4 py-1 font-black shadow-cartoon"
-}, Sw = {
+}, tD = {
 	key: 1,
 	class: "pointer-events-none absolute inset-x-0 top-[16%] mx-auto w-fit rounded-2xl border-[3px] border-black bg-greeny px-5 pt-[0.12em] font-tusker-7600 text-4xl leading-[1.25] text-black uppercase shadow-cartoon"
-}, Cw = {
+}, nD = {
 	key: 0,
 	class: "font-tusker-7600 text-6xl tabular-nums"
-}, ww = { class: "-mt-[0.2em] pt-[0.32em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]" }, Tw = { class: "text-sm font-bold" }, Ew = { class: "flex items-center justify-center gap-1 text-sm font-bold text-black/60 [@media(max-height:600px)]:hidden" }, eT = ["aria-pressed", "onClick"], tT = { class: "w-6 text-center font-tusker-7600 text-lg leading-none" }, nT = { class: "min-w-0 flex-1 truncate" }, rT = {
+}, rD = { class: "-mt-[0.2em] pt-[0.32em] font-tusker-7600 text-[1.7rem] leading-[1.15] whitespace-nowrap uppercase max-[359px]:text-[1.35rem]" }, iD = { class: "text-sm font-bold" }, aD = { class: "flex items-center justify-center gap-1 text-sm font-bold text-black/60 [@media(max-height:600px)]:hidden" }, oD = ["aria-pressed", "onClick"], sD = { class: "w-6 text-center font-tusker-7600 text-lg leading-none" }, cD = { class: "min-w-0 flex-1 truncate" }, lD = {
 	key: 0,
 	class: "font-black text-emerald-700 tabular-nums"
-}, iT = { class: "w-16 text-right tabular-nums" }, aT = {
+}, uD = { class: "w-16 text-right tabular-nums" }, dD = {
 	key: 0,
 	class: "mt-2 flex gap-2"
-}, oT = ["value"], sT = ["value"], cT = {
+}, fD = ["value"], pD = ["value"], mD = {
 	key: 1,
 	class: "mt-1.5 text-sm font-bold tabular-nums"
-}, lT = { class: "text-sm font-bold" }, uT = {
+}, hD = { class: "text-sm font-bold" }, gD = {
 	key: 0,
 	class: "mt-2 flex items-center justify-center gap-2 text-sm font-black"
-}, dT = ["value", "disabled"], fT = ["value"], pT = {
+}, _D = ["value", "disabled"], vD = ["value"], yD = {
 	key: 1,
 	class: "mt-1 text-sm font-bold text-black/60"
-}, mT = {
+}, bD = {
 	key: 2,
 	class: "truncate text-sm font-bold text-black/60"
-}, hT = {
+}, xD = {
 	key: 3,
 	class: "truncate text-sm font-bold text-black/60"
-}, gT = {
+}, SD = {
 	key: 3,
 	class: "font-bold"
-}, _T = {
+}, CD = {
 	key: 4,
 	class: "font-bold"
-}, vT = {
+}, wD = {
 	key: 5,
 	class: "font-tusker-7600 text-4xl uppercase [paint-order:stroke_fill] max-lg:[-webkit-text-stroke:6px_#000]"
-}, yT = {
+}, TD = {
 	key: 7,
 	role: "alert",
 	class: "rounded-xl bg-white px-3 py-1 font-bold text-red-700"
-}, bT = ["disabled"], xT = { class: "pt-[0.12em]" }, ST = "split-the-g-pov", CT = /* @__PURE__ */ to({
+}, ED = ["disabled"], eO = { class: "pt-[0.12em]" }, tO = "split-the-g-pov", nO = /* @__PURE__ */ to({
 	__name: "SplitTheGPage",
 	props: { api: {} },
 	emits: ["feel"],
@@ -12253,22 +12812,22 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		], r = e, i = t, a = { mounted(e, { value: t }) {
 			let n = e.parentElement;
 			t && (n.scrollTop = e.offsetTop - n.offsetTop - n.clientHeight / 2);
-		} }, o = /* @__PURE__ */ V("loading"), s = /* @__PURE__ */ V(""), c = /* @__PURE__ */ V(), l = rd(() => c.value?.board.find((e) => e.mine)), u = rd(() => (c.value?.board.findIndex((e) => e.mine) ?? -1) + 1), d = /* @__PURE__ */ V(""), f = /* @__PURE__ */ V(), p = /* @__PURE__ */ V(), m = /* @__PURE__ */ V(), h = /* @__PURE__ */ V(0), g = /* @__PURE__ */ V(!1), _ = /* @__PURE__ */ V(), v = bm(), y = (e) => v?.data && c.value.board[e].score > 0 ? mm(v.data.pot, e + 1) : 0, b = rd(() => Math.max(v?.records[tS.title]?.best ?? 0, g.value ? l.value?.score ?? 0 : 0)), x = /* @__PURE__ */ V(!1), S = /* @__PURE__ */ V(0);
+		} }, o = /* @__PURE__ */ V("loading"), s = /* @__PURE__ */ V(""), c = /* @__PURE__ */ V(), l = rd(() => c.value?.board.find((e) => e.mine)), u = rd(() => (c.value?.board.findIndex((e) => e.mine) ?? -1) + 1), d = /* @__PURE__ */ V(""), f = /* @__PURE__ */ V(), p = /* @__PURE__ */ V(), m = /* @__PURE__ */ V(), h = /* @__PURE__ */ V(0), g = /* @__PURE__ */ V(!1), _ = /* @__PURE__ */ V(), v = bm(), y = (e) => v?.data && c.value.board[e].score > 0 ? mm(v.data.pot, e + 1) : 0, b = rd(() => Math.max(v?.records[sw.title]?.best ?? 0, g.value ? l.value?.score ?? 0 : 0)), x = /* @__PURE__ */ V(!1), S = /* @__PURE__ */ V(0);
 		function C() {
-			x.value = !1, localStorage.removeItem(`nullos.games.seen.${ST}`), S.value++;
+			x.value = !1, localStorage.removeItem(`nullos.games.seen.${tO}`), S.value++;
 		}
-		let w = rd(() => v?.data?.jackpot?.shares.map((e) => `${e.mine ? "You" : e.name} +${e.won}`).join(", ")), T = th(), E = n_(), ee = bC(E), te = 0, D = 0, ne = -1e400, O = 0, k = /* @__PURE__ */ V(""), A = 0;
-		function re(e, t, n) {
-			ne = performance.now(), O = n, ee.cheer(t), k.value = e, clearTimeout(A), A = window.setTimeout(() => k.value = "", Math.min(1600, n));
+		let w = rd(() => v?.data?.jackpot?.shares.map((e) => `${e.mine ? "You" : e.name} +${e.won}`).join(", ")), T = th(), E = n_(), ee = ET(E), te = 0, D = 0, O = -1e400, k = 0, A = /* @__PURE__ */ V(""), j = 0;
+		function ne(e, t, n) {
+			O = performance.now(), k = n, ee.cheer(t), A.value = e, clearTimeout(j), j = window.setTimeout(() => A.value = "", Math.min(1600, n));
 		}
-		let j = 0, ie = 0, M = 0, ae = !1, oe = 0, se = 0, ce = 1, le = 0, ue, N = /* @__PURE__ */ function(e) {
+		let M = 0, re = 0, ie = 0, ae = !1, oe = 0, se = 0, ce = 1, le = 0, ue, N = /* @__PURE__ */ function(e) {
 			return br(e, !0);
-		}(hS(0)), de = /* @__PURE__ */ V();
+		}(xw(0)), de = /* @__PURE__ */ V();
 		function F(e) {
 			let t = e.target;
-			de.value = Number(t.value), o.value === "ready" && (N.value = hS(de.value)), t.blur();
+			de.value = Number(t.value), o.value === "ready" && (N.value = xw(de.value)), t.blur();
 		}
-		let I = _S(N.value), fe = [], pe = 0, me = 0, L = /* @__PURE__ */ V(!1), he = 0, R = 0, ge = /* @__PURE__ */ new Set(), _e = 0, ve = 0, ye = 0, be = 0, xe = /* @__PURE__ */ V(1), Se = 0, B = /* @__PURE__ */ V("you"), Ce = 0, we = {
+		let I = Cw(N.value), fe = [], pe = 0, me = 0, L = /* @__PURE__ */ V(!1), he = 0, R = 0, ge = /* @__PURE__ */ new Set(), _e = 0, ve = 0, ye = 0, be = 0, xe = /* @__PURE__ */ V(1), Se = 0, B = /* @__PURE__ */ V("you"), Ce = 0, we = {
 			you: "Ahhh…",
 			breath: "Out of breath!",
 			dry: "It stopped running: one gulp only"
@@ -12286,7 +12845,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			"unsaved"
 		].includes(o.value)), it, at = /* @__PURE__ */ V(!1), ot = /* @__PURE__ */ V(!1), st = /* @__PURE__ */ V(), ct = /* @__PURE__ */ V(0);
 		function lt() {
-			it = st.value && vw(st.value), at.value = !!it;
+			it = st.value && wE(st.value), at.value = !!it;
 		}
 		let ut = 0, dt = rd(() => {
 			let e = l.value;
@@ -12304,7 +12863,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				"ready",
 				"saving",
 				"done"
-			].includes(o.value) && (N.value = hS(o.value === "ready" ? de.value ?? e.shape : e.shape)), e.redo && (de.value === void 0 || o.value === "saving") && (de.value = (e.shape + +!!e.board.some((e) => e.mine)) % mS.length), ie = performance.now() + e.resetsAt - e.serverNow, (o.value === "loading" || o.value === "done" && (t || !l.value)) && (l.value ? (be = 62 + l.value.offBy, h.value = l.value.score, g.value = !0, j = 1e400, o.value = "done") : (gt(), g.value = !1, o.value = "ready"));
+			].includes(o.value) && (N.value = xw(o.value === "ready" ? de.value ?? e.shape : e.shape)), e.redo && (de.value === void 0 || o.value === "saving") && (de.value = (e.shape + +!!e.board.some((e) => e.mine)) % bw.length), re = performance.now() + e.resetsAt - e.serverNow, (o.value === "loading" || o.value === "done" && (t || !l.value)) && (l.value ? (be = 62 + l.value.offBy, h.value = l.value.score, g.value = !0, M = 1e400, o.value = "done") : (gt(), g.value = !1, o.value = "ready"));
 		}
 		async function ht() {
 			if (!(ae || document.hidden || ![
@@ -12312,7 +12871,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				"ready",
 				"done"
 			].includes(o.value))) {
-				ae = !0, M = performance.now();
+				ae = !0, ie = performance.now();
 				try {
 					let e = await r.api.state();
 					[
@@ -12328,7 +12887,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			}
 		}
 		function gt() {
-			I = _S(N.value), fe = [], be = nS, he = ye = 0, L.value = !1, ge.clear(), xe.value = 1, Se = 0, B.value = "you";
+			I = Cw(N.value), fe = [], be = cw, he = ye = 0, L.value = !1, ge.clear(), xe.value = 1, Se = 0, B.value = "you";
 		}
 		async function _t() {
 			if (o.value === "ready" || o.value === "done" && g.value && c.value?.redo) {
@@ -12337,8 +12896,8 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 					let e = await r.api.start(c.value?.redo ? de.value : void 0);
 					ue = {
 						id: e.id,
-						glass: gS(e.seed, e.shape)
-					}, N.value = ue.glass.shape, gt(), g.value = !1, o.value = "waiting", re("Sláinte!", .35, 1500);
+						glass: Sw(e.seed, e.shape)
+					}, N.value = ue.glass.shape, gt(), g.value = !1, o.value = "waiting", ne("Sláinte!", .35, 1500);
 				} catch (e) {
 					s.value = e.message, o.value = "ready";
 				}
@@ -12351,7 +12910,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		function bt(e) {
 			if (!L.value || ge.has("Space")) return;
 			let t = vt();
-			R = Math.max(R, e.clientY), R = Math.min(R, e.clientY + t), he = (R - e.clientY) / t * rS;
+			R = Math.max(R, e.clientY), R = Math.min(R, e.clientY + t), he = (R - e.clientY) / t * lw;
 		}
 		function xt() {
 			L.value && (L.value = !1, I.drank ? (E.tone(500, 240, .1, .1), i("feel", "light")) : (gt(), o.value = "waiting"));
@@ -12366,13 +12925,13 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		}
 		function wt(e) {
 			for (e - pe > 300 && (pe = e - 300); e - pe >= 20 && !I.over;) {
-				pe += 20, ge.has("Space") && (he = Math.max(0, Math.min(rS, he + (Number(ge.has("ArrowUp")) - Number(ge.has("ArrowDown"))) * 8)));
-				let e = L.value && fe.length < 1500 ? Math.max(1, Math.min(rS, Math.round(he))) : 0;
+				pe += 20, ge.has("Space") && (he = Math.max(0, Math.min(lw, he + (Number(ge.has("ArrowUp")) - Number(ge.has("ArrowDown"))) * 8)));
+				let e = L.value && fe.length < 1500 ? Math.max(1, Math.min(lw, Math.round(he))) : 0;
 				fe.length < 1500 && fe.push(e);
 				let t = I.letGo === void 0;
-				yS(ue.glass, I, e), t && I.letGo !== void 0 && (B.value = bS(I, e > 0));
+				Tw(ue.glass, I, e), t && I.letGo !== void 0 && (B.value = Ew(I, e > 0));
 			}
-			be = I.level, xe.value = Math.max(0, 1 - I.breath / aS), I.letGo !== void 0 && L.value && (L.value = !1, i("feel", "error"), E.tone(300, 120, .3, .15)), I.flow > 60 && e > Ce && (Ce = e + 150, E.tone(330, 130, .09, .07, "triangle"), i("feel", "light")), !I.drank && fe.length > 750 && (gt(), o.value = "waiting"), I.flow > 0 && I.breath > ye * 2e3 * Math.PI / ue.glass.rhythm && (ye++, E.tone(210, 95, .13, .2, "sine"), i("feel", "light")), xe.value < .5 && e > se && !I.over && (se = e + 260 + xe.value * 700, E.heartbeat()), I.over && (me = e, E.tone(150, 60, .12, .25, "square", .75), Tt());
+			be = I.level, xe.value = Math.max(0, 1 - I.breath / dw), I.letGo !== void 0 && L.value && (L.value = !1, i("feel", "error"), E.tone(300, 120, .3, .15)), I.flow > 60 && e > Ce && (Ce = e + 150, E.tone(330, 130, .09, .07, "triangle"), i("feel", "light")), !I.drank && fe.length > 750 && (gt(), o.value = "waiting"), I.flow > 0 && I.breath > ye * 2e3 * Math.PI / ue.glass.rhythm && (ye++, E.tone(210, 95, .13, .2, "sine"), i("feel", "light")), xe.value < .5 && e > se && !I.over && (se = e + 260 + xe.value * 700, E.heartbeat()), I.over && (me = e, E.tone(150, 60, .12, .25, "square", .75), Tt());
 		}
 		async function Tt() {
 			if (ue) {
@@ -12394,19 +12953,19 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		}
 		function en() {
 			let { score: e } = l.value;
-			g.value = !0, h.value = e, D = performance.now(), j = 0, e >= 95 ? (m.value?.burst(.5, .5, e >= 99 ? 240 : 120), nh(p.value, e >= 99 ? 14 : 7), E.win(e >= 99), re("", 1, 4200)) : e >= 80 ? (m.value?.burst(.5, .5, 30), E.tone(523, 784, .25, .14), re("", .5, 2200)) : E.lose(), i("feel", e >= 80 ? "success" : "error");
+			g.value = !0, h.value = e, D = performance.now(), M = 0, e >= 95 ? (m.value?.burst(.5, .5, e >= 99 ? 240 : 120), nh(p.value, e >= 99 ? 14 : 7), E.win(e >= 99), ne("", 1, 4200)) : e >= 80 ? (m.value?.burst(.5, .5, 30), E.tone(523, 784, .25, .14), ne("", .5, 2200)) : E.lose(), i("feel", e >= 80 ? "success" : "error");
 		}
 		function tn() {
 			document.hidden ? xt() : ht();
 		}
 		function nn(e) {
 			if (ut = requestAnimationFrame(nn), c.value && o.value === "done") {
-				let t = Math.max(0, Math.ceil((ie - e) / 1e3)), n = (e) => String(e).padStart(2, "0");
+				let t = Math.max(0, Math.ceil((re - e) / 1e3)), n = (e) => String(e).padStart(2, "0");
 				d.value = `${n(Math.floor(t / 3600))}:${n(Math.floor(t / 60) % 60)}:${n(t % 60)}`;
 			}
-			e - M > (e > ie ? 2e3 : 1e4) && ht();
+			e - ie > (e > re ? 2e3 : 1e4) && ht();
 			let t = c.value?.board ?? [];
-			if (g.value && j < t.length && e > D + 500 + j * 160 && E.tick(j++ + 2, .08), o.value === "drinking" && ue && wt(e), o.value === "done" && !g.value) {
+			if (g.value && M < t.length && e > D + 500 + M * 160 && E.tick(M++ + 2, .08), o.value === "drinking" && ue && wt(e), o.value === "done" && !g.value) {
 				let t = Math.min(1, (e - te) / 900);
 				h.value = l.value.score * (1 - (1 - t) ** 3), h.value > oe * 8 && E.tick(oe++, .07), t === 1 && en();
 			}
@@ -12422,13 +12981,13 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			tt.top += ((y ? Ee.value?.offsetHeight ?? 0 : 0) - tt.top) * b, tt.bottom += ((y ? et.value?.offsetHeight ?? 0 : 0) - tt.bottom) * b;
 			let x = v - tt.bottom * p, S = Math.min(m / 360, x / 470);
 			u.setTransform(1, 0, 0, 1, 0, 0), u.clearRect(0, 0, m, v), it?.lost() && (it = void 0, at.value = !1, ++ct.value < 6 && _i(lt));
-			let C = o.value === "loading" ? nS : be;
+			let C = o.value === "loading" ? cw : be;
 			Te = N.value.surfaceOf(N.value.volumeOf(C), _e, Te || 7.5);
 			let w = o.value === "drinking" ? I.flow - 60 : 0;
 			Se += ((w > 0 ? Math.min(1, .3 + w / 120) : 0) - Se) * (1 - Math.exp(-i / 70));
-			let k = Se > .02 ? Se : 0, A = (e - te) / 1e3, re = o.value === "done" && !T && A < 1.3 ? .13 * Math.exp(-A * 2.4) * Math.sin(A * 13) * (1 - A / 1.3) : 0;
+			let A = Se > .02 ? Se : 0, j = (e - te) / 1e3, ne = o.value === "done" && !T && j < 1.3 ? .13 * Math.exp(-j * 2.4) * Math.sin(j * 13) * (1 - j / 1.3) : 0;
 			ee.play(e, o.value === "drinking" ? .4 : 1);
-			let ae = Math.min(1, Math.max(0, (e - ne) / 260)) * Math.min(1, Math.max(0, (ne + O - e) / 500)), se = it?.check();
+			let ae = Math.min(1, Math.max(0, (e - O) / 260)) * Math.min(1, Math.max(0, (O + k - e) / 500)), se = it?.check();
 			if (se === "failed" && (it = void 0, at.value = !1), ot.value = se === "preparing", it?.draw({
 				shape: N.value,
 				width: s.clientWidth,
@@ -12440,8 +12999,8 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				angle: _e,
 				raise: ve,
 				grip: ve,
-				spill: k,
-				rock: re,
+				spill: A,
+				rock: ne,
 				flow: Math.min(1, I.flow / 60),
 				drank: I.drank,
 				lace: o.value === "done" ? 1 : Math.min(1, I.drank / 50),
@@ -12452,11 +13011,11 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				toast: ae,
 				side: o.value === "done" ? {
 					size: S / p * 22 * ce,
-					y: x / p - (470 - fC) * (S / p)
+					y: x / p - (470 - vT) * (S / p)
 				} : void 0
 			}), it && o.value !== "done") return;
 			if (o.value !== "done") {
-				cC(u, {
+				mT(u, {
 					shape: N.value,
 					width: m,
 					height: v,
@@ -12465,14 +13024,14 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 					angle: _e,
 					raise: ve,
 					flow: Math.min(1, I.flow / 60),
-					spill: k,
+					spill: A,
 					dizzy: o.value === "drinking" ? 1 - xe.value : 0,
 					time: e,
 					calm: T
 				});
 				return;
 			}
-			if (u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), u.translate(180, fC), u.scale(ce, ce), u.translate(-180, -fC), it ? g.value && gC(u) : hC(u, {
+			if (u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), u.translate(180, vT), u.scale(ce, ce), u.translate(-180, -vT), it ? g.value && ST(u) : xT(u, {
 				shape: N.value,
 				level: be,
 				stir: Math.exp(-(e - te) / 260),
@@ -12483,7 +13042,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				...e,
 				place: t + 1
 			})).filter((e) => e.place <= 16 || e.mine);
-			u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), mC(u, de.reverse().slice(0, j).map((e) => ({
+			u.setTransform(S, 0, 0, S, (m - 360 * S) / 2, x - 470 * S), bT(u, de.reverse().slice(0, M).map((e) => ({
 				name: e.mine ? "You" : e.name,
 				level: 62 + e.offBy,
 				mine: e.mine,
@@ -12493,10 +13052,10 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 		}
 		let rn;
 		return _o(() => {
-			rn = eS("#22120a"), lt(), ht(), ut = requestAnimationFrame(nn), document.addEventListener("visibilitychange", tn), document.addEventListener("keydown", Ct), document.addEventListener("keyup", Ct);
+			rn = ow("#22120a"), lt(), ht(), ut = requestAnimationFrame(nn), document.addEventListener("visibilitychange", tn), document.addEventListener("keydown", Ct), document.addEventListener("keyup", Ct);
 		}), bo(() => {
-			rn?.(), cancelAnimationFrame(ut), document.removeEventListener("visibilitychange", tn), document.removeEventListener("keydown", Ct), document.removeEventListener("keyup", Ct), clearTimeout(A), E.close(), it?.close();
-		}), (e, t) => (W(), G("div", yw, [
+			rn?.(), cancelAnimationFrame(ut), document.removeEventListener("visibilitychange", tn), document.removeEventListener("keydown", Ct), document.removeEventListener("keyup", Ct), clearTimeout(j), E.close(), it?.close();
+		}), (e, t) => (W(), G("div", TE, [
 			K("div", {
 				ref_key: "bar",
 				ref: Ee,
@@ -12506,8 +13065,8 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				class: "max-lg:[&_h1]:text-white [&>.h-11]:hidden",
 				sound: H(E),
 				game: {
-					...H(tS),
-					id: ST
+					...H(sw),
+					id: tO
 				},
 				"how-to": n,
 				quiet: o.value !== "ready" && !(o.value === "done" && g.value)
@@ -12518,7 +13077,7 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				"sound",
 				"game",
 				"quiet"
-			])), H(v)?.data ? (W(), eu(nw, {
+			])), H(v)?.data ? (W(), eu(cE, {
 				key: 0,
 				pot: H(v).data.pot,
 				best: b.value,
@@ -12560,9 +13119,9 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 					class: "absolute inset-0 block h-full w-full",
 					role: "img",
 					"aria-label": o.value === "done" ? "A pint glass with a G on it" : "A pint in your hand, seen through your own eyes"
-				}, null, 8, bw),
-				o.value === "waiting" ? (W(), G("p", xw, " Hold, and slide up to drink ")) : Y("", !0),
-				k.value ? aa((W(), G("p", Sw, [J(z(k.value), 1)])), [[H(ih), k.value]]) : Y("", !0),
+				}, null, 8, EE),
+				o.value === "waiting" ? (W(), G("p", eD, " Hold, and slide up to drink ")) : Y("", !0),
+				A.value ? aa((W(), G("p", tD, [J(z(A.value), 1)])), [[H(ih), A.value]]) : Y("", !0),
 				q(ah, {
 					ref_key: "confetti",
 					ref: m
@@ -12576,10 +13135,10 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				class: P(["w-full max-w-sm", rt.value && "max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-3 max-lg:shadow-cartoon"]),
 				"aria-live": "polite"
 			}, [
-				o.value === "done" && l.value && !g.value ? (W(), G("p", Cw, z(h.value.toFixed(2)) + "%", 1)) : o.value === "done" && l.value ? (W(), G(U, { key: 1 }, [
-					aa((W(), G("h2", ww, [J(z(dt.value) + " " + z(l.value.score.toFixed(2)) + "%", 1)])), [[H(ih), dt.value]]),
-					K("p", Tw, z(ft.value) + z(ft.value.endsWith(".") ? "" : ".") + " " + z(l.value.shirt > 4 ? `${l.value.shirt} ml on your shirt.` : "") + " " + z(u.value === 1 && l.value.score ? "You're in the lead!" : `${pt(u.value)} of ${c.value.board.length} so far.`) + " " + z(y(u.value - 1) ? `Worth ${y(u.value - 1)} coins if it holds.` : ""), 1),
-					K("p", Ew, [q(wC, {
+				o.value === "done" && l.value && !g.value ? (W(), G("p", nD, z(h.value.toFixed(2)) + "%", 1)) : o.value === "done" && l.value ? (W(), G(U, { key: 1 }, [
+					aa((W(), G("h2", rD, [J(z(dt.value) + " " + z(l.value.score.toFixed(2)) + "%", 1)])), [[H(ih), dt.value]]),
+					K("p", iD, z(ft.value) + z(ft.value.endsWith(".") ? "" : ".") + " " + z(l.value.shirt > 4 ? `${l.value.shirt} ml on your shirt.` : "") + " " + z(u.value === 1 && l.value.score ? "You're in the lead!" : `${pt(u.value)} of ${c.value.board.length} so far.`) + " " + z(y(u.value - 1) ? `Worth ${y(u.value - 1)} coins if it holds.` : ""), 1),
+					K("p", aD, [q(rE, {
 						name: "trophy",
 						class: "size-4"
 					}), J("Best ever: " + z(b.value.toFixed(2)) + "%" + z(b.value && l.value.score >= b.value ? " (new!)" : ""), 1)]),
@@ -12592,50 +13151,50 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 						"aria-pressed": _.value === t,
 						onClick: (e) => _.value = _.value === t ? void 0 : t
 					}, [
-						K("span", tT, z([
+						K("span", sD, z([
 							"🥇",
 							"🥈",
 							"🥉"
 						][t] ?? t + 1), 1),
-						K("span", nT, z(e.mine ? "You" : e.name), 1),
-						y(t) ? (W(), G("span", rT, "+" + z(y(t)), 1)) : Y("", !0),
-						K("span", iT, z(e.score.toFixed(2)) + "%", 1)
-					], 10, eT)])), [[a, e.mine]])), 128))], 2),
-					c.value.redo ? (W(), G("div", aT, [K("select", {
+						K("span", cD, z(e.mine ? "You" : e.name), 1),
+						y(t) ? (W(), G("span", lD, "+" + z(y(t)), 1)) : Y("", !0),
+						K("span", uD, z(e.score.toFixed(2)) + "%", 1)
+					], 10, oD)])), [[a, e.mine]])), 128))], 2),
+					c.value.redo ? (W(), G("div", dD, [K("select", {
 						value: de.value,
 						"aria-label": "Glass, for testing",
 						class: "min-h-11 w-32 max-[359px]:w-24 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-2 text-base font-black",
 						onChange: F
-					}, [(W(!0), G(U, null, is(H(mS), (e, t) => (W(), G("option", {
+					}, [(W(!0), G(U, null, is(H(bw), (e, t) => (W(), G("option", {
 						key: e.name,
 						value: t
-					}, z(e.name), 9, sT))), 128))], 40, oT), K("button", {
+					}, z(e.name), 9, pD))), 128))], 40, fD), K("button", {
 						type: "button",
 						class: "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-[3px] border-black bg-greeny font-black whitespace-nowrap shadow-cartoon max-[359px]:text-sm active:translate-y-0.5",
 						"data-key": "Space",
 						onClick: _t
-					}, [q(wC, {
+					}, [q(rE, {
 						name: "again",
 						class: "size-5"
-					}), t[6] ||= J("Drink another ", -1)])])) : (W(), G("p", cT, "Next pint in " + z(d.value), 1))
+					}), t[6] ||= J("Drink another ", -1)])])) : (W(), G("p", mD, "Next pint in " + z(d.value), 1))
 				], 64)) : o.value === "ready" || o.value === "starting" ? (W(), G(U, { key: 2 }, [
 					t[8] ||= K("h2", { class: "pt-[0.12em] font-tusker-7600 text-4xl leading-[1.15] uppercase" }, "Split the G", -1),
-					K("p", lT, z(c.value?.redo ? "" : `Today's glass: ${N.value.name}. `) + "Get the black line across the middle of the G, in one go. " + z(H(v)?.data ? "The 3 closest share the jackpot at midnight." : "A last mouthful goes down after you stop."), 1),
-					c.value?.redo ? (W(), G("label", uT, [t[7] ||= J(" Glass (testing) ", -1), K("select", {
+					K("p", hD, z(c.value?.redo ? "" : `Today's glass: ${N.value.name}. `) + "Get the black line across the middle of the G, in one go. " + z(H(v)?.data ? "The 3 closest share the jackpot at midnight." : "A last mouthful goes down after you stop."), 1),
+					c.value?.redo ? (W(), G("label", gD, [t[7] ||= J(" Glass (testing) ", -1), K("select", {
 						value: de.value,
 						disabled: o.value === "starting",
 						class: "min-h-11 cursor-pointer rounded-2xl border-[3px] border-black bg-white px-3 text-base font-black text-black",
 						onChange: F
-					}, [(W(!0), G(U, null, is(H(mS), (e, t) => (W(), G("option", {
+					}, [(W(!0), G(U, null, is(H(bw), (e, t) => (W(), G("option", {
 						key: e.name,
 						value: t
-					}, z(e.name), 9, fT))), 128))], 40, dT)])) : (W(), G("p", pT, z(c.value?.poured ? `${c.value.poured} drank theirs today. Drink yours to see where they landed.` : "Be the first to drink today."), 1)),
-					w.value && !c.value?.redo ? (W(), G("p", mT, "Last time: " + z(w.value), 1)) : c.value?.champion && !c.value.redo ? (W(), G("p", hT, " Yesterday's winner: " + z(c.value.champion.name) + ", " + z(c.value.champion.score.toFixed(2)) + "% ", 1)) : Y("", !0)
-				], 64)) : o.value === "loading" && !s.value ? (W(), G("p", gT, "Loading…")) : o.value === "waiting" ? (W(), G("p", _T, "Your glass: " + z(N.value.name) + ". Ready when you are.", 1)) : o.value === "drinking" && (L.value || B.value === "you") ? (W(), G("p", vT, z(xe.value < .3 ? "Out of air…" : "Let go to stop"), 1)) : o.value === "drinking" || o.value === "saving" ? (W(), G("p", {
+					}, z(e.name), 9, vD))), 128))], 40, _D)])) : (W(), G("p", yD, z(c.value?.poured ? `${c.value.poured} drank theirs today. Drink yours to see where they landed.` : "Be the first to drink today."), 1)),
+					w.value && !c.value?.redo ? (W(), G("p", bD, "Last time: " + z(w.value), 1)) : c.value?.champion && !c.value.redo ? (W(), G("p", xD, " Yesterday's winner: " + z(c.value.champion.name) + ", " + z(c.value.champion.score.toFixed(2)) + "% ", 1)) : Y("", !0)
+				], 64)) : o.value === "loading" && !s.value ? (W(), G("p", SD, "Loading…")) : o.value === "waiting" ? (W(), G("p", CD, "Your glass: " + z(N.value.name) + ". Ready when you are.", 1)) : o.value === "drinking" && (L.value || B.value === "you") ? (W(), G("p", wD, z(xe.value < .3 ? "Out of air…" : "Let go to stop"), 1)) : o.value === "drinking" || o.value === "saving" ? (W(), G("p", {
 					key: 6,
 					class: P(B.value === "you" ? "font-bold" : "font-tusker-7600 text-3xl uppercase")
 				}, z(we[B.value]), 3)) : Y("", !0),
-				s.value ? (W(), G("p", yT, z(s.value), 1)) : Y("", !0),
+				s.value ? (W(), G("p", TD, z(s.value), 1)) : Y("", !0),
 				o.value === "ready" || o.value === "starting" ? (W(), G("button", {
 					key: 8,
 					type: "button",
@@ -12643,10 +13202,10 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 					disabled: o.value === "starting" || ot.value,
 					"data-key": "Space",
 					onClick: _t
-				}, [q(wC, {
+				}, [q(rE, {
 					name: "play",
 					class: "size-6"
-				}), K("span", xT, z(ot.value ? "Pouring…" : "Grab today's pint"), 1)], 8, bT)) : o.value === "unsaved" ? (W(), G("button", {
+				}), K("span", eO, z(ot.value ? "Pouring…" : "Grab today's pint"), 1)], 8, ED)) : o.value === "unsaved" ? (W(), G("button", {
 					key: 9,
 					type: "button",
 					class: "mt-3 w-full rounded-2xl border-[3px] border-black bg-yellowy px-4 py-2.5 text-lg font-black shadow-cartoon active:translate-y-0.5",
@@ -12661,12 +13220,12 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			], 2)], 2)
 		]));
 	}
-}), wT = { class: "flex items-center gap-2 px-2 pt-[max(0.25rem,env(safe-area-inset-top))] pb-1.5" }, TT = { class: "min-w-0 flex-1 truncate pt-[0.12em] text-center font-tusker-7600 text-xl leading-[1.15] uppercase sm:text-2xl" }, ET = /* @__PURE__ */ to({
+}), rO = { class: "flex items-center gap-2 px-2 pt-[max(0.25rem,env(safe-area-inset-top))] pb-1.5" }, iO = { class: "min-w-0 flex-1 truncate pt-[0.12em] text-center font-tusker-7600 text-xl leading-[1.15] uppercase sm:text-2xl" }, aO = /* @__PURE__ */ to({
 	__name: "GameBar",
 	props: { title: {} },
 	emits: ["quit"],
 	setup(e) {
-		return (t, n) => (W(), G("header", wT, [
+		return (t, n) => (W(), G("header", rO, [
 			K("a", {
 				href: "/games",
 				"aria-label": "Quit, back to the games",
@@ -12682,20 +13241,20 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 				"stroke-linejoin": "round",
 				"aria-hidden": "true"
 			}, [K("path", { d: "m12 19-7-7 7-7M19 12H5" })], -1), K("span", { class: "pt-[0.12em] leading-[1.15]" }, "Quit", -1)]]),
-			K("h1", TT, z(e.title), 1),
+			K("h1", iO, z(e.title), 1),
 			n[2] ||= K("span", { class: "w-11 shrink-0" }, null, -1)
 		]));
 	}
-}), eE = {
+}), oO = {
 	key: 1,
 	class: "flex h-svh flex-col"
-}, tE = {
+}, sO = {
 	key: 0,
 	class: "m-auto w-full max-w-sm p-4 text-center"
-}, nE = {
+}, cO = {
 	role: "alert",
 	class: "rounded-2xl border-[3px] border-black bg-bluey p-5 shadow-cartoon"
-}, rE = { class: "font-tusker-7600 text-3xl uppercase" }, iE = { class: "mt-1 font-bold" }, aE = /* @__PURE__ */ to({
+}, lO = { class: "font-tusker-7600 text-3xl uppercase" }, uO = { class: "mt-1 font-bold" }, dO = /* @__PURE__ */ to({
 	__name: "GameRoot",
 	props: {
 		page: { type: [Object, Function] },
@@ -12715,17 +13274,17 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			}
 		}
 		return i(), (t, a) => n.value === "ready" ? (W(), eu(ts(e.page), F(lu({ key: 0 }, e.pageProps)), {
-			header: ia(() => [q(ET, {
+			header: ia(() => [q(aO, {
 				title: e.title,
 				onQuit: a[0] ||= (e) => t.$emit("quit")
 			}, null, 8, ["title"])]),
 			_: 1
-		}, 16)) : (W(), G("div", eE, [q(ET, {
+		}, 16)) : (W(), G("div", oO, [q(aO, {
 			title: e.title,
 			onQuit: a[1] ||= (e) => t.$emit("quit")
-		}, null, 8, ["title"]), n.value === "failed" ? (W(), G("div", tE, [K("div", nE, [
-			K("h2", rE, z(e.title) + " can't start", 1),
-			K("p", iE, z(r.value), 1),
+		}, null, 8, ["title"]), n.value === "failed" ? (W(), G("div", sO, [K("div", cO, [
+			K("h2", lO, z(e.title) + " can't start", 1),
+			K("p", uO, z(r.value), 1),
 			K("button", {
 				type: "button",
 				class: "mt-4 min-h-14 w-full rounded-2xl border-[3px] border-black bg-yellowy text-xl font-black shadow-cartoon active:translate-y-0.5",
@@ -12733,17 +13292,17 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 			}, " Try again ")
 		])])) : Y("", !0)]));
 	}
-}), oE = "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-pan-x:initial;--tw-pan-y:initial;--tw-pinch-zoom:initial;--tw-space-y-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:\"\";--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%}}}@layer theme{:root,:host{--color-red-700:oklch(50.5% .213 27.518);--color-emerald-700:oklch(50.8% .118 165.612);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--font-weight-normal:400;--font-weight-bold:700;--font-weight-black:900;--leading-tight:1.25;--radius-sm:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--ease-out:cubic-bezier(0, 0, .2, 1);--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--color-yellowy:#ffe927;--color-bluey:#70acfe;--color-greeny:#5fd0b4;--color-pinky:#ff9cdd;--color-orangey:#ffa24b;--color-purpley:#c891f3;--color-reddy:#ff6161;--color-gold:#ffc233;--font-tusker-7600:tusker-7600, Impact, sans-serif}}@layer base,components;@layer utilities{.\\[container-type\\:inline-size\\]{container-type:inline-size}.pointer-events-none{pointer-events:none}.invisible{visibility:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.inset-x-0{inset-inline:0}.inset-x-2{inset-inline:calc(var(--spacing) * 2)}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.top-0{top:0}.top-1\\/2{top:50%}.top-1\\/3{top:33.3333%}.top-2{top:calc(var(--spacing) * 2)}.top-6{top:calc(var(--spacing) * 6)}.top-20{top:calc(var(--spacing) * 20)}.top-\\[16\\%\\]{top:16%}.top-\\[36\\%\\]{top:36%}.top-\\[38\\%\\]{top:38%}.top-\\[42\\%\\]{top:42%}.top-\\[47\\%\\]{top:47%}.top-\\[52\\.4\\%\\]{top:52.4%}.top-\\[calc\\(100\\%-3px\\)\\]{top:calc(100% - 3px)}.top-full{top:100%}.right-2{right:calc(var(--spacing) * 2)}.right-3{right:calc(var(--spacing) * 3)}.-bottom-\\[6\\%\\]{bottom:-6%}.-bottom-\\[12\\%\\]{bottom:-12%}.bottom-0{bottom:0}.bottom-2{bottom:calc(var(--spacing) * 2)}.bottom-3{bottom:calc(var(--spacing) * 3)}.bottom-10{bottom:calc(var(--spacing) * 10)}.bottom-20{bottom:calc(var(--spacing) * 20)}.bottom-\\[8\\%\\]{bottom:8%}.bottom-\\[36\\%\\]{bottom:36%}.bottom-full{bottom:100%}.-left-\\[7\\%\\]{left:-7%}.-left-\\[14\\%\\]{left:-14%}.left-0{left:0}.left-2{left:calc(var(--spacing) * 2)}.left-3{left:calc(var(--spacing) * 3)}.left-4{left:calc(var(--spacing) * 4)}.left-\\[34\\.7\\%\\]{left:34.7%}.left-\\[56\\%\\]{left:56%}.left-\\[62\\%\\]{left:62%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-start-2{grid-column-start:2}.row-start-3{grid-row-start:3}.m-auto{margin:auto}.-mx-2{margin-inline:calc(var(--spacing) * -2)}.mx-2{margin-inline:calc(var(--spacing) * 2)}.mx-3{margin-inline:calc(var(--spacing) * 3)}.mx-4{margin-inline:calc(var(--spacing) * 4)}.mx-auto{margin-inline:auto}.-mt-\\[0\\.1em\\]{margin-top:-.1em}.-mt-\\[0\\.2em\\]{margin-top:-.2em}.-mt-\\[0\\.15em\\]{margin-top:-.15em}.mt-1{margin-top:var(--spacing)}.mt-1\\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-auto{margin-top:auto}.-mb-1{margin-bottom:calc(var(--spacing) * -1)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-14{margin-bottom:calc(var(--spacing) * 14)}.-ml-1{margin-left:calc(var(--spacing) * -1)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.table{display:table}.aspect-\\[10\\/9\\]{aspect-ratio:10/9}.aspect-square{aspect-ratio:1}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-7{width:calc(var(--spacing) * 7);height:calc(var(--spacing) * 7)}.size-10{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.size-11{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11)}.size-13{width:calc(var(--spacing) * 13);height:calc(var(--spacing) * 13)}.size-14{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}.size-\\[0\\.83em\\]{width:.83em;height:.83em}.h-2{height:calc(var(--spacing) * 2)}.h-3{height:calc(var(--spacing) * 3)}.h-5{height:calc(var(--spacing) * 5)}.h-9{height:calc(var(--spacing) * 9)}.h-11{height:calc(var(--spacing) * 11)}.h-13{height:calc(var(--spacing) * 13)}.h-14{height:calc(var(--spacing) * 14)}.h-16{height:calc(var(--spacing) * 16)}.h-18{height:calc(var(--spacing) * 18)}.h-20{height:calc(var(--spacing) * 20)}.h-28{height:calc(var(--spacing) * 28)}.h-46{height:calc(var(--spacing) * 46)}.h-52{height:calc(var(--spacing) * 52)}.h-56{height:calc(var(--spacing) * 56)}.h-60{height:calc(var(--spacing) * 60)}.h-\\[1\\.9rem\\]{height:1.9rem}.h-\\[88\\%\\]{height:88%}.h-\\[88svh\\]{height:88svh}.h-\\[118\\%\\]{height:118%}.h-\\[min\\(78\\%\\,19rem\\)\\]{height:min(78%,19rem)}.h-full{height:100%}.h-svh{height:100svh}.max-h-14{max-height:calc(var(--spacing) * 14)}.max-h-28{max-height:calc(var(--spacing) * 28)}.max-h-\\[88svh\\]{max-height:88svh}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-9{min-height:calc(var(--spacing) * 9)}.min-h-11{min-height:calc(var(--spacing) * 11)}.min-h-12{min-height:calc(var(--spacing) * 12)}.min-h-13{min-height:calc(var(--spacing) * 13)}.min-h-14{min-height:calc(var(--spacing) * 14)}.w-6{width:calc(var(--spacing) * 6)}.w-7{width:calc(var(--spacing) * 7)}.w-11{width:calc(var(--spacing) * 11)}.w-14{width:calc(var(--spacing) * 14)}.w-16{width:calc(var(--spacing) * 16)}.w-18{width:calc(var(--spacing) * 18)}.w-20{width:calc(var(--spacing) * 20)}.w-32{width:calc(var(--spacing) * 32)}.w-\\[22\\%\\]{width:22%}.w-\\[24\\%\\]{width:24%}.w-\\[46\\%\\]{width:46%}.w-auto{width:auto}.w-fit{width:fit-content}.w-full{width:100%}.max-w-60{max-width:calc(var(--spacing) * 60)}.max-w-\\[25rem\\]{max-width:25rem}.max-w-\\[85\\%\\]{max-width:85%}.max-w-\\[92\\%\\]{max-width:92%}.max-w-\\[94\\%\\]{max-width:94%}.max-w-md{max-width:var(--container-md)}.max-w-none{max-width:none}.max-w-sm{max-width:var(--container-sm)}.max-w-xs{max-width:var(--container-xs)}.min-w-0{min-width:0}.min-w-11{min-width:calc(var(--spacing) * 11)}.min-w-14{min-width:calc(var(--spacing) * 14)}.min-w-40{min-width:calc(var(--spacing) * 40)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.basis-full{flex-basis:100%}.table-fixed{table-layout:fixed}.origin-\\[10\\%_60\\%\\]{transform-origin:10% 60%}.origin-\\[15\\%_110\\%\\]{transform-origin:15% 110%}.origin-\\[50\\%_40\\%\\]{transform-origin:50% 40%}.origin-bottom{transform-origin:bottom}.origin-left{transform-origin:0}.origin-top{transform-origin:top}.-translate-y-1\\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-3{--tw-translate-y:calc(var(--spacing) * -3);translate:var(--tw-translate-x) var(--tw-translate-y)}.scale-50{--tw-scale-x:50%;--tw-scale-y:50%;--tw-scale-z:50%;scale:var(--tw-scale-x) var(--tw-scale-y)}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-pointer{cursor:pointer}.touch-pan-y{--tw-pan-y:pan-y;touch-action:var(--tw-pan-x, ) var(--tw-pan-y, ) var(--tw-pinch-zoom, )}.touch-manipulation{touch-action:manipulation}.touch-none{touch-action:none}.\\[appearance\\:textfield\\]{appearance:textfield}.auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.items-stretch{align-items:stretch}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}:where(.space-y-0\\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing) * var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}:where(.divide-y-2>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(2px * var(--tw-divide-y-reverse));border-bottom-width:calc(2px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-black\\/10>:not(:last-child)){border-color:#0000001a}@supports (color:color-mix(in lab, red, red)){:where(.divide-black\\/10>:not(:last-child)){border-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overscroll-contain{overscroll-behavior:contain}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-\\[0\\.875rem\\]{border-radius:.875rem}.rounded-\\[1\\.4rem\\]{border-radius:1.4rem}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-md{border-radius:var(--radius-md)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.border-x-4{border-inline-style:var(--tw-border-style);border-inline-width:4px}.border-y-\\[3px\\]{border-block-style:var(--tw-border-style);border-block-width:3px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-t-2{border-top-style:var(--tw-border-style);border-top-width:2px}.border-t-\\[3px\\]{border-top-style:var(--tw-border-style);border-top-width:3px}.border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-\\[\\#8a4f2a\\]\\/25{border-color:oklab(48.9462% .0593914 .0733466/.25)}.border-black{border-color:var(--color-black)}.border-black\\/10{border-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.border-black\\/10{border-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.border-black\\/40{border-color:#0006}@supports (color:color-mix(in lab, red, red)){.border-black\\/40{border-color:color-mix(in oklab, var(--color-black) 40%, transparent)}}.bg-\\[\\#0d1b46\\]{background-color:#0d1b46}.bg-\\[\\#1f2560\\]{background-color:#1f2560}.bg-\\[\\#2f7d5b\\]{background-color:#2f7d5b}.bg-\\[\\#6a1f8c\\]{background-color:#6a1f8c}.bg-\\[\\#8a4f2a\\]{background-color:#8a4f2a}.bg-\\[\\#160a3d\\]{background-color:#160a3d}.bg-\\[\\#12082f\\]{background-color:#12082f}.bg-\\[\\#fff1cf\\]{background-color:#fff1cf}.bg-black{background-color:var(--color-black)}.bg-black\\/5{background-color:#0000000d}@supports (color:color-mix(in lab, red, red)){.bg-black\\/5{background-color:color-mix(in oklab, var(--color-black) 5%, transparent)}}.bg-black\\/10{background-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.bg-black\\/10{background-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-black\\/40{background-color:#0006}@supports (color:color-mix(in lab, red, red)){.bg-black\\/40{background-color:color-mix(in oklab, var(--color-black) 40%, transparent)}}.bg-black\\/50{background-color:#00000080}@supports (color:color-mix(in lab, red, red)){.bg-black\\/50{background-color:color-mix(in oklab, var(--color-black) 50%, transparent)}}.bg-black\\/60{background-color:#0009}@supports (color:color-mix(in lab, red, red)){.bg-black\\/60{background-color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.bg-bluey{background-color:var(--color-bluey)}.bg-gold{background-color:var(--color-gold)}.bg-greeny{background-color:var(--color-greeny)}.bg-orangey{background-color:var(--color-orangey)}.bg-pinky{background-color:var(--color-pinky)}.bg-purpley{background-color:var(--color-purpley)}.bg-reddy{background-color:var(--color-reddy)}.bg-transparent{background-color:#0000}.bg-white{background-color:var(--color-white)}.bg-white\\/20{background-color:#fff3}@supports (color:color-mix(in lab, red, red)){.bg-white\\/20{background-color:color-mix(in oklab, var(--color-white) 20%, transparent)}}.bg-white\\/25{background-color:#ffffff40}@supports (color:color-mix(in lab, red, red)){.bg-white\\/25{background-color:color-mix(in oklab, var(--color-white) 25%, transparent)}}.bg-yellowy{background-color:var(--color-yellowy)}.bg-\\[repeating-conic-gradient\\(\\#ffe927_0_12deg\\,\\#ff9c2e_12deg_24deg\\)\\]{background-image:repeating-conic-gradient(#ffe927 0 12deg,#ff9c2e 12deg 24deg)}.\\[mask-image\\:radial-gradient\\(\\#000_25\\%\\,transparent_68\\%\\)\\]{-webkit-mask-image:radial-gradient(#000 25%,#0000 68%);mask-image:radial-gradient(#000 25%,#0000 68%)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.object-top{object-position:top}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-2\\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.px-1\\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-3\\.5{padding-inline:calc(var(--spacing) * 3.5)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.pt-1{padding-top:var(--spacing)}.pt-1\\.5{padding-top:calc(var(--spacing) * 1.5)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-2\\.5{padding-top:calc(var(--spacing) * 2.5)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-\\[0\\.3em\\]{padding-top:.3em}.pt-\\[0\\.12em\\]{padding-top:.12em}.pt-\\[0\\.15em\\]{padding-top:.15em}.pt-\\[0\\.25em\\]{padding-top:.25em}.pt-\\[0\\.32em\\]{padding-top:.32em}.pt-\\[max\\(0\\.25rem\\,env\\(safe-area-inset-top\\)\\)\\]{padding-top:max(.25rem, env(safe-area-inset-top))}.pr-3{padding-right:calc(var(--spacing) * 3)}.pb-1{padding-bottom:var(--spacing)}.pb-1\\.5{padding-bottom:calc(var(--spacing) * 1.5)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-\\[calc\\(1rem\\+env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}.pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.pb-\\[max\\(0\\.75rem\\,env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:max(.75rem, env(safe-area-inset-bottom))}.pl-1{padding-left:var(--spacing)}.pl-3{padding-left:calc(var(--spacing) * 3)}.pl-4{padding-left:calc(var(--spacing) * 4)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.font-tusker-7600{font-family:var(--font-tusker-7600)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\\[1\\.7rem\\]{font-size:1.7rem}.text-\\[2\\.6rem\\]{font-size:2.6rem}.text-\\[2rem\\]{font-size:2rem}.text-\\[7rem\\]{font-size:7rem}.text-\\[9rem\\]{font-size:9rem}.text-\\[11px\\]{font-size:11px}.text-\\[clamp\\(2rem\\,11vw\\,3rem\\)\\]{font-size:clamp(2rem,11vw,3rem)}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.leading-\\[1\\.1\\]{--tw-leading:1.1;line-height:1.1}.leading-\\[1\\.05\\]{--tw-leading:1.05;line-height:1.05}.leading-\\[1\\.5\\]{--tw-leading:1.5;line-height:1.5}.leading-\\[1\\.15\\]{--tw-leading:1.15;line-height:1.15}.leading-\\[1\\.25\\]{--tw-leading:1.25;line-height:1.25}.leading-\\[1\\.45\\]{--tw-leading:1.45;line-height:1.45}.leading-none{--tw-leading:1;line-height:1}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.whitespace-nowrap{white-space:nowrap}.text-black{color:var(--color-black)}.text-black\\/60{color:#0009}@supports (color:color-mix(in lab, red, red)){.text-black\\/60{color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.text-black\\/70{color:#000000b3}@supports (color:color-mix(in lab, red, red)){.text-black\\/70{color:color-mix(in oklab, var(--color-black) 70%, transparent)}}.text-emerald-700{color:var(--color-emerald-700)}.text-red-700{color:var(--color-red-700)}.text-white{color:var(--color-white)}.text-white\\/80{color:#fffc}@supports (color:color-mix(in lab, red, red)){.text-white\\/80{color:color-mix(in oklab, var(--color-white) 80%, transparent)}}.text-yellowy{color:var(--color-yellowy)}.uppercase{text-transform:uppercase}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-25{opacity:.25}.opacity-30{opacity:.3}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-70{opacity:.7}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-\\[2px_2px_0_0_\\#000\\]{--tw-shadow:2px 2px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-\\[\\#8a4f2a\\]{--tw-ring-color:#8a4f2a}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.blur{--tw-blur:blur(8px);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.brightness-0{--tw-brightness:brightness(0%);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.filter{filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[top\\]{transition-property:top;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-150{--tw-duration:.15s;transition-duration:.15s}.duration-200{--tw-duration:.2s;transition-duration:.2s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}.will-change-transform{will-change:transform}.outline-none{--tw-outline-style:none;outline-style:none}.select-none{-webkit-user-select:none;user-select:none}.select-text{-webkit-user-select:text;user-select:text}.\\[-webkit-tap-highlight-color\\:transparent\\]{-webkit-tap-highlight-color:transparent}.\\[-webkit-text-stroke\\:5px_\\#000\\]{-webkit-text-stroke:5px #000}.\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}.\\[-webkit-text-stroke\\:9px_\\#000\\]{-webkit-text-stroke:9px #000}.\\[-webkit-text-stroke\\:10px_\\#000\\]{-webkit-text-stroke:10px #000}.\\[-webkit-text-stroke\\:12px_\\#000\\]{-webkit-text-stroke:12px #000}.\\[-webkit-touch-callout\\:none\\]{-webkit-touch-callout:none}.\\[paint-order\\:stroke_fill\\]{paint-order:stroke fill}.ring-inset{--tw-ring-inset:inset}.after\\:absolute:after{content:var(--tw-content);position:absolute}.after\\:-inset-2:after{content:var(--tw-content);inset:calc(var(--spacing) * -2)}.after\\:inset-x-0:after{content:var(--tw-content);inset-inline:0}.after\\:-inset-y-2:after{content:var(--tw-content);inset-block:calc(var(--spacing) * -2)}.first\\:rounded-t-xl:first-child{border-top-left-radius:var(--radius-xl);border-top-right-radius:var(--radius-xl)}.first\\:border-t-0:first-child{border-top-style:var(--tw-border-style);border-top-width:0}.last\\:rounded-b-xl:last-child{border-bottom-right-radius:var(--radius-xl);border-bottom-left-radius:var(--radius-xl)}.active\\:translate-y-0\\.5:active{--tw-translate-y:calc(var(--spacing) * .5);translate:var(--tw-translate-x) var(--tw-translate-y)}.active\\:scale-90:active{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}.active\\:scale-95:active{--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}.disabled\\:opacity-50:disabled{opacity:.5}.disabled\\:opacity-60:disabled{opacity:.6}@media not all and (width>=359px){.max-\\[359px\\]\\:h-6{height:calc(var(--spacing) * 6)}.max-\\[359px\\]\\:w-24{width:calc(var(--spacing) * 24)}.max-\\[359px\\]\\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.max-\\[359px\\]\\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.max-\\[359px\\]\\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.max-\\[359px\\]\\:text-\\[0\\.68rem\\]{font-size:.68rem}.max-\\[359px\\]\\:text-\\[1\\.7rem\\]{font-size:1.7rem}.max-\\[359px\\]\\:text-\\[1\\.35rem\\]{font-size:1.35rem}}@media not all and (width>=64rem){.max-lg\\:pointer-events-none{pointer-events:none}.max-lg\\:absolute{position:absolute}.max-lg\\:inset-0{inset:0}.max-lg\\:inset-x-3{inset-inline:calc(var(--spacing) * 3)}.max-lg\\:bottom-full{bottom:100%}.max-lg\\:mt-auto{margin-top:auto}.max-lg\\:hidden{display:none}.max-lg\\:min-h-24{min-height:calc(var(--spacing) * 24)}.max-lg\\:rounded-\\[20px\\]{border-radius:20px}.max-lg\\:border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.max-lg\\:border-black{border-color:var(--color-black)}.max-lg\\:border-transparent{border-color:#0000}.max-lg\\:bg-white{background-color:var(--color-white)}.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top}@supports (background-image:linear-gradient(in lab, red, red)){.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top in oklab}}.max-lg\\:bg-linear-to-t{background-image:linear-gradient(var(--tw-gradient-stops))}.max-lg\\:from-black\\/80{--tw-gradient-from:#000c}@supports (color:color-mix(in lab, red, red)){.max-lg\\:from-black\\/80{--tw-gradient-from:color-mix(in oklab, var(--color-black) 80%, transparent)}}.max-lg\\:from-black\\/80{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:to-transparent{--tw-gradient-to:transparent;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:p-2\\.5{padding:calc(var(--spacing) * 2.5)}.max-lg\\:p-3{padding:calc(var(--spacing) * 3)}.max-lg\\:pt-10{padding-top:calc(var(--spacing) * 10)}.max-lg\\:text-white{color:var(--color-white)}.max-lg\\:opacity-0{opacity:0}.max-lg\\:shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.max-lg\\:\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}}@media (width>=40rem){.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}}@media (width>=64rem){.lg\\:relative{position:relative}.lg\\:static{position:static}.lg\\:bottom-3{bottom:calc(var(--spacing) * 3)}.lg\\:bottom-10{bottom:calc(var(--spacing) * 10)}.lg\\:col-start-1{grid-column-start:1}.lg\\:col-start-2{grid-column-start:2}.lg\\:row-span-full{grid-row:1/-1}.lg\\:row-start-1{grid-row-start:1}.lg\\:row-start-2{grid-row-start:2}.lg\\:row-start-4{grid-row-start:4}.lg\\:mx-auto{margin-inline:auto}.lg\\:mt-8{margin-top:calc(var(--spacing) * 8)}.lg\\:mt-10{margin-top:calc(var(--spacing) * 10)}.lg\\:mb-2{margin-bottom:calc(var(--spacing) * 2)}.lg\\:block{display:block}.lg\\:grid{display:grid}.lg\\:hidden{display:none}.lg\\:h-52{height:calc(var(--spacing) * 52)}.lg\\:h-72{height:calc(var(--spacing) * 72)}.lg\\:h-\\[80svh\\]{height:80svh}.lg\\:min-h-0{min-height:0}.lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_26rem\\]{grid-template-columns:minmax(0,1fr) 26rem}.lg\\:grid-rows-\\[auto_auto_minmax\\(0\\,1fr\\)_auto\\]{grid-template-rows:auto auto minmax(0,1fr) auto}.lg\\:flex-row{flex-direction:row}.lg\\:items-center{align-items:center}.lg\\:justify-center{justify-content:center}.lg\\:rounded-3xl{border-radius:var(--radius-3xl)}.lg\\:rounded-b-3xl{border-bottom-right-radius:var(--radius-3xl);border-bottom-left-radius:var(--radius-3xl)}.lg\\:border-y-0{border-block-style:var(--tw-border-style);border-block-width:0}.lg\\:border-t-0{border-top-style:var(--tw-border-style);border-top-width:0}.lg\\:border-r-\\[3px\\]{border-right-style:var(--tw-border-style);border-right-width:3px}.lg\\:border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.lg\\:border-black{border-color:var(--color-black)}.lg\\:bg-white{background-color:var(--color-white)}.lg\\:px-4{padding-inline:calc(var(--spacing) * 4)}.lg\\:pb-2{padding-bottom:calc(var(--spacing) * 2)}.lg\\:pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.lg\\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.lg\\:text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.lg\\:text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.lg\\:text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}}.\\[\\&_button\\]\\:cursor-pointer button{cursor:pointer}@media not all and (width>=64rem){.max-lg\\:\\[\\&_h1\\]\\:text-white h1{color:var(--color-white)}}.\\[\\&\\>\\*\\]\\:pointer-events-auto>*{pointer-events:auto}.\\[\\&\\>\\.h-11\\]\\:hidden>.h-11{display:none}@media (height<=600px){.\\[\\@media\\(max-height\\:600px\\)\\]\\:hidden{display:none}}@media not all and (width>=64rem){@media (height<=600px){.max-lg\\:\\[\\@media\\(max-height\\:600px\\)\\]\\:hidden{display:none}}@media (height<=640px){.max-lg\\:\\[\\@media\\(max-height\\:640px\\)\\]\\:mt-4{margin-top:calc(var(--spacing) * 4)}.max-lg\\:\\[\\@media\\(max-height\\:640px\\)\\]\\:text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}}@media (height<=760px){.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:flex{display:flex}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:items-center{align-items:center}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:justify-center{justify-content:center}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:gap-2{gap:calc(var(--spacing) * 2)}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}}@media (height<=860px){.max-lg\\:\\[\\@media\\(max-height\\:860px\\)\\]\\:hidden{display:none}}}@media (height>=700px){.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-39{height:calc(var(--spacing) * 39)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-72{height:calc(var(--spacing) * 72)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-29{max-height:calc(var(--spacing) * 29)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-39{max-height:calc(var(--spacing) * 39)}}}@property --tw-translate-x{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-y{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-z{syntax:\"*\";inherits:false;initial-value:0}@property --tw-scale-x{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-y{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-z{syntax:\"*\";inherits:false;initial-value:1}@property --tw-rotate-x{syntax:\"*\";inherits:false}@property --tw-rotate-y{syntax:\"*\";inherits:false}@property --tw-rotate-z{syntax:\"*\";inherits:false}@property --tw-skew-x{syntax:\"*\";inherits:false}@property --tw-skew-y{syntax:\"*\";inherits:false}@property --tw-pan-x{syntax:\"*\";inherits:false}@property --tw-pan-y{syntax:\"*\";inherits:false}@property --tw-pinch-zoom{syntax:\"*\";inherits:false}@property --tw-space-y-reverse{syntax:\"*\";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:\"*\";inherits:false;initial-value:0}@property --tw-border-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-leading{syntax:\"*\";inherits:false}@property --tw-font-weight{syntax:\"*\";inherits:false}@property --tw-ordinal{syntax:\"*\";inherits:false}@property --tw-slashed-zero{syntax:\"*\";inherits:false}@property --tw-numeric-figure{syntax:\"*\";inherits:false}@property --tw-numeric-spacing{syntax:\"*\";inherits:false}@property --tw-numeric-fraction{syntax:\"*\";inherits:false}@property --tw-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:\"*\";inherits:false}@property --tw-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:\"*\";inherits:false}@property --tw-inset-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:\"*\";inherits:false}@property --tw-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:\"*\";inherits:false}@property --tw-inset-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:\"*\";inherits:false}@property --tw-ring-offset-width{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:\"*\";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-blur{syntax:\"*\";inherits:false}@property --tw-brightness{syntax:\"*\";inherits:false}@property --tw-contrast{syntax:\"*\";inherits:false}@property --tw-grayscale{syntax:\"*\";inherits:false}@property --tw-hue-rotate{syntax:\"*\";inherits:false}@property --tw-invert{syntax:\"*\";inherits:false}@property --tw-opacity{syntax:\"*\";inherits:false}@property --tw-saturate{syntax:\"*\";inherits:false}@property --tw-sepia{syntax:\"*\";inherits:false}@property --tw-drop-shadow{syntax:\"*\";inherits:false}@property --tw-drop-shadow-color{syntax:\"*\";inherits:false}@property --tw-drop-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:\"*\";inherits:false}@property --tw-duration{syntax:\"*\";inherits:false}@property --tw-ease{syntax:\"*\";inherits:false}@property --tw-content{syntax:\"*\";inherits:false;initial-value:\"\"}@property --tw-gradient-position{syntax:\"*\";inherits:false}@property --tw-gradient-from{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:\"*\";inherits:false}@property --tw-gradient-via-stops{syntax:\"*\";inherits:false}@property --tw-gradient-from-position{syntax:\"<length-percentage>\";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:\"<length-percentage>\";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:\"<length-percentage>\";inherits:false;initial-value:100%}", sE = {
-	"split-the-g": CT,
-	"nullo-crash": a8,
+}), fO = "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-pan-x:initial;--tw-pan-y:initial;--tw-pinch-zoom:initial;--tw-space-y-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:\"\";--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%}}}@layer theme{:root,:host{--color-red-700:oklch(50.5% .213 27.518);--color-emerald-700:oklch(50.8% .118 165.612);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--font-weight-normal:400;--font-weight-bold:700;--font-weight-black:900;--leading-tight:1.25;--radius-sm:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--ease-out:cubic-bezier(0, 0, .2, 1);--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--color-yellowy:#ffe927;--color-bluey:#70acfe;--color-greeny:#5fd0b4;--color-pinky:#ff9cdd;--color-orangey:#ffa24b;--color-purpley:#c891f3;--color-reddy:#ff6161;--color-gold:#ffc233;--font-tusker-7600:tusker-7600, Impact, sans-serif}}@layer base,components;@layer utilities{.\\[container-type\\:inline-size\\]{container-type:inline-size}.pointer-events-none{pointer-events:none}.invisible{visibility:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0}.inset-x-0{inset-inline:0}.inset-x-2{inset-inline:calc(var(--spacing) * 2)}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.top-0{top:0}.top-1\\/2{top:50%}.top-1\\/3{top:33.3333%}.top-2{top:calc(var(--spacing) * 2)}.top-6{top:calc(var(--spacing) * 6)}.top-20{top:calc(var(--spacing) * 20)}.top-\\[16\\%\\]{top:16%}.top-\\[36\\%\\]{top:36%}.top-\\[38\\%\\]{top:38%}.top-\\[42\\%\\]{top:42%}.top-\\[47\\%\\]{top:47%}.top-\\[50\\.4\\%\\]{top:50.4%}.top-\\[calc\\(100\\%-3px\\)\\]{top:calc(100% - 3px)}.top-full{top:100%}.right-2{right:calc(var(--spacing) * 2)}.right-3{right:calc(var(--spacing) * 3)}.-bottom-\\[6\\%\\]{bottom:-6%}.-bottom-\\[12\\%\\]{bottom:-12%}.bottom-0{bottom:0}.bottom-2{bottom:calc(var(--spacing) * 2)}.bottom-3{bottom:calc(var(--spacing) * 3)}.bottom-10{bottom:calc(var(--spacing) * 10)}.bottom-20{bottom:calc(var(--spacing) * 20)}.bottom-\\[8\\%\\]{bottom:8%}.bottom-\\[36\\%\\]{bottom:36%}.bottom-full{bottom:100%}.-left-\\[7\\%\\]{left:-7%}.-left-\\[14\\%\\]{left:-14%}.left-0{left:0}.left-2{left:calc(var(--spacing) * 2)}.left-3{left:calc(var(--spacing) * 3)}.left-4{left:calc(var(--spacing) * 4)}.left-\\[32\\.7\\%\\]{left:32.7%}.left-\\[56\\%\\]{left:56%}.left-\\[62\\%\\]{left:62%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-start-2{grid-column-start:2}.row-start-3{grid-row-start:3}.m-auto{margin:auto}.-mx-2{margin-inline:calc(var(--spacing) * -2)}.mx-2{margin-inline:calc(var(--spacing) * 2)}.mx-3{margin-inline:calc(var(--spacing) * 3)}.mx-4{margin-inline:calc(var(--spacing) * 4)}.mx-auto{margin-inline:auto}.-mt-\\[0\\.1em\\]{margin-top:-.1em}.-mt-\\[0\\.2em\\]{margin-top:-.2em}.-mt-\\[0\\.15em\\]{margin-top:-.15em}.mt-1{margin-top:var(--spacing)}.mt-1\\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-auto{margin-top:auto}.-mb-1{margin-bottom:calc(var(--spacing) * -1)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-14{margin-bottom:calc(var(--spacing) * 14)}.-ml-1{margin-left:calc(var(--spacing) * -1)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.table{display:table}.aspect-\\[10\\/9\\]{aspect-ratio:10/9}.aspect-square{aspect-ratio:1}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-7{width:calc(var(--spacing) * 7);height:calc(var(--spacing) * 7)}.size-10{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.size-11{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11)}.size-13{width:calc(var(--spacing) * 13);height:calc(var(--spacing) * 13)}.size-14{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}.size-\\[0\\.83em\\]{width:.83em;height:.83em}.h-2{height:calc(var(--spacing) * 2)}.h-3{height:calc(var(--spacing) * 3)}.h-5{height:calc(var(--spacing) * 5)}.h-9{height:calc(var(--spacing) * 9)}.h-11{height:calc(var(--spacing) * 11)}.h-13{height:calc(var(--spacing) * 13)}.h-14{height:calc(var(--spacing) * 14)}.h-16{height:calc(var(--spacing) * 16)}.h-18{height:calc(var(--spacing) * 18)}.h-20{height:calc(var(--spacing) * 20)}.h-28{height:calc(var(--spacing) * 28)}.h-46{height:calc(var(--spacing) * 46)}.h-52{height:calc(var(--spacing) * 52)}.h-56{height:calc(var(--spacing) * 56)}.h-60{height:calc(var(--spacing) * 60)}.h-\\[1\\.9rem\\]{height:1.9rem}.h-\\[88\\%\\]{height:88%}.h-\\[88svh\\]{height:88svh}.h-\\[118\\%\\]{height:118%}.h-\\[min\\(78\\%\\,19rem\\)\\]{height:min(78%,19rem)}.h-full{height:100%}.h-svh{height:100svh}.max-h-14{max-height:calc(var(--spacing) * 14)}.max-h-28{max-height:calc(var(--spacing) * 28)}.max-h-\\[88svh\\]{max-height:88svh}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-9{min-height:calc(var(--spacing) * 9)}.min-h-11{min-height:calc(var(--spacing) * 11)}.min-h-12{min-height:calc(var(--spacing) * 12)}.min-h-13{min-height:calc(var(--spacing) * 13)}.min-h-14{min-height:calc(var(--spacing) * 14)}.w-6{width:calc(var(--spacing) * 6)}.w-7{width:calc(var(--spacing) * 7)}.w-10{width:calc(var(--spacing) * 10)}.w-11{width:calc(var(--spacing) * 11)}.w-14{width:calc(var(--spacing) * 14)}.w-16{width:calc(var(--spacing) * 16)}.w-18{width:calc(var(--spacing) * 18)}.w-20{width:calc(var(--spacing) * 20)}.w-32{width:calc(var(--spacing) * 32)}.w-\\[22\\%\\]{width:22%}.w-\\[28\\%\\]{width:28%}.w-\\[46\\%\\]{width:46%}.w-auto{width:auto}.w-fit{width:fit-content}.w-full{width:100%}.max-w-60{max-width:calc(var(--spacing) * 60)}.max-w-\\[25rem\\]{max-width:25rem}.max-w-\\[85\\%\\]{max-width:85%}.max-w-\\[92\\%\\]{max-width:92%}.max-w-\\[94\\%\\]{max-width:94%}.max-w-full{max-width:100%}.max-w-md{max-width:var(--container-md)}.max-w-none{max-width:none}.max-w-sm{max-width:var(--container-sm)}.max-w-xs{max-width:var(--container-xs)}.min-w-0{min-width:0}.min-w-11{min-width:calc(var(--spacing) * 11)}.min-w-14{min-width:calc(var(--spacing) * 14)}.min-w-40{min-width:calc(var(--spacing) * 40)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.basis-full{flex-basis:100%}.table-fixed{table-layout:fixed}.origin-\\[10\\%_60\\%\\]{transform-origin:10% 60%}.origin-\\[15\\%_110\\%\\]{transform-origin:15% 110%}.origin-bottom{transform-origin:bottom}.origin-left{transform-origin:0}.origin-top{transform-origin:top}.-translate-y-1\\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-3{--tw-translate-y:calc(var(--spacing) * -3);translate:var(--tw-translate-x) var(--tw-translate-y)}.scale-50{--tw-scale-x:50%;--tw-scale-y:50%;--tw-scale-z:50%;scale:var(--tw-scale-x) var(--tw-scale-y)}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-pointer{cursor:pointer}.touch-pan-y{--tw-pan-y:pan-y;touch-action:var(--tw-pan-x, ) var(--tw-pan-y, ) var(--tw-pinch-zoom, )}.touch-manipulation{touch-action:manipulation}.touch-none{touch-action:none}.\\[appearance\\:textfield\\]{appearance:textfield}.auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-11{grid-template-columns:repeat(11,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.items-stretch{align-items:stretch}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-0\\.5{gap:calc(var(--spacing) * .5)}.gap-1{gap:var(--spacing)}.gap-1\\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}:where(.space-y-0\\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing) * var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}:where(.divide-y-2>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(2px * var(--tw-divide-y-reverse));border-bottom-width:calc(2px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-black\\/10>:not(:last-child)){border-color:#0000001a}@supports (color:color-mix(in lab, red, red)){:where(.divide-black\\/10>:not(:last-child)){border-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overscroll-contain{overscroll-behavior:contain}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-\\[0\\.875rem\\]{border-radius:.875rem}.rounded-\\[1\\.4rem\\]{border-radius:1.4rem}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-md{border-radius:var(--radius-md)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.border-x-4{border-inline-style:var(--tw-border-style);border-inline-width:4px}.border-y-\\[3px\\]{border-block-style:var(--tw-border-style);border-block-width:3px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-t-2{border-top-style:var(--tw-border-style);border-top-width:2px}.border-t-\\[3px\\]{border-top-style:var(--tw-border-style);border-top-width:3px}.border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-\\[\\#8a4f2a\\]\\/25{border-color:oklab(48.9462% .0593914 .0733466/.25)}.border-black{border-color:var(--color-black)}.border-black\\/10{border-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.border-black\\/10{border-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.border-black\\/40{border-color:#0006}@supports (color:color-mix(in lab, red, red)){.border-black\\/40{border-color:color-mix(in oklab, var(--color-black) 40%, transparent)}}.border-transparent{border-color:#0000}.bg-\\[\\#0d1b46\\]{background-color:#0d1b46}.bg-\\[\\#1f2560\\]{background-color:#1f2560}.bg-\\[\\#2a1250\\]{background-color:#2a1250}.bg-\\[\\#2f7d5b\\]{background-color:#2f7d5b}.bg-\\[\\#6a1f8c\\]{background-color:#6a1f8c}.bg-\\[\\#8a4f2a\\]{background-color:#8a4f2a}.bg-\\[\\#160a3d\\]{background-color:#160a3d}.bg-\\[\\#12082f\\]{background-color:#12082f}.bg-\\[\\#ffb45e\\]{background-color:#ffb45e}.bg-\\[\\#fff1cf\\]{background-color:#fff1cf}.bg-black{background-color:var(--color-black)}.bg-black\\/5{background-color:#0000000d}@supports (color:color-mix(in lab, red, red)){.bg-black\\/5{background-color:color-mix(in oklab, var(--color-black) 5%, transparent)}}.bg-black\\/10{background-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.bg-black\\/10{background-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-black\\/40{background-color:#0006}@supports (color:color-mix(in lab, red, red)){.bg-black\\/40{background-color:color-mix(in oklab, var(--color-black) 40%, transparent)}}.bg-black\\/50{background-color:#00000080}@supports (color:color-mix(in lab, red, red)){.bg-black\\/50{background-color:color-mix(in oklab, var(--color-black) 50%, transparent)}}.bg-black\\/60{background-color:#0009}@supports (color:color-mix(in lab, red, red)){.bg-black\\/60{background-color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.bg-bluey{background-color:var(--color-bluey)}.bg-gold{background-color:var(--color-gold)}.bg-greeny{background-color:var(--color-greeny)}.bg-orangey{background-color:var(--color-orangey)}.bg-pinky{background-color:var(--color-pinky)}.bg-purpley{background-color:var(--color-purpley)}.bg-reddy{background-color:var(--color-reddy)}.bg-transparent{background-color:#0000}.bg-white{background-color:var(--color-white)}.bg-white\\/20{background-color:#fff3}@supports (color:color-mix(in lab, red, red)){.bg-white\\/20{background-color:color-mix(in oklab, var(--color-white) 20%, transparent)}}.bg-white\\/25{background-color:#ffffff40}@supports (color:color-mix(in lab, red, red)){.bg-white\\/25{background-color:color-mix(in oklab, var(--color-white) 25%, transparent)}}.bg-yellowy{background-color:var(--color-yellowy)}.bg-\\[repeating-conic-gradient\\(\\#ffe927_0_12deg\\,\\#ff9c2e_12deg_24deg\\)\\]{background-image:repeating-conic-gradient(#ffe927 0 12deg,#ff9c2e 12deg 24deg)}.\\[mask-image\\:radial-gradient\\(\\#000_25\\%\\,transparent_68\\%\\)\\]{-webkit-mask-image:radial-gradient(#000 25%,#0000 68%);mask-image:radial-gradient(#000 25%,#0000 68%)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.object-top{object-position:top}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-2\\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.px-1\\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-3\\.5{padding-inline:calc(var(--spacing) * 3.5)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.pt-1{padding-top:var(--spacing)}.pt-1\\.5{padding-top:calc(var(--spacing) * 1.5)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-2\\.5{padding-top:calc(var(--spacing) * 2.5)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-\\[0\\.2em\\]{padding-top:.2em}.pt-\\[0\\.3em\\]{padding-top:.3em}.pt-\\[0\\.12em\\]{padding-top:.12em}.pt-\\[0\\.15em\\]{padding-top:.15em}.pt-\\[0\\.25em\\]{padding-top:.25em}.pt-\\[0\\.32em\\]{padding-top:.32em}.pt-\\[max\\(0\\.25rem\\,env\\(safe-area-inset-top\\)\\)\\]{padding-top:max(.25rem, env(safe-area-inset-top))}.pr-3{padding-right:calc(var(--spacing) * 3)}.pb-1{padding-bottom:var(--spacing)}.pb-1\\.5{padding-bottom:calc(var(--spacing) * 1.5)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-\\[calc\\(1rem\\+env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}.pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.pb-\\[max\\(0\\.75rem\\,env\\(safe-area-inset-bottom\\)\\)\\]{padding-bottom:max(.75rem, env(safe-area-inset-bottom))}.pl-1{padding-left:var(--spacing)}.pl-3{padding-left:calc(var(--spacing) * 3)}.pl-4{padding-left:calc(var(--spacing) * 4)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.font-tusker-7600{font-family:var(--font-tusker-7600)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\\[1\\.7rem\\]{font-size:1.7rem}.text-\\[2\\.6rem\\]{font-size:2.6rem}.text-\\[2rem\\]{font-size:2rem}.text-\\[7rem\\]{font-size:7rem}.text-\\[9rem\\]{font-size:9rem}.text-\\[10px\\]{font-size:10px}.text-\\[11px\\]{font-size:11px}.text-\\[clamp\\(2rem\\,11vw\\,3rem\\)\\]{font-size:clamp(2rem,11vw,3rem)}.text-\\[min\\(3rem\\,13vw\\)\\]{font-size:min(3rem,13vw)}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.leading-\\[1\\.1\\]{--tw-leading:1.1;line-height:1.1}.leading-\\[1\\.05\\]{--tw-leading:1.05;line-height:1.05}.leading-\\[1\\.5\\]{--tw-leading:1.5;line-height:1.5}.leading-\\[1\\.15\\]{--tw-leading:1.15;line-height:1.15}.leading-\\[1\\.25\\]{--tw-leading:1.25;line-height:1.25}.leading-\\[1\\.45\\]{--tw-leading:1.45;line-height:1.45}.leading-none{--tw-leading:1;line-height:1}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.whitespace-nowrap{white-space:nowrap}.text-black{color:var(--color-black)}.text-black\\/60{color:#0009}@supports (color:color-mix(in lab, red, red)){.text-black\\/60{color:color-mix(in oklab, var(--color-black) 60%, transparent)}}.text-black\\/70{color:#000000b3}@supports (color:color-mix(in lab, red, red)){.text-black\\/70{color:color-mix(in oklab, var(--color-black) 70%, transparent)}}.text-emerald-700{color:var(--color-emerald-700)}.text-red-700{color:var(--color-red-700)}.text-white{color:var(--color-white)}.text-white\\/80{color:#fffc}@supports (color:color-mix(in lab, red, red)){.text-white\\/80{color:color-mix(in oklab, var(--color-white) 80%, transparent)}}.text-yellowy{color:var(--color-yellowy)}.uppercase{text-transform:uppercase}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-25{opacity:.25}.opacity-30{opacity:.3}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-70{opacity:.7}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-\\[2px_2px_0_0_\\#000\\]{--tw-shadow:2px 2px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-\\[\\#8a4f2a\\]{--tw-ring-color:#8a4f2a}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.blur{--tw-blur:blur(8px);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.brightness-0{--tw-brightness:brightness(0%);filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.filter{filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[top\\]{transition-property:top;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-150{--tw-duration:.15s;transition-duration:.15s}.duration-200{--tw-duration:.2s;transition-duration:.2s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}.will-change-transform{will-change:transform}.outline-none{--tw-outline-style:none;outline-style:none}.select-none{-webkit-user-select:none;user-select:none}.select-text{-webkit-user-select:text;user-select:text}.\\[-webkit-tap-highlight-color\\:transparent\\]{-webkit-tap-highlight-color:transparent}.\\[-webkit-text-stroke\\:5px_\\#000\\]{-webkit-text-stroke:5px #000}.\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}.\\[-webkit-text-stroke\\:9px_\\#000\\]{-webkit-text-stroke:9px #000}.\\[-webkit-text-stroke\\:10px_\\#000\\]{-webkit-text-stroke:10px #000}.\\[-webkit-text-stroke\\:12px_\\#000\\]{-webkit-text-stroke:12px #000}.\\[-webkit-touch-callout\\:none\\]{-webkit-touch-callout:none}.\\[paint-order\\:stroke_fill\\]{paint-order:stroke fill}.ring-inset{--tw-ring-inset:inset}.after\\:absolute:after{content:var(--tw-content);position:absolute}.after\\:-inset-2:after{content:var(--tw-content);inset:calc(var(--spacing) * -2)}.after\\:inset-x-0:after{content:var(--tw-content);inset-inline:0}.after\\:-inset-y-2:after{content:var(--tw-content);inset-block:calc(var(--spacing) * -2)}.first\\:rounded-t-xl:first-child{border-top-left-radius:var(--radius-xl);border-top-right-radius:var(--radius-xl)}.first\\:border-t-0:first-child{border-top-style:var(--tw-border-style);border-top-width:0}.last\\:rounded-b-xl:last-child{border-bottom-right-radius:var(--radius-xl);border-bottom-left-radius:var(--radius-xl)}.active\\:translate-y-0\\.5:active{--tw-translate-y:calc(var(--spacing) * .5);translate:var(--tw-translate-x) var(--tw-translate-y)}.active\\:scale-90:active{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}.active\\:scale-95:active{--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}.disabled\\:opacity-50:disabled{opacity:.5}.disabled\\:opacity-60:disabled{opacity:.6}@media not all and (width>=359px){.max-\\[359px\\]\\:h-6{height:calc(var(--spacing) * 6)}.max-\\[359px\\]\\:w-24{width:calc(var(--spacing) * 24)}.max-\\[359px\\]\\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.max-\\[359px\\]\\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.max-\\[359px\\]\\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.max-\\[359px\\]\\:text-\\[0\\.68rem\\]{font-size:.68rem}.max-\\[359px\\]\\:text-\\[1\\.7rem\\]{font-size:1.7rem}.max-\\[359px\\]\\:text-\\[1\\.35rem\\]{font-size:1.35rem}}@media not all and (width>=64rem){.max-lg\\:pointer-events-none{pointer-events:none}.max-lg\\:absolute{position:absolute}.max-lg\\:inset-0{inset:0}.max-lg\\:inset-x-3{inset-inline:calc(var(--spacing) * 3)}.max-lg\\:bottom-full{bottom:100%}.max-lg\\:mt-auto{margin-top:auto}.max-lg\\:hidden{display:none}.max-lg\\:min-h-24{min-height:calc(var(--spacing) * 24)}.max-lg\\:rounded-\\[20px\\]{border-radius:20px}.max-lg\\:border-\\[3px\\]{border-style:var(--tw-border-style);border-width:3px}.max-lg\\:border-black{border-color:var(--color-black)}.max-lg\\:border-transparent{border-color:#0000}.max-lg\\:bg-white{background-color:var(--color-white)}.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top}@supports (background-image:linear-gradient(in lab, red, red)){.max-lg\\:bg-linear-to-t{--tw-gradient-position:to top in oklab}}.max-lg\\:bg-linear-to-t{background-image:linear-gradient(var(--tw-gradient-stops))}.max-lg\\:from-black\\/80{--tw-gradient-from:#000c}@supports (color:color-mix(in lab, red, red)){.max-lg\\:from-black\\/80{--tw-gradient-from:color-mix(in oklab, var(--color-black) 80%, transparent)}}.max-lg\\:from-black\\/80{--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:to-transparent{--tw-gradient-to:transparent;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.max-lg\\:p-2\\.5{padding:calc(var(--spacing) * 2.5)}.max-lg\\:p-3{padding:calc(var(--spacing) * 3)}.max-lg\\:pt-10{padding-top:calc(var(--spacing) * 10)}.max-lg\\:text-white{color:var(--color-white)}.max-lg\\:opacity-0{opacity:0}.max-lg\\:shadow-cartoon{--tw-shadow:3px 3px 0 0 var(--tw-shadow-color,#000);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.max-lg\\:\\[-webkit-text-stroke\\:6px_\\#000\\]{-webkit-text-stroke:6px #000}}@media (width>=40rem){.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.sm\\:text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}}@media (width>=64rem){.lg\\:relative{position:relative}.lg\\:static{position:static}.lg\\:bottom-3{bottom:calc(var(--spacing) * 3)}.lg\\:bottom-10{bottom:calc(var(--spacing) * 10)}.lg\\:col-start-1{grid-column-start:1}.lg\\:col-start-2{grid-column-start:2}.lg\\:row-span-full{grid-row:1/-1}.lg\\:row-start-1{grid-row-start:1}.lg\\:row-start-2{grid-row-start:2}.lg\\:row-start-4{grid-row-start:4}.lg\\:mx-auto{margin-inline:auto}.lg\\:mt-8{margin-top:calc(var(--spacing) * 8)}.lg\\:mt-10{margin-top:calc(var(--spacing) * 10)}.lg\\:mb-2{margin-bottom:calc(var(--spacing) * 2)}.lg\\:block{display:block}.lg\\:grid{display:grid}.lg\\:hidden{display:none}.lg\\:h-52{height:calc(var(--spacing) * 52)}.lg\\:h-72{height:calc(var(--spacing) * 72)}.lg\\:h-\\[80svh\\]{height:80svh}.lg\\:min-h-0{min-height:0}.lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_26rem\\]{grid-template-columns:minmax(0,1fr) 26rem}.lg\\:grid-rows-\\[auto_auto_minmax\\(0\\,1fr\\)_auto\\]{grid-template-rows:auto auto minmax(0,1fr) auto}.lg\\:flex-row{flex-direction:row}.lg\\:items-center{align-items:center}.lg\\:justify-center{justify-content:center}.lg\\:gap-3{gap:calc(var(--spacing) * 3)}.lg\\:rounded-3xl{border-radius:var(--radius-3xl)}.lg\\:rounded-b-3xl{border-bottom-right-radius:var(--radius-3xl);border-bottom-left-radius:var(--radius-3xl)}.lg\\:border-y-0{border-block-style:var(--tw-border-style);border-block-width:0}.lg\\:border-t-0{border-top-style:var(--tw-border-style);border-top-width:0}.lg\\:border-r-\\[3px\\]{border-right-style:var(--tw-border-style);border-right-width:3px}.lg\\:border-b-\\[3px\\]{border-bottom-style:var(--tw-border-style);border-bottom-width:3px}.lg\\:border-black{border-color:var(--color-black)}.lg\\:bg-white{background-color:var(--color-white)}.lg\\:px-4{padding-inline:calc(var(--spacing) * 4)}.lg\\:py-4{padding-block:calc(var(--spacing) * 4)}.lg\\:pb-2{padding-bottom:calc(var(--spacing) * 2)}.lg\\:pb-\\[env\\(safe-area-inset-bottom\\)\\]{padding-bottom:env(safe-area-inset-bottom)}.lg\\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.lg\\:text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.lg\\:text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.lg\\:text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}}.\\[\\&_button\\]\\:cursor-pointer button{cursor:pointer}@media not all and (width>=64rem){.max-lg\\:\\[\\&_h1\\]\\:text-white h1{color:var(--color-white)}}.\\[\\&\\>\\*\\]\\:pointer-events-auto>*{pointer-events:auto}.\\[\\&\\>\\.h-11\\]\\:hidden>.h-11{display:none}@media (height<=600px){.\\[\\@media\\(max-height\\:600px\\)\\]\\:hidden{display:none}}@media not all and (width>=64rem){@media (height<=600px){.max-lg\\:\\[\\@media\\(max-height\\:600px\\)\\]\\:hidden{display:none}}@media (height<=640px){.max-lg\\:\\[\\@media\\(max-height\\:640px\\)\\]\\:mt-4{margin-top:calc(var(--spacing) * 4)}.max-lg\\:\\[\\@media\\(max-height\\:640px\\)\\]\\:text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}}@media (height<=760px){.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:flex{display:flex}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:items-center{align-items:center}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:justify-center{justify-content:center}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:gap-2{gap:calc(var(--spacing) * 2)}.max-lg\\:\\[\\@media\\(max-height\\:760px\\)\\]\\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}}@media (height<=860px){.max-lg\\:\\[\\@media\\(max-height\\:860px\\)\\]\\:hidden{display:none}}}@media (height>=700px){.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-39{height:calc(var(--spacing) * 39)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:h-72{height:calc(var(--spacing) * 72)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-29{max-height:calc(var(--spacing) * 29)}.\\[\\@media\\(min-height\\:700px\\)\\]\\:max-h-39{max-height:calc(var(--spacing) * 39)}}}@property --tw-translate-x{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-y{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-z{syntax:\"*\";inherits:false;initial-value:0}@property --tw-scale-x{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-y{syntax:\"*\";inherits:false;initial-value:1}@property --tw-scale-z{syntax:\"*\";inherits:false;initial-value:1}@property --tw-rotate-x{syntax:\"*\";inherits:false}@property --tw-rotate-y{syntax:\"*\";inherits:false}@property --tw-rotate-z{syntax:\"*\";inherits:false}@property --tw-skew-x{syntax:\"*\";inherits:false}@property --tw-skew-y{syntax:\"*\";inherits:false}@property --tw-pan-x{syntax:\"*\";inherits:false}@property --tw-pan-y{syntax:\"*\";inherits:false}@property --tw-pinch-zoom{syntax:\"*\";inherits:false}@property --tw-space-y-reverse{syntax:\"*\";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:\"*\";inherits:false;initial-value:0}@property --tw-border-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-leading{syntax:\"*\";inherits:false}@property --tw-font-weight{syntax:\"*\";inherits:false}@property --tw-ordinal{syntax:\"*\";inherits:false}@property --tw-slashed-zero{syntax:\"*\";inherits:false}@property --tw-numeric-figure{syntax:\"*\";inherits:false}@property --tw-numeric-spacing{syntax:\"*\";inherits:false}@property --tw-numeric-fraction{syntax:\"*\";inherits:false}@property --tw-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:\"*\";inherits:false}@property --tw-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:\"*\";inherits:false}@property --tw-inset-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:\"*\";inherits:false}@property --tw-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:\"*\";inherits:false}@property --tw-inset-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:\"*\";inherits:false}@property --tw-ring-offset-width{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:\"*\";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-blur{syntax:\"*\";inherits:false}@property --tw-brightness{syntax:\"*\";inherits:false}@property --tw-contrast{syntax:\"*\";inherits:false}@property --tw-grayscale{syntax:\"*\";inherits:false}@property --tw-hue-rotate{syntax:\"*\";inherits:false}@property --tw-invert{syntax:\"*\";inherits:false}@property --tw-opacity{syntax:\"*\";inherits:false}@property --tw-saturate{syntax:\"*\";inherits:false}@property --tw-sepia{syntax:\"*\";inherits:false}@property --tw-drop-shadow{syntax:\"*\";inherits:false}@property --tw-drop-shadow-color{syntax:\"*\";inherits:false}@property --tw-drop-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:\"*\";inherits:false}@property --tw-duration{syntax:\"*\";inherits:false}@property --tw-ease{syntax:\"*\";inherits:false}@property --tw-content{syntax:\"*\";inherits:false;initial-value:\"\"}@property --tw-gradient-position{syntax:\"*\";inherits:false}@property --tw-gradient-from{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:\"*\";inherits:false}@property --tw-gradient-via-stops{syntax:\"*\";inherits:false}@property --tw-gradient-from-position{syntax:\"<length-percentage>\";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:\"<length-percentage>\";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:\"<length-percentage>\";inherits:false;initial-value:100%}", pO = {
+	"split-the-g": nO,
+	"nullo-crash": fb,
 	"blow-the-shack": w0,
-	"shack-street": E9,
-	plinko: _v
-}, cE = "https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards", lE = `${cE}/2022/brand.webp`, uE = [
+	"shack-street": aw,
+	bongaroo: o5
+}, mO = "https://res.cloudinary.com/dhymmbgc8/image/upload/nullos/site/images/cards", hO = `${mO}/2022/brand.webp`, gO = [
 	"2022/peep",
 	"alt/2022-jesse-0",
 	"2024/max"
-].map((e) => `${cE}/${e}.webp`), dE = Object.fromEntries(Object.entries({
+].map((e) => `${mO}/${e}.webp`), _O = Object.fromEntries(Object.entries({
 	peep: "2023/peep",
 	bk: "alt/keo-bird",
 	manef: "2022/manef",
@@ -12753,8 +13312,8 @@ var yw = { class: "relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[
 	max: "2025/max",
 	charles: "2024/charles",
 	sim: "2023/sim"
-}).map(([e, t]) => [e, `${cE}/${t}.webp`])), fE = "/new-games/shack-street-peep.webp", pE = "/new-games/shack-street-shack.webp";
-function mE(e) {
+}).map(([e, t]) => [e, `${mO}/${t}.webp`])), vO = "/new-games/shack-street-peep.webp", yO = "/new-games/shack-street-shack.webp", bO = `${mO}/2022/jesse.webp`;
+function xO(e) {
 	return new Proxy({}, { get: (t, n) => typeof n == "string" && !n.startsWith("__") ? async (...t) => {
 		let r = await fetch("/api/new-games", {
 			method: "POST",
@@ -12773,33 +13332,38 @@ function mE(e) {
 		return i;
 	} : void 0 });
 }
-var hE = "nullos.games.muted";
-function gE(e, t, { title: n, feel: r, quit: i, sound: a }) {
+var SO = "nullos.games.muted";
+function CO(e, t, { title: n, feel: r, quit: i, sound: a }) {
 	let o = document.createElement("style");
-	o.textContent = oE, document.head.append(o), localStorage.setItem(hE, a.on ? "0" : "1");
-	let s = mE("club"), c = {
-		api: mE(t),
+	o.textContent = fO, document.head.append(o), localStorage.setItem(SO, a.on ? "0" : "1");
+	let s = xO("club"), c = {
+		api: xO(t),
 		onFeel: r,
 		...t === "nullo-crash" && {
-			brand: lE,
-			spa: uE,
-			crew: dE,
+			brand: hO,
+			spa: gO,
+			crew: _O,
 			milestones: !0
 		},
 		...t === "shack-street" && {
-			peep: fE,
-			shack: pE,
+			peep: vO,
+			shack: yO,
 			card: "/images/cards/alt/peep-street.webp"
+		},
+		...t === "bongaroo" && {
+			jesse: bO,
+			shack: yO,
+			card: "/images/cards/alt/jesse-roo.webp"
 		}
-	}, l = um(() => id(aE, {
-		page: sE[t],
+	}, l = um(() => id(dO, {
+		page: pO[t],
 		pageProps: c,
 		title: n,
 		check: () => s.state(),
 		onQuit: i
 	}));
 	return l.provide(ym, vm(s)), l.mount(e), () => {
-		l.unmount(), o.remove(), a.on = localStorage.getItem(hE) !== "1";
+		l.unmount(), o.remove(), a.on = localStorage.getItem(SO) !== "1";
 	};
 }
-export { gE as mount };
+export { CO as mount };

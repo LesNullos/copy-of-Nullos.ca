@@ -131,6 +131,9 @@ export const slotsDemo = () =>
 /** The title above a group of games. */
 export const gameKind = (kind) => h('h2', { key: kind, class: 'game-kind' }, gameKinds[kind])
 
+/** A title breaks between words, never inside one. So a long word, such as Bongaroo, gets smaller letters to stay on the tile. */
+const fitTitle = (title) => (title.split(' ').some((word) => word.length > 7) ? { fontSize: 'clamp(1.1rem, 6.1vw, 1.7rem)' } : undefined)
+
 export const newGameTiles = (kind, open) =>
   newGames.filter((game) => game.kind === kind).map(({ id, title, moving }) =>
     h('div', { key: id, class: 'tile' }, [
@@ -140,7 +143,7 @@ export const newGameTiles = (kind, open) =>
         { to: `/${id}`, class: 'tile-link', 'aria-label': id === 'split-the-g' ? undefined : `Play ${title}` },
         {
           default: withCtx(() => [
-            h('span', { class: 'screen bg-[#5ec8ff]' }, [picture(id, moving), h('span', { class: 'bird-logo two-lines' }, title), ' ', id === 'split-the-g' && createVNode(PintReminder)]),
+            h('span', { class: 'screen bg-[#5ec8ff]' }, [picture(id, moving), h('span', { class: 'bird-logo two-lines', style: fitTitle(title) }, title), ' ', id === 'split-the-g' && createVNode(PintReminder)]),
           ]),
           _: 1,
         },

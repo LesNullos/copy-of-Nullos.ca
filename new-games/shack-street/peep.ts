@@ -1,8 +1,7 @@
 import type { Side } from '../../games/shack-street/rules'
 import type { Sound } from '../../games/shared/sound'
+import type { Mouths } from './mouth'
 
-/** His drawn mouth. `shut` shows the photo as it is. */
-export type Mouth = 'shut' | 'wide' | 'open' | 'round'
 interface Call {
   /** For screen readers. */
   label: string
@@ -10,8 +9,8 @@ interface Call {
   words: readonly [Word, Word, Word]
   /** The colour of the last word. */
   color: string
-  /** Syllable by syllable. */
-  mouths: { at: number; is: Mouth }[]
+  /** His drawn mouth, sound by sound. */
+  mouths: Mouths
   /** His voice, one honk for each syllable: when, from and to which note, how long, how loud. */
   voice: [number, number, number, number, number][]
 }
@@ -21,12 +20,13 @@ interface Word {
 }
 
 /** "BK," starts both. */
-const BK_MOUTHS: Call['mouths'] = [
-  { at: 0, is: 'shut' },
-  { at: 320, is: 'wide' },
-  { at: 430, is: 'open' },
-  { at: 510, is: 'wide' },
-  { at: 570, is: 'shut' },
+const BK_MOUTHS: Mouths = [
+  { at: 0, is: 'none' },
+  { at: 230, is: 'shut' },
+  { at: 330, is: 'ee' },
+  { at: 430, is: 'ah' },
+  { at: 510, is: 'ee' },
+  { at: 580, is: 'shut' },
 ]
 const BK_VOICE: Call['voice'] = [
   [320, 250, 330, 0.11, 0.13],
@@ -40,13 +40,14 @@ export const CALLS: Record<Side, Call> = {
     color: '#0a8f5b',
     mouths: [
       ...BK_MOUTHS,
-      { at: 660, is: 'open' },
-      { at: 830, is: 'wide' },
-      { at: 960, is: 'shut' },
-      { at: 1080, is: 'wide' },
-      { at: 1170, is: 'open' },
-      { at: 1450, is: 'wide' },
-      { at: 1540, is: 'shut' },
+      { at: 660, is: 'ah' },
+      { at: 820, is: 'ee' },
+      { at: 950, is: 'th' },
+      { at: 1080, is: 'eh' },
+      { at: 1150, is: 'ah' },
+      { at: 1430, is: 'ee' },
+      { at: 1600, is: 'shut' },
+      { at: 1700, is: 'none' },
     ],
     // It goes up, like the price should
     voice: [...BK_VOICE, [640, 260, 400, 0.26, 0.14], [1080, 300, 620, 0.42, 0.18]],
@@ -57,15 +58,16 @@ export const CALLS: Record<Side, Call> = {
     color: '#e01e37',
     mouths: [
       ...BK_MOUTHS,
-      { at: 640, is: 'wide' },
-      { at: 700, is: 'open' },
-      { at: 790, is: 'round' },
-      { at: 850, is: 'wide' },
-      { at: 1000, is: 'shut' },
-      { at: 1080, is: 'round' },
-      { at: 1170, is: 'open' },
-      { at: 1470, is: 'wide' },
-      { at: 1540, is: 'shut' },
+      { at: 640, is: 'ee' },
+      { at: 700, is: 'eh' },
+      { at: 790, is: 'th' },
+      { at: 860, is: 'eh' },
+      { at: 930, is: 'ee' },
+      { at: 1030, is: 'sh' },
+      { at: 1150, is: 'ah' },
+      { at: 1450, is: 'ee' },
+      { at: 1600, is: 'shut' },
+      { at: 1700, is: 'none' },
     ],
     voice: [...BK_VOICE, [640, 300, 360, 0.17, 0.13], [850, 280, 250, 0.13, 0.13], [1080, 430, 170, 0.42, 0.18]],
   },

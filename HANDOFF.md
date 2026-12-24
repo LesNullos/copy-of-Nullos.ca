@@ -14,7 +14,7 @@ Every row can be taken or left. Nothing here is all or nothing.
 | # | Change | Effort | Needs |
 |---|---|---|---|
 | 1 | [The menu](#1-the-menu-awards-and-vote-out-games-in): Awards and Vote out, Games in | Tiny: one list of links | Nothing |
-| 2a | [Plinko](#the-games-one-by-one): drop balls down the pegs | Small: 1 server call | The shared part |
+| 2a | [Bongaroo](#bongaroo-with-jesse): Plinko, renamed and built around Jesse | Small: 1 server call | The shared part |
 | 2b | [Blow the Shack](#the-games-one-by-one): a slot machine with bonuses | Small: 1 server call | The shared part |
 | 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone. The [minigames](#the-minigames-around-the-flight) are 4 small calls more, and optional | The shared part |
 | 2d | [Shack Street](#shack-street-with-peep): one stock everyone trades, with Peep | Large: 3 server calls, one live market for everyone | The shared part |
@@ -28,9 +28,10 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 10 | [Chad Slots: lights that alternate, and a tile that moves](#10-chad-slots-the-lights-and-the-tile) | Tiny for the lights: one line. Small for the tile: one picture and some CSS | Nothing |
 | 11 | [Milestones for Shack Street](#11-milestones-for-shack-street), with a new card of Peep | Small: a few rows in your list of milestones, and one small file on the server | Shack Street |
 | 12 | [A menu count with two digits](#12-a-menu-count-with-two-digits): a bug fix | Tiny: one class | Nothing |
+| 13 | [Milestones for Bongaroo](#13-milestones-for-bongaroo), with a new card of Jesse | Small: a few rows in your list of milestones, and one small file on the server | Bongaroo |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
-  calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
+  calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Bongaroo is the easiest game to test it with.
 - **Large** is mostly about traffic: each open phone asks the server 3 to 4 more times a second. Work out what that costs first.
 - **The lightest way to get one game:** Split the G without coins. Leave out `app.provide(CLUB, …)`, and the page hides the coins and the
   jackpot by itself. No payout after midnight, and questions 1, 2 and 4 under "Decide first" matter less or not at all.
@@ -46,7 +47,7 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 
 | File in `public/` | What was changed | Part |
 |---|---|---|
-| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, the milestones and cards of Nullo Crash and Shack Street, and the count on the menu button | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [12](#12-a-menu-count-with-two-digits) |
+| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, the milestones and cards of Nullo Crash, Shack Street and Bongaroo, and the count on the menu button | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [12](#12-a-menu-count-with-two-digits), [13](#13-milestones-for-bongaroo) |
 | `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, the simpler tiles, and what moves on Chad Slots | [2](#how-to-add-them), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/BaccaratPage-aOpFUXmA.js` | The white Z's next to Karl's portrait are gone | [4](#4-karls-face-on-the-games-tab) |
 | `assets/BaccaratLogo-6rtP0wR_.css` | The Z's in the name of Sleepy Karl Baccarat | [4](#4-karls-face-on-the-games-tab) |
@@ -54,9 +55,10 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 | `images/games/slots-reel.webp` (new) | The symbols that roll on the tile | [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/GamesPage-DBsTm_UL.css` | Karl's photo, the simpler tiles, and what moves on Chad Slots | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
-| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the names of Nullo Crash and Shack Street above their secret missions | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street) |
+| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the names of Nullo Crash, Shack Street and Bongaroo above their secret missions | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [13](#13-milestones-for-bongaroo) |
 | `images/cards/alt/brand-crash.webp`, `brand-crash-bg.webp` (new) | Brand's commemorative card | [9](#9-milestones-for-nullo-crash) |
 | `images/cards/alt/peep-street.webp`, `peep-street-bg.webp` (new) | Peep's commemorative card | [11](#11-milestones-for-shack-street) |
+| `images/cards/alt/jesse-roo.webp`, `jesse-roo-bg.webp` (new) | Jesse's commemorative card | [13](#13-milestones-for-bongaroo) |
 | `assets/AdminPage-DOsPAWTE.js` | No password | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `assets/VoteSteps-DfftCF9F.js` | E-transfer email and password taken out | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `site-options.js` (new) | What the menu hides, and the list of new games | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
@@ -137,11 +139,11 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 
 ### The games, one by one
 
-| 2a. Plinko | 2b. Blow the Shack | 2c. Nullo Crash | 2d. Shack Street |
+| 2a. Bongaroo | 2b. Blow the Shack | 2c. Nullo Crash | 2d. Shack Street |
 |---|---|---|---|
-| <img src="screenshots/plinko.webp" width="200" alt="Balls falling down the Plinko board"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="A bull on a rising stock price, and a big button to sell"> |
-| Drop balls down the pegs, up to 12 at once. The edges pay 30x. | 5 reels, free spins, and a bonus you can buy. Up to 500x. | Everyone is on the same flight. Bail out before Brand's rocket blows up. | Everyone trades the same stock. A new day every minute. |
-| [README](games/plinko/README.md) | [README](games/blow-the-shack/README.md) | [This site's own version](#nullo-crash-with-brand) | [This site's own look](#shack-street-with-peep) |
+| <img src="screenshots/bongaroo.webp" width="200" alt="Little kangaroos hopping down a board of bottle caps, with Jesse next to it"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="A bull on a rising stock price, and a big button to sell"> |
+| Plinko with Jesse: kangaroos hop down into the cups, up to 12 at once. The edges pay 30x. | 5 reels, free spins, and a bonus you can buy. Up to 500x. | Everyone is on the same flight. Bail out before Brand's rocket blows up. | Everyone trades the same stock. A new day every minute. |
+| [This site's own look](#bongaroo-with-jesse) | [README](games/blow-the-shack/README.md) | [This site's own version](#nullo-crash-with-brand) | [This site's own look](#shack-street-with-peep) |
 
 ### How to add them
 
@@ -153,25 +155,25 @@ Take the ones you like. What's in this part also goes for Split the G, which has
   [here](https://github.com/LesNullos/new-games/blob/8b3dcd5/playground/fakeServer.ts).
 - **Another example of the server part:** `new-games/server.ts`, with its tests in `new-games/server.test.ts`. It connects all five games to one
   bank. It keeps everything in memory and one file, so on the real site each call needs a database transaction instead.
-- **Routes,** for the games you take: `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/plinko`, with `meta: { fullscreen: true }`, like the
+- **Routes,** for the games you take: `/split-the-g`, `/nullo-crash`, `/blow-the-shack`, `/shack-street` and `/bongaroo`, with `meta: { fullscreen: true }`, like the
   site's own games.
 - **Tiles on the games page,** in the same style as the original four, in [two groups](#6-a-calmer-games-page). On this copy they already look like [change 6](#6-a-calmer-games-page). The names are in `newGames` in
   `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`.
-  Split the G, Nullo Crash and Shack Street also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
+  Split the G, Nullo Crash, Shack Street and Bongaroo also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
 
 The edits to the site's own code are only these, rewritten from the compiled code:
 
 ```diff
   // The routes, before the one that catches every other address. One per game:
-+ { path: '/plinko', name: 'Plinko', component: () => import('…/YourPlinkoPage.vue'), meta: { fullscreen: true } },
++ { path: '/bongaroo', name: 'Bongaroo', component: () => import('…/YourBongarooPage.vue'), meta: { fullscreen: true } },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 
   <!-- The games page, after the Sleepy Karl Baccarat tile. One per game, built like the other tiles.
        With change 6, use its tile. Without it, copy one of the tiles you have, with its price and play button: -->
-+ <RouterLink to="/plinko" class="tile group" aria-label="Play Plinko">…</RouterLink>
++ <RouterLink to="/bongaroo" class="tile group" aria-label="Play Bongaroo">…</RouterLink>
 ```
 
-`YourPlinkoPage.vue` is a small page of your own that shows `PlinkoPage` with its `api`, its `header` and your haptics.
+`YourBongarooPage.vue` is a small page of your own that shows `BongarooPage` with its `api`, its `header` and your haptics.
 
 What the copy adds around the games, and is worth doing too:
 
@@ -183,11 +185,11 @@ What the copy adds around the games, and is worth doing too:
   or `0`. See `mount` in `new-games/main.ts`.
 - **Haptics:** each game's `feel` event goes to the site's own haptics.
 - **iPhone Safari comes first.** Most of it is in the code already; keep to it when you change something:
-  - Safari shows the page's own background behind its bars. `backdrop.ts`, in Split the G, Nullo Crash and Shack Street, gives the page the colour of the game while it's open, or you get white bars around a dark picture.
+  - Safari shows the page's own background behind its bars. `backdrop.ts`, in Split the G, Nullo Crash, Shack Street and Bongaroo, gives the page the colour of the game while it's open, or you get white bars around a dark picture.
   - Safari cuts off letters that stick out of a box that moves. The site's Tusker font does that, so numbers that pop have extra room on top (`-mt-[0.2em] pt-[0.32em]`).
   - In CSS, animate only `transform` and `opacity`. Canvases are drawn at 2x at most, and coarser if a phone can't keep up.
 - **Nullo Crash** needs Brand's `brand` photo, the `spa` photos of the friends in the spa, and the `crew` photos of the friends in the sky. See `BRAND`, `SPA` and
-  `CREW` in `new-games/main.ts`. **Shack Street** needs Peep's cut-out photo: `PEEP`, in the same file.
+  `CREW` in `new-games/main.ts`. **Shack Street** needs Peep's cut-out photo: `PEEP`, in the same file. **Bongaroo** needs Jesse's: `JESSE`, there too.
 
 **Bugs in `games/` to know about.** They were found by attacking the coin system here. `games/` is an exact copy, so it still has them:
 
@@ -292,7 +294,7 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
    `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
    Leave out `milestones` if you don't take [change 9](#9-milestones-for-nullo-crash): the game then never mentions them.
    `crew` has the photo of each friend in the sky, by id: `CREW` in `new-games/main.ts`. Who comes when is `FRIENDS` in `rules.ts`, and what they fly in is `friends.ts`.
-5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/` (Brand on the Moon, drawn by `showcase.ts`, which the game doesn't use).
+5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/` (Brand on the Moon, with only the Earth behind him, drawn by `showcase.ts`, which the game doesn't use).
 6. Run the type check and the tests. This was tried in an empty project, with the launch code taken out, with and without `air.ts`: no type errors, and all its tests pass.
 
 | File | What it is | On the real site |
@@ -351,7 +353,7 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 - **GOON is now a cryptocurrency,** "Goon Coin". Each stock also has its own headlines (`market.ts`). The order of the days doesn't change. For a new stock, add it to `STOCKS` in `rules.ts`, and to both files.
 
   <img src="screenshots/shack-street-4-places.webp" width="760" alt="The six places: an airport, a brewery, a racetrack, a demolition site, the Shack and a neon grid">
-- **The picture on the Games page** is its own drawing: a street of shacks, with the Shack as its stock exchange, prices running by, the bull against the bear, and Peep yelling. Just copy `shack-street.webp` and
+- **The picture on the Games page** is its own drawing: Peep rides the bull and yells "BK, buy this!" into his megaphone, and the prices jump with every word. Just copy `shack-street.webp` and
   `shack-street-moving.webp`. `showcase.ts` is what drew them: the game doesn't use it, so you only need it to change the picture.
 - **Like the other games:** the chart fills the screen on phones, with the same three boxes, panel and buttons as Nullo Crash.
 - **A bull rides the price while it climbs, and a bear while it falls** (`animals.ts`). They turn around only after a move of 2% in about 2 seconds, so they don't flicker, and they only show what already happened.
@@ -361,7 +363,7 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 - **Your run:** you can trade several times in one day of the market, one trade at a time. "Your run +12 · 2 trades" is what they made or lost together, the open one included, until the closing bell.
   On the chart, each closed trade shows its own result.
 - **Peep yells "BK, buy this!" when you buy and "BK, sell this shit!" when you short,** about once in three times (`YELL_ODDS` in `peep.ts`). It's luck, and says nothing about the price: keep it that way, or players will read it as a tip.
-- **His mouth is a drawing** on top of his photo, with a shape for each syllable (`CALLS` in `peep.ts`, with the words and the voice). The photo isn't changed. Keep it a cartoon, never a mouth that looks real.
+- **His mouth is a drawing** on top of his photo, with a shape for each sound (B, EE, TH, AH, SH…), and it glides from one to the next. `mouth.ts` draws it, for the game and for the tile, and `CALLS` in `peep.ts` has the timing, the words and the voice. The photo isn't changed. Keep it a cartoon, never a mouth that looks real.
 - With `prefers-reduced-motion`, nothing shakes or flies, the places stand still, and Peep appears without moving.
 
 **To bring it over**
@@ -381,7 +383,7 @@ This was tried in an empty project: no type errors, and its tests pass.
 | `places.ts` | The place of each stock | Copy as is |
 | `market.ts`, `market.test.ts` | The names and headlines, and a test that every stock has a name, a place and headlines | Copy as is. They replace `news.ts` |
 | `animals.ts` | The bull and the bear | Copy as is |
-| `peep.ts`, `PeepCall.vue` | What Peep yells, how often, his voice, and his drawn mouth | Copy as is |
+| `peep.ts`, `PeepCall.vue`, `mouth.ts` | What Peep yells, how often, his voice, and his drawn mouth | Copy as is |
 | `goals.ts` | The gold lines | Copy as is |
 | `api.ts` | The type of the server calls: the 3 of the game, plus `progress` | Copy as is |
 | `milestones.ts`, `MilestoneSheet.vue` | The [milestones](#11-milestones-for-shack-street), and their list in the game | Copy as is, also without change 11: the page needs them to compile |
@@ -391,6 +393,50 @@ This was tried in an empty project: no type errors, and its tests pass.
 | `showcase.ts` | Drew the tile and Peep's card | Leave it out, unless you want to change those pictures |
 
 **Done when** two phones see the same price, each stock has its own place, a trade sometimes makes Peep yell with his mouth moving, he never covers the button to close, and everything fits on a phone 320 pixels wide.
+
+### Bongaroo, with Jesse
+
+**For the real site.** It's Plinko with a name and a look of its own. The rules, the odds (95.6% back) and the server call are still those of `games/plinko/`.
+
+| Playing | 30x |
+|---|---|
+| <img src="screenshots/bongaroo.webp" width="200" alt="Little kangaroos hopping down a board of bottle caps, with Jesse next to it"> | <img src="screenshots/bongaroo-2-30x.webp" width="200" alt="A golden kangaroo jumps over the board"> |
+
+**Why:** every game is about someone of the group. This one comes from Jesse's "Bongaroo" card and the Bongaroo Race of 2026, the relay where partners were tied leg to leg.
+
+**What it should do:**
+
+- A can fills the Bongaroo, which squeezes a little kangaroo out of its tail for every drop. They hop from bottle cap to bottle cap, into party cups with foam.
+- **Two drops within 0.7 seconds are partners,** tied together on the way down. If both make a profit, it says "Team win!". It's only for show: each has its own bet and its own result.
+- Jesse stands behind the board and jumps when you win. His photo moves and fades out at the bottom, and is otherwise never changed.
+- At 30x a golden kangaroo jumps across the screen. From 3 profits in a row it counts them, and the sound goes up each time.
+- On phones the board fills the screen, with the same three boxes at the top as the other games.
+- With `prefers-reduced-motion`: no swaying, no rays, no flying foam, and no golden kangaroo.
+
+**How to build it:**
+
+1. Add `games/plinko/` and its server call, `drop`, as in [its README](games/plinko/README.md), with `games/shared/` next to it.
+2. Copy `new-games/bongaroo/` into that folder, without `showcase.ts`. Delete `PlinkoPage.vue` and the old `scene.ts`: the new `scene.ts` takes its place.
+3. In the copied files, change `../../games/shared/` to `../shared/`, and `../../games/plinko/` to `./`.
+4. Show `<BongarooPage :api="{ drop }" :jesse="photo" :shack="drawing" :card="card" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own `nullos/site/images/cards/2022/jesse.webp` on Cloudinary,
+   and `drawing` is `public/new-games/shack-street-shack.webp`. `card`, and a second call, `progress`, are only for [change 13](#13-milestones-for-bongaroo): without them, the game never mentions milestones.
+5. **Save records and big wins under "Bongaroo",** the title in `BongarooPage.vue`: the page looks for its best score there. This copy moves scores from "Plinko" along, with `renamed` in `new-games/server.ts`. The real site
+   only needs that if people already played it as Plinko.
+6. Add the route, and a tile with `bongaroo-moving.webp` and `bongaroo.webp` from `public/new-games/` (Jesse in the pouch of a hopping kangaroo with the same glasses).
+7. Run the type check and the tests. This was tried in an empty project: no type errors, and all its tests pass.
+
+| File | What it is | On the real site |
+|---|---|---|
+| `BongarooPage.vue` | The page: bets, drops, partners, sounds and messages | Copy |
+| `scene.ts` | The board, the evening behind it, and Jesse | Copy |
+| `roo.ts` | The Bongaroo, the kangaroos, the bottle caps and the can | Copy |
+| `StatBoxes.vue`, `StatIcon.vue`, `backdrop.ts` | The three boxes, and the colour behind Safari's bars. Almost the same as in Nullo Crash | Share them if you take both games |
+| `api.ts` | The type of the server calls: `drop`, plus `progress` | Copy |
+| `milestones.ts`, `MilestoneSheet.vue` | The [milestones](#13-milestones-for-bongaroo), and their list in the game | Copy, also without change 13: the page needs them to compile |
+| `record.ts` | What each player did, for the milestones. Server only: never import it in a page | Only with change 13 |
+| `showcase.ts` | Draws the picture for the Games page, and Jesse's card | Leave out |
+
+**Done when:** a drop costs the bet once, even if it's sent twice; the coins match after 25 automatic drops; and the numbers stay inside the cups on a phone 320 px wide.
 
 ## 3. Split the G, where you drink the pint
 
@@ -567,7 +613,7 @@ Left: before. Right: after.
 
 ## 6. A calmer Games page
 
-**In two groups,** for the real site: **Skill games** (BK Bird, Jockey Road, Split the G) come first, then **Gambling** (Chad Slots, Sleepy Karl Baccarat, Nullo Crash, Blow the Shack, Shack Street, Plinko).
+**In two groups,** for the real site: **Skill games** (BK Bird, Jockey Road, Split the G) come first, then **Gambling** (Chad Slots, Sleepy Karl Baccarat, Nullo Crash, Blow the Shack, Shack Street, Bongaroo).
 Each group is an `<h2 class="game-kind">` across the whole width of the same grid. The names are in `gameKinds` and the group of each new game is its `kind`, in `public/site-options.js`. The style is the last
 one in `assets/GamesPage-DBsTm_UL.css`.
 
@@ -583,6 +629,7 @@ their score. That line is the leaderboard button.
 - **The line** shows a crown, the first name of the ranking and the score: the best run in BK Bird and Jockey Road, the coins up or down in Chad Slots and Sleepy Karl Baccarat.
   It says "No score yet" when nobody played, and "Sign in to see" goes to `/account`.
 - **Gone from the page:** the prices, the daily limits, the runs left and your own best. Each game shows its own when you open it.
+- **Long names:** a name breaks between words, never inside one. With a word of more than 7 letters, such as Bongaroo, it gets smaller letters (`clamp(1.1rem, 6.1vw, 1.7rem)`), or it runs off the tile. See `fitTitle` in `public/new-games/tiles.js`.
 - **Today's pint:** until you've drunk it, the Split the G tile says "Drink today's pint!". It goes away after your pint and comes back at midnight. It asks the `state` call of Split the G: you drank if one of the
   entries of `board` is `mine`. See `checkPint` and `PintReminder` in `public/new-games/tiles.js`, and `.pint-reminder` at the end of the styles. Only with change 3.
 - **Loading:** the same call as the popup, once when the page opens and once when the popup opens. If it reads every account, keep its answer for a minute or so on the server: the page is
@@ -627,12 +674,12 @@ One tile, rewritten from the compiled code, so names will differ. The other thre
 
 ## 7. Every game fills the jackpot
 
-**For the real site.** Before, only Plinko and Blow the Shack added to the daily jackpot. Now every game does, with `feedPot(club, bet)` of `games/shared/clubServer.ts`, which adds 1% of
+**For the real site.** Before, only Plinko (now Bongaroo) and Blow the Shack added to the daily jackpot. Now every game does, with `feedPot(club, bet)` of `games/shared/clubServer.ts`, which adds 1% of
 what you give it. Players never pay extra. Call it in the same transaction that pays the game, once per play.
 
 | Game | Adds | Where | On this copy |
 |---|---|---|---|
-| Plinko, Blow the Shack | 1% of the bet | in `drop` and `spin` | Yes |
+| Bongaroo, Blow the Shack | 1% of the bet | in `drop` and `spin` | Yes |
 | Nullo Crash | 1% of the bet | where a finished bet is paid, won or lost, next to `recordBet`. Not when it's placed | Yes |
 | Shack Street | 1% of the trade | where a closed trade is paid, next to `recordBet` | Yes |
 | Split the G | 10 coins, from the house | in `finish`, only the first time: `feedPot(club, 10 / POT_SHARE)` | Yes |
@@ -795,6 +842,52 @@ Top: before. Bottom: after. In the bar at the top of the site:
 + absolute -top-2 -right-2 flex h-5 min-w-5 px-1 items-center …
 ```
 
+## 13. Milestones for Bongaroo
+
+| In the game | In the binder |
+|---|---|
+| <img src="screenshots/bongaroo-3-milestones.webp" width="200" alt="The milestones of Bongaroo, each with a bar"> | <img src="screenshots/bongaroo-4-binder.webp" width="200" alt="The Bongaroo part of the milestones in the binder"> |
+
+**For the real site.** The same as [change 11](#11-milestones-for-shack-street), for Bongaroo: a free Shack Pack for each. The group is `roo`, `Bongaroo`, in `bg-orangey`.
+
+| Id | Title | Reached by | On average | Tier |
+|---|---|---|---|---|
+| `roo-drops-100` | Hop Along | 100 drops | 100 drops | uncommon |
+| `roo-best-6` | Big Hop | a 6x cup, or better | 46 | uncommon |
+| `roo-row-4` | On the Bounce | a profit 4 drops in a row | 110 | rare |
+| `roo-sixes-6` | Six Pack | 6x or better, 6 times | 280 | rare |
+| `roo-drops-1000` | Bongaroo Race | 1000 drops | 1000 | rare |
+| `roo-best-30` | Golden Kangaroo | a 30x cup | 510 | epic |
+| `roo-row-6` | Unstoppaboo | a profit 6 drops in a row | 900 | epic |
+| `roo-cups-11` | Bottoms Up | landing in all 11 cups. Left and right count apart | 1550 | lore |
+| `roo-thirties-5` | King of the Pouch | 30x, 5 times | 2560 | gooner |
+| `roo-card` | Jesse Card | all of the above, about 2700 drops. It also gives the commemorative card `jesse-roo` | | crown |
+
+The averages come from 3000 simulated players. At 10 coins a drop, getting them all costs about 1200 coins on average, because the game gives 95.6% back.
+
+**The secret mission,** `secret-roo`, "Dizzy Kangaroo": a kangaroo that goes left, right, left, right, all the way down (or right first). It's luck, 1 in 512. 500 Goon Coins and a profile picture, like the others.
+
+**In the game,** the "best drop" box opens the list, and a yellow card says when you reach one. **The page only asks for the progress when no kangaroo is falling:** the server already knows where each one lands, so asking earlier would give it away.
+
+**To bring it over**
+
+1. Add the group, the rows and the secret mission to your lists. They're in `new-games/bongaroo/milestones.ts`, with the same texts as here.
+2. Add the card to your special cards: `{ id: 'jesse-roo', title: 'Joey', year: 2022, player: 'jesse', pack: 'games' }`, with `images/cards/alt/jesse-roo.webp` and `jesse-roo-bg.webp` from `public/`. It has no sound and no moving picture yet.
+3. On the server, keep what `record.ts` counts for each player, for good. Call `count(records, player, bet, result)` once for every drop you pay, next to `recordBet`, and never when the same drop is sent again. See `bongaroo` in `new-games/server.ts`.
+4. Add a call `progress`, which gives `progressOf(records, player)` to the page. Without it, the game never mentions milestones.
+5. Add `rooAll: { drops, best, sixes, thirties, cups, row }` to the player's collection, next to `streetAll`. `roo-<name>-<n>` compares that number with `n`.
+6. When someone collects one, **the server checks it again** with `reached(progress)`, and gives it once.
+7. Put `secret-roo` in the player's `secrets` and pay the 500 coins, once, when `secret` becomes true.
+
+**Done when**
+
+- [ ] Hitting 30x reaches Big Hop and Golden Kangaroo.
+- [ ] A drop sent twice counts once, and a refused bet doesn't count.
+- [ ] No milestone shows up before the kangaroo lands.
+- [ ] A milestone can't be collected before it's reached, or twice.
+
+On this copy, collecting only works with `npm run dev`, and is forgotten when the server restarts. The 500 coins aren't paid here.
+
 ## Decide first
 
 Questions for the owner of the site:
@@ -809,9 +902,10 @@ Questions for the owner of the site:
 5. **Nullo Crash stars Brand** (change 2c), with his real photo. The rocket and the story are made up. Is Brand fine with it? And Peep, Jesse and Max,
    who sit in the spa with their card photos? BK, Manef, Thomas, Karl, Charles and Sim also show up in the sky, with theirs.
    Shack Street (change 2d) has Peep's photo, with a drawn mouth, yelling "BK, sell this shit!". Are Peep and BK fine with it, and with the swear word on the site?
+   Bongaroo (change 2a) has Jesse's photo next to the board and in a kangaroo's pouch on the Games page, and is named after Jesse's card. Is Jesse fine with it?
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 7. **The Games page without prices and limits** (change 6)**.** You only see what a game costs, and how many runs are left, once you open it. Is that fine? If not, keep the runs left on BK Bird.
-8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card? The same goes for Shack Street (change 11): up to 10 more packs, 500 coins, and a card with Peep's photo.
+8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card? The same goes for Shack Street (change 11): up to 10 more packs, 500 coins, and a card with Peep's photo. And for Bongaroo (change 13): up to 10 more packs, 500 coins, and a card with Jesse's photo.
 
 ## Check for yourself
 
