@@ -230,8 +230,8 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
   const blowOf = (playerId: string) => blow.progressOf(saved.blow, playerId, bestOf(playerId, 'blow-the-shack'))
   function splitOf(playerId: string) {
     // Shares out yesterday's jackpot first
-    daysNow()
-    return pints.progressOf(saved.split, playerId, bestOf(playerId, 'split-the-g'))
+    const { today } = daysNow()
+    return pints.progressOf(saved.split, playerId, today.key, bestOf(playerId, 'split-the-g'))
   }
 
   type Me = { id: string; name: string }

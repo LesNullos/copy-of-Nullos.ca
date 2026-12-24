@@ -17,7 +17,7 @@ defineEmits<{ quit: [] }>()
       </svg>
       <span class="pt-[0.12em] leading-[1.15]">Quit</span>
     </a>
-    <h1 class="min-w-0 flex-1 truncate pt-[0.12em] text-center font-tusker-7600 text-xl leading-[1.15] uppercase sm:text-2xl flat:text-[1.05rem]">{{ title }}</h1>
+    <h1 class="min-w-0 flex-1 truncate pt-[0.12em] text-center font-tusker-7600 text-xl leading-[1.15] uppercase sm:text-2xl flat:text-[1.05rem]" :class="title.length > 12 ? 'max-[359px]:text-[0.8rem]' : title.length > 10 && 'max-[359px]:text-[1.05rem]'">{{ title }}</h1>
     <span class="w-11 shrink-0"></span>
   </header>
 </template>

@@ -10,7 +10,9 @@ import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
 import { backdrop, isWide } from './backdrop'
 import CrewSheet from './CrewSheet.vue'
-import { GOALS, LAST, reached, SECRET } from './goals'
+import NextGoal from '../shared/NextGoal.vue'
+import { GOALS, have, LAST, reached, SECRET } from './goals'
+import MilestoneSheet from './MilestoneSheet.vue'
 import { game, type CrashApi, type CrashState, type CrewState } from './game'
 import { fall, startDrop, windAt, type Drop } from './landing'
 import { BET_MS, BETS, bonusOf, CHEER_MS, CHEERS, climbAt, FIREWORKS, FRIENDS, GATES, MAX, multiplierAt, PUMPS, sameGate, spotAt, timeTo, TOUCH } from './rules'
@@ -28,7 +30,7 @@ const EXTRAS = {
   land: 'Once you’re out, steer your parachute into the spa.',
   meet: 'Still aboard? Tap the friends you fly past.',
 }
-const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[]; /** The photos of the friends in the sky, by their id in `FRIENDS`. */ crew?: Record<string, string>; /** The site has the milestones of `goals.ts`. Without it, the game never mentions them. */ milestones?: boolean }>()
+const props = defineProps<{ api: CrashApi; /** The cut-out photo of his Nullos 22 card. Without it, he's drawn. */ brand?: string; /** The friends in the spa, in the order of `BATHERS` in `scene.ts`. */ spa?: string[]; /** The photos of the friends in the sky, by their id in `FRIENDS`. */ crew?: Record<string, string>; /** The site has the milestones of `goals.ts`. Without it, the game never mentions them. */ milestones?: boolean; /** Brand's commemorative card, for the end of the milestones. */ card?: string }>()
 /** For the site's own haptics. */
 const emit = defineEmits<{ feel: [kind: 'light' | 'success' | 'error'] }>()
 
@@ -82,22 +84,37 @@ const crewOpen = ref(false)
 const met = computed(() => FRIENDS.filter((f) => crew.value?.met[f.id]).length)
 const progress = computed(() => ({ best: club?.records[game.title]?.best ?? 0, met: met.value, secret: !!crew.value?.secret }))
 /** Milestones reached since you came in, waiting for a quiet moment. */
-const news: string[] = []
+let prizes: string[] = []
+/** The one that's on screen. */
+const prize = ref<{ key: number; over: string; title: string; text: string }>()
+let prizeTimer = 0
+const goalsOpen = ref(false)
+/** Without friends to meet, their milestones stay out. */
+const GOALS_HERE = GOALS.filter((goal) => can.meet || goal.of === 'best')
+const steps = computed(() => (props.milestones && club?.data ? GOALS_HERE.map((goal) => ({ detail: goal.detail, need: goal.need, have: have(goal, progress.value) })) : []))
+const goalsDone = computed(() => steps.value.filter((goal) => goal.have >= goal.need).length)
 /** What was reached before. Unknown until both the records and the crew are here. */
 let known: string[] | undefined
 watch(
   () => (club?.data && crew.value ? [...reached(progress.value), ...(progress.value.secret ? [SECRET.id] : [])] : undefined),
   (now) => {
     if (!now) return
-    for (const id of known ? now.filter((x) => !known!.includes(x)) : []) news.push(id === SECRET.id ? `Secret mission: ${SECRET.title}!` : `Milestone: ${[...GOALS, LAST].find((x) => x.id === id)!.title}!`)
+    prizes.push(...(known ? now.filter((id) => !known!.includes(id)) : []))
     known = now
   },
 )
 function tellNews() {
-  // Not right after the flight: that moment belongs to the bang, or to the Moon
-  if (!props.milestones || !news.length || landing.value || callout.value || phase.value !== 'betting') return
-  shout(news.length > 1 ? `${news.length} milestones reached!` : news[0]!, 2200)
-  news.length = 0
+  // Not right after the flight: that moment belongs to the bang, or to the Moon. And it has to be gone before takeoff, or it waits for the next one
+  if (!props.milestones || !prizes.length || prize.value || landing.value || callout.value || goalsOpen.value || crewOpen.value || clubOpen.value || phase.value !== 'betting' || seconds.value < 4) return
+  const found = [...GOALS, LAST].filter((goal) => prizes.includes(goal.id))
+  const key = performance.now()
+  if (found.length > 1) prize.value = { key, over: `${found.length} milestones!`, title: found.at(-1)!.title, text: `Also ${found.slice(0, -1).map((goal) => goal.title).join(', ')}. ${found.length} free Shack Packs wait in your binder` }
+  else if (found[0]) prize.value = { key, over: 'Milestone!', title: found[0].title, text: 'A free Shack Pack waits in your binder' }
+  else prize.value = { key, over: 'Secret mission!', title: SECRET.title, text: SECRET.detail }
+  // The secret gets its own card, after the others
+  prizes = found.length ? prizes.filter((id) => id === SECRET.id) : []
+  clearTimeout(prizeTimer)
+  prizeTimer = window.setTimeout(() => (prize.value = undefined), found.length > 1 ? 2900 : 2600)
   sound.win(true)
   emit('feel', 'success')
 }
@@ -729,6 +746,7 @@ onBeforeUnmount(() => {
   clearInterval(timer)
   clearTimeout(restTimer)
   clearTimeout(callTimer)
+  clearTimeout(prizeTimer)
   document.removeEventListener('visibilitychange', onVisibility)
   window.removeEventListener('keydown', onKey)
   window.removeEventListener('keyup', onKey)
@@ -748,11 +766,12 @@ onBeforeUnmount(() => {
       </GameHeader>
       <!-- On a phone, they make room for the flight -->
       <div ref="boxes" class="transition-opacity duration-300" :class="aloft && 'max-lg:pointer-events-none max-lg:opacity-0'">
-        <StatBoxes v-if="club?.data" :coins="club.coins" :best="best" :place="place" :of="club.data.week.length" @club="clubOpen = true" />
+        <StatBoxes v-if="club?.data" :coins="club.coins" :best="best" :place="place" :of="club.data.week.length" :goals="milestones && steps.length ? `${goalsDone}/${steps.length}` : undefined" @club="clubOpen = true" @goals="goalsOpen = true" />
       </div>
     </div>
     <ClubSheet v-if="clubOpen && club" :club="club" @close="clubOpen = false" @how-to="howTo" />
-    <CrewSheet v-if="crewOpen && crew" :crew="crew" :photos="props.crew ?? {}" :album="can.meet" :landings="can.land" :progress="milestones ? progress : undefined" @close="crewOpen = false" />
+    <MilestoneSheet v-if="goalsOpen && milestones" :progress="progress" :card="card" :album="can.meet" @close="goalsOpen = false" />
+    <CrewSheet v-if="crewOpen && crew" :crew="crew" :photos="props.crew ?? {}" :album="can.meet" :landings="can.land" @close="crewOpen = false" />
     <ClubSide :keys="can.land ? 'Space to bet and to bail out, arrows to steer' : 'Space to bet and to bail out'" />
 
     <div class="overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black">
@@ -805,6 +824,16 @@ onBeforeUnmount(() => {
         <p v-if="callout" :key="callout.key" class="mt-6 max-lg:[@media(max-height:640px)]:mt-4 lg:mt-10" aria-live="polite">
           <span v-pop="callout.key" class="inline-block rounded-full border-[3px] border-black bg-white px-4 py-1 text-lg font-black max-lg:[@media(max-height:640px)]:text-base">{{ callout.text }}</span>
         </p>
+      </div>
+      <div v-if="prize" :key="prize.key" class="pointer-events-none absolute inset-x-3 top-[36%] z-30 flex justify-center" role="status">
+        <div v-pop="prize.key" class="flex w-full max-w-xs items-center gap-3 rounded-2xl border-[3px] border-black bg-yellowy p-3 text-black shadow-cartoon">
+          <span class="flex size-13 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white"><StatIcon name="trophy" class="size-7" /></span>
+          <span class="min-w-0 leading-tight">
+            <b class="block text-xs font-black uppercase">{{ prize.over }}</b>
+            <span class="block pt-[0.15em] font-tusker-7600 text-2xl leading-[1.1] uppercase">{{ prize.title }}</span>
+            <span class="block text-xs font-bold">{{ prize.text }}</span>
+          </span>
+        </div>
       </div>
     </div>
 
@@ -881,6 +910,7 @@ onBeforeUnmount(() => {
             {{ phase !== 'crashed' ? 'How far will it go?' : made ? 'All the way up!' : `It went to ${data?.crashedAt?.toFixed(2)}x.` }}
           </p>
           <p v-else-if="mine" class="font-tusker-7600 text-2xl leading-none uppercase">You lost {{ mine.bet }}</p>
+          <NextGoal v-else-if="phase === 'betting' && goalsDone < steps.length" :goals="steps" @open="goalsOpen = true" />
           <p v-else class="font-bold">{{ phase === 'betting' ? 'Get in before takeoff!' : 'Get in on the next flight!' }}</p>
           <BetPicker
             :model-value="amount"

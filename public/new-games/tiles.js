@@ -11,16 +11,21 @@ export const isNewGame = (game) => newGames.some(({ id }) => id === game)
 
 /** You didn't drink today's pint in Split the G yet. False until we know, so it never shows by mistake. */
 const thirsty = ref(false)
+/** Days in a row with a pint. */
+const streak = ref(0)
 let midnight = 0
 async function checkPint() {
-  try {
-    const answer = await fetch('/api/new-games', {
+  const ask = (call) =>
+    fetch('/api/new-games', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ game: 'split-the-g', call: 'state', args: [] }),
+      body: JSON.stringify({ game: 'split-the-g', call, args: [] }),
     })
+  try {
+    const [answer, did] = await Promise.all([ask('state'), ask('progress')])
     if (!answer.ok) return
     const day = await answer.json()
+    streak.value = did.ok ? (await did.json()).streak : 0
     thirsty.value = !day.board.some((entry) => entry.mine)
     // A new pint for everyone at midnight, also if the page is still open
     clearTimeout(midnight)
@@ -29,9 +34,12 @@ async function checkPint() {
     // Only a reminder: the page works without it
   }
 }
-/** The reminder on the tile of Split the G. */
+/** The reminder on the tile of Split the G, or how many days in a row you came. */
 const PintReminder = {
-  setup: () => () => (thirsty.value ? h('span', { class: 'pint-reminder' }, "Drink today's pint!") : null),
+  setup: () => () => {
+    if (thirsty.value) return h('span', { class: 'pint-reminder' }, streak.value ? `Day ${streak.value + 1}: drink up!` : "Drink today's pint!")
+    return streak.value > 1 ? h('span', { class: 'pint-reminder pint-done' }, `${streak.value} days in a row`) : null
+  },
 }
 
 /** For the page and for the popup. `site` asks the site's own server, and `uid` is who's signed in. */

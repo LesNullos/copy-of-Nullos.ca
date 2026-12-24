@@ -1905,10 +1905,11 @@ var fresh = () => ({
 	streak: 0
 });
 var of = (records, playerId) => records[playerId] ??= fresh();
+var dayNumber = (day) => Math.round(Date.parse(day) / 864e5);
 /** Call once for every finished pint. `day` is the day it belongs to, such as 2026-12-23. */
 function count(records, playerId, day, shape, { score, offBy, shirt }) {
 	const mine = of(records, playerId);
-	const today = Math.round(Date.parse(day) / 864e5);
+	const today = dayNumber(day);
 	mine.pints++;
 	mine.best = Math.max(mine.best, score);
 	if (score >= 99) mine.splits++;
@@ -1921,11 +1922,14 @@ function count(records, playerId, day, shape, { score, offBy, shirt }) {
 }
 /** Call for everyone who got a part of the jackpot. */
 var share = (records, playerId) => void of(records, playerId).shares++;
-/** `before` is a best from when nothing else was counted yet. */
-function progressOf(records, playerId, before = 0) {
-	const { last: _, streak: __, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh();
+/** `day` is today. `before` is a best from when nothing else was counted yet. */
+function progressOf(records, playerId, day, before = 0) {
+	const today = dayNumber(day);
+	const { last, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh();
 	return {
 		...mine,
+		streak: last >= today - 1 ? mine.streak : 0,
+		drank: last >= today,
 		best: Math.max(mine.best, before),
 		shapes: mine.glasses.length
 	};
@@ -2121,8 +2125,8 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 	const bestOf = (playerId, game) => bank.accounts.find((a) => a.id === playerId)?.records?.[TITLES[game]]?.best ?? 0;
 	const blowOf = (playerId) => progressOf$3(saved.blow, playerId, bestOf(playerId, "blow-the-shack"));
 	function splitOf(playerId) {
-		daysNow();
-		return progressOf(saved.split, playerId, bestOf(playerId, "split-the-g"));
+		const { today } = daysNow();
+		return progressOf(saved.split, playerId, today.key, bestOf(playerId, "split-the-g"));
 	}
 	const games = {
 		club: (me) => {

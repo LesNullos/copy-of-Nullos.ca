@@ -653,7 +653,7 @@ test('blow the shack: a bought bonus is announced against its price', () => {
 
 test('split the g: milestones count pints, days in a row, glasses and shares, for good', () => {
   const all: pints.Records = {}
-  const mine = () => pints.progressOf(all, 'ann')
+  const mine = () => pints.progressOf(all, 'ann', '2026-12-23')
   const drink = (day: string, score: number, shape = 0, shirt = 0) => pints.count(all, 'ann', day, shape, { score, offBy: 0, shirt })
   drink('2026-12-30', 99.2)
   drink('2026-12-31', 80, 1)
@@ -664,7 +664,7 @@ test('split the g: milestones count pints, days in a row, glasses and shares, fo
   expect(mine()).toMatchObject({ pints: 4, splits: 2, row: 3, shapes: 3 })
   drink('2027-01-04', 0, 2, 400)
   expect(mine().secret).toBe(true)
-  expect(pints.progressOf(all, 'bob', 81)).toMatchObject({ pints: 0, best: 81, glasses: [] })
+  expect(pints.progressOf(all, 'bob', '2026-12-23', 81)).toMatchObject({ pints: 0, best: 81, glasses: [] })
 })
 
 test('split the g: a pint counts once, and a share of the jackpot counts at midnight', () => {
@@ -730,4 +730,16 @@ test('pick.html has every change of HANDOFF.md, with links and pictures that exi
     if (picture) expect(existsSync(`screenshots/${picture}.webp`), picture).toBe(true)
     expect(guide).toContain(`](#${link})`)
   }
+})
+
+test('split the g: the row of days still counts the day after, and is over a day later', () => {
+  const all: pints.Records = {}
+  const verdict = { score: 60, offBy: 1, shirt: 0 } as Parameters<typeof pints.count>[4]
+  const on = (day: string) => pints.progressOf(all, 'ann', day)
+  expect(on('2026-12-30')).toMatchObject({ streak: 0, drank: false })
+  pints.count(all, 'ann', '2026-12-30', 0, verdict)
+  pints.count(all, 'ann', '2026-12-31', 0, verdict)
+  expect(on('2026-12-31')).toMatchObject({ streak: 2, drank: true, row: 2 })
+  expect(on('2027-01-01')).toMatchObject({ streak: 2, drank: false })
+  expect(on('2027-01-02')).toMatchObject({ streak: 0, drank: false, row: 2 })
 })

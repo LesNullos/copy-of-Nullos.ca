@@ -11,6 +11,19 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: the next milestone in every game, a friend to beat, and no more purple in two games
+
+- **The next milestone,** on one line you can tap, in every game. New `new-games/shared/NextGoal.vue`, used by the pages of Bongaroo, Blow the Shack, Nullo Crash and Split the G. For the site's own four games: new `public/new-games/site.js`, and edited
+  `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js`, `assets/SlotsPage-BAsJNo74.js` and `assets/BaccaratPage-aOpFUXmA.js`.
+- **Nullo Crash** has a list of milestones of its own: new `MilestoneSheet.vue`, and edited `CrewSheet.vue`, `StatBoxes.vue` and `NulloCrashPage.vue` in `new-games/nullo-crash/`, and `new-games/main.ts`.
+- **A friend's score to beat** in BK Bird and Jockey Road: `Rival` in `site.js`, and the same two pages. `testing.mjs` now lets you play both as free runs, and gives the test player some progress.
+- **Split the G: days in a row.** Edited `record.ts`, `milestones.ts` and `SplitTheGPage.vue` in `new-games/split-the-g/`, `new-games/server.ts` and its tests, `public/new-games/tiles.js` and the last line of `assets/GamesPage-DBsTm_UL.css`.
+- **Bongaroo:** a rare golden kangaroo, only for show, and the outback of the tile behind the board. No drop before your coins are loaded. Edited `BongarooPage.vue`, `scene.ts` and `roo.ts` in `new-games/bongaroo/`.
+- **Blow the Shack:** the blue building site of the tile, Manef higher above the roof, hats that lean with their heads, Turbo on the left and the tally on the right. Edited `BlowTheShackPage.vue`, `scene.ts` and `art.ts` in `new-games/blow-the-shack/`.
+  Drawn again with the new hats: `new-games/blow-the-shack.webp`, `new-games/blow-the-shack-moving.webp`, `images/cards/alt/manef-shack.webp`, `images/cards/alt/manef-shack-bg.webp` and `images/cards/alt/max-shack.webp`.
+- `new-games/GameBar.vue`: long names get smaller letters on phones less than 360 px wide, instead of being cut off.
+- To undo it, put these files back from Git (d9c37d1), delete the three new ones, and build. To undo only the line in the site's own games, put the four pages back from Git.
+
 ### December 23, 2026: achievements for the last two games, an audit of Blow the Shack, and a page to pick changes
 
 - **Milestones for Blow the Shack.** New `milestones.ts`, `record.ts`, `api.ts` and `MilestoneSheet.vue`, and edited `BlowTheShackPage.vue`, `StatBoxes.vue` and `showcase.ts` (it draws the card too), in `new-games/blow-the-shack/`.

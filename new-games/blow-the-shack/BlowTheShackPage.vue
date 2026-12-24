@@ -15,6 +15,7 @@ import type { BlowApi } from './api'
 import { meet } from './art'
 import { backdrop, isWide } from './backdrop'
 import { have, LAST, MILESTONES, reached, SECRET, type Progress } from './milestones'
+import NextGoal from '../shared/NextGoal.vue'
 import MilestoneSheet from './MilestoneSheet.vue'
 import PrizeSheet from './PrizeSheet.vue'
 import { BETS, BRICK, costOf, FLOORS, FREE_SPINS, HATS, isFeature, WOLVES } from '../../games/blow-the-shack/rules'
@@ -113,6 +114,8 @@ const club = useClub()
 const best = computed(() => club?.records[game.title]?.text ?? '')
 const place = computed(() => (club?.data?.week.findIndex((x) => x.mine) ?? -1) + 1)
 const goalsDone = computed(() => progress.value && MILESTONES.filter((goal) => have(goal, progress.value!) >= goal.need).length)
+/** For the line with the one you're closest to. */
+const steps = computed(() => (progress.value ? MILESTONES.map((goal) => ({ detail: goal.detail, need: goal.need, have: have(goal, progress.value!) })) : []))
 /** Not enough coins for this bonus. */
 const poor = (buy: Bought) => !!club?.data && club.coins < costOf(bet.value, buy)
 let undress: (() => void) | undefined
@@ -719,7 +722,7 @@ function onHide() {
   auto.value = 0
 }
 onMounted(() => {
-  undress = backdrop('#1b1446')
+  undress = backdrop('#1f8fe6')
   void countGoals()
   for (const who of ['manef', 'max'] as const) {
     if (!props[who]) continue
@@ -743,11 +746,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col overflow-hidden bg-[#2a1838] lg:bg-white lg:pb-[env(safe-area-inset-bottom)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
+    class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col overflow-hidden bg-[#c98a4b] lg:bg-white lg:pb-[env(safe-area-inset-bottom)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
   >
     <div ref="bar" class="relative z-40 lg:col-start-2 lg:row-start-1 lg:bg-white">
       <!-- Its own row of coins makes room for the boxes -->
-      <GameHeader :key="headers" class="max-lg:[&_h1]:text-white [&>.h-11]:hidden" :sound="sound" :game="game" :how-to="HOW_TO" :quiet="state === 'bonus'">
+      <GameHeader :key="headers" class="max-lg:[&_h1]:text-white max-lg:[&_h1]:[-webkit-text-stroke:5px_#000] max-lg:[&_h1]:[paint-order:stroke_fill] [&>.h-11]:hidden" :sound="sound" :game="game" :how-to="HOW_TO" :quiet="state === 'bonus'">
         <slot name="header"><h1 class="py-2 text-center font-tusker-7600 text-3xl uppercase">Blow the Shack</h1></slot>
       </GameHeader>
       <StatBoxes v-if="club?.data" :coins="club.coins" :best="best" :place="place" :of="club.data.week.length" :goals="progress && `${goalsDone}/${MILESTONES.length}`" @club="clubOpen = true" @goals="goalsOpen = true" />
@@ -759,7 +762,7 @@ onBeforeUnmount(() => {
     <div ref="box" class="overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black">
       <canvas ref="canvas" class="absolute inset-0 block h-full w-full" @pointerdown="tapPicture" role="img" aria-label="A slot machine in a shack held together with tape. Manef, in a wolf costume, and Max, in a hard hat, look over the roof"></canvas>
       <p
-        class="absolute left-2 rounded-full border-[3px] border-black px-2.5 font-black tabular-nums"
+        class="absolute right-2 rounded-full border-[3px] border-black px-2.5 font-black tabular-nums"
         :class="[tally > 0 ? 'bg-greeny' : tally < 0 ? 'bg-reddy' : 'invisible', state === 'bonus' && 'invisible']"
         :style="{ top: `${textTop + 4}px` }"
         aria-label="Up or down so far"
@@ -790,7 +793,7 @@ onBeforeUnmount(() => {
       <button
         v-if="state !== 'bonus'"
         type="button"
-        class="absolute right-2 z-10 min-h-9 rounded-full border-[3px] border-black px-2.5 text-sm font-black after:absolute after:-inset-2"
+        class="absolute left-2 z-10 min-h-9 rounded-full border-[3px] border-black px-2.5 text-sm font-black after:absolute after:-inset-2"
         :class="turbo ? 'bg-yellowy' : 'bg-white'"
         :style="{ top: `${textTop + 4}px` }"
         :aria-pressed="turbo"
@@ -813,6 +816,7 @@ onBeforeUnmount(() => {
     <div ref="panel" class="relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:px-4">
       <GameError :text="error" />
       <div class="mx-auto flex w-full max-w-sm flex-col gap-2 text-center text-black max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-2.5 max-lg:shadow-cartoon lg:gap-3 lg:py-4">
+        <NextGoal :goals="steps" @open="goalsOpen = true" />
         <BetPicker v-model="bet" :bets="BETS" :disabled="state !== 'idle' || auto > 0">
           <button type="button" class="min-h-11 rounded-full border-[3px] border-black bg-white px-3 text-sm font-black" @click="showPays = true">Prizes</button>
         </BetPicker>

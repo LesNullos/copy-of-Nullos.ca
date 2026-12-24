@@ -15,6 +15,7 @@ import { BETS, ROWS, SLOTS, slotOf } from '../../games/plinko/rules'
 import type { RooApi } from './api'
 import { backdrop, isWide } from './backdrop'
 import { have, LAST, MILESTONES, reached, SECRET, type Progress } from './milestones'
+import NextGoal from '../shared/NextGoal.vue'
 import MilestoneSheet from './MilestoneSheet.vue'
 import { createScene, JOEYS, layout, slotColor, type BallView } from './scene'
 import StatBoxes from './StatBoxes.vue'
@@ -27,6 +28,7 @@ const HOW_TO = [
   'The cup it lands in multiplies your bet. The edges pay 30x.',
   'Drop two fast and they race tied leg to leg. Only for show: each has its own bet.',
   'Up to 12 at once, or let Auto drop 25 for you.',
+  'Once in a while, a golden kangaroo hops out. It only looks rich: it pays the same.',
 ]
 const props = defineProps<{ api: RooApi; /** Jesse's cut-out photo. Without it, the board stands alone. */ jesse?: string; /** The drawing of the Shack, in the back. */ shack?: string; /** Jesse's commemorative card, for the end of the milestones. */ card?: string }>()
 /** For the site's own haptics. */
@@ -47,6 +49,8 @@ interface Ball extends BallView {
 const MAX_BALLS = 12
 const AUTO_DROPS = 25
 const AUTO_MS = 450
+/** One kangaroo in this many is golden. Pure looks: it's picked here, and the server doesn't know. */
+const GOLDEN = 40
 /** Two drops this close together are partners. */
 const PAIR_MS = 700
 
@@ -80,6 +84,8 @@ const confetti = ref<InstanceType<typeof ConfettiLayer>>()
 const club = useClub()
 const best = computed(() => club?.records[game.title]?.text ?? '')
 const goalsDone = computed(() => progress.value && MILESTONES.filter((goal) => have(goal, progress.value!) >= goal.need).length)
+/** For the line with the one you're closest to. */
+const steps = computed(() => (progress.value ? MILESTONES.map((goal) => ({ detail: goal.detail, need: goal.need, have: have(goal, progress.value!) })) : []))
 const place = computed(() => (club?.data?.week.findIndex((x) => x.mine) ?? -1) + 1)
 const scene = createScene(isCalm())
 const sound = createSound()
@@ -163,14 +169,15 @@ function onHide() {
 }
 
 async function drop() {
-  if (balls.length >= MAX_BALLS) return
+  // Not before your coins are here
+  if (balls.length >= MAX_BALLS || (club && !club.data)) return
   sound.unlock()
   error.value = club?.refuse(bet.value) ?? ''
   if (error.value) {
     auto.value = 0
     return emit('feel', 'error')
   }
-  const ball: Ball = { bet: bet.value, ticket: club?.play(game.title, bet.value), color: JOEYS[dropped++ % JOEYS.length]!, hop: 0, t: 0, x: 0, y: 0, squash: 0, side: 0 }
+  const ball: Ball = { bet: bet.value, ticket: club?.play(game.title, bet.value), color: JOEYS[dropped++ % JOEYS.length]!, golden: Math.random() < 1 / GOLDEN, hop: 0, t: 0, x: 0, y: 0, squash: 0, side: 0 }
   const now = performance.now()
   if (single && now - single.at < PAIR_MS) {
     ball.partner = single.ball
@@ -282,7 +289,14 @@ function draw(now: number) {
       continue
     }
     const count = (n: number) => path.slice(0, n).filter(Boolean).length
-    if (ball.hop === 0 && ball.t === 0) scene.release()
+    if (ball.hop === 0 && ball.t === 0) {
+      scene.release()
+      if (ball.golden) {
+        if (!big.value) shout('Golden!', 1100)
+        ;[784, 988, 1175, 1568].forEach((f, i) => sound.tone(f, f, 0.16, 0.07, 'triangle', i * 0.07))
+        emit('feel', 'light')
+      }
+    }
     const rights = count(Math.max(0, ball.hop - 1))
     const outside = Math.max(rights, ball.hop - 1 - rights)
     // Close to a big slot: slow down and let them sweat.
@@ -341,7 +355,7 @@ function draw(now: number) {
 }
 
 onMounted(() => {
-  undress = backdrop('#2a1250')
+  undress = backdrop('#ff9130')
   void count()
   for (const [src, use] of [[props.jesse, scene.meet], [props.shack, scene.build]] as const) {
     if (!src) continue
@@ -366,11 +380,11 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="root"
-    class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col overflow-hidden bg-[#2a1250] lg:bg-white lg:pb-[env(safe-area-inset-bottom)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
+    class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col overflow-hidden bg-[#c2571d] lg:bg-white lg:pb-[env(safe-area-inset-bottom)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
   >
     <div ref="bar" class="relative z-40 lg:col-start-2 lg:row-start-1 lg:bg-white">
       <!-- Its own row of coins makes room for the boxes -->
-      <GameHeader :key="headers" class="max-lg:[&_h1]:text-white [&>.h-11]:hidden" :sound="sound" :game="game" :how-to="HOW_TO">
+      <GameHeader :key="headers" class="max-lg:[&_h1]:text-white max-lg:[&_h1]:[-webkit-text-stroke:5px_#000] max-lg:[&_h1]:[paint-order:stroke_fill] [&>.h-11]:hidden" :sound="sound" :game="game" :how-to="HOW_TO">
         <slot name="header"><h1 class="py-2 text-center font-tusker-7600 text-3xl uppercase">Bongaroo</h1></slot>
       </GameHeader>
       <StatBoxes v-if="club?.data" :coins="club.coins" :best="best" :place="place" :of="club.data.week.length" :goals="progress && `${goalsDone}/${MILESTONES.length}`" @club="clubOpen = true" @goals="goalsOpen = true" />
@@ -412,6 +426,7 @@ onBeforeUnmount(() => {
     <div ref="panel" class="relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:px-4">
       <GameError :text="error" />
       <div class="mx-auto flex w-full max-w-sm flex-col gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:border-black max-lg:bg-white max-lg:p-2.5 max-lg:shadow-cartoon lg:gap-3 lg:py-4">
+        <NextGoal :goals="steps" @open="goalsOpen = true" />
         <BetPicker v-model="bet" :bets="BETS" />
         <div class="flex h-18 gap-2">
           <button

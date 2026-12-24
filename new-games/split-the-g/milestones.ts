@@ -10,6 +10,10 @@ export interface Progress {
   splits: number
   /** Their longest row of days with a pint. */
   row: number
+  /** The row they're in now. It still counts the day after the last pint, or it's 0. */
+  streak: number
+  /** Today's pint is in it. */
+  drank: boolean
   /** How often they won a share of the jackpot. */
   shares: number
   /** How many different glasses they drank from. */
@@ -20,7 +24,7 @@ export interface Progress {
   glasses: number[]
 }
 
-const goal = (of: Exclude<keyof Progress, 'secret' | 'glasses'>, need: number, tier: string, title: string, detail: string) => ({ id: `split-${of}-${need}`, tier, title, detail, of, need })
+const goal = (of: Exclude<keyof Progress, 'secret' | 'glasses' | 'streak' | 'drank'>, need: number, tier: string, title: string, detail: string) => ({ id: `split-${of}-${need}`, tier, title, detail, of, need })
 
 /** There's one pint a day, so these are days, not hundreds of tries. */
 export const MILESTONES = [

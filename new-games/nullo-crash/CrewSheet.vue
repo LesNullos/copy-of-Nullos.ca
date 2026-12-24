@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { CrewState } from './game'
-import { GOALS, have, type Progress } from './goals'
 import { FRIENDS, MAX } from './rules'
 
-// The friends you met on the way up, your milestones, and this week's landings.
-const props = defineProps<{ crew: CrewState; photos: Record<string, string>; album: boolean; landings: boolean; /** Without it, no milestones. */ progress?: Progress }>()
+// The friends you met on the way up, and this week's landings.
+const props = defineProps<{ crew: CrewState; photos: Record<string, string>; album: boolean; landings: boolean }>()
 defineEmits<{ close: [] }>()
 const count = (id: string) => props.crew.met[id] ?? 0
 </script>
@@ -25,19 +24,6 @@ const count = (id: string) => props.crew.met[id] ?? 0
             </span>
             <b class="w-full border-t-[3px] border-black bg-white pt-1 leading-tight font-black">{{ count(f.id) ? f.name : '?' }}</b>
             <span class="-mb-1 w-full bg-white pb-1 text-xs font-bold text-black/60">{{ f.at === MAX ? 'on the Moon' : `${f.at}x · ${Math.round(f.chance * 100)}%` }}{{ count(f.id) > 1 ? ` · ×${count(f.id)}` : '' }}</span>
-          </li>
-        </ul>
-      </template>
-      <template v-if="progress">
-        <h3 class="mt-4 font-tusker-7600 text-xl whitespace-nowrap uppercase">Milestones</h3>
-        <p class="text-sm font-bold text-black/60">A free Shack Pack for each. Collect them in your binder.</p>
-        <ul class="mt-1 divide-y-2 divide-black/10 rounded-2xl border-[3px] border-black">
-          <li v-for="goal in GOALS.filter((g) => album || g.of === 'best')" :key="goal.id" class="flex items-center gap-2 px-3 py-1.5" :class="have(goal, progress) >= goal.need && 'bg-greeny first:rounded-t-xl last:rounded-b-xl'">
-            <span class="min-w-0 flex-1 leading-tight">
-              <b class="font-black">{{ goal.title }}</b>
-              <span class="block text-xs font-bold text-black/60">{{ goal.detail }}</span>
-            </span>
-            <b class="shrink-0 font-black tabular-nums">{{ have(goal, progress) >= goal.need ? 'Done' : `${have(goal, progress)}/${goal.need}` }}</b>
           </li>
         </ul>
       </template>

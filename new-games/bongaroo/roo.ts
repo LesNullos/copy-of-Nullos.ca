@@ -41,13 +41,13 @@ export function path(c: C, d: string, fill: string | CanvasGradient, line = 0) {
 }
 
 /** A little kangaroo's head, about 10 wide on each side, with a bandana in its own colour. */
-export const joey = (color: string) =>
+export const joey = (color: string, fur = '#e0954f', ears = '#c8793a') =>
   stamp(20, (c) => {
     for (const side of [-1, 1]) {
-      blob(c, '#c8793a', side * 5.4, -11, 3.1, 6.6, side * 0.28, 1.8)
+      blob(c, ears, side * 5.4, -11, 3.1, 6.6, side * 0.28, 1.8)
       blob(c, '#ffc9a0', side * 5.4, -10.6, 1.3, 4, side * 0.28)
     }
-    blob(c, '#e0954f', 0, 0, 10, 9.4, 0, 2)
+    blob(c, fur, 0, 0, 10, 9.4, 0, 2)
     path(c, 'M-9 4.500 Q0 9.500 9 4.500 L6 9 L0 14.500 L-6 9 Z', color, 1.8)
     blob(c, '#ffe0bd', 0, 3.2, 5.6, 4.3)
     blob(c, '#2a1206', 0, 0.9, 2.3, 1.6)

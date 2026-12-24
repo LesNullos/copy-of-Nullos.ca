@@ -69,6 +69,7 @@ let packs = 3
 /** The tester's own cards, coins and progress. `crash`, `street`, `roo`, `blow` and `split` are what they did in each game. */
 const collectionOf = async ({ crash, street, roo, blow, split }) => ({
   name: TESTER.displayName, cards: await allCards(), coins: 1000, packs, special: {}, opened: 20, claimed, created: '2026-01-01T12:00:00Z',
+  flappyAll: { best: 12 }, jockeyAll: { best: 48 }, slotsAll: { triples: ['fish'] }, baccaratAll: { done: ['tie'] },
   crashAll: { best: crash.best, met: crash.met },
   streetAll: { gain: street.gain, short: street.short, stocks: street.stocks, bell: street.bell, row: street.row, profit: street.profit },
   rooAll: { drops: roo.drops, best: roo.best, sixes: roo.sixes, thirties: roo.thirties, cups: roo.cups, row: roo.row },
@@ -84,6 +85,9 @@ const collectionOf = async ({ crash, street, roo, blow, split }) => ({
 export async function testAnswer(method, name, query, done, body) {
   if (method === 'POST' && name === 'collection' && !query.size) {
     const { action, milestone } = await body()
+    // BK Bird and Jockey Road, as free runs: no coins, and nothing is kept
+    if (action === 'flapStart' || action === 'jockeyStart') return { id: 'testing', seed: Math.floor(Math.random() * 2 ** 31), paid: false, collection: await collectionOf(done()) }
+    if (action === 'flapEnd' || action === 'jockeyEnd') return { earned: 0, coins: 0, cards: {}, found: false, collection: await collectionOf(done()) }
     if (action !== 'claim' || typeof milestone !== 'string') return
     // The page never decides: what counts is what the server knows
     const game = /^(crash|street|roo|blow|split)-/.exec(milestone)?.[1]

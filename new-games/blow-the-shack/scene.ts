@@ -72,48 +72,55 @@ export interface HousesView {
 }
 
 let place: { key: string; canvas: HTMLCanvasElement } | undefined
-/** The building site at dusk. It never changes, so it's drawn once for each size. */
+/** Max's building site on a windy blue day, as on the tile. It never changes, so it's drawn once for each size. */
 export function drawPlace(c: C, w: number, h: number, land: number) {
-  const dusk = c.createLinearGradient(0, 0, 0, land)
-  for (const [stop, color] of [[0, '#1b1446'], [0.42, '#5a2f7c'], [0.72, '#d9607a'], [1, '#ffb974']] as const) dusk.addColorStop(stop, color)
-  c.fillStyle = dusk
+  const sky = c.createLinearGradient(0, 0, 0, land)
+  for (const [stop, color] of [[0, '#1f8fe6'], [0.5, '#62bff7'], [1, '#d8f3ff']] as const) sky.addColorStop(stop, color)
+  c.fillStyle = sky
   c.fillRect(0, 0, w, h)
-  for (let i = 0; i < 46; i++) {
-    c.globalAlpha = 0.25 + ((i * 37) % 60) / 100
-    c.fillStyle = '#fff'
-    c.fillRect((i * 83 + 17) % w, (i * 47 + 9) % (land * 0.42), i % 5 ? 1.6 : 2.4, i % 5 ? 1.6 : 2.4)
+  for (const [x, y, k] of [[0.16, 0.3, 0.62], [0.86, 0.2, 0.75], [0.62, 0.44, 0.45]] as const) {
+    c.save()
+    c.translate(w * x, land * y)
+    c.scale(k, k)
+    // Its shade first, then the light on top
+    for (const [color, up] of [['#b9e0f7', 0], ['#ffffff', 9]] as const) {
+      c.fillStyle = color
+      c.beginPath()
+      for (const [cx, cy, r] of [[-62, 0, 26], [-26, -20, 38], [22, -28, 44], [64, -4, 30]] as const) (c.moveTo(cx + r, cy - up), c.arc(cx, cy - up, r, 0, Math.PI * 2))
+      c.roundRect(-88, -14 - up, 182, 40 - up, 18)
+      c.fill()
+    }
+    c.restore()
   }
-  c.globalAlpha = 1
-  const sun = c.createRadialGradient(w * 0.5, land, 10, w * 0.5, land, Math.max(w, 420) * 0.62)
-  sun.addColorStop(0, 'rgba(255,238,170,.95)')
-  sun.addColorStop(0.3, 'rgba(255,190,110,.5)')
-  sun.addColorStop(1, 'rgba(255,170,100,0)')
-  c.fillStyle = sun
-  c.fillRect(0, 0, w, land)
-
-  // A row of pines
-  for (const [color, tall, gap, seed] of [['#5b2f63', 86, 25, 3], ['#33214f', 60, 19, 8]] as const) {
+  // Hills and pines
+  for (const [color, tall, wave, seed] of [['#8fd18a', 84, 130, 1], ['#5fb56a', 48, 90, 4]] as const) {
     c.fillStyle = color
-    for (let i = -1; i * gap < w + gap; i++) {
-      const x = i * gap + ((i * 7 + seed) % 5) * 2
-      const t = tall * (0.65 + (((i + 40) * 13 * seed) % 10) / 22)
-      for (let k = 0; k < 3; k++) {
-        c.beginPath()
-        c.moveTo(x, land - t + k * t * 0.22)
-        c.lineTo(x - gap * (0.42 + k * 0.17), land - t * 0.52 + k * t * 0.27)
-        c.lineTo(x + gap * (0.42 + k * 0.17), land - t * 0.52 + k * t * 0.27)
-        c.fill()
-      }
+    c.beginPath()
+    c.moveTo(0, land + 4)
+    for (let x = 0; x <= w + 10; x += 10) c.lineTo(x, land - tall * (0.72 + 0.28 * Math.sin(x / wave + seed)))
+    c.lineTo(w + 10, land + 4)
+    c.fill()
+  }
+  for (let i = 0; i * 20 < w + 20; i++) {
+    const x = i * 20 - 6 + ((i * 7) % 5) * 2
+    const tall = 34 + ((i * 13) % 7) * 6
+    c.fillStyle = i % 2 ? '#2f8a55' : '#3b9c5f'
+    for (let k = 0; k < 3; k++) {
+      const top = land - tall + k * tall * 0.24
+      const half = 7 + k * 3
+      c.beginPath()
+      c.moveTo(x, top)
+      c.lineTo(x - half, top + tall * 0.46)
+      c.lineTo(x + half, top + tall * 0.46)
+      c.fill()
     }
   }
   // The frame of a house he hasn't finished, on both sides
-  c.strokeStyle = '#1d1233'
   c.lineCap = c.lineJoin = 'round'
   for (const [x, k] of [[w * 0.09, 1], [w * 0.93, 0.82]] as const) {
     c.save()
     c.translate(x, land + 3)
     c.rotate(k === 1 ? 0.035 : -0.05)
-    c.lineWidth = 5
     c.beginPath()
     for (const post of [-46, -16, 14, 44]) (c.moveTo(post * k, 0), c.lineTo(post * k, -74 * k))
     c.moveTo(-56 * k, -74 * k)
@@ -124,20 +131,22 @@ export function drawPlace(c: C, w: number, h: number, land: number) {
     c.lineTo(44 * k, -40 * k)
     c.moveTo(-46 * k, 0)
     c.lineTo(-16 * k, -74 * k)
-    c.stroke()
+    for (const [color, wide] of [['#6b4220', 8], ['#e3b06a', 4]] as const) (c.strokeStyle = color, c.lineWidth = wide, c.stroke())
     c.restore()
   }
+  // Sandy ground, with some stones
   const ground = c.createLinearGradient(0, land, 0, h)
-  ground.addColorStop(0, '#8a4f3c')
-  ground.addColorStop(0.3, '#5a3040')
-  ground.addColorStop(1, '#2a1838')
+  ground.addColorStop(0, '#f0c987')
+  ground.addColorStop(1, '#c98a4b')
   c.fillStyle = ground
   c.fillRect(0, land, w, h - land)
-  c.fillStyle = '#2a1838'
+  c.fillStyle = '#7cc46a'
+  c.fillRect(0, land - 2, w, 6)
+  c.fillStyle = '#a86c36'
+  c.globalAlpha = 0.35
   for (let i = 0; i < 26; i++) {
-    c.globalAlpha = 0.35
     c.beginPath()
-    c.ellipse((i * 97 + 20) % w, land + 8 + ((i * 53) % Math.max(20, h - land)), 9 + (i % 4) * 6, 2 + (i % 3), 0, 0, Math.PI * 2)
+    c.ellipse((i * 97 + 20) % w, land + 12 + ((i * 53) % Math.max(20, h - land)), 9 + (i % 4) * 6, 2 + (i % 3), 0, 0, Math.PI * 2)
     c.fill()
   }
   c.globalAlpha = 1
@@ -303,7 +312,9 @@ export function drawReels(c: C, room: Room, time: number, view: ReelsView) {
   const puff = blowing ? 1 + Math.sin(blowing * Math.PI) * 0.09 : tense >= 0 ? 1.1 + Math.sin(time / 45) * 0.03 : hot === 'wolf' ? 1.12 : 1 + Math.sin(time / 620) * 0.012
   const manef = crowd * 1.5 * (view.hud ? 0.86 : 1)
   c.save()
-  c.translate(w / 2 - apart + (tense >= 0 ? Math.sin(time / 40) * 2 : 0), top - ROOF + manef * 0.36)
+  // On a phone he's a bit to the right, clear of the Turbo button
+  const aside = view.hud ? 0 : 34
+  c.translate(w / 2 - apart + aside + (tense >= 0 ? Math.sin(time / 40) * 2 : 0), top - ROOF + manef * 0.26)
   c.rotate(blowing * 0.07)
   c.scale(puff, puff)
   c.drawImage(picture('manef', manef * ratio), -manef * 0.5, -manef, manef, manef)
@@ -312,7 +323,7 @@ export function drawReels(c: C, room: Room, time: number, view: ReelsView) {
   const jump = thrown.length ? Math.abs(Math.sin(time / 90)) * 12 : hot === 'hat' ? Math.abs(Math.sin(time / 130)) * 9 : wonFor < 1300 ? Math.abs(Math.sin(wonFor / 105)) * 11 * (1 - wonFor / 1300) : Math.sin(time / 540 + 2) * 2
   c.drawImage(picture('max', max * ratio), w / 2 + apart - max * 0.53, top - ROOF + max * 0.3 - max - jump, max, max)
 
-  gust(c, w / 2 - apart + manef * 0.02, top - ROOF - manef * 0.2, width * 0.75, time, blowing, 0.3)
+  gust(c, w / 2 - apart + manef * 0.02 + aside, top - ROOF - manef * 0.3, width * 0.75, time, blowing, 0.3)
 
   // The shack: roof, sign and walls. The roof pops up at a big win, and falls back in place
   const lift = bigWin && !calm && wonFor < 2000 ? Math.abs(Math.sin((wonFor / 2000) * Math.PI * 3)) * (1 - wonFor / 2000) ** 1.4 : 0
@@ -540,8 +551,11 @@ export function drawClimb(c: C, room: Room, time: number, at: number, stopped: n
     if (ham > 1) c.drawImage(picture('ham', 74 * ratio), left + wide - ham * 0.42, eye - ham / 2, ham, ham)
     bubble(c, 'Non merci.', x + 6, eye - size * 0.5, w, stopped - 450)
   }
-  c.fillStyle = 'rgba(20,10,50,.85)'
-  c.fillRect(0, 0, w, from)
+  // The mansion goes up into the dark, behind the total
+  const veil = c.createLinearGradient(0, 0, 0, from + 26)
+  for (const [stop, color] of [[0, 'rgba(10,38,92,.96)'], [0.72, 'rgba(10,38,92,.9)'], [1, 'rgba(10,38,92,0)']] as const) veil.addColorStop(stop, color)
+  c.fillStyle = veil
+  c.fillRect(0, 0, w, from + 26)
   drawHud(c, room, hud)
 }
 

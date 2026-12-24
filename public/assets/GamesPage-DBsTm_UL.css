@@ -52,3 +52,4 @@
 @keyframes pint-reminder{0%,60%,to{transform:none}70%{transform:scale(1.05) rotate(-2.5deg)}80%{transform:scale(1.05) rotate(2.5deg)}90%{transform:scale(1.02)}}
 @media (max-width:359px){.pint-reminder{padding:.15rem .45rem;font-size:.6875rem}}
 @media (prefers-reduced-motion:reduce){.pint-reminder{animation:none}}
+.pint-reminder.pint-done{background:#fff;animation:none}

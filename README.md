@@ -39,6 +39,8 @@ The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are
 - `new-games/shack-street/`: this site's own screen for Shack Street, with Peep. The rules, the news and the server still come from `games/`. `peep.ts` has what he yells and how often, `places.ts` the place behind each stock, and `milestones.ts` the achievements.
 - `new-games/blow-the-shack/`: this site's own look for the slot machine, with Max and Manef. The rules, the odds and the server still come from `games/blow-the-shack/`. `art.ts` draws the two of them, `scene.ts` the rest, and `milestones.ts` has the achievements.
 - `new-games/bongaroo/`: Plinko with a name and a look of its own, around Jesse. The rules, the odds and the server still come from `games/plinko/`. `roo.ts` draws the kangaroos, `scene.ts` the board, and `milestones.ts` has the achievements.
+- `new-games/shared/`: the line with the next milestone, used by four of them.
+- `public/new-games/site.js`: the same line for the site's own four games, and the friend's score to beat.
 - `new-games/`: what connects them to this site. `server.ts` decides every result and moves the coins, `main.ts` shows the game.
 - After changing either, run `npm install` once, then `npm test`, `npm run check` and `npm run build`. The built files are kept
   in the repository, so `npm start` needs none of that.
@@ -53,7 +55,8 @@ The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are
 - `/admin` opens without a password. Its bets, users and game stats are
   empty, because that data isn't public.
 - With `npm start`, pages that need an account only show their signed-out screen, for the same reason. With `npm run dev`, they show a
-  test player, but opening packs, trading and playing the four original games is still refused: only the real server can do that.
+  test player. BK Bird and Jockey Road can be played as free runs, but nothing is paid or kept. Opening packs, trading, Chad Slots and
+  Sleepy Karl Baccarat are still refused: only the real server can do that.
 - With `npm start`, the sign-in form still talks to the real Firebase project, `nullos-ca`: creating an account here creates a real one, and
   after signing in, your cards and coins still will not load.
 - Many pictures and sounds still load from the real site's Cloudinary account, as they do on nullos.ca.

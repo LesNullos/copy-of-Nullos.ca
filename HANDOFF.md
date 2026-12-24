@@ -30,6 +30,7 @@ Or choose here: every row can be taken or left, and the numbers go in the [promp
 |---|---|---|---|
 | 1 | [The menu](#1-the-menu-awards-and-vote-out-games-in): Awards and Vote out, Games in | Tiny: one list of links | Nothing |
 | 6 | [A calmer Games page](#6-a-calmer-games-page), with who's first under each game | Small: one page, and 1 read-only server call for the new games | Nothing. The server call only if you take new games |
+| 17 | [The next milestone in your own four games, and a friend's score to beat](#17-the-next-milestone-and-a-friends-score-to-beat) | Small: two components, placed in four pages. Nothing on the server | Nothing |
 
 **New games.** Take one, or all of them.
 
@@ -72,12 +73,13 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 |---|---|---|
 | `assets/index-BoLM1i0I.js` | The menu, a route for each new game, the milestones of the five new games, the cards of Brand, Peep, Jesse and Manef, and the count on the menu button | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [12](#12-a-menu-count-with-two-digits), [13](#13-milestones-for-bongaroo), [15](#15-milestones-for-blow-the-shack), [16](#16-milestones-for-split-the-g) |
 | `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, the simpler tiles, and what moves on Chad Slots | [2](#how-to-add-them), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
-| `assets/BaccaratPage-aOpFUXmA.js` | The white Z's next to Karl's portrait are gone | [4](#4-karls-face-on-the-games-tab) |
+| `assets/BaccaratPage-aOpFUXmA.js` | The white Z's next to Karl's portrait are gone, and the next milestone | [4](#4-karls-face-on-the-games-tab), [17](#17-the-next-milestone-and-a-friends-score-to-beat) |
 | `assets/BaccaratLogo-6rtP0wR_.css` | The Z's in the name of Sleepy Karl Baccarat | [4](#4-karls-face-on-the-games-tab) |
-| `assets/SlotsPage-BAsJNo74.js` | The lights around the sign | [10](#10-chad-slots-the-lights-and-the-tile) |
+| `assets/SlotsPage-BAsJNo74.js` | The lights around the sign, the next milestone, and the room for it | [10](#10-chad-slots-the-lights-and-the-tile), [17](#17-the-next-milestone-and-a-friends-score-to-beat) |
 | `images/games/slots-reel.webp` (new) | The symbols that roll on the tile | [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/GamesPage-DBsTm_UL.css` | Karl's photo, the simpler tiles, and what moves on Chad Slots | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
-| `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
+| `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers, the next milestone, and a friend's score to beat | [5](#5-numbers-that-fit-in-their-box), [17](#17-the-next-milestone-and-a-friends-score-to-beat) |
+| `new-games/site.js` (new) | The two components of change 17, for the four pages above | [17](#17-the-next-milestone-and-a-friends-score-to-beat) |
 | `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the names of the new games above their secret missions | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [13](#13-milestones-for-bongaroo), [15](#15-milestones-for-blow-the-shack), [16](#16-milestones-for-split-the-g) |
 | `images/cards/alt/brand-crash.webp`, `brand-crash-bg.webp` (new) | Brand's commemorative card | [9](#9-milestones-for-nullo-crash) |
 | `images/cards/alt/peep-street.webp`, `peep-street-bg.webp` (new) | Peep's commemorative card | [11](#11-milestones-for-shack-street) |
@@ -112,7 +114,8 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 - **The voting texts without the e-transfer email and password** (`VoteSteps-DfftCF9F.js`). They were only taken out because this
   repository is public.
 - `server.mjs` and `data/`: they stand in for the real server.
-- `public/new-games/page.js`, `tiles.js` and `app.js`, and `new-games/main.ts`: they squeeze the games into compiled code. In the real
+- **Free runs of BK Bird and Jockey Road** with `npm run dev`: `testing.mjs` answers their start and end, pays nothing and keeps nothing.
+- `public/new-games/page.js`, `tiles.js`, `site.js` and `app.js`, and `new-games/main.ts`: they squeeze the games into compiled code. In the real
   source, the games are normal Vue pages.
 
 ## 1. The menu: Awards and Vote out, Games in
@@ -171,6 +174,8 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 
 ### How to add them
 
+- **Also copy `new-games/shared/`** next to `games/shared/`, or into it. It has `NextGoal.vue`: one line with the milestone you're closest to, a bar and the count, which opens the list. Bongaroo, Blow the Shack, Nullo Crash and Split the G
+  need it to compile, and import it as `../shared/NextGoal.vue`. Without milestones it shows nothing. Shack Street has its own in the break between two days.
 - **Source:** `games/`, an unchanged copy of [LesNullos/new-games](https://github.com/LesNullos/new-games) at commit `8b3dcd5`.
 - **The theme:** the games need Vue 3, Tailwind 4, and the site's own colours, font and shadow. `new-games/style.css` has the names they use.
   It also has `lg`, `max-lg` and `flat` for a phone on its side. **Take those together with `isWide` in each `backdrop.ts`, or neither:** with only one of them, the picture is drawn for another layout than the page has. Without them, make `isWide` return `window.innerWidth >= 1024`, and `flat:` does nothing. See [part 14](#14-fixes-from-the-audit).
@@ -309,16 +314,16 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 **To bring it over**
 
 1. Copy `games/shared/`, unless it's already there, and put `new-games/nullo-crash/` next to it. Don't copy `games/nullo-crash/`.
-2. In `NulloCrashPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
+2. Add [`NextGoal.vue`](#how-to-add-them) to `shared/`. In `NulloCrashPage.vue` and `StatBoxes.vue`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
 3. Write the 4 server calls as in [games/nullo-crash/README.md](games/nullo-crash/README.md), which still applies, except for `peep`
    and `auto`: it's now `bet(roundId, amount)`. Then take out the testing code. **Don't skip this:** `launch` lets a player pick how high the flight goes.
    - `game.ts`: `held` and `launch`.
    - `server.ts`: `held` (in `Round` and in `view`), `HOUR`, `advanceHeld` and `launch`.
    - `NulloCrashPage.vue`: from `goal` to the end of `leaveByItself`, the call to it in `receive`, the `<div>` under "Only while testing", and the `v-else` of the `<div>` right after it.
-4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" :crew="crew" milestones @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
+4. Show `<NulloCrashPage :api="…" :brand="photo" :spa="friends" :crew="crew" milestones :card="card" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own
    `nullos/site/images/cards/2022/brand.webp` on Cloudinary. The scene is made for that photo: for another one, change `PHOTO` in `scene.ts`.
    `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
-   Leave out `milestones` if you don't take [change 9](#9-milestones-for-nullo-crash): the game then never mentions them.
+   `card` is Brand's commemorative card, for the end of the list. Leave out both `milestones` and `card` if you don't take [change 9](#9-milestones-for-nullo-crash): the game then never mentions them.
    `crew` has the photo of each friend in the sky, by id: `CREW` in `new-games/main.ts`. Who comes when is `FRIENDS` in `rules.ts`, and what they fly in is `friends.ts`.
 5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/` (Brand on the Moon, with only the Earth behind him, drawn by `showcase.ts`, which the game doesn't use).
 6. Run the type check and the tests. This was tried in an empty project, with the launch code taken out, with and without `air.ts`: no type errors, and all its tests pass.
@@ -337,7 +342,8 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 | `landing.ts` | How the parachute falls, and the wind | Copy as is |
 | `backdrop.ts` | The colour behind Safari's bars. Split the G has the same file | Copy as is |
 | `friends.ts` | The friends in the sky, each in something that flies | Copy as is |
-| `CrewSheet.vue` | The album, the milestones and the landing ranking | Copy as is |
+| `CrewSheet.vue` | The album and the landing ranking | Copy as is |
+| `MilestoneSheet.vue` | The list of milestones | Copy as is, also without change 9 |
 | `server.test.ts` | The tests | Copy if the site has tests |
 
 **Good to know**
@@ -435,13 +441,15 @@ This was tried in an empty project: no type errors, and its tests pass.
 - A can fills the Bongaroo, which squeezes a little kangaroo out of its tail for every drop. They hop from bottle cap to bottle cap, into party cups with foam.
 - **Two drops within 0.7 seconds are partners,** tied together on the way down. If both make a profit, it says "Team win!". It's only for show: each has its own bet and its own result.
 - Jesse stands behind the board and jumps when you win. His photo moves and fades out at the bottom, and is otherwise never changed.
-- At 30x a golden kangaroo jumps across the screen. From 3 profits in a row it counts them, and the sound goes up each time.
+- **Once in a while, a small golden kangaroo hops out:** 1 in 40, with a sparkle and a "Golden!". It pays the same as any other, and the rules say so. The page picks it (`GOLDEN` in `BongarooPage.vue`), and the server doesn't know: keep it that way, so it can never touch the odds.
+- The background is the same golden outback as on its tile.
+- At 30x a big golden kangaroo jumps across the screen. From 3 profits in a row it counts them, and the sound goes up each time.
 - On phones the board fills the screen, with the same three boxes at the top as the other games.
 - With `prefers-reduced-motion`: no swaying, no rays, no flying foam, and no golden kangaroo.
 
 **How to build it:**
 
-1. Add `games/plinko/` and its server call, `drop`, as in [its README](games/plinko/README.md), with `games/shared/` next to it.
+1. Add `games/plinko/` and its server call, `drop`, as in [its README](games/plinko/README.md), with `games/shared/` next to it, and [`NextGoal.vue`](#how-to-add-them) in it.
 2. Copy `new-games/bongaroo/` into that folder, without `showcase.ts`. Delete `PlinkoPage.vue` and the old `scene.ts`: the new `scene.ts` takes its place.
 3. In the copied files, change `../../games/shared/` to `../shared/`, and `../../games/plinko/` to `./`.
 4. Show `<BongarooPage :api="{ drop }" :jesse="photo" :shack="drawing" :card="card" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is the site's own `nullos/site/images/cards/2022/jesse.webp` on Cloudinary,
@@ -454,7 +462,7 @@ This was tried in an empty project: no type errors, and its tests pass.
 | File | What it is | On the real site |
 |---|---|---|
 | `BongarooPage.vue` | The page: bets, drops, partners, sounds and messages | Copy |
-| `scene.ts` | The board, the evening behind it, and Jesse | Copy |
+| `scene.ts` | The board, the outback behind it, and Jesse. `evening` is only for his card | Copy |
 | `roo.ts` | The Bongaroo, the kangaroos, the bottle caps and the can | Copy |
 | `StatBoxes.vue`, `StatIcon.vue`, `backdrop.ts` | The three boxes, and the colour behind Safari's bars. Almost the same as in Nullo Crash | Share them if you take both games |
 | `api.ts` | The type of the server calls: `drop`, plus `progress` | Copy |
@@ -485,12 +493,14 @@ This was tried in an empty project: no type errors, and its tests pass.
 - Stopping counts once per spin. In the original page (`games/blow-the-shack/BlowTheShackPage.vue`, `press()`), every tap on Stop puts the landing off again, so tapping fast keeps the reels turning for as long as you tap. Fixed here with `if (hurry) return`.
 - A big win shows its coins, the sign says when you were close to a bonus ("5 of 6 hats!"), and a bonus you can't pay for is greyed out, with your coins next to it.
 - **The joke:** once every house is gone, the pigs stand there in the open, and he says "Non merci." On the floor where the climb stops, he's offered a ham, and turns it down too. Keep it to that: nothing else about religion.
-- The photos themselves stay as they are. The wolf hat and the hard hat are cartoons on top, each drawn for that photo: Manef's follows his hairline and hides where the photo stops, and Max's covers his cap at the same angle.
+- The photos themselves stay as they are. The wolf hat and the hard hat are cartoons on top, each drawn for that photo. **Each hat leans with the head under it,** measured from the eyes in the photo: Manef's 5° to the left, Max's 4° to the right (`MANEF_LEAN` and `MAX_LEAN` in `art.ts`).
+- The background is the same windy blue building site as on its tile. Manef stands high enough above the roof to see his whole face and his hand.
+- **Turbo is on the left,** and how much you're up or down so far on the right, as in Bongaroo.
 - On phones the picture fills the screen, with the same three boxes at the top as the other games. Without the photos, a wolf and a pig take their places.
 
 **How to build it:**
 
-1. Add `games/blow-the-shack/` and its server call, `spin`, as in [its README](games/blow-the-shack/README.md), with `games/shared/` next to it. Mind the [free money](#how-to-add-them) line.
+1. Add `games/blow-the-shack/` and its server call, `spin`, as in [its README](games/blow-the-shack/README.md), with `games/shared/` next to it. Mind the [free money](#how-to-add-them) line, and add [`NextGoal.vue`](#how-to-add-them) to `shared/`.
 2. In that folder, rename `art.ts` to `symbols.ts`, and delete `BlowTheShackPage.vue`, `PrizeSheet.vue`, `SymbolPicture.vue` and `scene.ts`.
 3. Copy `new-games/blow-the-shack/` into it, without `showcase.ts`. In the copied files, change `../../games/shared/` to `../shared/`, `../../games/blow-the-shack/art` to `./symbols`, and then `../../games/blow-the-shack/` to `./`.
 4. Show `<BlowTheShackPage :api="{ spin, progress }" :card="card" :manef="photo" :max="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. The photos are the site's own `nullos/site/images/cards/2022/manef.webp` and `2022/max.webp` on Cloudinary.
@@ -707,7 +717,7 @@ their score. That line is the leaderboard button.
 - **Gone from the page:** the prices, the daily limits, the runs left and your own best. Each game shows its own when you open it.
 - **Long names:** a name breaks between words, never inside one. With a word of more than 7 letters, such as Bongaroo, it gets smaller letters (`clamp(1.1rem, 6.1vw, 1.7rem)`), or it runs off the tile. See `fitTitle` in `public/new-games/tiles.js`.
 - **Today's pint:** until you've drunk it, the Split the G tile says "Drink today's pint!". It goes away after your pint and comes back at midnight. It asks the `state` call of Split the G: you drank if one of the
-  entries of `board` is `mine`. See `checkPint` and `PintReminder` in `public/new-games/tiles.js`, and `.pint-reminder` at the end of the styles. Only with change 3.
+  entries of `board` is `mine`. With [change 16](#16-milestones-for-split-the-g) it also tells how many days in a row you came. See `checkPint` and `PintReminder` in `public/new-games/tiles.js`, and `.pint-reminder` at the end of the styles. Only with change 3.
 - **Loading:** the same call as the popup, once when the page opens and once when the popup opens. If it reads every account, keep its answer for a minute or so on the server: the page is
   opened far more often than the popup was.
 - **The new games** have a leaderboard too, with everyone's best score ever. The numbers were already saved, in `records` of each account. See `leaders` in `new-games/server.ts`: it gives
@@ -790,7 +800,7 @@ In `BinderPage`, the first row of that list used the count of the binder on scre
 
 | In the binder | In the game |
 |---|---|
-| <img src="screenshots/milestones-binder.webp" width="200" alt="The Nullo Crash part of the milestones in the binder"> | <img src="screenshots/nullo-crash-9-milestones.webp" width="200" alt="The same milestones in the crew sheet of the game"> |
+| <img src="screenshots/milestones-binder.webp" width="200" alt="The Nullo Crash part of the milestones in the binder"> | <img src="screenshots/nullo-crash-9-milestones.webp" width="200" alt="The list of milestones in the game, each with a bar"> |
 
 **For the real site.** The same as for BK Bird, Chad Slots, Jockey Road and Sleepy Karl Baccarat: a free Shack Pack for each, collected in the binder. The group is `crash`, `Nullo Crash`, in `bg-pinky`.
 
@@ -817,7 +827,7 @@ In `BinderPage`, the first row of that list used the count of the binder on scre
    See `crashProgress` in `new-games/server.ts`. Both are over all time.
 4. For the progress, `crash-<n>` compares `best` with `n`, and `crash-crew-<n>` compares `met`. Use whole numbers.
 5. When someone collects one, **the server checks it again** with `reached(progress)`, and gives it once. The page never decides.
-6. Give the page `milestones`, so the game shows them and says when one is reached.
+6. Give the page `milestones`, so the game shows them: the closest one above the bets before takeoff, all of them behind the "best jump" box, and a yellow card when you reach one, never during a flight.
 7. Put `secret-crash` in the player's `secrets` and pay the 500 coins, once, when `over(air, round)` finds it.
 
 **Good to know**
@@ -943,7 +953,7 @@ The averages come from 3000 simulated players. At 10 coins a drop, getting them 
 
 **The secret mission,** `secret-roo`, "Dizzy Kangaroo": a kangaroo that goes left, right, left, right, all the way down (or right first). It's luck, 1 in 512. 500 Goon Coins and a profile picture, like the others.
 
-**In the game,** the "best drop" box opens the list, and a yellow card says when you reach one. **The page only asks for the progress when no kangaroo is falling:** the server already knows where each one lands, so asking earlier would give it away.
+**In the game,** the closest one is on a line above the bets, that line and the "best drop" box open the list, and a yellow card says when you reach one. **The page only asks for the progress when no kangaroo is falling:** the server already knows where each one lands, so asking earlier would give it away.
 
 **To bring it over**
 
@@ -1019,7 +1029,7 @@ The averages are without buying a bonus, worked out from 1.2 million spins. A bo
 
 **The secret mission,** `secret-blow`, "Ground Floor": Manef climbs the mansion and stops on the ground floor. It's luck, about 1 spin in 520. 500 Goon Coins and a profile picture (Max, `max-shack.webp`), like the others.
 
-**In the game,** the "best spin" box opens the list, and a yellow card says when you reach one, between two spins. **The page only asks for the progress when nothing is spinning:** the server already knows how a spin ends.
+**In the game,** the closest one is on a line above the bets, that line and the "best spin" box open the list, and a yellow card says when you reach one, between two spins. **The page only asks for the progress when nothing is spinning:** the server already knows how a spin ends.
 
 **To bring it over**
 
@@ -1057,6 +1067,13 @@ On this copy, collecting only works with `npm run dev`, and is forgotten when th
 | `split-shapes-8` | Glass Collector | drinking from all 8 glasses. There's another one every day, so 8 days at least | lore |
 | `split-splits-5` | Master of the G | 99%, 5 times | gooner |
 
+**Days in a row** are the reason to come back tomorrow, so they show everywhere:
+
+- before the pint, "3 days in a row. Drink today to make it 4!", and after it, "4 days in a row!";
+- on the tile of the Games page, "Day 4: drink up!" until you drank, then "4 days in a row" (`checkPint` and `PintReminder` in `public/new-games/tiles.js`).
+
+`progress` gives `streak` and `drank` for it. The day after the last pint, the row still counts: it's only over once a whole day went by without one.
+
 There's no last one with a card, because this game isn't about anyone of the group yet: see "Decide first".
 
 **The secret mission,** `secret-split`, "Bad Aim": more beer on your shirt than in your mouth. 500 Goon Coins and a profile picture (the pint of the tile), like the others.
@@ -1067,7 +1084,7 @@ There's no last one with a card, because this game isn't about anyone of the gro
 2. On the server, keep what `record.ts` counts for each player, for good:
    - in `finish`, only the first time: `count(records, player, day.key, pour.shape ?? 0, verdict)`, with the day that has this pint, **not today**: a gulp can end after midnight;
    - after `sharePot`, `share(records, player)` for everyone in `club.jackpot.shares` who won more than 0.
-3. Add a call `progress`, which gives `progressOf(records, player, best)` to the page. `best` is `records['Split the G'].best` of the account, so scores from before still count.
+3. Add a call `progress`, which gives `progressOf(records, player, today, best)` to the page. `today` is the key of today, as in `day.key`, and `best` is `records['Split the G'].best` of the account, so scores from before still count.
 4. Add `splitAll: { pints, best, splits, row, shares, shapes }` to the player's collection. `split-<name>-<n>` compares that number with `n`.
 5. The rest is as in change 15, steps 6 and 7.
 
@@ -1075,7 +1092,47 @@ There's no last one with a card, because this game isn't about anyone of the gro
 
 - [ ] The same gulp sent twice counts as one pint.
 - [ ] A day without a pint starts the row over, and the longest row stays.
+- [ ] The day after a pint, the page still shows the row. Two days after, it doesn't.
 - [ ] The yellow card comes after the verdict, never before.
+
+## 17. The next milestone, and a friend's score to beat
+
+<img src="screenshots/site-goals.webp" width="760" alt="BK Bird with the next milestone above the Fly button, the list of milestones, a run with 10 more to pass Player 3, and Chad Slots with the next milestone on top">
+
+**For the real site.** For your own four games: BK Bird, Jockey Road, Chad Slots and Sleepy Karl Baccarat. The new games have the same line already. **Nothing changes on the server:** both parts use what the site loads today.
+
+**Why:** the milestones were only in the binder, so nobody knew how close they were while playing. And a friend's name is a better reason for one more run than a number.
+
+**The next milestone**
+
+- One line: "Next: 25 Pipes", a bar, and `12/25`. It's the one you're closest to, by share (`have / need`). The one for the card is left out, because it only counts the others.
+- Tap it for all milestones of that game, each with its bar. They're still collected in the binder. Put that list straight on the body (`Teleport`): Baccarat zooms in on its page and has its own letters.
+- **It must never move before the result is on screen,** or it gives the spin or the hand away. That's right today: both pages only save the new collection once the reels stopped or the cards are turned. Keep it that way.
+- Where: right above the play button in BK Bird and Jockey Road, above the machine in Chad Slots, and above Karl in Baccarat. On a screen less than 760 px high, it goes under the bets in Baccarat, so it doesn't push them down.
+- Chad Slots shrinks its machine to fit the screen: leave 62 px instead of 12 for it. On a screen less than 480 px high, a phone on its side, the line is hidden and it stays 12.
+- It's hidden when you're signed out, and when they're all done.
+
+**A friend's score to beat,** in BK Bird and Jockey Road
+
+- During the run: "10 more to pass Karl", or "87 km to pass Karl" in Jockey Road. It's the lowest best score that's still above yours, so there's always someone within reach. Then "You passed Karl!" for a second and a half, and the next name.
+- After the run, the same line under your score.
+- It uses the leaderboard call you already have, once a minute at most, and leaves you out. If the call fails, the line just isn't there.
+
+**To bring it over**
+
+1. Make two components out of `SiteGoals` and `Rival` in `public/new-games/site.js`. It's short, with its styles at the top. The milestones come from the same composable as the binder, filtered by `group`: `bird`, `jockey`, `slots` or `baccarat`.
+2. Put `SiteGoals` in the four pages. It's a normal element, so check that the buttons under it still fit.
+3. Put `Rival` in BK Bird with the pipes and in Jockey Road with the kilometres: once over the picture while you play, with `pointer-events: none`, and once in the card at the end, with `over`.
+
+**Done when**
+
+- [ ] The line shows the same numbers as the binder.
+- [ ] A tap on the friend's name during a run still flaps or hops.
+- [ ] You never see your own name.
+- [ ] In Chad Slots and Baccarat, the line only changes after the reels or the cards.
+- [ ] "Fly", "Play" and "Spin" are still whole on a phone 320 pixels wide, and on its side. ("Deal" in Baccarat is already cut off at 320 on the site today.)
+
+On this copy, Chad Slots and Baccarat can't be played, so there the line was only tried before a bet.
 
 ## Decide first
 

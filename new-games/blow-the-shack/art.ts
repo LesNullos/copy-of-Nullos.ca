@@ -84,11 +84,20 @@ const HAT =
 const LEFT = 'M-46 96 C-76 170 -70 262 -46 344 L-34 326 L-24 362 L-10 330 L4 352 C16 300 -2 262 4 214 C6 170 10 130 22 84 Z'
 const RIGHT = 'M184 84 C200 130 202 180 206 226 C208 262 202 284 210 312 L222 292 L234 318 L246 286 C268 220 262 150 246 92 Z'
 
+/** How far a hat leans, around the middle of the face. Measured on the photos: Manef's head leans to the left, Max's to the right. */
+function lean(c: C, turn: number, x: number, y: number) {
+  c.translate(x, y)
+  c.rotate(turn)
+  c.translate(-x, -y)
+}
+const MANEF_LEAN = [-0.085, 92, 190] as const
+const MAX_LEAN = [0.075, 322, 112] as const
+
 /**
  * Manef in a wolf hat, in the pixels of his photo: his face is around (100, 190), and he blows over his hand. The photo stays as it is, the hat is
  * a cartoon on top. `head` leaves out his body, for the small pictures.
  */
-export function drawManef(c: C, head = false) {
+export function drawManef(c: C, head = false, ears = head ? 0.6 : 0.88) {
   const line = head ? 15 : 9
   c.lineJoin = c.lineCap = 'round'
   c.strokeStyle = '#000'
@@ -96,17 +105,20 @@ export function drawManef(c: C, head = false) {
   for (const [stop, color] of [[0, '#a9b6d0'], [0.45, '#7f8dad'], [1, '#56617f']] as const) fur.addColorStop(stop, color)
 
   // Ears, a bit apart, one of them folded
+  c.save()
+  lean(c, ...MANEF_LEAN)
   for (const [x, y, turn, fold] of [[14, -62, -0.36, 0], [186, -58, 0.4, 1]] as const) {
     c.save()
     c.translate(x, y)
     c.rotate(turn)
     // Smaller on the reels, where his face needs the room
-    c.scale(head ? 0.95 : 1, head ? 0.6 : 0.88)
+    c.scale(head ? 0.95 : 1, ears)
     shape(c, fur, 'M-46 30 C-44 -28 -22 -78 2 -112 C26 -76 44 -28 46 30 Z', line)
     shape(c, '#ffb3d1', 'M-23 18 C-22 -22 -10 -52 2 -78 C14 -52 24 -22 24 18 Z')
     if (fold) shape(c, '#6b7898', 'M-15 -80 C-4 -98 0 -108 2 -112 C20 -88 34 -62 38 -36 C22 -48 2 -62 -15 -80 Z', line * 0.8)
     c.restore()
   }
+  c.restore()
 
   c.save()
   if (head) {
@@ -135,6 +147,7 @@ export function drawManef(c: C, head = false) {
   c.clip()
   c.globalAlpha = 0.28
   c.translate(0, 13)
+  lean(c, ...MANEF_LEAN)
   shape(c, '#1a1030', HAT)
   c.restore()
 
@@ -143,6 +156,8 @@ export function drawManef(c: C, head = false) {
     shape(c, fur, 'M-60 330 C-24 326 6 344 16 384 L2 398 L24 424 L8 446 L28 476 L12 500 L30 530 L16 556 L30 590 L20 640 L-110 640 C-116 500 -110 380 -60 330 Z', line)
     tufts(c, 'rgba(255,255,255,.35)', 7, [-70, 400, -12, 40], [-40, 440, -8, 44], [-72, 500, -8, 46], [-34, 540, -6, 44])
   }
+  c.save()
+  lean(c, ...MANEF_LEAN)
   for (const flap of [LEFT, RIGHT]) shape(c, fur, flap, line)
   tufts(c, 'rgba(30,35,60,.4)', line * 0.6, [-40, 170, 4, 36], [-26, 236, 2, 34], [232, 150, 2, 34], [230, 214, -4, 34])
   shape(c, fur, HAT, line)
@@ -171,6 +186,7 @@ export function drawManef(c: C, head = false) {
     shape(c, '#56617f', 'M-28 -6 L24 -30 L28 -12 L-20 4 Z', line * 0.6)
     c.restore()
   }
+  c.restore()
 }
 
 /** The shell of his hard hat, over the whole cap. */
@@ -192,6 +208,8 @@ export function drawMax(c: C, head = false) {
   c.restore()
   const shell = c.createLinearGradient(220, -50, 430, 70)
   for (const [stop, color] of [[0, '#ffe98c'], [0.35, '#ffd22e'], [0.75, '#f7b21c'], [1, '#d98a10']] as const) shell.addColorStop(stop, color)
+  c.save()
+  lean(c, ...MAX_LEAN)
   shape(c, shell, SHELL, line)
   inside(c, SHELL, () => {
     // Three ribs, from front to back
@@ -210,13 +228,13 @@ export function drawMax(c: C, head = false) {
   // His name on the front, held on with tape like everything else
   c.save()
   c.translate(322, -6)
-  c.rotate(-0.05)
   shape(c, '#fff', 'M-35 -16 H35 V17 H-35 Z', line * 0.6)
   c.font = '27px tusker-7600, Impact, sans-serif'
   c.textAlign = 'center'
   c.textBaseline = 'middle'
   c.fillStyle = '#d3222a'
   c.fillText('MAX', 0, 3)
+  c.restore()
   c.restore()
   const brim = c.createLinearGradient(200, 40, 440, 100)
   for (const [stop, color] of [[0, '#ffdf5e'], [0.5, '#ffc21f'], [1, '#e2920f']] as const) brim.addColorStop(stop, color)
@@ -251,7 +269,8 @@ const OWN: Partial<Record<Picture, (c: C) => void>> = {
   manef(c) {
     c.scale(0.125, 0.125)
     c.translate(-140, -234)
-    drawManef(c)
+    // Shorter ears: he looks over a roof, with little room above him
+    drawManef(c, false, 0.62)
   },
   max(c) {
     c.scale(0.15, 0.15)

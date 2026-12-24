@@ -91,7 +91,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }), ...(id === 'blow-the-shack' && { manef: MANEF, max: MAX, card: '/images/cards/alt/manef-shack.webp' }), ...(id === 'bongaroo' && { jesse: JESSE, shack: SHACK, card: '/images/cards/alt/jesse-roo.webp' }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true, card: '/images/cards/alt/brand-crash.webp' }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }), ...(id === 'blow-the-shack' && { manef: MANEF, max: MAX, card: '/images/cards/alt/manef-shack.webp' }), ...(id === 'bongaroo' && { jesse: JESSE, shack: SHACK, card: '/images/cards/alt/jesse-roo.webp' }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createQuietClub(club))
   app.mount(el)

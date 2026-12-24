@@ -1,6 +1,6 @@
 // A homemade Plinko board next to the Shack. Little kangaroos hop out of the Bongaroo, from cap to cap, into the cups.
 import { ROWS, SLOTS } from '../../games/plinko/rules'
-import { blob, bongaroo, can, cap, joey, kangaroo, put, type Stamp } from './roo'
+import { blob, bongaroo, can, cap, joey, kangaroo, path, put, type Stamp } from './roo'
 
 type C = CanvasRenderingContext2D
 export interface BallView {
@@ -11,6 +11,8 @@ export interface BallView {
   squash: number
   /** Which way it goes: -1, 0 or 1. */
   side: number
+  /** A rare one, only for show. */
+  golden?: boolean
   /** Tied leg to leg to this one, while both are falling. */
   partner?: BallView
 }
@@ -65,7 +67,7 @@ export function glow(c: C, x: number, y: number, r: number, color: string, power
   c.restore()
 }
 
-/** The sky, the hills and the woods. `land` is where the grass starts, and `low` where the sunset ends. */
+/** The sunset behind Jesse's card. `land` is where the grass starts, and `low` where the sunset ends. */
 export function evening(c: C, w: number, h: number, land: number, low: number) {
   const sky = c.createLinearGradient(0, 0, 0, low)
   for (const [stop, color] of [[0, '#2a1250'], [0.35, '#7a2a7e'], [0.68, '#f0665f'], [1, '#ffb655']] as const) sky.addColorStop(stop, color)
@@ -108,6 +110,56 @@ export function evening(c: C, w: number, h: number, land: number, low: number) {
   c.fillRect(0, land, w, h - land)
 }
 
+/** The Australian outback in the afternoon, as on the tile. `land` is where the sand starts. */
+function outback(c: C, w: number, h: number, land: number) {
+  const sky = c.createLinearGradient(0, 0, 0, land)
+  for (const [stop, color] of [[0, '#ff9130'], [0.5, '#ffb84f'], [1, '#ffe0a0']] as const) sky.addColorStop(stop, color)
+  c.fillStyle = sky
+  c.fillRect(0, 0, w, h)
+  // Rings of heat around a pale sun
+  const sun = Math.min(w * 0.4, land * 0.42, 300)
+  for (const [r, power] of [[1.46, 0.16], [1.23, 0.24]] as const) blob(c, `rgba(255,244,214,${power})`, w / 2, land * 0.56, sun * r)
+  blob(c, '#fff6dc', w / 2, land * 0.56, sun)
+  c.fillStyle = 'rgba(255,255,255,.55)'
+  for (const [x, y, wide] of [[0.1, 0.4, 100], [0.92, 0.5, 120], [0.04, 0.62, 70], [0.95, 0.33, 80]] as const) {
+    c.beginPath()
+    c.roundRect(w * x - wide / 2, land * y, wide, 8, 4)
+    c.roundRect(w * x - wide / 3, land * y - 7, wide * 0.5, 9, 4)
+    c.fill()
+  }
+  // The big red rock, lit from the left. It keeps its height on a wide screen
+  c.save()
+  c.translate(0, land + 20)
+  c.scale(w / 480, clamp(w / 480, 0.8, 1.3))
+  path(c, 'M-20 0 L-20 -54 Q4 -92 44 -96 Q92 -108 150 -102 Q250 -116 330 -104 Q398 -108 440 -82 Q470 -60 500 0 Z', '#d9532c')
+  path(c, 'M250 0 Q262 -70 330 -104 Q398 -108 440 -82 Q470 -60 500 0 Z', '#b23c22')
+  c.lineCap = 'round'
+  c.strokeStyle = 'rgba(110,25,15,.35)'
+  c.lineWidth = 4
+  c.stroke(new Path2D('M22 -70 Q14 -40 18 -16 M58 -84 Q46 -50 52 -14 M94 -92 Q86 -60 90 -14 M400 -92 Q414 -60 408 -14 M432 -76 Q448 -48 446 -14 M368 -96 Q378 -60 372 -14'))
+  c.restore()
+  // Sand, in three dunes
+  for (const [color, at, wave, seed] of [['#f7a24a', 0, 150, 1], ['#ef8434', 0.2, 110, 3], ['#dd6a26', 0.48, 170, 5]] as const) {
+    c.fillStyle = color
+    c.beginPath()
+    c.moveTo(0, h)
+    for (let x = 0; x <= w + 12; x += 12) c.lineTo(x, land + (h - land) * at + Math.sin(x / wave + seed) * 9)
+    c.lineTo(w + 12, h)
+    c.fill()
+  }
+  // Dry grass at the edges, where the board leaves room
+  c.lineCap = 'round'
+  for (const [x, y, k] of [[0.05, 0.12, 0.8], [0.95, 0.09, 0.8], [0.03, 0.5, 1.1], [0.97, 0.46, 1.1]] as const) for (let i = -4; i <= 4; i++) {
+    const [gx, gy] = [w * x, land + (h - land) * y + 12]
+    c.strokeStyle = i % 2 ? '#7f9a3a' : '#b7b54a'
+    c.lineWidth = 3 * k
+    c.beginPath()
+    c.moveTo(gx + i * 2 * k, gy)
+    c.quadraticCurveTo(gx + i * 4 * k, gy - 16 * k, gx + i * 7.5 * k, gy - (30 - Math.abs(i) * 3.5) * k)
+    c.stroke()
+  }
+}
+
 /** A cup with foam to the brim. `heat` goes from 1 to 0 after something lands in it. */
 function drawCup(c: C, slot: number, x: number, y: number, half: number, cup: number, heat: number) {
   c.strokeStyle = '#000'
@@ -143,6 +195,7 @@ function drawCup(c: C, slot: number, x: number, y: number, half: number, cup: nu
 }
 
 export function createScene(calm: boolean) {
+  const golden = joey('#ff3d6e', '#ffd83d', '#f2a900')
   const joeys = new Map(JOEYS.map((color) => [color, joey(color)]))
   const caps: Stamp[] = [cap('#ffc233', '#fff0a8'), cap('#d5dbe8', '#ffffff'), cap('#ff6161', '#ffc2c2')]
   const hits = new Map<number, { age: number; color: string }>()
@@ -160,11 +213,11 @@ export function createScene(calm: boolean) {
   let jesse: HTMLCanvasElement | undefined
   let shack: HTMLImageElement | undefined
 
-  /** The evening, the Shack and the board: drawn once per size. */
+  /** The outback, the Shack and the board: drawn once per size. */
   function backdrop(c: C, w: number, h: number, room: Room) {
     const { gap, slotTop, mouth, cup, k, radius } = layout(w, h, room)
     const land = slotTop - gap * 1.4
-    evening(c, w, h, land, slotTop)
+    outback(c, w, h, land)
     if (shack) {
       const wide = clamp(w * 0.3, 150, 330)
       c.drawImage(shack, w > 700 ? w * 0.03 : -wide * 0.3, land - wide * 0.62, wide, wide * 0.7)
@@ -207,14 +260,14 @@ export function createScene(calm: boolean) {
     c.fill()
     c.save()
     shape(-3)
-    c.fillStyle = '#4a2438'
+    c.fillStyle = '#5e3420'
     c.fill()
     c.clip()
     const plank = Math.max(26, gap * 0.95)
     for (let i = 0, y = t; y < b; y += plank, i++) {
-      c.fillStyle = ['#54293c', '#4a2338', '#5b2e3f'][i % 3]!
+      c.fillStyle = ['#6b3c25', '#5e3420', '#744329'][i % 3]!
       c.fillRect(0, y, w, plank - 2)
-      c.strokeStyle = 'rgba(20,5,20,.35)'
+      c.strokeStyle = 'rgba(35,12,4,.35)'
       c.lineWidth = 1.4
       for (let n = 0; n < w / 60; n++) {
         const x = chance(i * 9 + n) * w
@@ -410,8 +463,19 @@ export function createScene(calm: boolean) {
           c.rotate(ball.side * (0.3 - ball.squash * 0.5))
           c.scale(1 + ball.squash * 0.24, 1 - ball.squash * 0.24)
         }
-        put(c, joeys.get(ball.color) ?? [...joeys.values()][0]!, radius / 10)
+        if (ball.golden) glow(c, 0, 0, radius * 3, '255,225,90', 0.85)
+        put(c, ball.golden ? golden : (joeys.get(ball.color) ?? [...joeys.values()][0]!), (radius / 10) * (ball.golden ? 1.12 : 1))
         c.restore()
+        // It twinkles
+        if (ball.golden) for (let i = 0; i < 4; i++) {
+          const turn = calm ? 0.8 : clamp(Math.sin(time / 130 + i * 1.7))
+          const size = radius * 0.5 * turn
+          c.save()
+          c.translate(ball.x + Math.cos(i * 1.6 + 0.6) * radius * 1.5, ball.y + Math.sin(i * 1.6 + 0.6) * radius * 1.35)
+          c.scale(size / 10, size / 10)
+          path(c, 'M0 -10 Q1.5 -1.5 10 0 Q1.5 1.5 0 10 Q-1.5 1.5 -10 0 Q-1.5 -1.5 0 -10 Z', '#fffbe0')
+          c.restore()
+        }
       }
 
       // The cups

@@ -10,6 +10,7 @@ import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
 import { game, type DayView, type SplitTheGApi } from './game'
 import { have, MILESTONES, reached, SECRET, type Progress } from './milestones'
+import NextGoal from '../shared/NextGoal.vue'
 import MilestoneSheet from './MilestoneSheet.vue'
 import { drawPov } from './pov'
 import { drawMarks, drawScene, drawTarget, HEIGHT, TARGET_Y, WIDTH } from './scene'
@@ -63,6 +64,14 @@ const clubOpen = ref(false)
 const progress = ref<Progress>()
 const goalsOpen = ref(false)
 const goalsDone = computed(() => progress.value && MILESTONES.filter((goal) => have(goal, progress.value!) >= goal.need).length)
+/** For the line with the one you're closest to. */
+const steps = computed(() => (progress.value ? MILESTONES.map((goal) => ({ detail: goal.detail, need: goal.need, have: have(goal, progress.value!) })) : []))
+/** Days in a row with a pint, to come back for. */
+const streakText = computed(() => {
+  const { streak, drank } = progress.value ?? { streak: 0, drank: false }
+  if (drank) return streak > 1 ? `${streak} days in a row!` : ''
+  return streak ? `${streak === 1 ? 'You drank yesterday' : `${streak} days in a row`}. Drink today to make it ${streak + 1}!` : ''
+})
 /** What was just reached. */
 const won = ref<{ key: number; over: string; title: string; text: string }>()
 let wonTimers: number[] = []
@@ -692,6 +701,8 @@ onBeforeUnmount(() => {
           <p class="flex items-center justify-center gap-1 text-sm font-bold text-black/60 [@media(max-height:600px)]:hidden">
             <StatIcon name="trophy" class="size-4" />Best ever: {{ best.toFixed(2) }}%{{ best && result.score >= best ? ' (new!)' : '' }}
           </p>
+          <p v-if="streakText" class="text-sm font-black">{{ streakText }}</p>
+          <NextGoal class="mt-1 [@media(max-height:600px)]:hidden" :goals="steps" @open="goalsOpen = true" />
           <ol class="mt-2 [@media(max-height:600px)]:hidden touch-pan-y overflow-y-auto overscroll-contain rounded-xl border-[3px] border-black text-left" :class="today!.redo ? 'max-h-14 [@media(min-height:700px)]:max-h-29' : 'max-h-28 [@media(min-height:700px)]:max-h-39'">
             <li v-for="(entry, i) in today!.board" :key="i" v-find="entry.mine" class="border-t border-black/10 first:border-t-0">
               <button
@@ -735,6 +746,8 @@ onBeforeUnmount(() => {
           <p v-else class="mt-1 text-sm font-bold text-black/60">
             {{ today?.poured ? `${today.poured} drank theirs today. Drink yours to see where they landed.` : 'Be the first to drink today.' }}
             </p>
+          <p v-if="streakText" class="mt-1 text-sm font-black">{{ streakText }}</p>
+          <NextGoal class="mt-1 [@media(max-height:600px)]:hidden" :goals="steps" @open="goalsOpen = true" />
           <p v-if="lastShares && !today?.redo" class="truncate text-sm font-bold text-black/60">Last time: {{ lastShares }}</p>
           <p v-else-if="today?.champion && !today.redo" class="truncate text-sm font-bold text-black/60">
             Yesterday's winner: {{ today.champion.name }}, {{ today.champion.score.toFixed(2) }}%
