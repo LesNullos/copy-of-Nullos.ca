@@ -10,8 +10,10 @@ import { reached } from './nullo-crash/goals'
 import * as crash from './nullo-crash/server'
 import type { Drop, PlinkoApi } from '../games/plinko/game'
 import { drop } from '../games/plinko/server'
-import type { MarketApi } from '../games/shack-street/game'
 import * as market from '../games/shack-street/server'
+import type { StreetApi } from './shack-street/api'
+import { reached as streetReached } from './shack-street/milestones'
+import * as street from './shack-street/record'
 import type { ClubApi } from '../games/shared/club'
 import * as club from '../games/shared/clubServer'
 import type { SplitTheGApi } from './split-the-g/game'
@@ -38,6 +40,8 @@ interface Saved {
   air: air.Air
   market?: market.Day
   marketBefore?: market.Day
+  /** Shack Street: what each player did, for the milestones. */
+  street: street.Records
   /** Drops and spins by player and id, oldest first. */
   drops: [string, Drop][]
   spins: [string, Spin][]
@@ -54,7 +58,7 @@ interface Options {
 }
 
 function load(file: string | undefined, now: number): Saved {
-  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), drops: [], spins: [] }
+  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), street: {}, drops: [], spins: [] }
   if (!file) return fresh
   try {
     return { ...fresh, ...JSON.parse(readFileSync(file, 'utf8')) }
@@ -168,8 +172,10 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     return { round, now }
   }
 
-  function payTrades(trades: market.SavedTrade[]) {
-    for (const { playerId, amount, won = 0 } of trades) {
+  function payTrades(day: number, trades: market.SavedTrade[]) {
+    for (const trade of trades) {
+      const { playerId, amount, won = 0 } = trade
+      street.count(saved.street, day, trade)
       club.pay(bank, playerId, won)
       const text = `+${Math.round((won / amount - 1) * 100)}%`
       club.recordBet(bank, playerId, 'Shack Street', amount, won, text)
@@ -181,12 +187,13 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     const now = clock()
     const today = market.dayOf(now)
     if (saved.market && saved.market.day !== today) {
-      payTrades(market.settle(saved.market, now))
+      payTrades(saved.market.day, market.settle(saved.market, now))
+      street.over(saved.street, saved.market)
       saved.marketBefore = saved.market
       saved.market = undefined
     }
     const day = (saved.market ??= { day: today, prices: market.drawPrices(random), trades: [] })
-    payTrades(market.settle(day, now))
+    payTrades(today, market.settle(day, now))
     return { day, now }
   }
 
@@ -325,13 +332,17 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         }),
     }),
 
-    'shack-street': (me: Me): Synced<MarketApi> => {
+    'shack-street': (me: Me): Synced<Required<StreetApi>> => {
       const state = () => {
         const { day, now } = marketNow()
         return market.view(day, saved.marketBefore, me.id, now)
       }
       return {
         state,
+        progress() {
+          marketNow()
+          return street.progressOf(saved.street, me.id)
+        },
         open(side, amount, target) {
           const { day, now } = marketNow()
           club.check(bank, me.id, amount)
@@ -341,7 +352,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         },
         close(id) {
           const { day, now } = marketNow()
-          payTrades([market.close(day, me.id, id, now)])
+          payTrades(day.day, [market.close(day, me.id, id, now)])
           return state()
         },
       }
@@ -357,6 +368,12 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       const best = bank.accounts.find((a) => a.id === playerId)?.records?.[TITLES['nullo-crash']]?.best ?? 0
       const progress = { best, met: Object.keys(met).length, secret }
       return { ...progress, reached: reached(progress) }
+    },
+    /** The same for Shack Street. */
+    streetProgress(playerId: string) {
+      marketNow()
+      const progress = street.progressOf(saved.street, playerId)
+      return { ...progress, reached: streetReached(progress) }
     },
     /** Runs from start to end without waiting for anything, so two calls can never mix. */
     handle(playerId: string, game: string, call: string, args: unknown[]): unknown {

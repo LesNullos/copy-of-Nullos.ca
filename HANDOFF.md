@@ -26,6 +26,8 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 8 | [Your own card count in the binder](#8-your-own-card-count-in-the-binder): a bug fix | Tiny: one line | Nothing |
 | 9 | [Milestones for Nullo Crash](#9-milestones-for-nullo-crash), with a new card of Brand | Small: a few rows in your list of milestones, and their progress on the server | Nullo Crash. Two of them also need the friends in the sky |
 | 10 | [Chad Slots: lights that alternate, and a tile that moves](#10-chad-slots-the-lights-and-the-tile) | Tiny for the lights: one line. Small for the tile: one picture and some CSS | Nothing |
+| 11 | [Milestones for Shack Street](#11-milestones-for-shack-street), with a new card of Peep | Small: a few rows in your list of milestones, and one small file on the server | Shack Street |
+| 12 | [A menu count with two digits](#12-a-menu-count-with-two-digits): a bug fix | Tiny: one class | Nothing |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
   calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Plinko is the easiest game to test it with.
@@ -44,7 +46,7 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 
 | File in `public/` | What was changed | Part |
 |---|---|---|
-| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, and the milestones and card of Nullo Crash | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash) |
+| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, the milestones and cards of Nullo Crash and Shack Street, and the count on the menu button | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [12](#12-a-menu-count-with-two-digits) |
 | `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, the simpler tiles, and what moves on Chad Slots | [2](#how-to-add-them), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/BaccaratPage-aOpFUXmA.js` | The white Z's next to Karl's portrait are gone | [4](#4-karls-face-on-the-games-tab) |
 | `assets/BaccaratLogo-6rtP0wR_.css` | The Z's in the name of Sleepy Karl Baccarat | [4](#4-karls-face-on-the-games-tab) |
@@ -52,8 +54,9 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 | `images/games/slots-reel.webp` (new) | The symbols that roll on the tile | [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/GamesPage-DBsTm_UL.css` | Karl's photo, the simpler tiles, and what moves on Chad Slots | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
-| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the name of Nullo Crash above its secret mission | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash) |
+| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the names of Nullo Crash and Shack Street above their secret missions | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street) |
 | `images/cards/alt/brand-crash.webp`, `brand-crash-bg.webp` (new) | Brand's commemorative card | [9](#9-milestones-for-nullo-crash) |
+| `images/cards/alt/peep-street.webp`, `peep-street-bg.webp` (new) | Peep's commemorative card | [11](#11-milestones-for-shack-street) |
 | `assets/AdminPage-DOsPAWTE.js` | No password | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `assets/VoteSteps-DfftCF9F.js` | E-transfer email and password taken out | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `site-options.js` (new) | What the menu hides, and the list of new games | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
@@ -136,7 +139,7 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 
 | 2a. Plinko | 2b. Blow the Shack | 2c. Nullo Crash | 2d. Shack Street |
 |---|---|---|---|
-| <img src="screenshots/plinko.webp" width="200" alt="Balls falling down the Plinko board"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="Peep's face on a rising stock price, and a big button to sell"> |
+| <img src="screenshots/plinko.webp" width="200" alt="Balls falling down the Plinko board"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="A bull on a rising stock price, and a big button to sell"> |
 | Drop balls down the pegs, up to 12 at once. The edges pay 30x. | 5 reels, free spins, and a bonus you can buy. Up to 500x. | Everyone is on the same flight. Bail out before Brand's rocket blows up. | Everyone trades the same stock. A new day every minute. |
 | [README](games/plinko/README.md) | [README](games/blow-the-shack/README.md) | [This site's own version](#nullo-crash-with-brand) | [This site's own look](#shack-street-with-peep) |
 
@@ -289,7 +292,7 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
    `friends` are the 3 card photos listed as `SPA` in `new-games/main.ts`. To put other people in the spa, change them and `BATHERS` in `scene.ts`.
    Leave out `milestones` if you don't take [change 9](#9-milestones-for-nullo-crash): the game then never mentions them.
    `crew` has the photo of each friend in the sky, by id: `CREW` in `new-games/main.ts`. Who comes when is `FRIENDS` in `rules.ts`, and what they fly in is `friends.ts`.
-5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/`.
+5. Add the route, and a tile with `nullo-crash-moving.webp` and `nullo-crash.webp` from `public/new-games/` (Brand on the Moon, drawn by `showcase.ts`, which the game doesn't use).
 6. Run the type check and the tests. This was tried in an empty project, with the launch code taken out, with and without `air.ts`: no type errors, and all its tests pass.
 
 | File | What it is | On the real site |
@@ -327,34 +330,67 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 
 ### Shack Street, with Peep
 
-**For the real site.** The rules, the odds, the 3% fee and the server are those of [games/shack-street/](games/shack-street/README.md), not changed. Only the screen is new.
+**For the real site.** The rules, the odds, the 3% fee and the server are those of [games/shack-street/](games/shack-street/README.md), not changed. New are the screen, the names and headlines of the stocks, and, if you want them, the [milestones](#11-milestones-for-shack-street).
 
 | Holding | Peep yells | Sold |
 |---|---|---|
-| <img src="screenshots/shack-street.webp" width="180" alt="A rising price with Peep's face on its tip, and a big button to sell"> | <img src="screenshots/shack-street-2-yell.webp" width="180" alt="Peep with a megaphone, yelling BK, sell this shit"> | <img src="screenshots/shack-street-3-sold.webp" width="180" alt="Confetti and coins after a sale"> |
+| <img src="screenshots/shack-street.webp" width="180" alt="A rising price with a bull on its tip, and a big button to sell"> | <img src="screenshots/shack-street-2-yell.webp" width="180" alt="Peep with a megaphone, yelling BK, sell this shit"> | <img src="screenshots/shack-street-3-sold.webp" width="180" alt="Confetti and coins after a sale"> |
 
+- **Each stock has its own place** behind the chart (`places.ts`). It's quiet at first, gets livelier while you win, and has one big moment when you break through a gold line. It only follows what already happened,
+  so it gives no hint about the price.
+
+  | Stock | Place | While you win | At a gold line |
+  |---|---|---|---|
+  | PEEP | An airport at dusk. Its board says "on time" or "delayed" | Searchlights and more planes | Three jets with coloured smoke |
+  | PINT | A brewery, with a pint that fills up with the price | More bubbles, a brighter neon sign | Two mugs say cheers |
+  | ROO | A kangaroo race, with a full stand | Confetti and cameras | A golden kangaroo jumps over everyone |
+  | WOLF | A demolition site, with a wolf who blows when the price falls | The Moon turns gold | The brick house falls down, then it's built again |
+  | SHAK | The Shack, for sale by the river | Northern lights, and "Sold!" from +25% | Fireworks |
+  | GOON | A neon city made of candles, with a coin that turns, a blockchain around it, and a whale | Rays of light and diamonds | The coin spins, with rockets and diamonds |
+
+- **GOON is now a cryptocurrency,** "Goon Coin". Each stock also has its own headlines (`market.ts`). The order of the days doesn't change. For a new stock, add it to `STOCKS` in `rules.ts`, and to both files.
+
+  <img src="screenshots/shack-street-4-places.webp" width="760" alt="The six places: an airport, a brewery, a racetrack, a demolition site, the Shack and a neon grid">
+- **The picture on the Games page** is its own drawing: a street of shacks, with the Shack as its stock exchange, prices running by, the bull against the bear, and Peep yelling. Just copy `shack-street.webp` and
+  `shack-street-moving.webp`. `showcase.ts` is what drew them: the game doesn't use it, so you only need it to change the picture.
 - **Like the other games:** the chart fills the screen on phones, with the same three boxes, panel and buttons as Nullo Crash.
-- **Peep's face rides the price.** Your return is above it, and the line is green when you'd make a profit after the fee, and red when not.
+- **A bull rides the price while it climbs, and a bear while it falls** (`animals.ts`). They turn around only after a move of 2% in about 2 seconds, so they don't flicker, and they only show what already happened.
+  Your return is above them, and the line is green when you'd make a profit after the fee, and red when not.
 - **Gold lines to break through** at +25%, +50%, double, triple and 5 times. Each has a chord, a shake and a word, and the Sell button gets hotter. After a sale, coins fly to your balance.
   If the price then drops 8% or more, it says "Good call!". It never says what you missed.
 - **Your run:** you can trade several times in one day of the market, one trade at a time. "Your run +12 · 2 trades" is what they made or lost together, the open one included, until the closing bell.
   On the chart, each closed trade shows its own result.
-- **Peep yells "BK, sell this shit!"** about once in three times that you short (`YELL_ODDS` in `peep.ts`). It's luck, and says nothing about the price: keep it that way, or players will read it as a tip.
-- **His mouth is a drawing** on top of his photo, with a shape for each syllable (`MOUTHS` in `peep.ts`). The photo isn't changed. Keep it a cartoon, never a mouth that looks real.
-- With `prefers-reduced-motion`, nothing shakes or flies, and Peep appears without moving.
+- **Peep yells "BK, buy this!" when you buy and "BK, sell this shit!" when you short,** about once in three times (`YELL_ODDS` in `peep.ts`). It's luck, and says nothing about the price: keep it that way, or players will read it as a tip.
+- **His mouth is a drawing** on top of his photo, with a shape for each syllable (`CALLS` in `peep.ts`, with the words and the voice). The photo isn't changed. Keep it a cartoon, never a mouth that looks real.
+- With `prefers-reduced-motion`, nothing shakes or flies, the places stand still, and Peep appears without moving.
 
 **To bring it over**
 
 1. Copy `games/shared/`, unless it's already there, and `games/shack-street/` next to it. Then copy everything in `new-games/shack-street/` into that `shack-street/`, over the old page and `scene.ts`.
 2. In those files, change the imports from `'../../games/shared/…'` to `'../shared/…'`, and from `'../../games/shack-street/…'` to `'./…'`.
-3. Write the 3 server calls as in the [README](games/shack-street/README.md).
-4. Show `<ShackStreetPage :api="…" :peep="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is `public/new-games/shack-street-peep.webp`. For another photo, move the mouth in `PeepCall.vue`
-   and the cut of the face in `dress`, in `scene.ts`. Without a photo, the game works, and only the megaphone shows.
+3. Write the 3 server calls as in the [README](games/shack-street/README.md). A fourth one, `progress`, is only for [change 11](#11-milestones-for-shack-street): without it, the game never mentions milestones.
+4. Show `<ShackStreetPage :api="…" :peep="photo" :shack="drawing" :card="card" @feel="yourHaptics" />`, with your top bar in the `header` slot. `photo` is `public/new-games/shack-street-peep.webp`, and `drawing` is `shack-street-shack.webp`, next to it. `card` is only for change 11: `public/images/cards/alt/peep-street.webp`. For another photo, move the mouth in `PeepCall.vue`. Without a photo, the game works, and only the megaphone shows.
 5. Add the route, and a tile with `shack-street-moving.webp` and `shack-street.webp`.
 
 This was tried in an empty project: no type errors, and its tests pass.
 
-**Done when** two phones see the same price, a short sometimes makes Peep yell with his mouth moving, he never covers the button to close, and everything fits on a phone 320 pixels wide.
+| File in `new-games/shack-street/` | What it does | On the real site |
+|---|---|---|
+| `ShackStreetPage.vue` | The whole page | Copy it over the old one |
+| `scene.ts` | The chart and everything that moves. Plain canvas, no library | Copy it over the old one |
+| `places.ts` | The place of each stock | Copy as is |
+| `market.ts`, `market.test.ts` | The names and headlines, and a test that every stock has a name, a place and headlines | Copy as is. They replace `news.ts` |
+| `animals.ts` | The bull and the bear | Copy as is |
+| `peep.ts`, `PeepCall.vue` | What Peep yells, how often, his voice, and his drawn mouth | Copy as is |
+| `goals.ts` | The gold lines | Copy as is |
+| `api.ts` | The type of the server calls: the 3 of the game, plus `progress` | Copy as is |
+| `milestones.ts`, `MilestoneSheet.vue` | The [milestones](#11-milestones-for-shack-street), and their list in the game | Copy as is, also without change 11: the page needs them to compile |
+| `record.ts` | What each player did, for the milestones. Server only: never import it in a page | Only with change 11 |
+| `StatBoxes.vue`, `StatIcon.vue` | The three boxes and their icons | Use your own `GoonCoin` and lucide icons in `StatIcon.vue` |
+| `backdrop.ts` | Gives Safari's bars the colour of the sky | Copy as is |
+| `showcase.ts` | Drew the tile and Peep's card | Leave it out, unless you want to change those pictures |
+
+**Done when** two phones see the same price, each stock has its own place, a trade sometimes makes Peep yell with his mouth moving, he never covers the button to close, and everything fits on a phone 320 pixels wide.
 
 ## 3. Split the G, where you drink the pint
 
@@ -702,6 +738,63 @@ Left: before. Right: after. The list of lights is 13 on the arch, then a left an
 
 **Done when** the lights alternate on both sides, in the game and on the tile, and on the tile the lights sit exactly on those of the picture, in Safari too.
 
+## 11. Milestones for Shack Street
+
+| In the game | In the binder |
+|---|---|
+| <img src="screenshots/shack-street-5-milestones.webp" width="200" alt="The milestones of Shack Street, each with a bar"> | <img src="screenshots/shack-street-6-binder.webp" width="200" alt="The Shack Street part of the milestones in the binder"> |
+
+**For the real site.** The same as [change 9](#9-milestones-for-nullo-crash), for Shack Street: a free Shack Pack for each. The group is `street`, `Shack Street`, in `bg-yellowy`.
+
+| Id | Title | Reached by | Tier |
+|---|---|---|---|
+| `street-gain-25` | Stonks | selling at +25% or better: about 1 trade in 2, if you wait for it | uncommon |
+| `street-gain-50` | Bull Run | +50%: 1 in 3 | uncommon |
+| `street-short-25` | Bear Hug | 25% or more on a short | rare |
+| `street-stocks-6` | Portfolio | making money on all 6 stocks. A new stock comes every minute | rare |
+| `street-gain-100` | Diamond Hands | doubling: 1 in 6 | rare |
+| `street-bell-5` | Closing Bell | winning 5 trades held until the bell | epic |
+| `street-row-7` | BK Listened | 7 wins in a row: about 45 trades with "Auto +10%" | epic |
+| `street-gain-200` | Wolf of Shack Street | tripling: 1 in 23 | lore |
+| `street-profit-5000` | Shack Tycoon | 5000 coins of profit from winning trades. Losses don't count against it | gooner |
+| `street-card` | Peep Card | all of the above. It also gives the commemorative card `peep-street` | crown |
+
+**The secret mission,** `secret-street`, "Paper Hands": sell a buy at a loss, then see the price double before the bell. 500 Goon Coins and a profile picture, like the others.
+
+**In the game,** the "best trade" box opens the list, a yellow card says when you reach one (never while you hold a trade), and the closing bell shows the one you're closest to.
+
+**To bring it over**
+
+1. Add the group, the rows and the secret mission to your lists. They're in `new-games/shack-street/milestones.ts`, with the same texts as here.
+2. Add the card to your special cards: `{ id: 'peep-street', title: 'Wall Street', year: 2025, player: 'peep', pack: 'games' }`, with `images/cards/alt/peep-street.webp` and `peep-street-bg.webp` from `public/`. It has no sound and no
+   moving picture yet.
+3. On the server, keep what `record.ts` counts for each player, for good. Call `count(records, day, trade)` once for every trade you pay, and `over(records, day)` once a day is over. See `payTrades` and `marketNow` in `new-games/server.ts`.
+4. Add a call `progress`, which gives `progressOf(records, player)` to the page. Without it, the game never mentions milestones.
+5. Add `streetAll: { gain, short, stocks, bell, row, profit }` to the player's collection, next to `crashAll`. `street-<name>-<n>` compares that number with `n`.
+6. When someone collects one, **the server checks it again** with `reached(progress)`, and gives it once.
+7. Put `secret-street` in the player's `secrets` and pay the 500 coins, once, when `over` finds it. Never tell a player before the day is over, because it would give the price away.
+
+**Done when**
+
+- [ ] Selling at +60% reaches Stonks and Bull Run, and nothing else.
+- [ ] A trade that gives back exactly what was put in, or less, ends the row of wins.
+- [ ] A milestone can't be collected before it's reached, or twice.
+
+On this copy, collecting only works with `npm run dev`, and is forgotten when the server restarts. The 500 coins aren't paid here.
+
+## 12. A menu count with two digits
+
+**For the real site.** The count of milestones on the menu button was a fixed circle, so "14" touched its border. Now it gets wider when it needs to, and one digit is still round.
+
+<img src="screenshots/menu-count.webp" width="220" alt="Before: 14 touches the border. After: 14 has room on both sides">
+
+Top: before. Bottom: after. In the bar at the top of the site:
+
+```diff
+- absolute -top-2 -right-2 flex size-5 items-center …
++ absolute -top-2 -right-2 flex h-5 min-w-5 px-1 items-center …
+```
+
 ## Decide first
 
 Questions for the owner of the site:
@@ -718,7 +811,7 @@ Questions for the owner of the site:
    Shack Street (change 2d) has Peep's photo, with a drawn mouth, yelling "BK, sell this shit!". Are Peep and BK fine with it, and with the swear word on the site?
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 7. **The Games page without prices and limits** (change 6)**.** You only see what a game costs, and how many runs are left, once you open it. Is that fine? If not, keep the runs left on BK Bird.
-8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card?
+8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card? The same goes for Shack Street (change 11): up to 10 more packs, 500 coins, and a card with Peep's photo.
 
 ## Check for yourself
 

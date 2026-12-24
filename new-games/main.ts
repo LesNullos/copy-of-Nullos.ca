@@ -32,6 +32,8 @@ const CREW = Object.fromEntries(
 
 /** Peep on Shack Street, cut out of a photo. */
 const PEEP = '/new-games/shack-street-peep.webp'
+/** The Shack as drawn for Nullo Crash, behind SHAK. */
+const SHACK = '/new-games/shack-street-shack.webp'
 
 /** Sends every call of a game's `api` to the server. */
 function connect<Api extends object>(game: string): Api {
@@ -75,7 +77,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createClub(club))
   app.mount(el)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useClub } from '../../games/shared/club'
 import BetPicker from '../../games/shared/BetPicker.vue'
 import ConfettiLayer from '../../games/shared/ConfettiLayer.vue'
@@ -9,11 +9,15 @@ import GameError from '../../games/shared/GameError.vue'
 import ClubSide from '../../games/shared/ClubSide.vue'
 import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
-import { game, type MarketApi, type MarketState, type Trade } from '../../games/shack-street/game'
-import { headline } from '../../games/shack-street/news'
-import { BETS, FEE, OPEN_MS, RUSH_TICKS, START_PRICE, stockOf, TARGETS, TICK_MS, TICKS, valueOf, worthOf, type Side } from '../../games/shack-street/rules'
+import { game, type MarketState, type Trade } from '../../games/shack-street/game'
+import { BETS, FEE, OPEN_MS, RUSH_TICKS, START_PRICE, TARGETS, TICK_MS, TICKS, valueOf, worthOf, type Side } from '../../games/shack-street/rules'
 import { backdrop } from './backdrop'
+import type { StreetApi } from './api'
 import { GOALS, priceFor } from './goals'
+import { headline, nameOf, tickerOf } from './market'
+import { have, LAST, MILESTONES, reached, SECRET, type Progress } from './milestones'
+import MilestoneSheet from './MilestoneSheet.vue'
+import { PLACES } from './places'
 import { CALL_MS, honk, YELL_ODDS } from './peep'
 import PeepCall from './PeepCall.vue'
 import { createScene } from './scene'
@@ -26,7 +30,7 @@ const HOW_TO = [
   'A short ends by itself if the price climbs 50%.',
   'Rush hour is twice as wild, then the bell closes everything.',
 ]
-const props = defineProps<{ api: MarketApi; /** Peep's cut-out photo: a square, his head at the top. Without it, he's only a megaphone. */ peep?: string }>()
+const props = defineProps<{ api: StreetApi; /** Peep's cut-out photo: a square, his head at the top. Without it, he's only a megaphone. */ peep?: string; /** The drawing of the Shack, behind SHAK. Without it, there are only trees and the river. */ shack?: string; /** Peep's commemorative card, for the end of the milestones. */ card?: string }>()
 /** For the site's own haptics. */
 const emit = defineEmits<{ feel: [kind: 'light' | 'success' | 'error'] }>()
 
@@ -66,6 +70,11 @@ const headers = ref(0)
 /** Peep is yelling. */
 const yell = ref(0)
 const canvas = ref<HTMLCanvasElement>()
+/** Undefined if the server has no milestones. */
+const progress = ref<Progress>()
+const goalsOpen = ref(false)
+/** The milestone that was just reached. */
+const prize = ref<{ key: number; over: string; title: string; text: string }>()
 const confetti = ref<InstanceType<typeof ConfettiLayer>>()
 
 const club = useClub()
@@ -83,6 +92,7 @@ let tick = 0
 let passed = 0
 let yellTimer = 0
 let yells = 0
+let yellSide: Side = 'down'
 /** My last good sale, to look back at a moment later. */
 let sale: { at: number; price: number; side: Side; day: number } | undefined
 /** Slower phones get a coarser picture instead of a slower one. */
@@ -90,6 +100,9 @@ let quality = 2
 let pace = 16
 let undress: (() => void) | undefined
 let deepest = 1
+/** Milestones reached since you came in, waiting for a quiet moment. */
+let prizes: string[] = []
+let prizeTimer = 0
 let nextBeat = 0
 let calls = 0
 let calloutTimer = 0
@@ -127,7 +140,7 @@ const run = computed(() => {
 const best = computed(() => club?.records[game.title]?.text ?? '')
 const place = computed(() => (club?.data?.week.findIndex((x) => x.mine) ?? -1) + 1)
 const change = computed(() => Math.round((newest.value / START_PRICE - 1) * 100))
-const stock = computed(() => stockOf(data.value?.day ?? 0))
+const stock = computed(() => ({ ticker: tickerOf(data.value?.day ?? 0), name: nameOf(data.value?.day ?? 0) }))
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n))
 
 /** Everyone in the market: open trades first, then those that just closed. */
@@ -153,17 +166,60 @@ const ranking = computed(() => {
   return rows.filter((row) => row.place <= 3 || row.mine)
 })
 
+const goalsDone = computed(() => progress.value && MILESTONES.filter((goal) => have(goal, progress.value!) >= goal.need).length)
+/** The one you're closest to, for the break between two days. */
+const nextGoal = computed(() => {
+  const mine = progress.value
+  if (!mine) return
+  const part = (goal: (typeof MILESTONES)[number]) => have(goal, mine) / goal.need
+  return MILESTONES.filter((goal) => part(goal) < 1)
+    .map((goal) => ({ title: goal.title, detail: goal.detail, part: part(goal) }))
+    .sort((a, b) => b.part - a.part)[0]
+})
+async function count() {
+  const all = (p: Progress) => [...reached(p), ...(p.secret ? [SECRET.id] : [])]
+  try {
+    const now = await props.api.progress?.()
+    if (!now) return
+    if (progress.value) {
+      const before = all(progress.value)
+      prizes.push(...all(now).filter((id) => !before.includes(id) && !prizes.includes(id)))
+    }
+    progress.value = now
+  } catch {
+    // The next trade asks again
+  }
+}
+function givePrize() {
+  // Between trades, and once the sale had its moment
+  if (!prizes.length || prize.value || callout.value || yell.value || holding.value || goalsOpen.value || clubOpen.value) return
+  const found = [...MILESTONES, LAST].filter((goal) => prizes.includes(goal.id))
+  const key = ++calls
+  if (found.length > 1) prize.value = { key, over: `${found.length} milestones!`, title: found.at(-1)!.title, text: `Also ${found.slice(0, -1).map((goal) => goal.title).join(', ')}. ${found.length} free Shack Packs wait in your binder` }
+  else if (found[0]) prize.value = { key, over: 'Milestone!', title: found[0].title, text: found[0].id === LAST.id ? 'His card waits in your binder' : 'A free Shack Pack waits in your binder' }
+  else prize.value = { key, over: 'Secret mission!', title: SECRET.title, text: SECRET.detail }
+  // The secret gets its own card, after the others
+  prizes = found.length ? prizes.filter((id) => id === SECRET.id) : []
+  confetti.value?.burst(0.5, 0.42, 220)
+  sound.win(true)
+  ;[523, 659, 784, 1047].forEach((f, i) => sound.tone(f, f, 0.2, 0.09, 'triangle', i * 0.09))
+  emit('feel', 'success')
+  clearTimeout(prizeTimer)
+  prizeTimer = window.setTimeout(() => (prize.value = undefined), found.length > 1 ? 3600 : 2600)
+}
+
 function shout(text: string) {
   callout.value = { key: ++calls, text }
   clearTimeout(calloutTimer)
   calloutTimer = window.setTimeout(() => (callout.value = undefined), 1400)
 }
-/** Now and then, when you short, Peep yells at BK to sell. Pure luck: it says nothing about the price. */
-function peepYells() {
+/** Now and then, Peep yells at BK to do what you just did. Pure luck: it says nothing about the price. */
+function peepYells(side: Side) {
   if (yell.value || Math.random() >= YELL_ODDS) return
   yell.value = ++yells
+  yellSide = side
   callout.value = undefined
-  honk(sound)
+  honk(sound, side)
   emit('feel', 'success')
   clearTimeout(yellTimer)
   yellTimer = window.setTimeout(() => (yell.value = 0), CALL_MS)
@@ -182,6 +238,7 @@ function rest() {
 function closed(trade: Trade) {
   const profit = trade.won! - trade.amount
   void club?.refresh()
+  void count()
   rest()
   sound.hush()
   if (profit > 0) {
@@ -230,6 +287,8 @@ function receive(state: MarketState, sent: number) {
     error.value = ''
     sale = undefined
     scene.reset()
+    // Also how the secret mission is found: only once the day is over
+    if (before) void count()
   }
   data.value = state
 
@@ -318,10 +377,8 @@ async function open(side: Side) {
   if (!holding.value) return
   rest()
   if (side === 'up') sound.tone(300, 900, 0.18, 0.14)
-  else {
-    sound.tone(700, 240, 0.18, 0.14)
-    peepYells()
-  }
+  else sound.tone(700, 240, 0.18, 0.14)
+  peepYells(side)
 }
 function queue(side: Side) {
   sound.unlock()
@@ -335,6 +392,7 @@ function close() {
 }
 
 function advance(now: number, dt: number) {
+  givePrize()
   const d = data.value
   if (!d) return
   ahead += (target - ahead) * (1 - Math.exp(-dt / 400))
@@ -421,6 +479,7 @@ function draw(now: number) {
   const next = trade && GOALS[passed]
   const goalAt = next && priceFor(trade.side, trade.price, next.at)
   scene.draw(c, el.clientWidth, el.clientHeight, ratio, dt, {
+    ticker: stock.value.ticker,
     prices: data.value?.prices ?? [],
     tick,
     price: price.value,
@@ -450,14 +509,25 @@ function onVisibility() {
   } else void load()
 }
 
+/** Safari's bars take the colour of the sky. */
+function dressPage() {
+  undress?.()
+  undress = backdrop(PLACES[stock.value.ticker]!.sky[0])
+}
+watch(() => stock.value.ticker, dressPage)
 onMounted(() => {
-  undress = backdrop('#12082f')
-  if (props.peep) {
+  dressPage()
+  if (props.shack) {
     const picture = new Image()
-    picture.onload = () => scene.dress(picture)
-    picture.src = props.peep
+    picture.onload = () => scene.build(picture)
+    picture.src = props.shack
+  }
+  if (props.peep) {
+    // Ready for his first yell
+    new Image().src = props.peep
   }
   void load()
+  void count()
   frame = requestAnimationFrame(draw)
   timer = window.setInterval(poll, 60)
   document.addEventListener('visibilitychange', onVisibility)
@@ -466,7 +536,7 @@ onBeforeUnmount(() => {
   undress?.()
   cancelAnimationFrame(frame)
   clearInterval(timer)
-  for (const t of [calloutTimer, newsTimer, restTimer, yellTimer]) clearTimeout(t)
+  for (const t of [calloutTimer, newsTimer, restTimer, yellTimer, prizeTimer]) clearTimeout(t)
   document.removeEventListener('visibilitychange', onVisibility)
   sound.close()
 })
@@ -484,14 +554,15 @@ onBeforeUnmount(() => {
       </GameHeader>
       <!-- On a phone, they make room for the chart while you hold -->
       <div ref="boxes" class="transition-opacity duration-300" :class="holding && 'max-lg:pointer-events-none max-lg:opacity-0'">
-        <StatBoxes v-if="club?.data" :coins="club.coins" :best="best" :place="place" :of="club.data.week.length" @club="clubOpen = true" />
+        <StatBoxes v-if="club?.data" :coins="club.coins" :best="best" :place="place" :of="club.data.week.length" :goals="progress && `${goalsDone}/${MILESTONES.length}`" @club="clubOpen = true" @goals="goalsOpen = true" />
       </div>
     </div>
     <ClubSheet v-if="clubOpen && club" :club="club" @close="clubOpen = false" @how-to="howTo" />
+    <MilestoneSheet v-if="goalsOpen && progress" :progress="progress" :card="card" @close="goalsOpen = false" />
     <ClubSide keys="↑ to buy, ↓ to short, Space to close" />
 
     <div ref="box" class="overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black">
-      <canvas ref="canvas" class="absolute inset-0 block h-full w-full" role="img" aria-label="Price chart, with Peep's face on the tip of the line"></canvas>
+      <canvas ref="canvas" class="absolute inset-0 block h-full w-full" role="img" aria-label="Price chart, with a bull on the tip of the line while it climbs, and a bear while it falls"></canvas>
       <div v-if="data" ref="label" class="pointer-events-none absolute inset-x-0 text-center text-white transition-[top] duration-300" :style="{ top: `${textTop}px` }">
         <p class="text-xs font-bold text-white/80 max-lg:[@media(max-height:600px)]:hidden">{{ stock.name }}</p>
         <p data-price class="pt-[0.12em] font-tusker-7600 text-4xl leading-[1.15] tabular-nums [-webkit-text-stroke:6px_#000] [paint-order:stroke_fill] lg:text-6xl">
@@ -527,10 +598,20 @@ onBeforeUnmount(() => {
       </p>
       <!-- Down to just behind the panel, so he comes up from behind it -->
       <div class="pointer-events-none absolute inset-x-0 z-10 overflow-hidden" :style="{ top: `${textTop + 40}px`, bottom: `${Math.max(0, covered - 16)}px` }">
-        <PeepCall v-if="yell" :key="yell" :photo="peep" />
+        <PeepCall v-if="yell" :key="yell" :side="yellSide" :photo="peep" />
+      </div>
+      <div v-if="prize" :key="prize.key" class="pointer-events-none absolute inset-x-3 top-[36%] z-30 flex justify-center" role="status">
+        <div v-pop="prize.key" class="flex w-full max-w-xs items-center gap-3 rounded-2xl border-[3px] border-black bg-yellowy p-3 text-black shadow-cartoon">
+          <span class="flex size-13 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white"><StatIcon name="trophy" class="size-7" /></span>
+          <span class="min-w-0 leading-tight">
+            <b class="block text-xs font-black uppercase">{{ prize.over }}</b>
+            <span class="block pt-[0.15em] font-tusker-7600 text-2xl leading-[1.1] uppercase">{{ prize.title }}</span>
+            <span class="block text-xs font-bold">{{ prize.text }}</span>
+          </span>
+        </div>
       </div>
       <ConfettiLayer ref="confetti" />
-      <div v-if="phase === 'closed' && data && !yell" class="absolute inset-x-3 flex items-center justify-center" :style="{ top: `${textTop + (label?.offsetHeight ?? 70) + 4}px`, bottom: `${covered + 8}px` }">
+      <div v-if="phase === 'closed' && data && !yell && !prize" class="absolute inset-x-3 flex items-center justify-center" :style="{ top: `${textTop + (label?.offsetHeight ?? 70) + 4}px`, bottom: `${covered + 8}px` }">
         <div class="max-h-full w-full max-w-xs overflow-hidden rounded-2xl border-[3px] border-black bg-white p-3 text-center shadow-cartoon">
           <h2 class="pt-[0.12em] font-tusker-7600 text-2xl leading-[1.15] uppercase">Closing bell!</h2>
           <ol class="mt-1 space-y-1">
@@ -540,6 +621,10 @@ onBeforeUnmount(() => {
             </li>
             <li v-if="!ranking.length" class="text-sm font-bold">Nobody traded today.</li>
           </ol>
+          <p v-if="nextGoal" class="mt-2 border-t-2 border-black/10 pt-1.5 text-left text-xs leading-tight font-bold">
+            <b class="font-black">Next: {{ nextGoal.title }}.</b> {{ nextGoal.detail }}
+            <span class="mt-1 block h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true"><span class="block h-full origin-left rounded-full bg-greeny" :style="{ transform: `scaleX(${nextGoal.part})` }"></span></span>
+          </p>
         </div>
       </div>
     </div>

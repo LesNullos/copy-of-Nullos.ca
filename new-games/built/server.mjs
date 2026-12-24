@@ -620,7 +620,7 @@ var GOALS = [
 	crew$1(FRIENDS.length, "gooner", "Full Crew", `Meet all ${FRIENDS.length} friends, Sim on the Moon too`)
 ];
 /** The last one, for whoever has all the others. It gives this card too. */
-var LAST = {
+var LAST$1 = {
 	id: "crash-card",
 	tier: "crown",
 	title: "Brand Card",
@@ -628,7 +628,7 @@ var LAST = {
 	card: "brand-crash"
 };
 /** Hidden until you find it, like the other secret missions: 500 Goon Coins and a profile picture. */
-var SECRET = {
+var SECRET$1 = {
 	id: "secret-crash",
 	title: "Close Call",
 	detail: "Bailed out at 2x or higher, less than a tenth of a second before the bang",
@@ -636,11 +636,11 @@ var SECRET = {
 	ms: 100
 };
 /** Whole steps, for a bar. */
-var have = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+var have$1 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
 /** The ids of everything reached. The server checks this again before it gives anything. */
-function reached(progress) {
-	const done = GOALS.filter((goal) => have(goal, progress) >= goal.need).map((goal) => goal.id);
-	return done.length === GOALS.length ? [...done, LAST.id] : done;
+function reached$1(progress) {
+	const done = GOALS.filter((goal) => have$1(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === GOALS.length ? [...done, LAST$1.id] : done;
 }
 // new-games/nullo-crash/air.ts
 var newAir = () => ({
@@ -687,10 +687,10 @@ function out(air, roundId, playerId, height, now) {
 	};
 }
 /** Call once a flight is over, never before: this looks at when it blew up. */
-function over(air, round) {
+function over$1(air, round) {
 	if (round.crashAt >= 50) return;
 	for (const { playerId, cashedAt } of round.bets) {
-		if (cashedAt === void 0 || cashedAt < SECRET.from || timeTo(round.crashAt) - timeTo(cashedAt) >= SECRET.ms) continue;
+		if (cashedAt === void 0 || cashedAt < SECRET$1.from || timeTo(round.crashAt) - timeTo(cashedAt) >= SECRET$1.ms) continue;
 		const found = air.secret ??= [];
 		if (!found.includes(playerId)) found.push(playerId);
 	}
@@ -932,6 +932,34 @@ var valueOf = (side, opened, price) => side === "up" ? price / opened : 2 - pric
 var worthOf = (side, amount, opened, price) => Math.max(0, Math.floor(amount * valueOf(side, opened, price) * .97 + 1e-9));
 /** Trades the market closes by itself: shorts at their limit, and buys that aren't worth a coin anymore. */
 var isOver = (side, amount, opened, price) => side === "down" ? price / opened >= SHORT_LIMIT : worthOf(side, amount, opened, price) === 0;
+/** The stock of the day. */
+var STOCKS = [
+	{
+		ticker: "PEEP",
+		name: "Peep Airlines"
+	},
+	{
+		ticker: "PINT",
+		name: "Split G Breweries"
+	},
+	{
+		ticker: "ROO",
+		name: "Bongaroo Racing"
+	},
+	{
+		ticker: "WOLF",
+		name: "Huff & Sons Demolition"
+	},
+	{
+		ticker: "SHAK",
+		name: "Shack Real Estate"
+	},
+	{
+		ticker: "GOON",
+		name: "Goon Coin Bank"
+	}
+];
+var stockOf = (day) => STOCKS[day % STOCKS.length];
 // games/shack-street/server.ts
 var dayOf$2 = (now) => Math.floor(now / DAY_MS);
 /**
@@ -1018,6 +1046,95 @@ function view$2(day, before, playerId, now) {
 		prices: day.prices.slice(0, tickAt(day, now) + 1),
 		trades: day.trades.map(show),
 		yesterday: before?.trades.map(show).filter((t) => t.mine) ?? []
+	};
+}
+// new-games/shack-street/milestones.ts
+var goal = (of, need, tier, title, detail) => ({
+	id: `street-${of}-${need}`,
+	tier,
+	title,
+	detail,
+	of,
+	need
+});
+/**
+* How hard they are, for someone who holds on until they get there: about 1 trade in 2 makes 25%, 1 in 3 makes 50%, 1 in 6 doubles, and
+* 1 in 23 triples. 1 in 3 is won at the bell, and 7 wins in a row take about 45 trades with "Auto +10%".
+*/
+var MILESTONES = [
+	goal("gain", 25, "uncommon", "Stonks", "Sell at +25% or better"),
+	goal("gain", 50, "uncommon", "Bull Run", "Sell at +50% or better"),
+	goal("short", 25, "rare", "Bear Hug", "Make 25% or more on a short"),
+	goal("stocks", STOCKS.length, "rare", "Portfolio", `Make money on all ${STOCKS.length} stocks`),
+	goal("gain", 100, "rare", "Diamond Hands", "Double your coins in one trade"),
+	goal("bell", 5, "epic", "Closing Bell", "Win 5 trades that you hold until the bell"),
+	goal("row", 7, "epic", "BK Listened", "Win 7 trades in a row"),
+	goal("gain", 200, "lore", "Wolf of Shack Street", "Triple your coins in one trade"),
+	goal("profit", 5e3, "gooner", "Shack Tycoon", "Make 5000 coins with winning trades")
+];
+/** The last one, for whoever has all the others. It gives this card too. */
+var LAST = {
+	id: "street-card",
+	tier: "crown",
+	title: "Peep Card",
+	detail: "Reach every Shack Street milestone",
+	card: "peep-street"
+};
+/** Hidden until you find it, like the other secret missions: 500 Goon Coins and a profile picture. */
+var SECRET = {
+	id: "secret-street",
+	title: "Paper Hands",
+	detail: "Sold at a loss, then the price doubled before the bell",
+	times: 2
+};
+/** Whole steps, for a bar. */
+var have = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+/** The ids of everything reached. The server checks this again before it gives anything. */
+function reached(progress) {
+	const done = MILESTONES.filter((goal) => have(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === MILESTONES.length ? [...done, LAST.id] : done;
+}
+// new-games/shack-street/market.ts
+var tickerOf = (day) => stockOf(day).ticker;
+// new-games/shack-street/record.ts
+var fresh = () => ({
+	gain: 0,
+	short: 0,
+	tickers: [],
+	bell: 0,
+	row: 0,
+	streak: 0,
+	profit: 0,
+	secret: false
+});
+/** Call once for every trade, when it's paid. */
+function count(records, day, { playerId, side, amount, won = 0, closedAt }) {
+	const mine = records[playerId] ??= fresh();
+	const profit = won - amount;
+	if (profit <= 0) {
+		mine.streak = 0;
+		return;
+	}
+	const gain = Math.floor(profit * 100 / amount);
+	mine.gain = Math.max(mine.gain, gain);
+	if (side === "down") mine.short = Math.max(mine.short, gain);
+	if (!mine.tickers.includes(tickerOf(day))) mine.tickers.push(tickerOf(day));
+	if (closedAt === 100) mine.bell++;
+	mine.row = Math.max(mine.row, ++mine.streak);
+	mine.profit += profit;
+}
+/** Call once a day is over, never before: this looks at what the price did after each sale. */
+function over(records, day) {
+	for (const { playerId, side, amount, won = 0, closedAt = 100, closedPrice = 0, forced } of day.trades) {
+		if (forced || side !== "up" || won >= amount || closedPrice <= 0) continue;
+		if (Math.max(0, ...day.prices.slice(closedAt + 1)) >= closedPrice * SECRET.times) (records[playerId] ??= fresh()).secret = true;
+	}
+}
+function progressOf(records, playerId) {
+	const { streak: _, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh();
+	return {
+		...mine,
+		stocks: mine.tickers.length
 	};
 }
 // games/shared/club.ts
@@ -1592,6 +1709,7 @@ function load(file, now) {
 		pints: [],
 		paidBets: [],
 		air: newAir(),
+		street: {},
 		drops: [],
 		spins: []
 	};
@@ -1706,7 +1824,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		payBets(last, now);
 		if (round.id !== last?.id) {
 			saved.paidBets = [];
-			if (last) over(saved.air, last);
+			if (last) over$1(saved.air, last);
 		}
 		saved.round = round;
 		open$1(saved.air, round, weekOf(now));
@@ -1715,8 +1833,10 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			now
 		};
 	}
-	function payTrades(trades) {
-		for (const { playerId, amount, won = 0 } of trades) {
+	function payTrades(day, trades) {
+		for (const trade of trades) {
+			const { playerId, amount, won = 0 } = trade;
+			count(saved.street, day, trade);
 			pay(bank, playerId, won);
 			const text = `+${Math.round((won / amount - 1) * 100)}%`;
 			recordBet(bank, playerId, "Shack Street", amount, won, text);
@@ -1728,7 +1848,8 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		const now = clock();
 		const today = dayOf$2(now);
 		if (saved.market && saved.market.day !== today) {
-			payTrades(settle(saved.market, now));
+			payTrades(saved.market.day, settle(saved.market, now));
+			over(saved.street, saved.market);
 			saved.marketBefore = saved.market;
 			saved.market = void 0;
 		}
@@ -1737,7 +1858,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			prices: drawPrices(random),
 			trades: []
 		};
-		payTrades(settle(day, now));
+		payTrades(today, settle(day, now));
 		return {
 			day,
 			now
@@ -1870,6 +1991,10 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			};
 			return {
 				state,
+				progress() {
+					marketNow();
+					return progressOf(saved.street, me.id);
+				},
 				open(side, amount, target) {
 					const { day, now } = marketNow();
 					check(bank, me.id, amount);
@@ -1879,7 +2004,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				},
 				close(id) {
 					const { day, now } = marketNow();
-					payTrades([close(day, me.id, id, now)]);
+					payTrades(day.day, [close(day, me.id, id, now)]);
 					return state();
 				}
 			};
@@ -1896,6 +2021,15 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				met: Object.keys(met).length,
 				secret
 			};
+			return {
+				...progress,
+				reached: reached$1(progress)
+			};
+		},
+		/** The same for Shack Street. */
+		streetProgress(playerId) {
+			marketNow();
+			const progress = progressOf(saved.street, playerId);
 			return {
 				...progress,
 				reached: reached(progress)

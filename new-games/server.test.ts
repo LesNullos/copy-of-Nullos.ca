@@ -8,6 +8,8 @@ import { GOALS, LAST, SECRET } from './nullo-crash/goals'
 import { BET_MS, comes, FRIENDS, PARTY_MS, timeTo } from './nullo-crash/rules'
 import type { Drop } from '../games/plinko/game'
 import type { MarketState } from '../games/shack-street/game'
+import { LAST as STREET_LAST, MILESTONES, SECRET as STREET_SECRET } from './shack-street/milestones'
+import * as street from './shack-street/record'
 import type { ClubState } from '../games/shared/club'
 import type { DayView } from './split-the-g/game'
 import { createGames } from './server'
@@ -271,7 +273,7 @@ test("crash: the site's own list has the same milestones", () => {
 
 test('while testing, a milestone is only collected once it is reached, and once', async () => {
   const claim = (milestone: unknown, reached: string[]) =>
-    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ best: 0, met: 0, secret: false, reached }), async () => ({ action: 'claim', milestone }))
+    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ crash: { best: 0, met: 0, secret: false, reached }, street: { reached: [] } }), async () => ({ action: 'claim', milestone }))
   expect(await claim('crash-5', ['crash-2'])).toHaveProperty('refused')
   expect((await claim('crash-2', ['crash-2'])).collection).toMatchObject({ packs: 4, claimed: expect.arrayContaining(['crash-2']) })
   expect(await claim('crash-2', ['crash-2'])).toHaveProperty('refused')
@@ -471,4 +473,58 @@ test('every game adds to the jackpot, once per play', () => {
   ann('split-the-g', 'finish', id, gulp)
   ann('split-the-g', 'finish', id, gulp)
   expect(added()).toBe(10)
+})
+
+/** Trades of ann, one a day from day 0. `at` is when it closed. */
+const trade = (won: number, more = {}) => ({ id: 1, playerId: 'ann', name: 'Ann', side: 'up' as const, amount: 100, price: 100, openedAt: 1, closedAt: 50, closedPrice: 100, won, ...more })
+test('street: milestones count what came back after the fee, for good', () => {
+  const all: street.Records = {}
+  const mine = () => street.progressOf(all, 'ann')
+  street.count(all, 0, trade(124))
+  expect(mine()).toMatchObject({ gain: 24, short: 0, stocks: 1, row: 1, profit: 24 })
+  street.count(all, 6, trade(130, { side: 'down' }))
+  // The same stock again, six days later
+  expect(mine()).toMatchObject({ gain: 30, short: 30, stocks: 1, row: 2, profit: 54, bell: 0 })
+  street.count(all, 1, trade(60))
+  street.count(all, 1, trade(100))
+  street.count(all, 2, trade(101, { closedAt: 100 }))
+  expect(mine()).toMatchObject({ gain: 30, stocks: 2, row: 2, profit: 55, bell: 1 })
+  expect(street.progressOf(all, 'bob')).toMatchObject({ gain: 0, profit: 0, tickers: [] })
+})
+
+test('street: the secret mission is a sale at a loss, before the price doubles', () => {
+  const found = (prices: number[], more = {}) => {
+    const all: street.Records = {}
+    street.over(all, { day: 0, prices, trades: [trade(70, { closedAt: 2, closedPrice: 80, ...more })] })
+    return street.progressOf(all, 'ann').secret
+  }
+  expect(found([100, 90, 80, 120, 160])).toBe(true)
+  expect(found([100, 90, 80, 120, 159])).toBe(false)
+  // It was that high before the sale, not after
+  expect(found([100, 170, 80, 90, 90])).toBe(false)
+  expect(found([100, 90, 80, 120, 160], { won: 100 })).toBe(false)
+  expect(found([100, 90, 80, 120, 160], { side: 'down' })).toBe(false)
+  expect(found([100, 90, 80, 120, 160], { forced: true })).toBe(false)
+})
+
+test('street: a paid trade counts once, and is still there the next day', () => {
+  const { ann, games, time } = setup(() => 0)
+  time.now = Math.ceil(NOON / 60_000) * 60_000 + 1000
+  ann('shack-street', 'open', 'up', 100)
+  time.now += 10_000
+  const { trades } = ann<MarketState>('shack-street', 'state')
+  ann('shack-street', 'close', trades[0]!.id)
+  const { profit, reached } = games.streetProgress('ann')
+  expect(profit).toBeGreaterThan(0)
+  expect(reached).toContain('street-gain-25')
+  time.now += 60_000
+  ann('shack-street', 'state')
+  expect(ann('shack-street', 'progress')).toMatchObject({ profit, row: 1 })
+  expect(games.streetProgress('bob').reached).toEqual([])
+})
+
+test("street: the site's own list has the same milestones", () => {
+  const site = readFileSync('public/assets/index-BoLM1i0I.js', 'utf8')
+  for (const { id, tier, title, detail } of [...MILESTONES, STREET_LAST]) expect(site).toContain(`{id:\`${id}\`,tier:\`${tier}\`,group:\`street\`,title:\`${title}\`,detail:\`${detail}\``)
+  expect(site).toContain(`{id:\`${STREET_SECRET.id}\`,game:\`street\`,title:\`${STREET_SECRET.title}\`,detail:\`${STREET_SECRET.detail}\``)
 })

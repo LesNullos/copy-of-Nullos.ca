@@ -1,9 +1,13 @@
+import { drawPlace, lettersKey, PLACES } from './places'
+import { createAnimals, type Animal } from './animals'
 import type { Trade } from '../../games/shack-street/game'
 import { SHORT_LIMIT, TICKS } from '../../games/shack-street/rules'
 
 type C = CanvasRenderingContext2D
 
 export interface MarketView {
+  /** Which stock: each has its own place behind the chart. */
+  ticker: string
   prices: number[]
   /** The tip of the line, sliding between prices. */
   tick: number
@@ -54,11 +58,27 @@ function text(c: C, words: string, x: number, y: number, size: number, color = '
   c.fillText(words, x, y)
 }
 
+function glow(c: C, x: number, y: number, r: number, color: string) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r)
+  g.addColorStop(0.3, `rgba(${color},.55)`)
+  g.addColorStop(1, `rgba(${color},0)`)
+  c.fillStyle = g
+  c.fillRect(x - r, y - r, r * 2, r * 2)
+}
+
 export function createScene(calm: boolean) {
   let low = 80
   let high = 125
   let city: HTMLCanvasElement | undefined
-  let head: HTMLCanvasElement | undefined
+  let cityKey = ''
+  let gone: HTMLCanvasElement | undefined
+  let ghost = 0
+  let shack: HTMLImageElement | undefined
+  const animal = createAnimals()
+  let shown: Animal = 'bull'
+  let wanted: Animal = 'bull'
+  /** From 1 to 0 while one turns into the other. */
+  let turn = 0
   let bits: Bit[] = []
   let tip = { x: 0, y: 0 }
   /** From 1 to 0, after breaking through a gold line. */
@@ -66,48 +86,27 @@ export function createScene(calm: boolean) {
   let hitColor = GOLD
   let heat = 0
   let lean = 0
+  /** For the place behind the chart: its own clock, how well it goes, and the seconds since a gold line. */
+  let flow = 0
+  let glad = 0
+  let party = 9
 
-  /** The skyline never moves, so it's drawn once per size. */
-  function backdrop(w: number, h: number, floor: number, ratio: number) {
-    const width = Math.round(w * ratio)
-    const height = Math.round(h * ratio)
-    if (city?.width === width && city.height === height && city.dataset.floor === String(Math.round(floor))) return city
+  /** What stands still behind the chart, drawn once per size and per stock. */
+  function backdrop(ticker: string, w: number, h: number, floor: number, k: number, ratio: number) {
+    const key = [ticker, w, h, Math.round(floor), ratio, !!shack, lettersKey()].join()
+    if (city && cityKey === key) return city
+    // Another day, another place: the last one fades away
+    if (city && !cityKey.startsWith(`${ticker},`)) {
+      gone = city
+      ghost = calm ? 0 : 1
+    }
+    cityKey = key
     city = document.createElement('canvas')
-    city.width = width
-    city.height = height
-    city.dataset.floor = String(Math.round(floor))
+    city.width = Math.round(w * ratio)
+    city.height = Math.round(h * ratio)
     const c = city.getContext('2d')!
     c.scale(ratio, ratio)
-    const sky = c.createLinearGradient(0, 0, 0, floor)
-    sky.addColorStop(0, '#12082f')
-    sky.addColorStop(0.55, '#2d1560')
-    sky.addColorStop(1, '#8a3478')
-    c.fillStyle = sky
-    c.fillRect(0, 0, w, h)
-    const random = (i: number) => Math.abs((Math.sin(i * 91.7 + 3.1) * 24634.6345) % 1)
-    c.fillStyle = '#fff'
-    for (let i = 0; i < 60; i++) {
-      c.globalAlpha = 0.15 + random(i + 90) * 0.5
-      c.fillRect(random(i) * w, random(i + 40) * floor * 0.5, 1.6, 1.6)
-    }
-    c.globalAlpha = 1
-    // Flat and close in colour, so the line stands out
-    for (const [layer, color, light] of [[0, '#3a1a68', '#ffffff10'], [1, '#1d0d42', '#ffd98a3a']] as const) {
-      let x = -10
-      for (let i = 0; x < w; i++) {
-        const wide = 34 + ((i * 37 + layer * 13) % 30)
-        const tall = floor * (0.16 + ((i * 53 + layer * 29) % 30) / 125) * (layer ? 0.75 : 1.25)
-        c.fillStyle = color
-        c.fillRect(x, floor - tall, wide, tall)
-        c.fillStyle = light
-        for (let wx = x + 7; wx < x + wide - 6; wx += 10) {
-          for (let wy = floor - tall + 9; wy < floor - 6; wy += 15) if ((Math.round(wx * 7 + wy * 3) + i) % 5 < 2) c.fillRect(wx, wy, 4, 6)
-        }
-        x += wide + 3
-      }
-    }
-    c.fillStyle = '#1d0d42'
-    c.fillRect(0, floor - 1, w, h)
+    drawPlace(c, ticker, w, h, floor, k, shack)
     return city
   }
 
@@ -166,18 +165,13 @@ export function createScene(calm: boolean) {
   }
 
   return {
-    /** Peep's cut-out photo: his face rides the tip of the line. */
-    dress(picture: HTMLImageElement) {
-      head = document.createElement('canvas')
-      head.width = head.height = 160
-      const c = head.getContext('2d')!
-      const k = picture.naturalWidth / 560
-      c.fillStyle = '#ffe927'
-      c.fillRect(0, 0, 160, 160)
-      c.drawImage(picture, 72 * k, 0, 390 * k, 390 * k, 0, 6, 160, 160)
+    /** The drawing of the Shack, for the place of SHAK. */
+    build(picture: HTMLImageElement) {
+      shack = picture
     },
     /** Through a gold line. */
     smash(strong: boolean) {
+      party = 0
       hit = 1
       hitColor = GOLD
       spark(strong ? 60 : 36, GOLD, strong ? 460 : 340)
@@ -197,6 +191,7 @@ export function createScene(calm: boolean) {
       }
     },
     reset() {
+      party = 9
       bits = bits.filter((b) => b.kind === 'coin')
       hit = 0
     },
@@ -204,7 +199,27 @@ export function createScene(calm: boolean) {
     draw(c: C, w: number, h: number, ratio: number, ms: number, view: MarketView, purse: { x: number; y: number }) {
       const { prices, tick, price, trades, mine, roi, goal, time } = view
       const floor = h - view.bottom
-      c.drawImage(backdrop(w, h, floor, ratio), 0, 0, w, h)
+      // A strip of ground stays in sight below the chart
+      const ground = floor - (view.bottom ? 24 : 70)
+      const k = clamp(Math.min(w / 390, ground / 440), 0.66, 1.8)
+      c.drawImage(backdrop(view.ticker, w, h, ground, k, ratio), 0, 0, w, h)
+      const gain = mine ? clamp(parseFloat(roi) / 100) : 0
+      glad += (gain - glad) * (1 - Math.exp(-ms / 500))
+      flow += ms * (1 + glad * 1.4)
+      party += ms / 1000
+      PLACES[view.ticker]?.moves(c, w, ground, k, {
+        time: calm ? 9000 : flow,
+        trend: lean,
+        heat: glad,
+        party: calm ? 9 : party,
+        level: clamp(Math.log(price / 55) / Math.log(4)),
+      })
+      if (ghost > 0 && gone) {
+        ghost = Math.max(0, ghost - ms / 700)
+        c.globalAlpha = ghost
+        c.drawImage(gone, 0, 0, w, h)
+        c.globalAlpha = 1
+      }
       if (!prices.length) return
       const dt = ms / 1000
       hit = Math.max(0, hit - dt * 1.9)
@@ -359,39 +374,36 @@ export function createScene(calm: boolean) {
 
       drawBits(c, dt, 'spark')
 
-      // Peep's face rides the line, leaning the way it goes
+      // A bull while it climbs, a bear while it falls, leaning along. From what already happened: it says nothing about what comes
       const before = prices[Math.max(0, prices.length - 5)]!
       const mood = clamp(Math.log(price / before) * 4, -1, 1)
       lean += (mood - lean) * (1 - Math.exp(-dt * 7))
+      // Not for every small step, or it would flicker
+      if (Math.abs(mood) > 0.08) wanted = mood > 0 ? 'bull' : 'bear'
+      if (wanted !== shown && !turn) turn = 1
+      if (turn) {
+        turn = calm ? 0 : Math.max(0, turn - dt * 3.6)
+        if (turn < 0.5) shown = wanted
+      }
       const ring = calm ? 0.4 : (time % 900) / 900
-      const r = 23 + strength * 5 + (calm ? 0 : hit * 6)
+      const r = 24 + strength * 5 + (calm ? 0 : hit * 6)
+      glow(c, x, y, r * 2.1, tone)
       c.globalAlpha = (1 - ring) * 0.8
       c.strokeStyle = color
       c.lineWidth = 4
       c.beginPath()
-      c.arc(x, y, r + 2 + ring * 24, 0, Math.PI * 2)
+      c.arc(x, y, r + 8 + ring * 24, 0, Math.PI * 2)
       c.stroke()
       c.globalAlpha = 1
       c.save()
-      c.translate(x, y)
-      c.rotate(calm ? 0 : -lean * 0.45)
-      c.beginPath()
-      c.arc(0, 0, r, 0, Math.PI * 2)
-      c.fillStyle = color
-      c.fill()
-      if (head) {
-        c.save()
-        c.clip()
-        c.drawImage(head, -r, -r, r * 2, r * 2)
-        c.restore()
-      }
-      c.beginPath()
-      c.arc(0, 0, r, 0, Math.PI * 2)
-      c.lineWidth = 4
-      c.strokeStyle = color
-      c.stroke()
+      c.translate(x, y - (calm ? 0 : Math.abs(Math.sin(time / 210)) * 3))
+      c.rotate(calm ? 0 : -lean * 0.4)
+      // Turning around, like a coin
+      const jump = Math.sin(turn * Math.PI)
+      c.scale(Math.max(0.06, Math.abs(Math.cos(turn * Math.PI))) * (1 + jump * 0.25), 1 + jump * 0.25)
+      animal(c, shown, r)
       c.restore()
-      if (mine) text(c, roi, Math.min(x, w - 44), y - r - 20 < top - 26 ? y + r + 20 : y - r - 20, 27 + strength * 9, strength > 0.5 ? `rgb(${GOLD})` : color)
+      if (mine) text(c, roi, Math.min(x, w - 44), y - r * 1.4 - 18 < top - 26 ? y + r + 24 : y - r * 1.4 - 18, 27 + strength * 9, strength > 0.5 ? `rgb(${GOLD})` : color)
       drawBits(c, dt, 'coin', purse)
     },
   }

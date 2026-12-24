@@ -3,9 +3,11 @@
 // The mouth is a flat cartoon on purpose. Never make it look real.
 import { onMounted, ref } from 'vue'
 import { isCalm } from '../../games/shared/fx'
-import { CALL_MS, MOUTHS, WORDS } from './peep'
+import type { Side } from '../../games/shack-street/rules'
+import { CALL_MS, CALLS } from './peep'
 
-defineProps<{ photo?: string }>()
+const props = defineProps<{ photo?: string; side: Side }>()
+const call = CALLS[props.side]
 const body = ref<HTMLElement>()
 const horn = ref<SVGElement>()
 const rays = ref<HTMLElement>()
@@ -26,7 +28,7 @@ onMounted(() => {
       { transform: 'translateY(110%) rotate(9deg)' },
       { transform: 'translateY(-5%) rotate(-4deg)', offset: at(210) },
       { transform: 'none', offset: at(300) },
-      ...WORDS.flatMap(({ at: t }) => [
+      ...call.words.flatMap(({ at: t }) => [
         { transform: 'none', offset: at(t) },
         { transform: 'translateY(-5%) rotate(-3deg) scale(1.05, 1.03)', offset: at(t + 80) },
         { transform: 'translateY(1%) rotate(1deg)', offset: at(t + 190) },
@@ -40,14 +42,14 @@ onMounted(() => {
   )
   shapes.value.forEach((el, i) =>
     el.animate(
-      [...MOUTHS.map((m) => ({ opacity: m.is === SHAPES[i] ? 1 : 0, offset: at(m.at), easing: 'step-end' })), { opacity: 0 }],
+      [...call.mouths.map((m) => ({ opacity: m.is === SHAPES[i] ? 1 : 0, offset: at(m.at), easing: 'step-end' })), { opacity: 0 }],
       { duration: ms, fill: 'both' },
     ),
   )
   mouth.value?.animate(
     [
       { transform: 'none' },
-      ...MOUTHS.slice(1).flatMap((m) => [
+      ...call.mouths.slice(1).flatMap((m) => [
         { transform: 'scale(.86, .7)', offset: at(m.at) },
         { transform: m.is === 'open' ? 'scale(1.06, 1.14)' : 'none', offset: at(m.at + 45) },
       ]),
@@ -59,19 +61,19 @@ onMounted(() => {
   rays.value?.animate([{ transform: 'rotate(0) scale(.6)', opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.85 }, { transform: 'rotate(50deg) scale(1.1)', opacity: 0 }], { duration: ms, fill: 'both' })
   balloon.value?.animate(
     [
-      { transform: 'scale(0)' }, { transform: 'scale(0)', offset: at(WORDS[0].at - 60) }, { transform: 'scale(1.12)', offset: at(WORDS[0].at + 60) },
-      { transform: 'none', offset: at(WORDS[0].at + 150) }, { transform: 'none', offset: at(ms - 230) }, { transform: 'scale(0)' },
+      { transform: 'scale(0)' }, { transform: 'scale(0)', offset: at(call.words[0].at - 60) }, { transform: 'scale(1.12)', offset: at(call.words[0].at + 60) },
+      { transform: 'none', offset: at(call.words[0].at + 150) }, { transform: 'none', offset: at(ms - 230) }, { transform: 'scale(0)' },
     ],
     { duration: ms, fill: 'both' },
   )
   words.value.forEach((el, i) =>
-    el.animate([{ transform: 'scale(0) rotate(-14deg)', opacity: 0 }, { transform: 'scale(1.45) rotate(4deg)', opacity: 1, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 230, delay: WORDS[i]!.at, fill: 'both', easing: 'ease-out' }),
+    el.animate([{ transform: 'scale(0) rotate(-14deg)', opacity: 0 }, { transform: 'scale(1.45) rotate(4deg)', opacity: 1, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 230, delay: call.words[i]!.at, fill: 'both', easing: 'ease-out' }),
   )
 })
 </script>
 
 <template>
-  <div class="absolute bottom-0 left-0 aspect-[10/9] h-[min(78%,19rem)] max-w-[25rem]" role="status" aria-label="Peep yells: BK, sell this shit!">
+  <div class="absolute bottom-0 left-0 aspect-[10/9] h-[min(78%,19rem)] max-w-[25rem]" role="status" :aria-label="call.label">
     <div ref="rays" class="absolute -bottom-[12%] -left-[14%] aspect-square h-[118%] rounded-full bg-[repeating-conic-gradient(#ffe927_0_12deg,#ff9c2e_12deg_24deg)] [mask-image:radial-gradient(#000_25%,transparent_68%)]"></div>
     <div ref="body" class="absolute -bottom-[6%] -left-[7%] h-[88%] origin-bottom">
       <img v-if="photo" :src="photo" alt="" class="block h-full w-auto max-w-none" draggable="false" />
@@ -105,7 +107,7 @@ onMounted(() => {
     </div>
     <div ref="balloon" class="absolute top-0 left-[56%] origin-[15%_110%] rounded-[1.4rem] border-[3px] border-black bg-white px-3.5 pt-2.5 pb-1.5 text-center font-tusker-7600 leading-[1.05] whitespace-nowrap text-black uppercase shadow-cartoon">
       <svg viewBox="0 0 30 26" class="absolute top-[calc(100%-3px)] left-4 w-7" aria-hidden="true"><path d="M3 0 L2 23 L24 0" fill="#fff" stroke="#000" stroke-width="3.2" stroke-linejoin="round" /><path d="M4.600 -2 H22" stroke="#fff" stroke-width="5" /></svg>
-      <span v-for="(word, i) in WORDS" :key="i" ref="words" class="-mt-[0.15em] block pt-[0.25em]" :class="i === 2 ? 'text-[2.6rem] text-[#e01e37]' : i ? 'text-2xl' : 'text-4xl'">{{ word.text }}</span>
+      <span v-for="(word, i) in call.words" :key="i" ref="words" class="-mt-[0.15em] block pt-[0.25em]" :style="i === 2 && { color: call.color }" :class="i === 2 ? 'text-[2.6rem]' : i ? 'text-2xl' : 'text-4xl'">{{ word.text }}</span>
     </div>
   </div>
 </template>

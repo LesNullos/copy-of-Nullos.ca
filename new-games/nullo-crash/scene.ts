@@ -89,7 +89,7 @@ const SKY: readonly [number, Color, Color, Color][] = [
   [3.9, [24, 8, 44], [52, 16, 78], [96, 30, 100]],
 ]
 const CONFETTI = ['#ff9cdd', '#5fd0b4', '#ffe927', '#70acfe', '#ffffff', '#ffa24b']
-const LAMPS = ['#ff6161', '#ffe927', '#5fd0b4', '#70acfe', '#ff9cdd']
+export const LAMPS = ['#ff6161', '#ffe927', '#5fd0b4', '#70acfe', '#ff9cdd']
 /**
  * Who's in the spa: which part of the photo is above the water (x, y, width, height), how wide that is, and where they sit. Those behind come
  * first. The photos themselves are in `main.ts`, in the same order.
@@ -108,7 +108,7 @@ const groundAt = (x: number) => {
 }
 /** Where the points hang in the air: x, y. */
 const SIGNS = [[-110, -76], [22, -14], [136, 20]] as const
-const PHOTO = { w: 428, h: 500, scale: 0.3, x: -68, y: -130, lamp: { x: -11.5, y: -118 } }
+export const PHOTO = { w: 428, h: 500, scale: 0.3, x: -68, y: -130, lamp: { x: -11.5, y: -118 } }
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const smooth = (v: number, from: number, to: number) => {

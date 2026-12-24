@@ -11,6 +11,35 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: milestones for Shack Street, Brand on the Moon, and the count on the menu button
+
+- **Milestones for Shack Street.** New `milestones.ts`, `record.ts`, `api.ts` and `MilestoneSheet.vue`, and edited `ShackStreetPage.vue`, `StatBoxes.vue`, `market.ts` and `showcase.ts` (it draws the card too), in `new-games/shack-street/`.
+  Edited `new-games/server.ts`, `new-games/server.test.ts`, `new-games/main.ts`, `server.mjs` and `testing.mjs`. In `public/`: the rows, the card and the secret mission in `assets/index-BoLM1i0I.js`, the name of the game in
+  `assets/BinderPage-1oXi_aVy.js`, and new `images/cards/alt/peep-street.webp` and `images/cards/alt/peep-street-bg.webp`.
+- **The tile of Nullo Crash is on the Moon.** New `new-games/nullo-crash/showcase.ts` draws it, and `scene.ts` there exports two lists for it. New `new-games/nullo-crash.webp` and `new-games/nullo-crash-moving.webp` in `public/`.
+- **The count on the menu button** has room for two digits: `size-5` became `h-5 min-w-5 px-1` in `assets/index-BoLM1i0I.js`.
+- To undo one of these, put its files back from Git, delete the new ones, and build. `index-BoLM1i0I.js` has parts of all three.
+
+### December 23, 2026: livelier places, a new Goon Coin city, and a new picture for Shack Street
+
+- Reworked `places.ts` (all six places follow your trade, and GOON is a neon city), and edited `scene.ts`, in `new-games/shack-street/`. New `showcase.ts` there: it draws the picture for the Games page, and the game
+  doesn't use it. New `shack-street.webp` and `shack-street-moving.webp` in `public/new-games/`. To undo it, put these files back from Git, delete `showcase.ts`, and build.
+
+### December 23, 2026: a place for each stock of Shack Street, and GOON is crypto
+
+- New `places.ts` (the pictures behind the chart), `market.ts` (names and headlines, instead of those in `games/`) and `market.test.ts`, and edited `scene.ts` and `ShackStreetPage.vue`, in `new-games/shack-street/`.
+  Edited `new-games/main.ts`. New `new-games/shack-street-shack.webp`, the Shack as drawn for Nullo Crash, and another picture for the tile. To undo it, put `scene.ts`, `ShackStreetPage.vue` and `main.ts` back from Git, and build.
+
+### December 23, 2026: a bull and a bear on the line of Shack Street
+
+- They replace Peep's face: the bull while the price climbs, the bear while it falls. New `animals.ts`, and edited `scene.ts` and `ShackStreetPage.vue`, in `new-games/shack-street/`. New pictures for the tile:
+  `new-games/shack-street.webp` and `new-games/shack-street-moving.webp`. To undo it, put these files back from Git (598a45b), and build.
+
+### December 23, 2026: Peep also yells when you buy
+
+- In Shack Street, buying can now make Peep yell "BK, buy this!", as often as shorting. Edited in `new-games/shack-street/`: `peep.ts`, `PeepCall.vue` and `ShackStreetPage.vue`. To undo it, call `peepYells` only for
+  `'down'` in `open`, and build.
+
 ### December 23, 2026: Shack Street with Peep, a party on the Moon, odds for each friend, and groups of games
 
 - **Shack Street** has this site's own screen: new folder `new-games/shack-street/`. The rules and the server still come from `games/`. New `new-games/shack-street-peep.webp` (Peep's photo without its background) and
