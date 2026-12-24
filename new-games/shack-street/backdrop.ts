@@ -9,3 +9,7 @@ export function backdrop(color: string): () => void {
   if (window.innerWidth < 1024) for (const el of parts) el.style.backgroundColor = color
   return () => parts.forEach((el, i) => (el.style.backgroundColor = before[i]!))
 }
+
+const query = window.matchMedia('(min-width: 64rem), (orientation: landscape) and (max-height: 30rem)')
+/** The picture is next to the buttons: on a computer, and on a phone on its side. The same rule as `lg` in `style.css`. */
+export const isWide = () => query.matches

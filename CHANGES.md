@@ -11,6 +11,16 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: an audit of the five new games
+
+- **Nullo Crash: a way to peek at the crash is closed.** Edited `air.ts` in `new-games/nullo-crash/`, and `new-games/server.ts` (`open` now also gets the time). Tested in `server.test.ts`.
+- **Bailing out is never ignored:** the tap waits for a slow call, and a lost call is sent again. Edited `NulloCrashPage.vue`, which also waits for a friend's height before it sends your tap.
+- **No spoilers:** new `new-games/club.ts` and `club.test.ts`, used by `main.ts`.
+- **A call that hangs** is given up after 4 seconds (`state`), 2.5 (bailing out, which is then sent again) or 8 (the others), in `main.ts`.
+- **A phone on its side** gets the picture next to the buttons. Edited `style.css`, `GameBar.vue`, `backdrop.ts` in four games, and the pages of Split the G, Nullo Crash, Shack Street and Bongaroo, and `StatBoxes.vue` in the last two.
+- **Smaller ones:** a second finger can't move or drop the glass (`SplitTheGPage.vue`), Shack Street says right away that you're short on coins (`ShackStreetPage.vue`), the button of the guide is always in reach (`style.css`), and Escape closes a window (`GameRoot.vue`).
+- `new-games/built/server.mjs` and `public/new-games/app.js` are built from these. To undo all of it, put the files back from Git (bbbb426), delete `club.ts` and `club.test.ts`, and build.
+
 ### December 23, 2026: milestones for Bongaroo, and a better mouth for Peep
 
 - **Milestones for Bongaroo.** New `milestones.ts`, `record.ts`, `api.ts` and `MilestoneSheet.vue`, and edited `BongarooPage.vue`, `StatBoxes.vue` and `showcase.ts` (it draws the card too), in `new-games/bongaroo/`.

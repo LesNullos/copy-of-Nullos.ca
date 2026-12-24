@@ -655,8 +655,19 @@ var newAir = () => ({
 	},
 	landings: []
 });
+/** Early taps count once the flight really got there. */
+function catchUp(air, round, now) {
+	if (air.taps.round !== round.id || !air.taps.early?.length) return;
+	const waiting = air.taps.early;
+	air.taps.early = [];
+	for (const tap of waiting) {
+		const { at } = FRIENDS.find((f) => f.id === tap.friend);
+		if (now < round.startAt + timeTo(at)) air.taps.early.push(tap);
+		else meet(air, round, tap.playerId, round.id, tap.friend, round.startAt + timeTo(at) + 1);
+	}
+}
 /** Call before every request, with the Monday of this week. */
-function open$1(air, round, week) {
+function open$1(air, round, week, now) {
 	if (air.week !== week) Object.assign(air, {
 		week,
 		points: []
@@ -666,6 +677,7 @@ function open$1(air, round, week) {
 		met: [],
 		pumps: {}
 	};
+	catchUp(air, round, now);
 }
 var add = (air, playerId, id) => {
 	const mine = air.met[playerId] ??= {};
@@ -688,6 +700,7 @@ function out(air, roundId, playerId, height, now) {
 }
 /** Call once a flight is over, never before: this looks at when it blew up. */
 function over$1(air, round) {
+	catchUp(air, round, 1e400);
 	if (round.crashAt >= 50) return;
 	for (const { playerId, cashedAt } of round.bets) {
 		if (cashedAt === void 0 || cashedAt < SECRET$1.from || timeTo(round.crashAt) - timeTo(cashedAt) >= SECRET$1.ms) continue;
@@ -726,8 +739,17 @@ function meet(air, round, playerId, roundId, friend, now) {
 	const bet = round.bets.find((b) => b.playerId === playerId);
 	if (!bet || roundId !== round.id || !comes(round.id, friend) || bet.cashedAt !== void 0 && bet.cashedAt < who.at) return;
 	const since = now - round.startAt - timeTo(who.at);
+	if (since < -400 || since > 3700) return;
+	if (since < 0) {
+		const early = air.taps.early ??= [];
+		if (!early.some((t) => t.playerId === playerId && t.friend === friend)) early.push({
+			playerId,
+			friend
+		});
+		return;
+	}
 	const end = round.startAt + timeTo(Math.min(50, round.crashAt));
-	if (round.crashAt <= who.at || since < -400 || since > 3700 || now > end + 600) return;
+	if (round.crashAt <= who.at || now > end + 600) return;
 	const key = `${playerId} ${friend}`;
 	if (air.taps.met.includes(key)) return;
 	air.taps.met.push(key);
@@ -1911,7 +1933,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			if (last) over$1(saved.air, last);
 		}
 		saved.round = round;
-		open$1(saved.air, round, weekOf(now));
+		open$1(saved.air, round, weekOf(now), now);
 		return {
 			round,
 			now

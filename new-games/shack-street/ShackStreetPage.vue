@@ -11,7 +11,7 @@ import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
 import { game, type MarketState, type Trade } from '../../games/shack-street/game'
 import { BETS, FEE, OPEN_MS, RUSH_TICKS, START_PRICE, TARGETS, TICK_MS, TICKS, valueOf, worthOf, type Side } from '../../games/shack-street/rules'
-import { backdrop } from './backdrop'
+import { backdrop, isWide } from './backdrop'
 import type { StreetApi } from './api'
 import { GOALS, priceFor } from './goals'
 import { headline, nameOf, tickerOf } from './market'
@@ -382,6 +382,8 @@ async function open(side: Side) {
 }
 function queue(side: Side) {
   sound.unlock()
+  error.value = queued.value === side ? '' : (club?.refuse(amount.value) ?? '')
+  if (error.value) return emit('feel', 'error')
   queued.value = queued.value === side ? undefined : side
   sound.tone(330, queued.value ? 620 : 220, 0.1)
   emit('feel', 'light')
@@ -471,7 +473,7 @@ function draw(now: number) {
   }
   c.setTransform(ratio, 0, 0, ratio, 0, 0)
   // On a phone the picture fills the screen, with everything else on top of it
-  const wide = window.innerWidth >= 1024
+  const wide = isWide()
   const head = wide ? 14 : (bar.value?.offsetHeight ?? 0) - (boxes.value?.offsetHeight ?? 0) + 2
   textTop.value = wide || holding.value ? head : (bar.value?.offsetHeight ?? 0)
   covered.value = wide ? 0 : (root.value?.offsetHeight ?? 0) - (panel.value?.offsetTop ?? 0)
@@ -644,7 +646,7 @@ onBeforeUnmount(() => {
       </ul>
       <!-- Always the same height, so no button moves under a thumb -->
       <div
-        class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:p-2.5 lg:h-52"
+        class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:p-2.5 lg:h-52 flat:h-48"
         :class="holding && phase === 'open' ? 'max-lg:border-transparent' : 'max-lg:border-black max-lg:bg-white max-lg:shadow-cartoon'"
       >
         <button
@@ -688,7 +690,7 @@ onBeforeUnmount(() => {
               :data-key="way.side === 'up' ? 'ArrowUp' : 'ArrowDown'"
               @click="phase === 'open' ? open(way.side) : queue(way.side)"
             >
-              <span class="block pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] whitespace-nowrap uppercase max-[359px]:text-2xl">{{ way.name }} {{ way.side === 'up' ? '▲' : '▼' }}</span>
+              <span class="block pt-[0.12em] font-tusker-7600 text-3xl leading-[1.1] whitespace-nowrap uppercase max-[359px]:text-2xl flat:text-2xl">{{ way.name }} {{ way.side === 'up' ? '▲' : '▼' }}</span>
               <span class="block text-xs leading-tight font-bold max-[359px]:text-[0.68rem]">{{ queued === way.side ? `In for ${amount}! Tap to cancel` : way.hint }}</span>
             </button>
           </div>

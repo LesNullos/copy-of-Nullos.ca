@@ -606,3 +606,28 @@ test("bongaroo: the site's own list has the same milestones", () => {
   expect(site).toContain(`{id:\`${ROO_SECRET.id}\`,game:\`roo\`,title:\`${ROO_SECRET.title}\`,detail:\`${ROO_SECRET.detail}\``)
   expect(site).toContain(`{id:\`${ROO_LAST.card}\``)
 })
+
+test('crash: tapping a friend a moment early never tells whether the rocket gets there', () => {
+  /** What the server says to an early tap on Peep, and how often you met Peep in the end. */
+  const tap = (crashAt: number) => {
+    const { time, ann } = setup(() => 1 - 0.97 / (crashAt + 0.001))
+    const state = () => ann<CrashState>('nullo-crash', 'state')
+    // On to a flight where Peep comes along, right when it opens
+    for (let tries = 0; !comes(state().round, 'peep'); tries++) {
+      expect(tries).toBeLessThan(100)
+      time.now = state().startAt + timeTo(crashAt) + 1
+      time.now = state().nextAt!
+    }
+    const { round, startAt } = state()
+    ann('nullo-crash', 'bet', round, 10)
+    time.now = startAt + timeTo(1.4) - 300
+    const early = ann<CrewState>('nullo-crash', 'meet', round, 'peep')
+    time.now = startAt + timeTo(1.4) + 20
+    state()
+    return { early, met: ann<CrewState>('nullo-crash', 'crew').met.peep }
+  }
+  const [bang, flies] = [tap(1.38), tap(3)]
+  expect(bang.early).toEqual(flies.early)
+  expect(bang.met).toBeUndefined()
+  expect(flies.met).toBe(1)
+})

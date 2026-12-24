@@ -18,3 +18,48 @@
   --font-tusker-7600: tusker-7600, Impact, sans-serif;
   --shadow-cartoon: 3px 3px 0 0 #000;
 }
+
+/* A phone on its side is too low for the picture and the buttons on top of each other. So `lg`, the layout with the picture next to
+   the buttons, is for those too, and `flat` is for them only. The same rule is in every `backdrop.ts`. */
+@custom-variant lg {
+  @media (min-width: 64rem), (orientation: landscape) and (max-height: 30rem) {
+    @slot;
+  }
+}
+@custom-variant max-lg {
+  @media (max-width: 63.99rem) and (orientation: portrait), (max-width: 63.99rem) and (min-height: 30.01rem) {
+    @slot;
+  }
+}
+@custom-variant flat (@media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 30rem));
+
+@media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 30rem) {
+  /* Every game's page. Not under the notch */
+  [class*='_26rem]'] {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    padding-right: env(safe-area-inset-right);
+  }
+  /* Blow the Shack: a scene may go under the notch, but not the first reel */
+  .bg-white[class*='_26rem]'] {
+    border-left: env(safe-area-inset-left) solid #0d1b46;
+  }
+  [role='dialog'][aria-label='How to play'] {
+    max-width: 34rem;
+  }
+}
+/* Safari's own bars leave only about 320 pixels: everything a bit smaller, so it all fits */
+@media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 22.5rem) {
+  html {
+    font-size: 87.5%;
+  }
+}
+/* On a low screen the button to start was out of reach */
+[role='dialog'][aria-label='How to play'] {
+  max-height: calc(100svh - 2.5rem);
+  overflow-y: auto;
+
+  > button {
+    position: sticky;
+    bottom: 0;
+  }
+}

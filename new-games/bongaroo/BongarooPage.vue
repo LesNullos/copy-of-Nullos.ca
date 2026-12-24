@@ -13,7 +13,7 @@ import { createSound } from '../../games/shared/sound'
 import type { Drop } from '../../games/plinko/game'
 import { BETS, ROWS, SLOTS, slotOf } from '../../games/plinko/rules'
 import type { RooApi } from './api'
-import { backdrop } from './backdrop'
+import { backdrop, isWide } from './backdrop'
 import { have, LAST, MILESTONES, reached, SECRET, type Progress } from './milestones'
 import MilestoneSheet from './MilestoneSheet.vue'
 import { createScene, JOEYS, layout, slotColor, type BallView } from './scene'
@@ -262,7 +262,7 @@ function draw(now: number) {
   }
   const ratio = Math.min(quality, window.devicePixelRatio || 1)
   // On a phone the picture fills the screen, with everything else on top of it
-  const wide = window.innerWidth >= 1024
+  const wide = isWide()
   const room = { top: wide ? 16 : (bar.value?.offsetHeight ?? 0), bottom: wide ? 14 : (root.value?.offsetHeight ?? 0) - (panel.value?.offsetTop ?? 0) }
   textTop.value = room.top
   if (el.width !== Math.round(width * ratio) || el.height !== Math.round(height * ratio)) {

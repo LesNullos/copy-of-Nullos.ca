@@ -8,7 +8,7 @@ import ClubSheet from '../../games/shared/ClubSheet.vue'
 import ClubSide from '../../games/shared/ClubSide.vue'
 import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
-import { backdrop } from './backdrop'
+import { backdrop, isWide } from './backdrop'
 import CrewSheet from './CrewSheet.vue'
 import { GOALS, LAST, reached, SECRET } from './goals'
 import { game, type CrashApi, type CrashState, type CrewState } from './game'
@@ -44,6 +44,8 @@ const seconds = ref(0)
 const counted = ref(0)
 const pulse = ref(0)
 const busy = ref(false)
+/** You asked to bail out. */
+const leaving = ref(false)
 /** A bet waiting for the next flight. */
 const queued = ref(0)
 /** Ignores taps for a moment, so a frantic "Cash out" can't place the next bet. */
@@ -308,8 +310,12 @@ async function greet(id: string) {
   emit('feel', 'success')
   const who = FRIENDS.find((f) => f.id === id)!
   const before = crew.value?.met[id] ?? 0
+  const { round, startAt } = data.value
+  // They show up a moment before their height, and the server only answers for sure once you're there
+  const early = startAt + timeTo(who.at) - performance.now() - ahead
+  if (early > -60) await new Promise((done) => setTimeout(done, early + 60))
   try {
-    crew.value = await props.api.meet!(data.value.round, id)
+    crew.value = await props.api.meet!(round, id)
     const now = crew.value.met[id] ?? 0
     if (now > before) shout(before ? `${who.name} again!` : `${who.name} joins your crew!`)
   } catch {
@@ -513,6 +519,8 @@ async function act(call: (round: number) => Promise<CrashState>) {
   } finally {
     busy.value = false
     void club?.refresh()
+    // Tapped while the last call was still on its way
+    if (leaving.value) void bailOut()
   }
 }
 function placeBet() {
@@ -536,7 +544,14 @@ function pickAmount(coins: number) {
   if (queued.value) queued.value = coins
 }
 function cashOut() {
-  if (riding.value) void act((round) => props.api.cashOut(round))
+  if (!riding.value || leaving.value) return
+  leaving.value = true
+  if (!busy.value) void bailOut()
+}
+function bailOut() {
+  leaving.value = false
+  // Asking twice can't pay twice, so a lost call is sent again right away
+  if (riding.value) return act((round) => props.api.cashOut(round).catch(() => props.api.cashOut(round)))
 }
 
 function advance(now: number, dt: number) {
@@ -650,7 +665,7 @@ function draw(now: number) {
   c.setTransform(ratio, 0, 0, ratio, 0, 0)
   const pose = phase.value === 'crashed' ? (made.value ? 'top' : 'crashed') : phase.value === 'flying' ? 'flying' : 'ground'
   // On a phone the picture fills the screen, with everything else on top of it
-  const wide = window.innerWidth >= 1024
+  const wide = isWide()
   roomy.value = wide
   const short = !wide && el.clientHeight <= 640
   const head = wide ? 24 : (bar.value?.offsetHeight ?? 0) - (boxes.value?.offsetHeight ?? 0) + 6
@@ -795,7 +810,7 @@ onBeforeUnmount(() => {
 
     <ul
       ref="riders"
-      class="relative z-10 flex h-13 shrink-0 items-center gap-1.5 overflow-x-auto px-2 pb-1 max-lg:mt-auto lg:col-start-2 lg:row-start-2 lg:pb-2"
+      class="relative z-10 flex h-13 shrink-0 items-center gap-1.5 overflow-x-auto px-2 pb-1 max-lg:mt-auto lg:col-start-2 lg:row-start-2 lg:pb-2 flat:hidden"
       aria-label="Who's in"
     >
       <li
@@ -810,9 +825,9 @@ onBeforeUnmount(() => {
       </li>
     </ul>
 
-    <div class="relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:row-start-4 lg:px-4">
+    <div class="relative z-20 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:row-start-4 lg:px-4 flat:pb-2 flat:text-center">
       <GameError :text="error" />
-      <div v-if="phase !== 'loading'" class="absolute right-3 bottom-full mb-14 flex flex-col gap-1.5 transition-opacity duration-300 lg:static lg:mb-2 lg:flex-row lg:justify-center" :class="landing && 'max-lg:pointer-events-none max-lg:opacity-0'" role="group" aria-label="React to the flight">
+      <div v-if="phase !== 'loading'" class="absolute right-3 bottom-full mb-14 flex flex-col gap-1.5 transition-opacity duration-300 lg:static lg:mb-2 lg:flex-row lg:justify-center flat:inline-flex flat:mr-2 flat:align-top" :class="[landing && 'max-lg:pointer-events-none max-lg:opacity-0', error && 'flat:hidden!']" role="group" aria-label="React to the flight">
         <button
           v-for="emoji in CHEERS"
           :key="emoji"
@@ -829,26 +844,26 @@ onBeforeUnmount(() => {
       <button
         v-if="crew && (can.meet || can.land)"
         type="button"
-        class="absolute bottom-full left-3 mb-14 flex h-11 items-center gap-1.5 rounded-full border-[3px] border-black bg-white px-3 font-black text-black transition-opacity duration-300 active:scale-95 lg:static lg:mx-auto lg:mb-2"
-        :class="(aloft || landing) && 'max-lg:pointer-events-none max-lg:opacity-0'"
+        class="absolute bottom-full left-3 mb-14 flex h-11 items-center gap-1.5 rounded-full border-[3px] border-black bg-white px-3 font-black text-black transition-opacity duration-300 active:scale-95 lg:static lg:mx-auto lg:mb-2 flat:inline-flex"
+        :class="[(aloft || landing) && 'max-lg:pointer-events-none max-lg:opacity-0', error && 'flat:hidden!']"
         aria-label="Your crew, and the best landings"
         @click="crewOpen = true"
       >
         <StatIcon name="crew" class="size-5" />{{ can.meet ? `${met}/${FRIENDS.length}` : 'Landings' }}
       </button>
       <!-- Always the same height, so no button moves under a thumb -->
-      <div class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:p-2.5 lg:h-52" :class="riding ? 'max-lg:border-transparent' : 'max-lg:border-black max-lg:bg-white max-lg:shadow-cartoon'">
+      <div class="mx-auto flex h-46 w-full max-w-sm flex-col justify-center gap-2 text-center max-lg:rounded-[20px] max-lg:border-[3px] max-lg:p-2.5 lg:h-52 flat:h-41" :class="riding ? 'max-lg:border-transparent' : 'max-lg:border-black max-lg:bg-white max-lg:shadow-cartoon'">
         <button
           v-if="riding"
           type="button"
           class="min-h-0 w-full flex-1 touch-none rounded-2xl border-[3px] border-black font-tusker-7600 uppercase shadow-cartoon transition-colors duration-300 active:translate-y-0.5"
           :class="shown >= 10 ? 'bg-pinky' : shown >= 5 ? 'bg-orangey' : shown >= 2 ? 'bg-yellowy' : 'bg-greeny'"
-          :disabled="busy"
+          :disabled="leaving"
           data-key="Space"
           @pointerdown.prevent="cashOut"
           @click="cashOut"
         >
-          <span class="block pt-[0.12em] text-2xl leading-[1.15]">{{ busy ? 'Jumping…' : 'Bail out' }}</span>
+          <span class="block pt-[0.12em] text-2xl leading-[1.15]">{{ busy || leaving ? 'Jumping…' : 'Bail out' }}</span>
           <span v-pop="Math.floor(shown)" class="-mt-[0.2em] flex items-center justify-center gap-2 pt-[0.32em] text-6xl leading-[1.1] tabular-nums"><StatIcon name="coin" class="size-11" />{{ Math.floor(mine!.bet * shown + 1e-9) }}</span>
         </button>
         <template v-else-if="mine && phase === 'betting'">

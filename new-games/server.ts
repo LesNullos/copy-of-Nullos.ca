@@ -186,7 +186,7 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
       if (last) air.over(saved.air, last)
     }
     saved.round = round
-    air.open(saved.air, round, club.weekOf(now))
+    air.open(saved.air, round, club.weekOf(now), now)
     return { round, now }
   }
 

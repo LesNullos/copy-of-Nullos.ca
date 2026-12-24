@@ -13,17 +13,31 @@ export interface Air {
   /** Who got out, and may land once. Kept apart from the round: the next one can open while you're still in the air. */
   jumps: Record<string, { round: number; at: number; height: number }>
   /** Friends met on the flight of `round`, so that a second tap doesn't count. */
-  taps: { round: number; met: string[]; pumps: Record<string, number> }
+  taps: { round: number; met: string[]; pumps: Record<string, number>; /** Taps from just before the friend's height. */ early?: { playerId: string; friend: string }[] }
   landings: { id: number; playerId: string; name: string; x: number; points: number; at: number }[]
   /** Who found the secret mission. Older files don't have it. */
   secret?: string[]
 }
 export const newAir = (): Air => ({ week: '', points: [], met: {}, jumps: {}, taps: { round: 0, met: [], pumps: {} }, landings: [] })
 
+/** Early taps count once the flight really got there. */
+function catchUp(air: Air, round: Round, now: number) {
+  if (air.taps.round !== round.id || !air.taps.early?.length) return
+  const waiting = air.taps.early
+  air.taps.early = []
+  // 1 ms later, so rounding never makes it early again
+  for (const tap of waiting) {
+    const { at } = FRIENDS.find((f) => f.id === tap.friend)!
+    if (now < round.startAt + timeTo(at)) air.taps.early.push(tap)
+    else meet(air, round, tap.playerId, round.id, tap.friend, round.startAt + timeTo(at) + 1)
+  }
+}
+
 /** Call before every request, with the Monday of this week. */
-export function open(air: Air, round: Round, week: string) {
+export function open(air: Air, round: Round, week: string, now: number) {
   if (air.week !== week) Object.assign(air, { week, points: [] })
   if (air.taps.round !== round.id) air.taps = { round: round.id, met: [], pumps: {} }
+  catchUp(air, round, now)
 }
 
 const add = (air: Air, playerId: string, id: string) => {
@@ -46,6 +60,7 @@ export function out(air: Air, roundId: number, playerId: string, height: number,
 
 /** Call once a flight is over, never before: this looks at when it blew up. */
 export function over(air: Air, round: Round) {
+  catchUp(air, round, Infinity)
   // The Moon is no bang
   if (round.crashAt >= MAX) return
   for (const { playerId, cashedAt } of round.bets) {
@@ -76,8 +91,15 @@ export function meet(air: Air, round: Round, playerId: string, roundId: number, 
   const bet = round.bets.find((b) => b.playerId === playerId)
   if (!bet || roundId !== round.id || !comes(round.id, friend) || (bet.cashedAt !== undefined && bet.cashedAt < who.at)) return
   const since = now - round.startAt - timeTo(who.at)
+  if (since < -400 || since > MEET_MS + 1500) return
+  if (since < 0) {
+    // Never say now whether it counts: that would tell if the rocket gets that far
+    const early = (air.taps.early ??= [])
+    if (!early.some((t) => t.playerId === playerId && t.friend === friend)) early.push({ playerId, friend })
+    return
+  }
   const end = round.startAt + timeTo(Math.min(MAX, round.crashAt))
-  if (round.crashAt <= who.at || since < -400 || since > MEET_MS + 1500 || now > end + 600) return
+  if (round.crashAt <= who.at || now > end + 600) return
   const key = `${playerId} ${friend}`
   if (air.taps.met.includes(key)) return
   air.taps.met.push(key)

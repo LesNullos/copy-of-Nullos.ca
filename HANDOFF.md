@@ -29,6 +29,7 @@ Every row can be taken or left. Nothing here is all or nothing.
 | 11 | [Milestones for Shack Street](#11-milestones-for-shack-street), with a new card of Peep | Small: a few rows in your list of milestones, and one small file on the server | Shack Street |
 | 12 | [A menu count with two digits](#12-a-menu-count-with-two-digits): a bug fix | Tiny: one class | Nothing |
 | 13 | [Milestones for Bongaroo](#13-milestones-for-bongaroo), with a new card of Jesse | Small: a few rows in your list of milestones, and one small file on the server | Bongaroo |
+| 14 | [Fixes from the audit](#14-fixes-from-the-audit): a cheat, lost taps, spoilers, and phones on their side | Small. Most of it comes along with the game's files | The new games you take |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
   calls (`state` and `react`). Every open game then calls `state` every 3 seconds. Bongaroo is the easiest game to test it with.
@@ -149,6 +150,7 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 
 - **Source:** `games/`, an unchanged copy of [LesNullos/new-games](https://github.com/LesNullos/new-games) at commit `8b3dcd5`.
 - **The theme:** the games need Vue 3, Tailwind 4, and the site's own colours, font and shadow. `new-games/style.css` has the names they use.
+  It also has `lg`, `max-lg` and `flat` for a phone on its side. **Take those together with `isWide` in each `backdrop.ts`, or neither:** with only one of them, the picture is drawn for another layout than the page has. Without them, make `isWide` return `window.innerWidth >= 1024`, and `flat:` does nothing. See [part 14](#14-fixes-from-the-audit).
 - **Follow `games/CLAUDE.md`.** It has the steps, the rules for coins, the traps with Firestore, and the checks. `games/shared/README.md`
   covers the coins and the jackpot, and each game has its own README.
 - **`playground/` isn't in this repository.** When those guides say to follow `playground/fakeServer.ts`, it's
@@ -271,7 +273,7 @@ winnings count up and it rains coins. The next round waits for it: `PARTY_MS` in
 
 | When | Call |
 |---|---|
-| Every request, after `advance` | `open(air, round, weekOf(now))`, with `weekOf` from `shared/clubServer.ts` |
+| Every request, after `advance` | `open(air, round, weekOf(now), now)`, with `weekOf` from `shared/clubServer.ts` |
 | When a new round replaces the last one | `over(air, lastRound)`. It finds the secret mission, so only with [change 9](#9-milestones-for-nullo-crash) |
 | Once for every bet that's paid | `out(air, round.id, playerId, bet.cashedAt, now)`. It gives the right to one landing |
 | `pump`, `land`, `meet` | The function with the same name. `land` still has to work when the next round is already open |
@@ -887,6 +889,32 @@ The averages come from 3000 simulated players. At 10 coins a drop, getting them 
 - [ ] A milestone can't be collected before it's reached, or twice.
 
 On this copy, collecting only works with `npm run dev`, and is forgotten when the server restarts. The 500 coins aren't paid here.
+
+## 14. Fixes from the audit
+
+**For the real site,** with any of the new games. All five were played and measured on December 23, 2026.
+
+| Fix | Which game | Where | What you do |
+|---|---|---|---|
+| **A cheat.** A tap on a friend just before their height was answered with whether the rocket would get there. A script using that got back about 1.11 coins for each coin bet, instead of 0.97 | Nullo Crash | `meet` and `catchUp` in `air.ts`, and `greet` in the page | Copy as is, and give `open` the time. An early tap now always gets the same answer, and counts once the flight really got there |
+| **Bailing out is never ignored.** A tap during a slow call did nothing, and one lost call lost the bet | Nullo Crash | `cashOut` and `bailOut` in the page | Copy as is. `cashOut` on your server must be safe to call twice, as it is here |
+| **No spoilers.** The week's ranking and your big wins updated before the kangaroo landed or the reels stopped | Bongaroo, Blow the Shack | `new-games/club.ts` | Use `createQuietClub` in place of `createClub`. Or put the same lines in `load`, in `games/shared/club.ts` |
+| **A call that hangs** froze the game until the phone gave up | All | `patience` in `new-games/main.ts` | Give your own calls a limit: 4 seconds for `state`, 2.5 for `cashOut` (which is then sent again), 8 for the others. Asking again never takes or pays coins twice. In Shack Street a repeated trade gets an error, so just load `state` again |
+| **A phone on its side** hid the game behind its buttons | All | `lg`, `max-lg` and `flat` at the end of `new-games/style.css`, and `isWide` in `backdrop.ts` | See below |
+| **One finger.** A second one moved the glass, or dropped it, on your only try of the day | Split the G | `finger` in the page | Copy as is |
+| **Too few coins** is said when you book the next day, not when it opens | Shack Street | `queue` in the page | Copy as is |
+| **The guide's button** was below the edge of small screens | All | `How to play` in `new-games/style.css` | Copy these rules, or put them in `GameHeader.vue` |
+| **Escape** closes the open window | All | `onKey` in `new-games/GameRoot.vue` | Only if your windows don't do it yet |
+
+**A phone on its side.** The games already had a layout with the picture next to the buttons, for computers. Now `lg` also means a screen on its side that is at most 30rem high.
+That changes `lg` and `max-lg` **everywhere Tailwind makes them**. In the real site, either accept that for every page, or give the games their own names, such as `side` and `max-side`, and replace `lg:` and `max-lg:` in their files.
+Below 22.5rem high, which is what Safari leaves on most phones, the letters and buttons are also 12.5% smaller, by the font size of `html`. Only do that while a game is open.
+`flat` is only for a phone on its side. `ClubSide.vue` keeps its own rule, so the club's column stays on computers. On a phone on its side, Blow the Shack has no button for the club.
+
+**Measured, and fine:** what each game gives back for a coin is 0.96 to 0.97 in Nullo Crash and Shack Street, 0.956 in Bongaroo, and 0.95 to 0.98 in Blow the Shack, bought bonuses included.
+After half a minute of fast tapping in each of the four, the coins on the screen were the same as on the server.
+
+**Known, and left alone:** the phone reports where you land in Nullo Crash. That can be faked, but gives points only, never coins.
 
 ## Decide first
 

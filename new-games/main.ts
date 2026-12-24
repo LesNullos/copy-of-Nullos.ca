@@ -1,7 +1,8 @@
 // Shows one of the games inside the site. The site only exists as compiled code, so the games run as their own small Vue app.
 import { createApp, h, type Component } from 'vue'
 import BlowTheShackPage from '../games/blow-the-shack/BlowTheShackPage.vue'
-import { CLUB, createClub, type ClubApi } from '../games/shared/club'
+import { CLUB, type ClubApi } from '../games/shared/club'
+import { createQuietClub } from './club'
 import NulloCrashPage from './nullo-crash/NulloCrashPage.vue'
 import BongarooPage from './bongaroo/BongarooPage.vue'
 import ShackStreetPage from './shack-street/ShackStreetPage.vue'
@@ -38,6 +39,13 @@ const SHACK = '/new-games/shack-street-shack.webp'
 /** Jesse, next to the board of Bongaroo. */
 const JESSE = `${CARDS}/2022/jesse.webp`
 
+/** A phone that changes networks can leave a call hanging for a minute, and the game with it: rather give up, and ask again.
+ * Soonest for bailing out: the rocket doesn't wait. */
+const patience = (call: string) => (call === 'state' ? 4000 : call === 'cashOut' ? 2500 : 8000)
+const lost = () => {
+  throw new Error('No connection to the server.')
+}
+
 /** Sends every call of a game's `api` to the server. */
 function connect<Api extends object>(game: string): Api {
   return new Proxy({} as Api, {
@@ -48,12 +56,11 @@ function connect<Api extends object>(game: string): Api {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ game, call, args }),
-            }).catch(() => {
-              throw new Error('No connection to the server.')
-            })
+              signal: AbortSignal.timeout?.(patience(call)),
+            }).catch(lost)
             // An older server.mjs doesn't know the games, and answers with a page
             if (!answer.headers.get('Content-Type')?.includes('json')) throw new Error('The server is an older version. Restart it with "npm start".')
-            const body = await answer.json()
+            const body = await answer.json().catch(lost)
             if (!answer.ok) throw new Error(body.message ?? 'Something went wrong. Try again.')
             return body
           }
@@ -82,7 +89,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   const club = connect<ClubApi>('club')
   const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }), ...(id === 'bongaroo' && { jesse: JESSE, shack: SHACK, card: '/images/cards/alt/jesse-roo.webp' }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
-  app.provide(CLUB, createClub(club))
+  app.provide(CLUB, createQuietClub(club))
   app.mount(el)
   return () => {
     app.unmount()

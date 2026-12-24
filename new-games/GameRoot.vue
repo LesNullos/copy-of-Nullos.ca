@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A game with the site's bar on top. Checks that its server answers first, so a problem shows as a message, not a blank page.
-import { ref, type Component } from 'vue'
+import { onBeforeUnmount, onMounted, ref, type Component } from 'vue'
 import GameBar from './GameBar.vue'
 
 const props = defineProps<{ page: Component; pageProps: object; title: string; check: () => Promise<unknown> }>()
@@ -19,6 +19,15 @@ async function check() {
   }
 }
 void check()
+
+/** Escape closes whatever window is open, like its own button. */
+function onKey(e: KeyboardEvent) {
+  if (e.key !== 'Escape') return
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[role=dialog] button')]
+  buttons.reverse().find((button) => /^(Close|No thanks|Let's go!)$/.test(button.textContent!.trim()))?.click()
+}
+onMounted(() => document.addEventListener('keydown', onKey))
+onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </script>
 
 <template>

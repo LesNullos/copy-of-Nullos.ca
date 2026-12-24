@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { backdrop } from './backdrop'
+import { backdrop, isWide } from './backdrop'
 import { shareOf, useClub } from '../../games/shared/club'
 import ConfettiLayer from '../../games/shared/ConfettiLayer.vue'
 import { isCalm, shake, vPop } from '../../games/shared/fx'
@@ -116,6 +116,8 @@ const holding = ref(false)
 /** From 0 to TILT_STEPS, and where the thumb was when it was 0. */
 let tilt = 0
 let thumbZero = 0
+/** The finger that holds the glass. A second one does nothing. */
+let finger: number | undefined
 const keys = new Set<string>()
 /** What's drawn follows the gulp smoothly. */
 let shownAngle = 0
@@ -248,6 +250,7 @@ function hold(e?: PointerEvent) {
     stage.value?.setPointerCapture(e.pointerId)
     thumbZero = e.clientY
   }
+  finger = e?.pointerId
   holding.value = true
   tilt = 0
   if (state.value === 'waiting') playedTo = performance.now()
@@ -255,15 +258,16 @@ function hold(e?: PointerEvent) {
   emit('feel', 'light')
 }
 function slide(e: PointerEvent) {
-  if (!holding.value || keys.has('Space')) return
+  if (!holding.value || e.pointerId !== finger) return
   const range = reach()
   // Going back past the start moves the start, so the glass always answers right away
   thumbZero = Math.max(thumbZero, e.clientY)
   thumbZero = Math.min(thumbZero, e.clientY + range)
   tilt = ((thumbZero - e.clientY) / range) * TILT_STEPS
 }
-function letGo() {
-  if (!holding.value) return
+/** Without an event, whatever holds it. */
+function letGo(e?: PointerEvent) {
+  if (!holding.value || (e && e.pointerId !== finger)) return
   holding.value = false
   // Not a drop yet: it doesn't count, and the glass is still full
   if (!gulp.drank) {
@@ -439,7 +443,7 @@ function draw(now: number) {
     el.width = width
     el.height = height
   }
-  const over = !window.matchMedia('(min-width: 64rem)').matches
+  const over = !isWide()
   const ease = cover.bottom ? 1 - Math.exp(-passed / 120) : 1
   cover.top += ((over ? (bar.value?.offsetHeight ?? 0) : 0) - cover.top) * ease
   cover.bottom += ((over ? (panel.value?.offsetHeight ?? 0) : 0) - cover.bottom) * ease
@@ -568,7 +572,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey">
+  <div class="relative flex h-svh touch-manipulation lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] [&_button]:cursor-pointer flex-col lg:pb-[env(safe-area-inset-bottom)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] bg-bluey flat:bg-white">
     <div ref="bar" class="relative z-50 transition-opacity duration-300 lg:col-start-2 lg:row-start-1 lg:bg-white" :class="quietBar && 'max-lg:pointer-events-none max-lg:opacity-0'">
       <!-- Its own row of coins makes room for the boxes -->
       <GameHeader
@@ -591,8 +595,8 @@ onBeforeUnmount(() => {
       class="touch-none overflow-hidden select-none max-lg:absolute max-lg:inset-0 lg:relative lg:min-h-0 lg:col-start-1 lg:row-span-full lg:row-start-1 lg:border-y-0 lg:border-r-[3px] lg:border-black"
       @pointerdown.prevent="hold($event)"
       @pointermove="slide"
-      @pointerup="letGo()"
-      @pointercancel="letGo()"
+      @pointerup="letGo"
+      @pointercancel="letGo"
     >
       <canvas v-show="isReal" :key="realTry" ref="realCanvas" class="absolute inset-0 block h-full w-full" aria-hidden="true"></canvas>
       <canvas
@@ -613,7 +617,7 @@ onBeforeUnmount(() => {
 
     <div
       ref="panel"
-      class="relative z-10 flex shrink-0 items-center justify-center px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:h-72 lg:bg-white"
+      class="relative z-10 flex shrink-0 items-center justify-center px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center max-lg:mt-auto lg:col-start-2 lg:row-start-4 lg:h-72 lg:bg-white flat:h-auto flat:min-h-52 flat:pt-0 flat:pb-1"
       :class="[
         !isCard && 'max-lg:bg-linear-to-t max-lg:from-black/80 max-lg:to-transparent max-lg:pt-10 max-lg:text-white',
         quietBar && 'pointer-events-none max-lg:min-h-24',
