@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pick the changes for nullos.ca</title>
+<!-- One file, nothing to install: double-click it. The numbers are those of HANDOFF.md, and `npm test` checks that none is missing. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 70rem; padding: 1.5rem 1rem 13rem; background: #fff8e3; color: #000; font: 1rem/1.4 system-ui, sans-serif; }
+  h1, h2 { line-height: 1.1; margin: 0; }
+  h2 { margin-top: 2rem; }
+  p { margin: 0.4rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  .change { display: flex; gap: 0.75rem; padding: 0.75rem; border: 3px solid #000; border-radius: 1rem; background: #fff; cursor: pointer; }
+  .change:has(input:checked) { background: #ffe927; }
+  .change:focus-within { outline: 3px solid #3b82f6; outline-offset: 2px; }
+  .change img { flex: none; width: 5.5rem; height: 7rem; object-fit: cover; object-position: top; border: 2px solid #000; border-radius: 0.6rem; background: #eee; }
+  .change input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: #000; vertical-align: -0.25rem; }
+  .text { min-width: 0; flex: 1; font-size: 0.9rem; }
+  .text b { font-size: 1.05rem; }
+  .small { font-size: 0.82rem; color: #444; }
+  .tag { display: inline-block; padding: 0 0.5rem; border: 2px solid #000; border-radius: 1rem; background: #fff; font-size: 0.78rem; font-weight: 700; }
+  footer { position: fixed; inset: auto 0 0; max-height: 60vh; overflow: auto; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); border-top: 3px solid #000; background: #fff; }
+  footer > div { max-width: 68rem; margin: auto; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  button { min-height: 2.75rem; padding: 0 1rem; border: 3px solid #000; border-radius: 0.9rem; background: #fff; font: 700 1rem system-ui, sans-serif; cursor: pointer; }
+  button.main { background: #5fd0b4; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  textarea { width: 100%; height: 7rem; margin-top: 0.5rem; padding: 0.5rem; border: 2px solid #000; border-radius: 0.6rem; font: 0.82rem/1.4 ui-monospace, monospace; }
+</style>
+
+<h1>Pick the changes for nullos.ca</h1>
+<p>Tick what you want on the real site. What a choice needs is ticked along with it. Then copy the prompt at the bottom, and give it to the Claude that works in the real site's repository.</p>
+<div class="row">
+  <button type="button" data-set="fixes">Only the quick fixes</button>
+  <button type="button" data-set="all">Everything</button>
+  <button type="button" data-set="none">Nothing</button>
+</div>
+<main></main>
+
+<footer>
+  <div>
+    <div class="row">
+      <strong id="count" role="status" style="flex: 1"></strong>
+      <button type="button" class="main" id="copy">Copy the prompt</button>
+    </div>
+    <div id="notes" class="small"></div>
+    <textarea id="prompt" readonly aria-label="The prompt" hidden></textarea>
+  </div>
+</footer>
+
+<script>
+  // [number, name, what it does, effort, picture, link in HANDOFF.md, needs, questions under "Decide first"]
+  const GROUPS = [
+    ['Quick fixes', 'Small things in the site you already have. Each stands alone.', [
+      ['5', 'Numbers that fit in their box', 'Long numbers no longer touch the sides in BK Bird and Jockey Road.', 'Tiny', 'boxes-before-after', '5-numbers-that-fit-in-their-box'],
+      ['8', 'Your own card count', 'A bug: "You" showed the number of cards of whoever you were looking at.', 'Tiny', '', '8-your-own-card-count-in-the-binder'],
+      ['12', 'A menu count with two digits', 'A bug: "14" touched the border of its circle.', 'Tiny', 'menu-count', '12-a-menu-count-with-two-digits'],
+      ['10', 'Chad Slots: lights and tile', 'The lights take turns, and the tile rolls its reels.', 'Tiny to small', 'slots-lights', '10-chad-slots-the-lights-and-the-tile'],
+      ['4', "Karl's face on the Games tab", 'The logo no longer covers his eyes.', 'Tiny', 'karl-before-after', '4-karls-face-on-the-games-tab'],
+    ]],
+    ['The menu and the Games page', 'For the site you already have, too.', [
+      ['1', 'The menu', 'Awards and Vote out, Games in.', 'Tiny', 'menu-after', '1-the-menu-awards-and-vote-out-games-in', [], [6]],
+      ['6', 'A calmer Games page', "Two groups, and who's first under each game.", 'Small', 'games-page', '6-a-calmer-games-page', [], [7]],
+    ]],
+    ['New games', 'Take one, or all of them. The first one also brings the shared part: the real Goon Coins and 2 server calls.', [
+      ['2a', 'Bongaroo', 'Plinko with kangaroos, and Jesse. The easiest one to start with.', 'Small', 'bongaroo', 'bongaroo-with-jesse', [], [5]],
+      ['2b', 'Blow the Shack', 'A slot machine: Max builds the houses, Manef blows them down.', 'Small', 'blow-the-shack', 'blow-the-shack-with-max-and-manef', [], [5]],
+      ['2c', 'Nullo Crash', "Bail out before Brand's rocket blows up. One live flight for everyone.", 'Large', 'nullo-crash', 'nullo-crash-with-brand', [], [5]],
+      ['2d', 'Shack Street', 'Everyone trades the same stock, with Peep. A new day every minute.', 'Large', 'shack-street', 'shack-street-with-peep', [], [5]],
+      ['3', 'Split the G', 'One pint a day in an Irish pub. The closest win the jackpot.', 'Medium', 'split-the-g-1-start', '3-split-the-g-where-you-drink-the-pint', [], [1, 2, 3, 4, 5]],
+    ]],
+    ['Extras for the new games', 'Ticking one also ticks its game.', [
+      ['13', 'Milestones for Bongaroo', 'Free packs, a secret mission, and a card of Jesse.', 'Small', 'bongaroo-3-milestones', '13-milestones-for-bongaroo', ['2a'], [8]],
+      ['15', 'Milestones for Blow the Shack', 'Free packs, a secret mission, and a card of Manef.', 'Small', 'blow-the-shack-4-milestones', '15-milestones-for-blow-the-shack', ['2b'], [8]],
+      ['9', 'Milestones for Nullo Crash', 'Free packs, a secret mission, and a card of Brand.', 'Small', 'nullo-crash-9-milestones', '9-milestones-for-nullo-crash', ['2c'], [8]],
+      ['11', 'Milestones for Shack Street', 'Free packs, a secret mission, and a card of Peep.', 'Small', 'shack-street-5-milestones', '11-milestones-for-shack-street', ['2d'], [8]],
+      ['16', 'Milestones for Split the G', 'Free packs and a secret mission.', 'Small', 'split-the-g-4-milestones', '16-milestones-for-split-the-g', ['3'], [8]],
+      ['7', 'Every game fills the jackpot', "Also the site's own four. Split the G pays it out.", 'Small', '', '7-every-game-fills-the-jackpot', ['3'], [2]],
+      ['14', 'Fixes from the audit', 'A cheat, lost taps, spoilers, and phones on their side. Comes along with any new game.', 'Small', '', '14-fixes-from-the-audit'],
+    ]],
+  ]
+  const GAMES = ['2a', '2b', '2c', '2d', '3']
+  const all = GROUPS.flatMap(([, , changes]) => changes).map(([id, name, what, effort, picture, link, needs = [], asks = []]) => ({ id, name, what, effort, picture, link, needs, asks }))
+  const by = Object.fromEntries(all.map((change) => [change.id, change]))
+  const picked = new Set()
+  const $ = (id) => document.getElementById(id)
+
+  document.querySelector('main').innerHTML = GROUPS.map(([title, about, changes]) => `<h2>${title}</h2><p>${about}</p><div class="grid">${changes.map(([id]) => {
+    const { name, what, effort, picture, link, needs } = by[id]
+    return `<label class="change">${picture ? `<img src="screenshots/${picture}.webp" alt="" loading="lazy" />` : ''}<span class="text"><input type="checkbox" value="${id}" /> <b>${id}. ${name}</b><br />${what}<br /><span class="tag">${effort}</span>${needs.length ? ` <span class="small">Needs ${needs.map((n) => by[n].name).join(', ')}</span>` : ''}<br /><a class="small" target="_blank" href="https://github.com/LesNullos/copy-of-Nullos.ca/blob/main/HANDOFF.md#${link}">Read more</a></span></label>`
+  }).join('')}</div>`).join('')
+  const boxes = [...document.querySelectorAll('input')]
+
+  function pick(id) {
+    picked.add(id)
+    by[id].needs.forEach(pick)
+    if (GAMES.includes(id)) picked.add('14')
+  }
+  function drop(id) {
+    picked.delete(id)
+    // What can't work without it goes too
+    all.filter((change) => change.needs.includes(id) && picked.has(change.id)).forEach((change) => drop(change.id))
+    if (!GAMES.some((game) => picked.has(game))) picked.delete('14')
+  }
+  function show() {
+    for (const box of boxes) box.checked = picked.has(box.value)
+    const list = all.filter(({ id }) => picked.has(id))
+    const asks = [...new Set(list.flatMap((change) => change.asks))].sort((a, b) => a - b)
+    const games = GAMES.some((id) => picked.has(id))
+    $('count').textContent = list.length ? `${list.length} picked: ${list.map(({ id }) => id).join(', ')}` : 'Nothing picked yet'
+    $('notes').innerHTML = [games && 'Includes the shared part: the coins and the jackpot of the new games.', asks.length && `Settle first: question${asks.length > 1 ? 's' : ''} ${asks.join(', ')} under <a target="_blank" href="https://github.com/LesNullos/copy-of-Nullos.ca/blob/main/HANDOFF.md#decide-first">Decide first</a>.`].filter(Boolean).join(' ')
+    $('copy').disabled = !list.length
+    $('prompt').hidden = !list.length
+    $('prompt').value = list.length ? `I want these changes from the \`copy-of-Nullos.ca\` repository (https://github.com/LesNullos/copy-of-Nullos.ca):
+
+${list.map(({ id, name }) => `- ${id}. ${name}`).join('\n')}
+
+Read its \`HANDOFF.md\`${games ? ', and `games/CLAUDE.md` for the games' : ''}. Compare the changes with how our site does things. Before you write code, give me a plan for only those changes, one at a time${games ? ', starting with the shared part' : ''}${asks.length ? `, and ask me question${asks.length > 1 ? 's' : ''} ${asks.join(', ')} under "Decide first", as far as they go with these changes` : ''}. Don't bring over anything listed under "Only for this copy".` : ''
+  }
+  document.addEventListener('change', ({ target }) => {
+    if (target.type !== 'checkbox') return
+    ;(target.checked ? pick : drop)(target.value)
+    show()
+  })
+  document.addEventListener('click', ({ target }) => {
+    const set = target.dataset?.set
+    if (!set) return
+    picked.clear()
+    if (set !== 'none') (set === 'all' ? all : all.filter(({ id }) => GROUPS[0][2].some(([fix]) => fix === id))).forEach(({ id }) => pick(id))
+    show()
+  })
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('prompt').value)
+    } catch {
+      // Some browsers don't allow it for a file on disk
+      $('prompt').select()
+      document.execCommand('copy')
+    }
+    $('copy').textContent = 'Copied!'
+    setTimeout(() => ($('copy').textContent = 'Copy the prompt'), 1500)
+  })
+  show()
+</script>
+</html>

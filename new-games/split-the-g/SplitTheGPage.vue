@@ -9,6 +9,8 @@ import ClubSide from '../../games/shared/ClubSide.vue'
 import GameHeader from '../../games/shared/GameHeader.vue'
 import { createSound } from '../../games/shared/sound'
 import { game, type DayView, type SplitTheGApi } from './game'
+import { have, MILESTONES, reached, SECRET, type Progress } from './milestones'
+import MilestoneSheet from './MilestoneSheet.vue'
 import { drawPov } from './pov'
 import { drawMarks, drawScene, drawTarget, HEIGHT, TARGET_Y, WIDTH } from './scene'
 import { BREATH_MS, createGlass, DEPTH, endOf, MAX_TICKS, MOUTH, newGulp, shapeAt, SHAPES, START, step, TARGET, TICK_MS, TILT_STEPS, type End, type Glass } from './sim'
@@ -57,6 +59,42 @@ const club = useClub()
 const prize = (i: number) => (club?.data && today.value!.board[i]!.score > 0 ? shareOf(club.data.pot, i + 1) : 0)
 const best = computed(() => Math.max(club?.records[game.title]?.best ?? 0, settled.value ? (result.value?.score ?? 0) : 0))
 const clubOpen = ref(false)
+/** Undefined if the server has no milestones. */
+const progress = ref<Progress>()
+const goalsOpen = ref(false)
+const goalsDone = computed(() => progress.value && MILESTONES.filter((goal) => have(goal, progress.value!) >= goal.need).length)
+/** What was just reached. */
+const won = ref<{ key: number; over: string; title: string; text: string }>()
+let wonTimers: number[] = []
+/** Asked once the score is out: the answer would give it away. */
+async function countGoals() {
+  const all = (p: Progress) => [...reached(p), ...(p.secret ? [SECRET.id] : [])]
+  try {
+    const now = await props.api.progress?.()
+    if (!now) return
+    const before = progress.value && all(progress.value)
+    progress.value = now
+    if (!before) return
+    const found = MILESTONES.filter((goal) => reached(now).includes(goal.id) && !before.includes(goal.id))
+    const cards = []
+    if (found.length > 1) cards.push({ over: `${found.length} milestones!`, title: found.at(-1)!.title, text: `Also ${found.slice(0, -1).map((goal) => goal.title).join(', ')}. ${found.length} free Shack Packs wait in your binder` })
+    else if (found[0]) cards.push({ over: 'Milestone!', title: found[0].title, text: 'A free Shack Pack waits in your binder' })
+    if (now.secret && !before.includes(SECRET.id)) cards.push({ over: 'Secret mission!', title: SECRET.title, text: SECRET.detail })
+    // After the verdict had its moment, one at a time
+    wonTimers.forEach(clearTimeout)
+    wonTimers = cards.flatMap((card, i) => [
+      window.setTimeout(() => {
+        won.value = { key: performance.now(), ...card }
+        confetti.value?.burst(0.5, 0.35, 160)
+        sound.win(true)
+        emit('feel', 'success')
+      }, 1600 + i * 3700),
+      window.setTimeout(() => (won.value = undefined), 5000 + i * 3700),
+    ])
+  } catch {
+    // The next pint asks again
+  }
+}
 /** The header explains the game to whoever didn't see that yet, so it has to start again. */
 const headers = ref(0)
 function howTo() {
@@ -227,6 +265,8 @@ async function takePint() {
   sound.unlock()
   state.value = 'starting'
   error.value = ''
+  wonTimers.forEach(clearTimeout)
+  won.value = undefined
   try {
     const pint = await props.api.start(today.value?.redo ? chosen.value : undefined)
     run = { id: pint.id, glass: createGlass(pint.seed, pint.shape) }
@@ -382,6 +422,7 @@ function settle() {
   counted.value = score
   settledAt = performance.now()
   marksShown = 0
+  void countGoals()
   if (score >= 95) {
     confetti.value?.burst(0.5, 0.5, score >= 99 ? 240 : 120)
     shake(stage.value, score >= 99 ? 14 : 7)
@@ -554,6 +595,7 @@ onMounted(() => {
   undress = backdrop('#22120a')
   makeReal()
   void load()
+  void countGoals()
   frame = requestAnimationFrame(draw)
   document.addEventListener('visibilitychange', onHide)
   document.addEventListener('keydown', onKey)
@@ -566,6 +608,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)
   document.removeEventListener('keyup', onKey)
   clearTimeout(toastTimer)
+  wonTimers.forEach(clearTimeout)
   sound.close()
   real?.close()
 })
@@ -585,8 +628,9 @@ onBeforeUnmount(() => {
       >
         <slot name="header"><h1 class="py-2 text-center font-tusker-7600 text-3xl uppercase">Split the G</h1></slot>
       </GameHeader>
-      <StatBoxes v-if="club?.data" :pot="club.data.pot" :best="best" :place="settled ? place : 0" :poured="today?.poured ?? 0" @club="clubOpen = true" />
+      <StatBoxes v-if="club?.data" :pot="club.data.pot" :best="best" :place="settled ? place : 0" :poured="today?.poured ?? 0" :goals="progress && `${goalsDone}/${MILESTONES.length}`" @goals="goalsOpen = true" @club="clubOpen = true" />
     </div>
+    <MilestoneSheet v-if="goalsOpen && progress" :progress="progress" @close="goalsOpen = false" />
     <ClubSheet v-if="clubOpen && club" :club="club" @close="clubOpen = false" @how-to="howTo" />
     <ClubSide keys="Hold Space, tip with ↑ and ↓, let go to stop" />
 
@@ -612,6 +656,16 @@ onBeforeUnmount(() => {
         Hold, and slide up to drink
       </p>
       <p v-if="toasting" v-pop="toasting" class="pointer-events-none absolute inset-x-0 top-[16%] mx-auto w-fit rounded-2xl border-[3px] border-black bg-greeny px-5 pt-[0.12em] font-tusker-7600 text-4xl leading-[1.25] text-black uppercase shadow-cartoon">{{ toasting }}</p>
+      <div v-if="won" :key="won.key" class="pointer-events-none absolute inset-x-3 top-[22%] z-30 flex justify-center" role="status">
+        <div v-pop="won.key" class="flex w-full max-w-xs items-center gap-3 rounded-2xl border-[3px] border-black bg-yellowy p-3 text-black shadow-cartoon">
+          <span class="flex size-13 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white"><StatIcon name="trophy" class="size-7" /></span>
+          <span class="min-w-0 leading-tight">
+            <b class="block text-xs font-black uppercase">{{ won.over }}</b>
+            <span class="block pt-[0.15em] font-tusker-7600 text-2xl leading-[1.1] uppercase">{{ won.title }}</span>
+            <span class="block text-xs font-bold">{{ won.text }}</span>
+          </span>
+        </div>
+      </div>
       <ConfettiLayer ref="confetti" />
     </div>
 

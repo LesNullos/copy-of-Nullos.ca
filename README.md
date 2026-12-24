@@ -3,7 +3,7 @@
 A copy of what nullos.ca sends to the browser, taken on December 23, 2026, with changes on top.
 
 **Are you the developer of the real site?** Open [HANDOFF.md](HANDOFF.md): it shows every change with pictures, so you can
-pick the ones you like, and has a prompt to give your Claude.
+pick the ones you like. **Quicker still: open `pick.html` in your browser,** tick what you want, and copy the prompt for your Claude.
 
 ```sh
 npm start     # then open http://localhost:3000 (nothing to install, needs Node 22 or newer)
@@ -22,6 +22,7 @@ an iPhone, use Safari's Share button, then Add to Home Screen. The computer has 
 - `public/site-options.js`: which pages the menu hides, and the list of new games.
 - `data/`: the site's public data (seasons, awards, players, cards), saved from its server.
 - `screenshots/`: the pictures in `HANDOFF.md`.
+- `pick.html`: where the developer of the real site chooses what to take. A new change in `HANDOFF.md` has to be added there too: `npm test` checks it.
 - `testing.mjs`: the test player of `npm run dev`.
 - `server.mjs`: serves all of it. It never contacts nullos.ca. `npm start` restarts it by itself when its code changes.
 
@@ -32,11 +33,11 @@ The games from [LesNullos/new-games](https://github.com/LesNullos/new-games) are
 - `games/`: an exact copy of that repository's folder. Copy a newer version over it, then run `npm run build`.
 - `new-games/split-the-g/`: this site's own Split the G, where you drink a realistic pint yourself. It replaces the one in `games/`, which
   stays untouched. `sim.ts` has every number that makes it harder or easier, `view.ts` draws what you see, `pub.ts` the people behind it, and
-  `session.ts` plays the music.
+  `session.ts` plays the music. `milestones.ts` has the achievements.
 - `new-games/nullo-crash/`: this site's own Nullo Crash, about Brand instead of Peep, and without the auto bail-out. It has three minigames: pump the rocket, meet
   friends in the sky, and land your parachute. `rules.ts` has their numbers, and `art.ts`, `friends.ts` and `scene.ts` draw it.
 - `new-games/shack-street/`: this site's own screen for Shack Street, with Peep. The rules, the news and the server still come from `games/`. `peep.ts` has what he yells and how often, `places.ts` the place behind each stock, and `milestones.ts` the achievements.
-- `new-games/blow-the-shack/`: this site's own look for the slot machine, with Max and Manef. The rules, the odds and the server still come from `games/blow-the-shack/`. `art.ts` draws the two of them, and `scene.ts` the rest.
+- `new-games/blow-the-shack/`: this site's own look for the slot machine, with Max and Manef. The rules, the odds and the server still come from `games/blow-the-shack/`. `art.ts` draws the two of them, `scene.ts` the rest, and `milestones.ts` has the achievements.
 - `new-games/bongaroo/`: Plinko with a name and a look of its own, around Jesse. The rules, the odds and the server still come from `games/plinko/`. `roo.ts` draws the kangaroos, `scene.ts` the board, and `milestones.ts` has the achievements.
 - `new-games/`: what connects them to this site. `server.ts` decides every result and moves the coins, `main.ts` shows the game.
 - After changing either, run `npm install` once, then `npm test`, `npm run check` and `npm run build`. The built files are kept

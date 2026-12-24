@@ -11,6 +11,18 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: achievements for the last two games, an audit of Blow the Shack, and a page to pick changes
+
+- **Milestones for Blow the Shack.** New `milestones.ts`, `record.ts`, `api.ts` and `MilestoneSheet.vue`, and edited `BlowTheShackPage.vue`, `StatBoxes.vue` and `showcase.ts` (it draws the card too), in `new-games/blow-the-shack/`.
+- **Milestones for Split the G.** New `milestones.ts`, `record.ts` and `MilestoneSheet.vue`, and edited `SplitTheGPage.vue`, `StatBoxes.vue` and `game.ts`, in `new-games/split-the-g/`.
+- For both: `new-games/server.ts` and its tests, `new-games/main.ts`, `server.mjs` and `testing.mjs`. In `public/`: `assets/index-BoLM1i0I.js` (two groups, their rows, two secret missions and a card), `assets/BinderPage-1oXi_aVy.js` (their names above the
+  secret missions), and new `images/cards/alt/manef-shack.webp`, `images/cards/alt/manef-shack-bg.webp` and `images/cards/alt/max-shack.webp`.
+- **Fixed in Blow the Shack** (`BlowTheShackPage.vue`): a spin whose answer got lost is shown on the next try instead of vanishing; automatic spins wait while you read, and no longer close the prizes; one tap too many on Stop doesn't bet; two chains of automatic spins
+  can't run at once; big numbers have separators. In `new-games/server.ts`, a bought bonus is announced against its price.
+- **`pick.html`:** the developer of the real site ticks changes and gets a prompt. The table in `HANDOFF.md` is in the same groups.
+- **Peep's uncut photo** isn't in this repository, on purpose (`.gitignore`). The game only needs `public/new-games/shack-street-peep.webp`.
+- To undo it, put all these files back from Git (daa342a), delete the new ones, and build.
+
 ### December 23, 2026: a place of its own for three tiles
 
 - Blow the Shack, Shack Street and Bongaroo no longer share the purple sunset on the Games page: a windy blue building site, a street of green bank towers with ticker tape, and the Australian outback. Only the tiles changed, not the games or the cards.

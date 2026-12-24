@@ -2,8 +2,11 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { costOf, type Bought } from '../games/blow-the-shack/rules'
-import type { ShackApi, Spin } from '../games/blow-the-shack/game'
+import type { Spin } from '../games/blow-the-shack/game'
 import { spin } from '../games/blow-the-shack/server'
+import type { BlowApi } from './blow-the-shack/api'
+import { reached as blowReached } from './blow-the-shack/milestones'
+import * as blow from './blow-the-shack/record'
 import type { CrashApi } from './nullo-crash/game'
 import * as air from './nullo-crash/air'
 import { reached } from './nullo-crash/goals'
@@ -21,6 +24,8 @@ import type { ClubApi } from '../games/shared/club'
 import * as club from '../games/shared/clubServer'
 import type { SplitTheGApi } from './split-the-g/game'
 import * as split from './split-the-g/server'
+import { reached as splitReached } from './split-the-g/milestones'
+import * as pints from './split-the-g/record'
 
 /** New players get this, and whoever has less gets back to it once a day, so nobody is stuck at 0. */
 const START_COINS = 1000
@@ -47,6 +52,9 @@ interface Saved {
   street: street.Records
   /** Bongaroo: the same. */
   roo: roo.Records
+  /** Blow the Shack, and Split the G. */
+  blow: blow.Records
+  split: pints.Records
   /** Drops and spins by player and id, oldest first. */
   drops: [string, Drop][]
   spins: [string, Spin][]
@@ -76,7 +84,7 @@ function renamed(saved: Saved): Saved {
 }
 
 function load(file: string | undefined, now: number): Saved {
-  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), street: {}, roo: {}, drops: [], spins: [] }
+  const fresh: Saved = { club: club.newClub(now), topUps: {}, pints: [], paidBets: [], air: air.newAir(), street: {}, roo: {}, blow: {}, split: {}, drops: [], spins: [] }
   if (!file) return fresh
   try {
     return renamed({ ...fresh, ...JSON.parse(readFileSync(file, 'utf8')) })
@@ -155,7 +163,9 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     if (saved.pints[0]?.key !== key) saved.pints.unshift({ key, pours: [] })
     for (const day of saved.pints) {
       const players = split.closeDay(day, now)
-      if (players) club.sharePot(bank, day.key, players, now)
+      if (!players) continue
+      club.sharePot(bank, day.key, players, now)
+      if (players.length) for (const { playerId, won } of bank.jackpot!.shares) if (won) pints.share(saved.split, playerId)
     }
     // Never drop a day that isn't shared out yet
     saved.pints = saved.pints.filter((day, i) => i < 2 || !day.closed)
@@ -215,6 +225,15 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     return { day, now }
   }
 
+  /** Their best in one game, from the club. It's older than the milestones. */
+  const bestOf = (playerId: string, game: keyof typeof TITLES) => bank.accounts.find((a) => a.id === playerId)?.records?.[TITLES[game]]?.best ?? 0
+  const blowOf = (playerId: string) => blow.progressOf(saved.blow, playerId, bestOf(playerId, 'blow-the-shack'))
+  function splitOf(playerId: string) {
+    // Shares out yesterday's jackpot first
+    daysNow()
+    return pints.progressOf(saved.split, playerId, bestOf(playerId, 'split-the-g'))
+  }
+
   type Me = { id: string; name: string }
   const games = {
     club: (me: Me): Synced<ClubApi> => {
@@ -248,13 +267,14 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         ),
     }),
 
-    'split-the-g': (me: Me): Synced<SplitTheGApi> => {
+    'split-the-g': (me: Me): Synced<Required<SplitTheGApi>> => {
       const state = () => {
         const { now, today, yesterday } = daysNow()
         return split.view(today, yesterday, me.id, now, redo)
       }
       return {
         state,
+        progress: () => splitOf(me.id),
         start(shape) {
           const { now, today } = daysNow()
           return split.start(today, me.id, me.name, randomUUID(), Math.floor(random() * 2 ** 32), now, redo, shape)
@@ -262,8 +282,13 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         finish(id, tilts) {
           const { now } = daysNow()
           const again = saved.pints.some((day) => day.pours.some((pour) => pour.id === id && pour.verdict))
-          const { score } = split.finish(saved.pints, me.id, id, tilts, now)
-          if (!again) club.feedPot(bank, PINT_ADDS / club.POT_SHARE)
+          const verdict = split.finish(saved.pints, me.id, id, tilts, now)
+          const { score } = verdict
+          if (!again) {
+            club.feedPot(bank, PINT_ADDS / club.POT_SHARE)
+            const day = saved.pints.find((d) => d.pours.some((pour) => pour.id === id))!
+            pints.count(saved.split, me.id, day.key, day.pours.find((pour) => pour.id === id)!.shape ?? 0, verdict)
+          }
           club.recordScore(bank, me.id, 'Split the G', score, `${score.toFixed(2)}%`)
           return state()
         },
@@ -336,7 +361,8 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
         }),
     }),
 
-    'blow-the-shack': (me: Me): Synced<ShackApi> => ({
+    'blow-the-shack': (me: Me): Synced<Required<BlowApi>> => ({
+      progress: () => blowOf(me.id),
       spin: (id: string, bet: number, buy?: Bought) =>
         once(saved.spins, me.id, id, () => {
           // A list like ['free'] has the price of one bonus, but would play the other
@@ -346,7 +372,9 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
           club.take(bank, me.id, cost)
           club.pay(bank, me.id, result.won)
           club.recordBet(bank, me.id, 'Blow the Shack', cost, result.won)
-          brag(me.id, 'Blow the Shack', bet, result.won, buy ? 40 : 10)
+          // Against the price of the bonus, like the records: 2x is 2x
+          brag(me.id, 'Blow the Shack', cost, result.won, buy ? 2 : 10)
+          blow.count(saved.blow, me.id, cost, result)
           club.feedPot(bank, cost)
           return result
         }),
@@ -399,6 +427,16 @@ export function createGames({ file, clock = Date.now, random = () => randomInt(2
     rooProgress(playerId: string) {
       const progress = roo.progressOf(saved.roo, playerId)
       return { ...progress, reached: rooReached(progress) }
+    },
+    /** The same for Blow the Shack. */
+    blowProgress(playerId: string) {
+      const progress = blowOf(playerId)
+      return { ...progress, reached: blowReached(progress) }
+    },
+    /** The same for Split the G. */
+    splitProgress(playerId: string) {
+      const progress = splitOf(playerId)
+      return { ...progress, reached: splitReached(progress) }
     },
     /** Runs from start to end without waiting for anything, so two calls can never mix. */
     handle(playerId: string, game: string, call: string, args: unknown[]): unknown {

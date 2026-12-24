@@ -114,7 +114,7 @@ async function answerApi(req, res, url) {
   const name = url.pathname.split('/').pop()
   const admin = await adminAnswer(req.method, name, url.searchParams)
   if (admin) return json(200, JSON.stringify(admin))
-  const test = testing && (await testAnswer(req.method, name, url.searchParams, () => ({ crash: games.crashProgress(playerOf(req) ?? ''), street: games.streetProgress(playerOf(req) ?? ''), roo: games.rooProgress(playerOf(req) ?? '') }), () => bodyOf(req)))
+  const test = testing && (await testAnswer(req.method, name, url.searchParams, () => ({ crash: games.crashProgress(playerOf(req) ?? ''), street: games.streetProgress(playerOf(req) ?? ''), roo: games.rooProgress(playerOf(req) ?? ''), blow: games.blowProgress(playerOf(req) ?? ''), split: games.splitProgress(playerOf(req) ?? '') }), () => bodyOf(req)))
   if (test?.refused) return json(400, JSON.stringify({ message: test.refused }))
   if (test) return json(200, JSON.stringify(test))
   if (req.method !== 'GET') return json(503, JSON.stringify({ message: 'This is a copy of nullos.ca: nothing can be saved here' }))

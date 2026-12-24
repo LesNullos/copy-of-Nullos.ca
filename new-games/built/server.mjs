@@ -455,6 +455,84 @@ function spin(bet, random, buy) {
 		won: sum([...wins, ...acts].map((w) => w.won))
 	};
 }
+// new-games/blow-the-shack/milestones.ts
+/** Every kind of free spins, in the order of the sheet. */
+var KINDS = [
+	"free",
+	"touchUp",
+	"home",
+	"mansions"
+];
+var goal$3 = (of, need, tier, title, detail) => ({
+	id: `blow-${of}-${need}`,
+	tier,
+	title,
+	detail,
+	of,
+	need
+});
+/** How long they take without buying a bonus is in HANDOFF.md: from 40 spins to about 3000. */
+var MILESTONES$3 = [
+	goal$3("best", 10, "uncommon", "Huff and Puff", "Win 10x in one spin"),
+	goal$3("spins", 100, "uncommon", "Under Construction", "Play 100 spins"),
+	goal$3("houses", 50, "rare", "Demolition", "Blow down 50 houses"),
+	goal$3("climbs", 5, "rare", "Social Climber", "Climb the mansion 5 times"),
+	goal$3("spins", 1e3, "rare", "Overtime", "Play 1000 spins"),
+	goal$3("best", 50, "epic", "Approved by Max", "Win 50x in one spin"),
+	goal$3("bricks", 15, "epic", "Brick by Brick", "Blow down 15 brick houses"),
+	goal$3("kinds", KINDS.length, "lore", "Full Renovation", "Play all 4 kinds of free spins"),
+	goal$3("best", 100, "gooner", "Blown Away", "Win 100x in one spin")
+];
+/** The last one, for whoever has all the others. It gives this card too. */
+var LAST$3 = {
+	id: "blow-card",
+	tier: "crown",
+	title: "Manef Card",
+	detail: "Reach every Blow the Shack milestone",
+	card: "manef-shack"
+};
+/** Whole steps, for a bar. */
+var have$4 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+/** The ids of everything reached. The server checks this again before it gives anything. */
+function reached$4(progress) {
+	const done = MILESTONES$3.filter((goal) => have$4(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === MILESTONES$3.length ? [...done, LAST$3.id] : done;
+}
+// new-games/blow-the-shack/record.ts
+var fresh$3 = () => ({
+	spins: 0,
+	best: 0,
+	houses: 0,
+	bricks: 0,
+	climbs: 0,
+	seen: [],
+	secret: false
+});
+/** Call once for every spin that was paid, never again for the same `id`. `cost` is the bet, or the price of the bonus. */
+function count$3(records, playerId, cost, { acts, won }) {
+	const mine = records[playerId] ??= fresh$3();
+	mine.spins++;
+	mine.best = Math.max(mine.best, won / cost);
+	for (const act of acts) {
+		if (act.kind === "climb") {
+			mine.climbs++;
+			if (act.floor === 0) mine.secret = true;
+			continue;
+		}
+		if (!mine.seen.includes(act.kind)) mine.seen.push(act.kind);
+		mine.houses += act.houses.length;
+		mine.bricks += act.spins.at(-1).frames.filter((frame) => frame === 3).length;
+	}
+}
+/** `before` is a best from when nothing else was counted yet. */
+function progressOf$3(records, playerId, before = 0) {
+	const mine = Object.hasOwn(records, playerId) ? records[playerId] : fresh$3();
+	return {
+		...mine,
+		best: Math.max(mine.best, before),
+		kinds: mine.seen.length
+	};
+}
 // new-games/nullo-crash/rules.ts
 var BETS$2 = [
 	10,
@@ -636,10 +714,10 @@ var SECRET$1 = {
 	ms: 100
 };
 /** Whole steps, for a bar. */
-var have$2 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+var have$3 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
 /** The ids of everything reached. The server checks this again before it gives anything. */
-function reached$2(progress) {
-	const done = GOALS.filter((goal) => have$2(goal, progress) >= goal.need).map((goal) => goal.id);
+function reached$3(progress) {
+	const done = GOALS.filter((goal) => have$3(goal, progress) >= goal.need).map((goal) => goal.id);
 	return done.length === GOALS.length ? [...done, LAST$2.id] : done;
 }
 // new-games/nullo-crash/air.ts
@@ -917,7 +995,7 @@ var SLOTS = [
 var slotOf = (path) => path.filter(Boolean).length;
 var payout = (bet, slot) => Math.floor(bet * SLOTS[slot] + 1e-9);
 // new-games/bongaroo/milestones.ts
-var goal$1 = (of, need, tier, title, detail) => ({
+var goal$2 = (of, need, tier, title, detail) => ({
 	id: `roo-${of}-${need}`,
 	tier,
 	title,
@@ -929,16 +1007,16 @@ var goal$1 = (of, need, tier, title, detail) => ({
 * How long they take, on average: 6x comes once in 51 drops and 30x once in 512. 4 profits in a row take about 110 drops and 6 about 930,
 * and every cup about 1500. All of them together are a grind of thousands of drops.
 */
-var MILESTONES$1 = [
-	goal$1("drops", 100, "uncommon", "Hop Along", "Drop 100 kangaroos"),
-	goal$1("best", 6, "uncommon", "Big Hop", "Land in a 6x cup"),
-	goal$1("row", 4, "rare", "On the Bounce", "Make a profit 4 drops in a row"),
-	goal$1("sixes", 6, "rare", "Six Pack", "Hit 6x or better 6 times"),
-	goal$1("drops", 1e3, "rare", "Bongaroo Race", "Drop 1000 kangaroos"),
-	goal$1("best", 30, "epic", "Golden Kangaroo", "Land in a 30x cup"),
-	goal$1("row", 6, "epic", "Unstoppaboo", "Make a profit 6 drops in a row"),
-	goal$1("cups", SLOTS.length, "lore", "Bottoms Up", `Land in all ${SLOTS.length} cups`),
-	goal$1("thirties", 5, "gooner", "King of the Pouch", "Hit 30x 5 times")
+var MILESTONES$2 = [
+	goal$2("drops", 100, "uncommon", "Hop Along", "Drop 100 kangaroos"),
+	goal$2("best", 6, "uncommon", "Big Hop", "Land in a 6x cup"),
+	goal$2("row", 4, "rare", "On the Bounce", "Make a profit 4 drops in a row"),
+	goal$2("sixes", 6, "rare", "Six Pack", "Hit 6x or better 6 times"),
+	goal$2("drops", 1e3, "rare", "Bongaroo Race", "Drop 1000 kangaroos"),
+	goal$2("best", 30, "epic", "Golden Kangaroo", "Land in a 30x cup"),
+	goal$2("row", 6, "epic", "Unstoppaboo", "Make a profit 6 drops in a row"),
+	goal$2("cups", SLOTS.length, "lore", "Bottoms Up", `Land in all ${SLOTS.length} cups`),
+	goal$2("thirties", 5, "gooner", "King of the Pouch", "Hit 30x 5 times")
 ];
 /** The last one, for whoever has all the others. It gives this card too. */
 var LAST$1 = {
@@ -949,14 +1027,14 @@ var LAST$1 = {
 	card: "jesse-roo"
 };
 /** Whole steps, for a bar. */
-var have$1 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+var have$2 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
 /** The ids of everything reached. The server checks this again before it gives anything. */
-function reached$1(progress) {
-	const done = MILESTONES$1.filter((goal) => have$1(goal, progress) >= goal.need).map((goal) => goal.id);
-	return done.length === MILESTONES$1.length ? [...done, LAST$1.id] : done;
+function reached$2(progress) {
+	const done = MILESTONES$2.filter((goal) => have$2(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === MILESTONES$2.length ? [...done, LAST$1.id] : done;
 }
 // new-games/bongaroo/record.ts
-var fresh$1 = () => ({
+var fresh$2 = () => ({
 	drops: 0,
 	best: 0,
 	sixes: 0,
@@ -967,8 +1045,8 @@ var fresh$1 = () => ({
 	secret: false
 });
 /** Call once for every drop that was paid, never again for the same `id`. */
-function count$1(records, playerId, bet, { path, won }) {
-	const mine = records[playerId] ??= fresh$1();
+function count$2(records, playerId, bet, { path, won }) {
+	const mine = records[playerId] ??= fresh$2();
 	const slot = slotOf(path);
 	const pays = SLOTS[slot];
 	mine.drops++;
@@ -980,8 +1058,8 @@ function count$1(records, playerId, bet, { path, won }) {
 	mine.row = Math.max(mine.row, mine.streak);
 	if (path.every((right, i) => !i || right !== path[i - 1])) mine.secret = true;
 }
-function progressOf$1(records, playerId) {
-	const { streak: _, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh$1();
+function progressOf$2(records, playerId) {
+	const { streak: _, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh$2();
 	return {
 		...mine,
 		cups: mine.slots.length
@@ -1142,7 +1220,7 @@ function view$2(day, before, playerId, now) {
 	};
 }
 // new-games/shack-street/milestones.ts
-var goal = (of, need, tier, title, detail) => ({
+var goal$1 = (of, need, tier, title, detail) => ({
 	id: `street-${of}-${need}`,
 	tier,
 	title,
@@ -1154,16 +1232,16 @@ var goal = (of, need, tier, title, detail) => ({
 * How hard they are, for someone who holds on until they get there: about 1 trade in 2 makes 25%, 1 in 3 makes 50%, 1 in 6 doubles, and
 * 1 in 23 triples. 1 in 3 is won at the bell, and 7 wins in a row take about 45 trades with "Auto +10%".
 */
-var MILESTONES = [
-	goal("gain", 25, "uncommon", "Stonks", "Sell at +25% or better"),
-	goal("gain", 50, "uncommon", "Bull Run", "Sell at +50% or better"),
-	goal("short", 25, "rare", "Bear Hug", "Make 25% or more on a short"),
-	goal("stocks", STOCKS.length, "rare", "Portfolio", `Make money on all ${STOCKS.length} stocks`),
-	goal("gain", 100, "rare", "Diamond Hands", "Double your coins in one trade"),
-	goal("bell", 5, "epic", "Closing Bell", "Win 5 trades that you hold until the bell"),
-	goal("row", 7, "epic", "BK Listened", "Win 7 trades in a row"),
-	goal("gain", 200, "lore", "Wolf of Shack Street", "Triple your coins in one trade"),
-	goal("profit", 5e3, "gooner", "Shack Tycoon", "Make 5000 coins with winning trades")
+var MILESTONES$1 = [
+	goal$1("gain", 25, "uncommon", "Stonks", "Sell at +25% or better"),
+	goal$1("gain", 50, "uncommon", "Bull Run", "Sell at +50% or better"),
+	goal$1("short", 25, "rare", "Bear Hug", "Make 25% or more on a short"),
+	goal$1("stocks", STOCKS.length, "rare", "Portfolio", `Make money on all ${STOCKS.length} stocks`),
+	goal$1("gain", 100, "rare", "Diamond Hands", "Double your coins in one trade"),
+	goal$1("bell", 5, "epic", "Closing Bell", "Win 5 trades that you hold until the bell"),
+	goal$1("row", 7, "epic", "BK Listened", "Win 7 trades in a row"),
+	goal$1("gain", 200, "lore", "Wolf of Shack Street", "Triple your coins in one trade"),
+	goal$1("profit", 5e3, "gooner", "Shack Tycoon", "Make 5000 coins with winning trades")
 ];
 /** The last one, for whoever has all the others. It gives this card too. */
 var LAST = {
@@ -1181,16 +1259,16 @@ var SECRET = {
 	times: 2
 };
 /** Whole steps, for a bar. */
-var have = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+var have$1 = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
 /** The ids of everything reached. The server checks this again before it gives anything. */
-function reached(progress) {
-	const done = MILESTONES.filter((goal) => have(goal, progress) >= goal.need).map((goal) => goal.id);
-	return done.length === MILESTONES.length ? [...done, LAST.id] : done;
+function reached$1(progress) {
+	const done = MILESTONES$1.filter((goal) => have$1(goal, progress) >= goal.need).map((goal) => goal.id);
+	return done.length === MILESTONES$1.length ? [...done, LAST.id] : done;
 }
 // new-games/shack-street/market.ts
 var tickerOf = (day) => stockOf(day).ticker;
 // new-games/shack-street/record.ts
-var fresh = () => ({
+var fresh$1 = () => ({
 	gain: 0,
 	short: 0,
 	tickers: [],
@@ -1201,8 +1279,8 @@ var fresh = () => ({
 	secret: false
 });
 /** Call once for every trade, when it's paid. */
-function count(records, day, { playerId, side, amount, won = 0, closedAt }) {
-	const mine = records[playerId] ??= fresh();
+function count$1(records, day, { playerId, side, amount, won = 0, closedAt }) {
+	const mine = records[playerId] ??= fresh$1();
 	const profit = won - amount;
 	if (profit <= 0) {
 		mine.streak = 0;
@@ -1220,11 +1298,11 @@ function count(records, day, { playerId, side, amount, won = 0, closedAt }) {
 function over(records, day) {
 	for (const { playerId, side, amount, won = 0, closedAt = 100, closedPrice = 0, forced } of day.trades) {
 		if (forced || side !== "up" || won >= amount || closedPrice <= 0) continue;
-		if (Math.max(0, ...day.prices.slice(closedAt + 1)) >= closedPrice * SECRET.times) (records[playerId] ??= fresh()).secret = true;
+		if (Math.max(0, ...day.prices.slice(closedAt + 1)) >= closedPrice * SECRET.times) (records[playerId] ??= fresh$1()).secret = true;
 	}
 }
-function progressOf(records, playerId) {
-	const { streak: _, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh();
+function progressOf$1(records, playerId) {
+	const { streak: _, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh$1();
 	return {
 		...mine,
 		stocks: mine.tickers.length
@@ -1789,6 +1867,69 @@ function view(today, yesterday, playerId, now, redo = false) {
 		}
 	};
 }
+// new-games/split-the-g/milestones.ts
+var goal = (of, need, tier, title, detail) => ({
+	id: `split-${of}-${need}`,
+	tier,
+	title,
+	detail,
+	of,
+	need
+});
+/** There's one pint a day, so these are days, not hundreds of tries. */
+var MILESTONES = [
+	goal("pints", 1, "uncommon", "First Round", "Drink a pint"),
+	goal("best", 80, "uncommon", "Not Bad", "Score 80%"),
+	goal("pints", 7, "rare", "The Regular", "Drink 7 pints"),
+	goal("best", 95, "rare", "So Close", "Score 95%"),
+	goal("shares", 3, "rare", "Round on Me", "Win a share of the jackpot 3 times"),
+	goal("row", 7, "epic", "Open Tab", "Drink your pint 7 days in a row"),
+	goal("best", 99, "epic", "Split It!", "Score 99%"),
+	goal("shapes", SHAPES.length, "lore", "Glass Collector", `Drink from all ${SHAPES.length} glasses`),
+	goal("splits", 5, "gooner", "Master of the G", "Score 99% 5 times")
+];
+/** Whole steps, for a bar. */
+var have = (goal, progress) => Math.min(goal.need, Math.floor(progress[goal.of]));
+/** The ids of everything reached. The server checks this again before it gives anything. */
+var reached = (progress) => MILESTONES.filter((goal) => have(goal, progress) >= goal.need).map((goal) => goal.id);
+// new-games/split-the-g/record.ts
+var fresh = () => ({
+	pints: 0,
+	best: 0,
+	splits: 0,
+	row: 0,
+	shares: 0,
+	glasses: [],
+	secret: false,
+	last: 0,
+	streak: 0
+});
+var of = (records, playerId) => records[playerId] ??= fresh();
+/** Call once for every finished pint. `day` is the day it belongs to, such as 2026-12-23. */
+function count(records, playerId, day, shape, { score, offBy, shirt }) {
+	const mine = of(records, playerId);
+	const today = Math.round(Date.parse(day) / 864e5);
+	mine.pints++;
+	mine.best = Math.max(mine.best, score);
+	if (score >= 99) mine.splits++;
+	if (!mine.glasses.includes(shape)) mine.glasses.push(shape);
+	if (today !== mine.last) mine.streak = today === mine.last + 1 ? mine.streak + 1 : 1;
+	mine.last = today;
+	mine.row = Math.max(mine.row, mine.streak);
+	const glass = shapeAt(shape);
+	if (shirt > (glass.volumeOf(88.7) - glass.volumeOf(62 + offBy)) / 2) mine.secret = true;
+}
+/** Call for everyone who got a part of the jackpot. */
+var share = (records, playerId) => void of(records, playerId).shares++;
+/** `before` is a best from when nothing else was counted yet. */
+function progressOf(records, playerId, before = 0) {
+	const { last: _, streak: __, ...mine } = Object.hasOwn(records, playerId) ? records[playerId] : fresh();
+	return {
+		...mine,
+		best: Math.max(mine.best, before),
+		shapes: mine.glasses.length
+	};
+}
 // new-games/server.ts
 /** New players get this, and whoever has less gets back to it once a day, so nobody is stuck at 0. */
 var START_COINS = 1e3;
@@ -1816,6 +1957,8 @@ function load(file, now) {
 		air: newAir(),
 		street: {},
 		roo: {},
+		blow: {},
+		split: {},
 		drops: [],
 		spins: []
 	};
@@ -1900,7 +2043,11 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 		});
 		for (const day of saved.pints) {
 			const players = closeDay(day, now);
-			if (players) sharePot(bank, day.key, players, now);
+			if (!players) continue;
+			sharePot(bank, day.key, players, now);
+			if (players.length) {
+				for (const { playerId, won } of bank.jackpot.shares) if (won) share(saved.split, playerId);
+			}
 		}
 		saved.pints = saved.pints.filter((day, i) => i < 2 || !day.closed);
 		const noon = Date.parse(`${key}T12:00:00Z`);
@@ -1942,7 +2089,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 	function payTrades(day, trades) {
 		for (const trade of trades) {
 			const { playerId, amount, won = 0 } = trade;
-			count(saved.street, day, trade);
+			count$1(saved.street, day, trade);
 			pay(bank, playerId, won);
 			const text = `+${Math.round((won / amount - 1) * 100)}%`;
 			recordBet(bank, playerId, "Shack Street", amount, won, text);
@@ -1969,6 +2116,13 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			day,
 			now
 		};
+	}
+	/** Their best in one game, from the club. It's older than the milestones. */
+	const bestOf = (playerId, game) => bank.accounts.find((a) => a.id === playerId)?.records?.[TITLES[game]]?.best ?? 0;
+	const blowOf = (playerId) => progressOf$3(saved.blow, playerId, bestOf(playerId, "blow-the-shack"));
+	function splitOf(playerId) {
+		daysNow();
+		return progressOf(saved.split, playerId, bestOf(playerId, "split-the-g"));
 	}
 	const games = {
 		club: (me) => {
@@ -2003,6 +2157,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			};
 			return {
 				state,
+				progress: () => splitOf(me.id),
 				start(shape) {
 					const { now, today } = daysNow();
 					return start(today, me.id, me.name, randomUUID(), Math.floor(random() * 2 ** 32), now, redo, shape);
@@ -2010,8 +2165,13 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				finish(id, tilts) {
 					const { now } = daysNow();
 					const again = saved.pints.some((day) => day.pours.some((pour) => pour.id === id && pour.verdict));
-					const { score } = finish(saved.pints, me.id, id, tilts, now);
-					if (!again) feedPot(bank, PINT_ADDS / POT_SHARE);
+					const verdict = finish(saved.pints, me.id, id, tilts, now);
+					const { score } = verdict;
+					if (!again) {
+						feedPot(bank, PINT_ADDS / POT_SHARE);
+						const day = saved.pints.find((d) => d.pours.some((pour) => pour.id === id));
+						count(saved.split, me.id, day.key, day.pours.find((pour) => pour.id === id).shape ?? 0, verdict);
+					}
 					recordScore(bank, me.id, "Split the G", score, `${score.toFixed(2)}%`);
 					return state();
 				}
@@ -2071,29 +2231,33 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			};
 		},
 		bongaroo: (me) => ({
-			progress: () => progressOf$1(saved.roo, me.id),
+			progress: () => progressOf$2(saved.roo, me.id),
 			drop: (id, bet) => once(saved.drops, me.id, id, () => {
 				const result = drop(bet, random);
 				take(bank, me.id, bet);
 				pay(bank, me.id, result.won);
 				recordBet(bank, me.id, "Bongaroo", bet, result.won);
 				brag(me.id, "Bongaroo", bet, result.won, 6);
-				count$1(saved.roo, me.id, bet, result);
+				count$2(saved.roo, me.id, bet, result);
 				feedPot(bank, bet);
 				return result;
 			})
 		}),
-		"blow-the-shack": (me) => ({ spin: (id, bet, buy) => once(saved.spins, me.id, id, () => {
-			if (buy != null && typeof buy !== "string") throw new Error("Unknown bonus.");
-			const result = spin(bet, random, buy);
-			const cost = costOf(bet, buy);
-			take(bank, me.id, cost);
-			pay(bank, me.id, result.won);
-			recordBet(bank, me.id, "Blow the Shack", cost, result.won);
-			brag(me.id, "Blow the Shack", bet, result.won, buy ? 40 : 10);
-			feedPot(bank, cost);
-			return result;
-		}) }),
+		"blow-the-shack": (me) => ({
+			progress: () => blowOf(me.id),
+			spin: (id, bet, buy) => once(saved.spins, me.id, id, () => {
+				if (buy != null && typeof buy !== "string") throw new Error("Unknown bonus.");
+				const result = spin(bet, random, buy);
+				const cost = costOf(bet, buy);
+				take(bank, me.id, cost);
+				pay(bank, me.id, result.won);
+				recordBet(bank, me.id, "Blow the Shack", cost, result.won);
+				brag(me.id, "Blow the Shack", cost, result.won, buy ? 2 : 10);
+				count$3(saved.blow, me.id, cost, result);
+				feedPot(bank, cost);
+				return result;
+			})
+		}),
 		"shack-street": (me) => {
 			const state = () => {
 				const { day, now } = marketNow();
@@ -2103,7 +2267,7 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 				state,
 				progress() {
 					marketNow();
-					return progressOf(saved.street, me.id);
+					return progressOf$1(saved.street, me.id);
 				},
 				open(side, amount, target) {
 					const { day, now } = marketNow();
@@ -2133,24 +2297,40 @@ function createGames({ file, clock = Date.now, random = () => randomInt(2 ** 32)
 			};
 			return {
 				...progress,
-				reached: reached$2(progress)
+				reached: reached$3(progress)
 			};
 		},
 		/** The same for Shack Street. */
 		streetProgress(playerId) {
 			marketNow();
-			const progress = progressOf(saved.street, playerId);
+			const progress = progressOf$1(saved.street, playerId);
 			return {
 				...progress,
-				reached: reached(progress)
+				reached: reached$1(progress)
 			};
 		},
 		/** The same for Bongaroo. */
 		rooProgress(playerId) {
-			const progress = progressOf$1(saved.roo, playerId);
+			const progress = progressOf$2(saved.roo, playerId);
 			return {
 				...progress,
-				reached: reached$1(progress)
+				reached: reached$2(progress)
+			};
+		},
+		/** The same for Blow the Shack. */
+		blowProgress(playerId) {
+			const progress = blowOf(playerId);
+			return {
+				...progress,
+				reached: reached$4(progress)
+			};
+		},
+		/** The same for Split the G. */
+		splitProgress(playerId) {
+			const progress = splitOf(playerId);
+			return {
+				...progress,
+				reached: reached(progress)
 			};
 		},
 		/** Runs from start to end without waiting for anything, so two calls can never mix. */

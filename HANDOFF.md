@@ -9,26 +9,48 @@ different in the source.
 
 ## Pick what you like
 
-Every row can be taken or left. Nothing here is all or nothing.
+**The easy way: open [`pick.html`](pick.html) in your browser** (download this repository, then double-click the file). Tick what you want. It adds what your choices need, lists the
+questions to settle first, and writes the prompt for your Claude.
+
+Or choose here: every row can be taken or left, and the numbers go in the [prompt](#prompt-to-start-with).
+
+**Quick fixes.** Small things in the site you already have. Each stands alone.
+
+| # | Change | Effort | Needs |
+|---|---|---|---|
+| 5 | [Numbers that fit in their box](#5-numbers-that-fit-in-their-box), in BK Bird, Jockey Road and the new games | Tiny: a font size | Nothing |
+| 8 | [Your own card count in the binder](#8-your-own-card-count-in-the-binder): a bug fix | Tiny: one line | Nothing |
+| 12 | [A menu count with two digits](#12-a-menu-count-with-two-digits): a bug fix | Tiny: one class | Nothing |
+| 10 | [Chad Slots: lights that alternate, and a tile that moves](#10-chad-slots-the-lights-and-the-tile) | Tiny for the lights: one line. Small for the tile: one picture and some CSS | Nothing |
+| 4 | [Karl's face on the Games tab](#4-karls-face-on-the-games-tab): his photo is lower and centered, he breathes, and the Z's of the name are whole | Tiny: a few lines of CSS | Nothing |
+
+**The menu and the Games page.** For the site you already have, too.
 
 | # | Change | Effort | Needs |
 |---|---|---|---|
 | 1 | [The menu](#1-the-menu-awards-and-vote-out-games-in): Awards and Vote out, Games in | Tiny: one list of links | Nothing |
+| 6 | [A calmer Games page](#6-a-calmer-games-page), with who's first under each game | Small: one page, and 1 read-only server call for the new games | Nothing. The server call only if you take new games |
+
+**New games.** Take one, or all of them.
+
+| # | Change | Effort | Needs |
+|---|---|---|---|
 | 2a | [Bongaroo](#bongaroo-with-jesse): Plinko, renamed and built around Jesse | Small: 1 server call | The shared part |
 | 2b | [Blow the Shack](#blow-the-shack-with-max-and-manef): a slot machine with bonuses, with Max and Manef | Small: 1 server call | The shared part |
 | 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone. The [minigames](#the-minigames-around-the-flight) are 4 small calls more, and optional | The shared part |
 | 2d | [Shack Street](#shack-street-with-peep): one stock everyone trades, with Peep | Large: 3 server calls, one live market for everyone | The shared part |
 | 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint in a living Irish pub, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
-| 4 | [Karl's face on the Games tab](#4-karls-face-on-the-games-tab): his photo is lower and centered, he breathes, and the Z's of the name are whole | Tiny: a few lines of CSS | Nothing |
-| 5 | [Numbers that fit in their box](#5-numbers-that-fit-in-their-box), in BK Bird, Jockey Road and the new games | Tiny: a font size | Nothing |
-| 6 | [A calmer Games page](#6-a-calmer-games-page), with who's first under each game | Small: one page, and 1 read-only server call for the new games | Nothing. The server call only if you take new games |
-| 7 | [Every game fills the jackpot](#7-every-game-fills-the-jackpot), the site's own four too | Small: one line where each game pays | Split the G and the shared part |
-| 8 | [Your own card count in the binder](#8-your-own-card-count-in-the-binder): a bug fix | Tiny: one line | Nothing |
-| 9 | [Milestones for Nullo Crash](#9-milestones-for-nullo-crash), with a new card of Brand | Small: a few rows in your list of milestones, and their progress on the server | Nullo Crash. Two of them also need the friends in the sky |
-| 10 | [Chad Slots: lights that alternate, and a tile that moves](#10-chad-slots-the-lights-and-the-tile) | Tiny for the lights: one line. Small for the tile: one picture and some CSS | Nothing |
-| 11 | [Milestones for Shack Street](#11-milestones-for-shack-street), with a new card of Peep | Small: a few rows in your list of milestones, and one small file on the server | Shack Street |
-| 12 | [A menu count with two digits](#12-a-menu-count-with-two-digits): a bug fix | Tiny: one class | Nothing |
-| 13 | [Milestones for Bongaroo](#13-milestones-for-bongaroo), with a new card of Jesse | Small: a few rows in your list of milestones, and one small file on the server | Bongaroo |
+
+**Extras for the new games.** Each one only makes sense with the game in its last column.
+
+| # | Change | Effort | Needs |
+|---|---|---|---|
+| 13 | [Milestones for Bongaroo](#13-milestones-for-bongaroo), with a new card of Jesse | Small: a few rows in your list of milestones, and one small file on the server | 2a |
+| 15 | [Milestones for Blow the Shack](#15-milestones-for-blow-the-shack), with a new card of Manef | Small: a few rows in your list of milestones, and one small file on the server | 2b |
+| 9 | [Milestones for Nullo Crash](#9-milestones-for-nullo-crash), with a new card of Brand | Small: a few rows in your list of milestones, and their progress on the server | 2c. Two of them also need the friends in the sky |
+| 11 | [Milestones for Shack Street](#11-milestones-for-shack-street), with a new card of Peep | Small: a few rows in your list of milestones, and one small file on the server | 2d |
+| 16 | [Milestones for Split the G](#16-milestones-for-split-the-g) | Small: a few rows in your list of milestones, and one small file on the server | 3 |
+| 7 | [Every game fills the jackpot](#7-every-game-fills-the-jackpot), the site's own four too | Small: one line where each game pays | 3, and the shared part |
 | 14 | [Fixes from the audit](#14-fixes-from-the-audit): a cheat, lost taps, spoilers, and phones on their side | Small. Most of it comes along with the game's files | The new games you take |
 
 - **The shared part** is medium work, done once with the first game: copy `games/shared/`, connect the real Goon Coins, and add 2 server
@@ -48,7 +70,7 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 
 | File in `public/` | What was changed | Part |
 |---|---|---|
-| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, the milestones and cards of Nullo Crash, Shack Street and Bongaroo, and the count on the menu button | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [12](#12-a-menu-count-with-two-digits), [13](#13-milestones-for-bongaroo) |
+| `assets/index-BoLM1i0I.js` | The menu, a route for each new game, the milestones of the five new games, the cards of Brand, Peep, Jesse and Manef, and the count on the menu button | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [12](#12-a-menu-count-with-two-digits), [13](#13-milestones-for-bongaroo), [15](#15-milestones-for-blow-the-shack), [16](#16-milestones-for-split-the-g) |
 | `assets/GamesPage-CnNfreAt.js` | The tiles of the new games, the simpler tiles, and what moves on Chad Slots | [2](#how-to-add-them), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/BaccaratPage-aOpFUXmA.js` | The white Z's next to Karl's portrait are gone | [4](#4-karls-face-on-the-games-tab) |
 | `assets/BaccaratLogo-6rtP0wR_.css` | The Z's in the name of Sleepy Karl Baccarat | [4](#4-karls-face-on-the-games-tab) |
@@ -56,10 +78,11 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 | `images/games/slots-reel.webp` (new) | The symbols that roll on the tile | [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/GamesPage-DBsTm_UL.css` | Karl's photo, the simpler tiles, and what moves on Chad Slots | [4](#4-karls-face-on-the-games-tab), [6](#6-a-calmer-games-page), [10](#10-chad-slots-the-lights-and-the-tile) |
 | `assets/FlappyPage-DTt06CQQ.js`, `assets/JockeyPage-Do0Clpvo.js` | The size of the numbers | [5](#5-numbers-that-fit-in-their-box) |
-| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the names of Nullo Crash, Shack Street and Bongaroo above their secret missions | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [13](#13-milestones-for-bongaroo) |
+| `assets/BinderPage-1oXi_aVy.js` | The count next to "You", and the names of the new games above their secret missions | [8](#8-your-own-card-count-in-the-binder), [9](#9-milestones-for-nullo-crash), [11](#11-milestones-for-shack-street), [13](#13-milestones-for-bongaroo), [15](#15-milestones-for-blow-the-shack), [16](#16-milestones-for-split-the-g) |
 | `images/cards/alt/brand-crash.webp`, `brand-crash-bg.webp` (new) | Brand's commemorative card | [9](#9-milestones-for-nullo-crash) |
 | `images/cards/alt/peep-street.webp`, `peep-street-bg.webp` (new) | Peep's commemorative card | [11](#11-milestones-for-shack-street) |
 | `images/cards/alt/jesse-roo.webp`, `jesse-roo-bg.webp` (new) | Jesse's commemorative card | [13](#13-milestones-for-bongaroo) |
+| `images/cards/alt/manef-shack.webp`, `manef-shack-bg.webp`, `max-shack.webp` (new) | Manef's commemorative card, and Max's profile picture for the secret mission | [15](#15-milestones-for-blow-the-shack) |
 | `assets/AdminPage-DOsPAWTE.js` | No password | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `assets/VoteSteps-DfftCF9F.js` | E-transfer email and password taken out | [Only for this copy](#only-for-this-copy-dont-bring-these-over) |
 | `site-options.js` (new) | What the menu hides, and the list of new games | [1](#1-the-menu-awards-and-vote-out-games-in), [2](#how-to-add-them) |
@@ -70,7 +93,7 @@ Checked on December 23, 2026 by comparing each file with the original site. `npm
 
 ## Prompt to start with
 
-Put the numbers you want in the first line:
+[`pick.html`](pick.html) writes this for you. By hand, put the numbers you want in the first line:
 
 > I want these changes from the `copy-of-Nullos.ca` repository: **1, 2a, 3**. Read its `HANDOFF.md`, and `games/CLAUDE.md` if I picked a
 > game. Compare them with how our site does things. Before you write code, give me a plan for only those changes, one at a time, and
@@ -192,7 +215,7 @@ What the copy adds around the games, and is worth doing too:
   - Safari cuts off letters that stick out of a box that moves. The site's Tusker font does that, so numbers that pop have extra room on top (`-mt-[0.2em] pt-[0.32em]`).
   - In CSS, animate only `transform` and `opacity`. Canvases are drawn at 2x at most, and coarser if a phone can't keep up.
 - **Nullo Crash** needs Brand's `brand` photo, the `spa` photos of the friends in the spa, and the `crew` photos of the friends in the sky. See `BRAND`, `SPA` and
-  `CREW` in `new-games/main.ts`. **Shack Street** needs Peep's cut-out photo: `PEEP`, in the same file. **Bongaroo** needs Jesse's: `JESSE`, there too.
+  `CREW` in `new-games/main.ts`. **Shack Street** needs Peep's cut-out photo: `PEEP`, in the same file. **Bongaroo** needs Jesse's: `JESSE`, there too. **Blow the Shack** needs Manef's and Max's: `MANEF` and `MAX`.
 
 **Bugs in `games/` to know about.** They were found by attacking the coin system here. `games/` is an exact copy, so it still has them:
 
@@ -458,6 +481,7 @@ This was tried in an empty project: no type errors, and its tests pass.
 - Every spin starts with a puff from Manef. Coins jump out of the symbols that won, and at 10 times the bet the roof pops up under the stamp. Brick houses shake for half a second before they go.
 - With `prefers-reduced-motion`: no flying coins, and the roof stays on.
 - Tapping the picture stops the reels, and blows down the next house right away. It never places a bet.
+- **Nothing is bet while you read.** Automatic spins wait while the prizes, the rules, the milestones or the club are open. A tap on Spin within 0.3 seconds of a stopped spin does nothing: it was meant for Stop.
 - Stopping counts once per spin. In the original page (`games/blow-the-shack/BlowTheShackPage.vue`, `press()`), every tap on Stop puts the landing off again, so tapping fast keeps the reels turning for as long as you tap. Fixed here with `if (hurry) return`.
 - A big win shows its coins, the sign says when you were close to a bonus ("5 of 6 hats!"), and a bonus you can't pay for is greyed out, with your coins next to it.
 - **The joke:** once every house is gone, the pigs stand there in the open, and he says "Non merci." On the floor where the climb stops, he's offered a ham, and turns it down too. Keep it to that: nothing else about religion.
@@ -469,7 +493,8 @@ This was tried in an empty project: no type errors, and its tests pass.
 1. Add `games/blow-the-shack/` and its server call, `spin`, as in [its README](games/blow-the-shack/README.md), with `games/shared/` next to it. Mind the [free money](#how-to-add-them) line.
 2. In that folder, rename `art.ts` to `symbols.ts`, and delete `BlowTheShackPage.vue`, `PrizeSheet.vue`, `SymbolPicture.vue` and `scene.ts`.
 3. Copy `new-games/blow-the-shack/` into it, without `showcase.ts`. In the copied files, change `../../games/shared/` to `../shared/`, `../../games/blow-the-shack/art` to `./symbols`, and then `../../games/blow-the-shack/` to `./`.
-4. Show `<BlowTheShackPage :api="{ spin }" :manef="photo" :max="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. The photos are the site's own `nullos/site/images/cards/2022/manef.webp` and `2022/max.webp` on Cloudinary.
+4. Show `<BlowTheShackPage :api="{ spin, progress }" :card="card" :manef="photo" :max="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. The photos are the site's own `nullos/site/images/cards/2022/manef.webp` and `2022/max.webp` on Cloudinary.
+   `progress` and `card` are only for [change 15](#15-milestones-for-blow-the-shack): leave them out, and the game never mentions milestones.
    `drawManef` and `drawMax` in `art.ts` only fit those two: another photo needs other numbers.
 5. Add the route, and a tile with `blow-the-shack-moving.webp` and `blow-the-shack.webp` from `public/new-games/`.
 6. Run the type check and the tests. This was tried in an empty project: no type errors, and all its tests pass.
@@ -481,7 +506,9 @@ This was tried in an empty project: no type errors, and its tests pass.
 | `art.ts` | Max, Manef, the blueprint and the ham. The other symbols come from the original | Copy |
 | `PrizeSheet.vue`, `SymbolPicture.vue` | The prizes and the chances | Copy |
 | `StatBoxes.vue`, `StatIcon.vue`, `backdrop.ts` | The three boxes, and the colour behind Safari's bars. Almost the same as in Bongaroo | Share them if you take both games |
-| `showcase.ts` | Draws the picture for the Games page | Leave out |
+| `milestones.ts`, `MilestoneSheet.vue`, `api.ts` | The [milestones](#15-milestones-for-blow-the-shack) | Copy, also without change 15: the page needs them to compile |
+| `record.ts` | What the server counts for them. Server only | Copy with change 15 |
+| `showcase.ts` | Draws the picture for the Games page, and Manef's card | Leave out |
 
 **Done when** a bought free spins bonus ends with the pigs jumping and "Non merci.", the climb ends with the ham, and "Spin 10" fits on one line on a phone 320 pixels wide.
 
@@ -502,7 +529,7 @@ the G. You can't see the G while you drink. There's another glass shape every da
 1. Copy `games/shared/`, unless it's already there from another game, and put `new-games/split-the-g/` next to it. Don't copy `games/split-the-g/`.
 2. In `SplitTheGPage.vue`, `StatBoxes.vue` and `session.ts`, change the imports from `'../../games/shared/…'` to `'../shared/…'`.
 3. Run the type check and the tests. This was tried in an empty project: no type errors, and all tests pass (28 alone, 53 with the other four games).
-4. Write the 3 server calls: see the example below.
+4. Write the 3 server calls: see the example below. A 4th, `progress`, is only for [change 16](#16-milestones-for-split-the-g).
 5. Add the route, and a tile with `split-the-g-moving.webp` and `split-the-g.webp` from `public/new-games/`. These two pictures you can copy.
 6. Go through "Done when" at the end of this part.
 
@@ -516,6 +543,8 @@ the G. You can't see the G while you drink. There's another glass shape every da
 | `view.ts` | The realistic picture (WebGL), with the hand, the foam and the Shack logo | Copy as is |
 | `pub.ts` | What moves in the pub behind the glass | Copy as is |
 | `session.ts` | The music and the talking | Copy, change the import |
+| `milestones.ts`, `MilestoneSheet.vue` | The [milestones](#16-milestones-for-split-the-g) | Copy as is, also without change 16: the page needs them to compile |
+| `record.ts` | What the server counts for them. Server only | Copy with change 16 |
 | `pov.ts`, `scene.ts` | A cartoon where WebGL doesn't work, and the names on the result | Copy as is |
 | `*.test.ts` | The tests | Copy if the site has tests |
 
@@ -587,7 +616,7 @@ icons and `CartoonButton` in place of `StatIcon.vue` and the plain buttons. The 
 | Box | Shows |
 |---|---|
 | Yellow | What's in the jackpot now |
-| Trophy | Your best score ever |
+| Trophy | Your best score ever. With [change 16](#16-milestones-for-split-the-g), it also opens the milestones |
 | Crown | Before your pint, how many people drank theirs today. After it, your place, such as "#2 of 4 today" |
 
 **The result** looks like a real pint: foam in torn patches on the glass, and the beer rocks a moment when the glass lands. It's still by the time the
@@ -937,7 +966,7 @@ On this copy, collecting only works with `npm run dev`, and is forgotten when th
 
 ## 14. Fixes from the audit
 
-**For the real site,** with any of the new games. All five were played and measured on December 23, 2026.
+**For the real site,** with any of the new games. All five were played and measured on December 23, 2026, and Blow the Shack once more after its new look. Where it says "copy as is", the fix comes along with the game's files.
 
 | Fix | Which game | Where | What you do |
 |---|---|---|---|
@@ -949,6 +978,9 @@ On this copy, collecting only works with `npm run dev`, and is forgotten when th
 | **One finger.** A second one moved the glass, or dropped it, on your only try of the day | Split the G | `finger` in the page | Copy as is |
 | **Too few coins** is said when you book the next day, not when it opens | Shack Street | `queue` in the page | Copy as is |
 | **The guide's button** was below the edge of small screens | All | `How to play` in `new-games/style.css` | Copy these rules, or put them in `GameHeader.vue` |
+| **A lost answer** hid a spin that was already paid. The next one, with the same bet, now asks for that same spin: you see it, and pay once | Blow the Shack | `unanswered` in the page | Copy as is. Your `spin` must give the same result for the same `id` |
+| **Automatic spins closed the prizes** in your face, and kept betting while you read | Blow the Shack | `reading` and `runs` in the page | Copy as is |
+| **"40x" was really 2x:** big wins of a bought bonus were announced against the bet, not the price of the bonus | Blow the Shack | `brag` for `blow-the-shack` in `new-games/server.ts` | Announce `won / cost`, from 2x for a bought bonus |
 | **Escape** closes the open window | All | `onKey` in `new-games/GameRoot.vue` | Only if your windows don't do it yet |
 
 **A phone on its side.** The games already had a layout with the picture next to the buttons, for computers. Now `lg` also means a screen on its side that is at most 30rem high.
@@ -956,10 +988,94 @@ That changes `lg` and `max-lg` **everywhere Tailwind makes them**. In the real s
 Below 22.5rem high, which is what Safari leaves on most phones, the letters and buttons are also 12.5% smaller, by the font size of `html`. Only do that while a game is open.
 `flat` is only for a phone on its side. `ClubSide.vue` keeps its own rule, so the club's column stays on computers.
 
-**Measured, and fine:** what each game gives back for a coin is 0.96 to 0.97 in Nullo Crash and Shack Street, 0.956 in Bongaroo, and 0.95 to 0.98 in Blow the Shack, bought bonuses included.
+**Measured, and fine:** what each game gives back for a coin is 0.96 to 0.97 in Nullo Crash and Shack Street, 0.956 in Bongaroo, and 0.958 in Blow the Shack (0.963 and 0.938 for its bought bonuses).
+The server of Blow the Shack was sent 38 odd bets, bonuses and ids: all refused, and nothing charged. After 60,000 spins, the coins still matched exactly.
 After half a minute of fast tapping in each of the four, the coins on the screen were the same as on the server.
 
 **Known, and left alone:** the phone reports where you land in Nullo Crash. That can be faked, but gives points only, never coins.
+
+## 15. Milestones for Blow the Shack
+
+| In the game | In the binder | Manef's card, and Max's picture |
+|---|---|---|
+| <img src="screenshots/blow-the-shack-4-milestones.webp" width="200" alt="The milestones of Blow the Shack, each with a bar"> | <img src="screenshots/blow-the-shack-5-binder.webp" width="200" alt="The Blow the Shack part of the milestones in the binder"> | <img src="screenshots/blow-the-shack-6-card.webp" width="260" alt="Manef in the wolf hat in front of the leaning shack, and Max in the hard hat with a blueprint"> |
+
+**For the real site.** The same as [change 13](#13-milestones-for-bongaroo), for Blow the Shack: a free Shack Pack for each. The group is `blow`, `Blow the Shack`, in `bg-bluey`. (`shack` is already the group of the Shack Packs.)
+
+| Id | Title | Reached by | On average | Tier |
+|---|---|---|---|---|
+| `blow-best-10` | Huff and Puff | 10x in one spin | 39 spins | uncommon |
+| `blow-spins-100` | Under Construction | 100 spins | 100 | uncommon |
+| `blow-houses-50` | Demolition | 50 houses blown down | 310 | rare |
+| `blow-climbs-5` | Social Climber | 5 climbs | 520 | rare |
+| `blow-spins-1000` | Overtime | 1000 spins | 1000 | rare |
+| `blow-best-50` | Approved by Max | 50x in one spin | 710 | epic |
+| `blow-bricks-15` | Brick by Brick | 15 brick houses blown down | 1180 | epic |
+| `blow-kinds-4` | Full Renovation | all 4 kinds of free spins: Free spins, and the three floors of the mansion that give some | 3000 | lore |
+| `blow-best-100` | Blown Away | 100x in one spin | 3100 | gooner |
+| `blow-card` | Manef Card | all of the above, about 4500 spins. It also gives the commemorative card `manef-shack` | | crown |
+
+The averages are without buying a bonus, worked out from 1.2 million spins. A bought bonus counts too, as one spin, and its multiplier is against what it cost: 400 coins back from a bonus of 200 is 2x.
+
+**The secret mission,** `secret-blow`, "Ground Floor": Manef climbs the mansion and stops on the ground floor. It's luck, about 1 spin in 520. 500 Goon Coins and a profile picture (Max, `max-shack.webp`), like the others.
+
+**In the game,** the "best spin" box opens the list, and a yellow card says when you reach one, between two spins. **The page only asks for the progress when nothing is spinning:** the server already knows how a spin ends.
+
+**To bring it over**
+
+1. Add the group, the rows and the secret mission to your lists. They're in `new-games/blow-the-shack/milestones.ts`, with the same texts as here.
+2. Add the card to your special cards: `{ id: 'manef-shack', title: 'Big Bad Wolf', year: 2022, player: 'manef', pack: 'games' }`, with `images/cards/alt/manef-shack.webp` and `manef-shack-bg.webp` from `public/`. It has no sound and no moving picture yet.
+3. On the server, keep what `record.ts` counts for each player, for good. Call `count(records, player, cost, result)` once for every spin you pay, next to `recordBet`, and never when the same spin is sent again. See `blow-the-shack` in `new-games/server.ts`.
+4. Add a call `progress`, which gives `progressOf(records, player, best)` to the page. `best` is `records['Blow the Shack'].best` of the account, so wins from before still count.
+5. Add `blowAll: { spins, best, houses, bricks, climbs, kinds }` to the player's collection, next to `rooAll`. `blow-<name>-<n>` compares that number with `n`.
+6. When someone collects one, **the server checks it again** with `reached(progress)`, and gives it once.
+7. Put `secret-blow` in the player's `secrets` and pay the 500 coins, once, when `secret` becomes true.
+
+**Done when**
+
+- [ ] A spin sent twice counts once, and a refused bet doesn't count.
+- [ ] No milestone shows up before the reels, or the whole bonus, are done.
+- [ ] A milestone can't be collected before it's reached, or twice.
+
+On this copy, collecting only works with `npm run dev`, and is forgotten when the server restarts. The 500 coins aren't paid here.
+
+## 16. Milestones for Split the G
+
+<img src="screenshots/split-the-g-4-milestones.webp" width="200" alt="The milestones of Split the G, each with a bar">
+
+**For the real site.** The same again, for Split the G. There's one pint a day, so these count days and good pints instead of hundreds of tries. The group is `split`, `Split the G`, in `bg-greeny`.
+
+| Id | Title | Reached by | Tier |
+|---|---|---|---|
+| `split-pints-1` | First Round | a pint | uncommon |
+| `split-best-80` | Not Bad | 80% | uncommon |
+| `split-pints-7` | The Regular | 7 pints | rare |
+| `split-best-95` | So Close | 95% | rare |
+| `split-shares-3` | Round on Me | a share of the jackpot, 3 times | rare |
+| `split-row-7` | Open Tab | a pint 7 days in a row | epic |
+| `split-best-99` | Split It! | 99% | epic |
+| `split-shapes-8` | Glass Collector | drinking from all 8 glasses. There's another one every day, so 8 days at least | lore |
+| `split-splits-5` | Master of the G | 99%, 5 times | gooner |
+
+There's no last one with a card, because this game isn't about anyone of the group yet: see "Decide first".
+
+**The secret mission,** `secret-split`, "Bad Aim": more beer on your shirt than in your mouth. 500 Goon Coins and a profile picture (the pint of the tile), like the others.
+
+**To bring it over**
+
+1. Add the group, the rows and the secret mission to your lists. They're in `new-games/split-the-g/milestones.ts`, with the same texts as here.
+2. On the server, keep what `record.ts` counts for each player, for good:
+   - in `finish`, only the first time: `count(records, player, day.key, pour.shape ?? 0, verdict)`, with the day that has this pint, **not today**: a gulp can end after midnight;
+   - after `sharePot`, `share(records, player)` for everyone in `club.jackpot.shares` who won more than 0.
+3. Add a call `progress`, which gives `progressOf(records, player, best)` to the page. `best` is `records['Split the G'].best` of the account, so scores from before still count.
+4. Add `splitAll: { pints, best, splits, row, shares, shapes }` to the player's collection. `split-<name>-<n>` compares that number with `n`.
+5. The rest is as in change 15, steps 6 and 7.
+
+**Done when**
+
+- [ ] The same gulp sent twice counts as one pint.
+- [ ] A day without a pint starts the row over, and the longest row stays.
+- [ ] The yellow card comes after the verdict, never before.
 
 ## Decide first
 
@@ -977,13 +1093,15 @@ Questions for the owner of the site:
    Shack Street (change 2d) has Peep's photo, with a drawn mouth, yelling "BK, sell this shit!". Are Peep and BK fine with it, and with the swear word on the site?
    Bongaroo (change 2a) has Jesse's photo next to the board and in a kangaroo's pouch on the Games page, and is named after Jesse's card. Is Jesse fine with it?
    Blow the Shack (change 2b) has Max's photo in a cartoon hard hat, and Manef's in a cartoon wolf costume, with a joke about not eating pork. Are both fine with it on the site?
+   Nobody of the group is the face of Split the G (change 3), so its milestones end without a card. Who should it be?
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 7. **The Games page without prices and limits** (change 6)**.** You only see what a game costs, and how many runs are left, once you open it. Is that fine? If not, keep the runs left on BK Bird.
-8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card? The same goes for Shack Street (change 11): up to 10 more packs, 500 coins, and a card with Peep's photo. And for Bongaroo (change 13): up to 10 more packs, 500 coins, and a card with Jesse's photo.
+8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card? The same goes for Shack Street (change 11): up to 10 more packs, 500 coins, and a card with Peep's photo. And for Bongaroo (change 13): up to 10 more packs, 500 coins, and a card with Jesse's photo. For Blow the Shack (change 15): up to 10 packs, 500 coins, and a card with Manef's photo, plus Max's as a profile picture. For Split the G (change 16): up to 9 packs and 500 coins.
 
 ## Check for yourself
 
 ```sh
+open pick.html    # choose what you want, and get the prompt (or double-click the file)
 npm start         # the copy, with every change, on http://localhost:3000
 npm run dev       # the same for testing: signed in, Split the G as often as you like, and you choose when and how high Nullo Crash flies
 npm run changes   # every file that differs from the original site, and whether it's written down

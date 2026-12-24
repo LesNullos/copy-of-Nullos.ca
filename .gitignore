@@ -3,3 +3,6 @@ node_modules
 # Coins, jackpot and results of the new games
 .new-games.json*
 .new-games.testing.json*
+
+# The uncut photo of Peep stays on this computer: this repository is public
+new-games/shack-street/peep-original.jpg

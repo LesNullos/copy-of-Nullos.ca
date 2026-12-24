@@ -1,4 +1,4 @@
-// The picture of Blow the Shack on the Games page: Manef, the wolf, blows at a crooked shack, and Max shows his blueprint like nothing's wrong.
+// The picture of Blow the Shack on the Games page: Manef, the wolf, blows at a crooked shack, and Max shows his blueprint like nothing's wrong. And Manef's card.
 // The site only shows the saved pictures (blow-the-shack.webp and blow-the-shack-moving.webp). This is what draws them.
 // Everything comes back to where it started after LOOP_MS, so the moving one never jumps.
 import { drawManef, drawMax } from './art'
@@ -230,4 +230,34 @@ function blueprint(c: C, turn: number) {
     c.restore()
   }
   c.restore()
+}
+
+/** Manef's commemorative card, 500 by 700: what's in front, with nothing behind it. The photo stays as it is, the hat is a cartoon. */
+export function drawCard(c: C) {
+  c.translate(143, 178)
+  c.scale(0.84, 0.84)
+  drawManef(c)
+}
+/** The building site and the shack, behind him. */
+export function drawCardBack(c: C) {
+  c.scale(700 / TALL, 700 / TALL)
+  c.translate((500 * TALL) / 700 / 2 - WIDE / 2, 0)
+  drawPlace(c)
+  c.lineJoin = c.lineCap = 'round'
+  c.strokeStyle = '#000'
+  c.translate(330, LAND + 16)
+  c.transform(1, 0, -0.2, 1, 0, 0)
+  drawShack(c, 1, 0)
+}
+/** The picture of the secret mission, 500 by 700: Max in the hard hat, with the blueprint. */
+export function drawMaxCard(c: C) {
+  c.translate(-455, -520)
+  c.scale(1.83, 1.83)
+  c.save()
+  c.translate(236, 334)
+  c.scale(0.54, 0.54)
+  drawMax(c)
+  c.restore()
+  c.strokeStyle = '#000'
+  blueprint(c, 0)
 }

@@ -7,7 +7,7 @@ defineProps<{ coins: number; /** Such as 12x. Empty until the first win. */ best
 defineEmits<{ club: []; goals: [] }>()
 const BOX = 'flex min-w-0 flex-col items-center rounded-2xl border-[3px] border-black px-2 py-1.5 text-center text-black [container-type:inline-size]'
 const VALUE = 'flex h-[1.9rem] items-center gap-1 pt-[0.12em] font-tusker-7600 leading-[1.15] whitespace-nowrap max-[359px]:h-6'
-const LABEL = '-mx-2 text-[11px] flat:text-[9.5px] leading-tight whitespace-nowrap font-bold text-black/60'
+const LABEL = '-mx-2 text-[11px] max-[359px]:text-[10px] flat:text-[9.5px] leading-tight whitespace-nowrap font-bold text-black/60'
 /** As big as fits next to its icon, so a long number never touches the sides. */
 const fit = (text: string | number) => ({ fontSize: `min(1.5rem, calc((100cqw - 6px) / ${(String(text).length * 0.62 + 0.95).toFixed(2)}))` })
 </script>

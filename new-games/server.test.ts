@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
@@ -12,12 +12,16 @@ import { LAST as STREET_LAST, MILESTONES, SECRET as STREET_SECRET } from './shac
 import * as street from './shack-street/record'
 import { LAST as ROO_LAST, MILESTONES as ROO_GOALS, SECRET as ROO_SECRET } from './bongaroo/milestones'
 import * as roo from './bongaroo/record'
+import { LAST as BLOW_LAST, MILESTONES as BLOW_GOALS, SECRET as BLOW_SECRET } from './blow-the-shack/milestones'
+import * as blow from './blow-the-shack/record'
+import { MILESTONES as PINT_GOALS, SECRET as PINT_SECRET, type Progress as PintProgress } from './split-the-g/milestones'
+import * as pints from './split-the-g/record'
 import type { ClubState } from '../games/shared/club'
 import type { DayView } from './split-the-g/game'
 import { createGames } from './server'
 // @ts-expect-error Plain JavaScript, for testing mode only
 import { testAnswer } from '../testing.mjs'
-import { judge } from './split-the-g/sim'
+import { judge, SHAPES } from './split-the-g/sim'
 
 const NOON = Date.parse('2026-12-23T17:00:00Z')
 const HOUR = 3_600_000
@@ -275,7 +279,7 @@ test("crash: the site's own list has the same milestones", () => {
 
 test('while testing, a milestone is only collected once it is reached, and once', async () => {
   const claim = (milestone: unknown, reached: string[]) =>
-    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ crash: { best: 0, met: 0, secret: false, reached }, street: { reached: [] }, roo: { reached: [] } }), async () => ({ action: 'claim', milestone }))
+    testAnswer('POST', 'collection', new URLSearchParams(), () => ({ crash: { best: 0, met: 0, secret: false, reached }, street: { reached: [] }, roo: { reached: [] }, blow: { reached: [] }, split: { reached: [] } }), async () => ({ action: 'claim', milestone }))
   expect(await claim('crash-5', ['crash-2'])).toHaveProperty('refused')
   expect((await claim('crash-2', ['crash-2'])).collection).toMatchObject({ packs: 4, claimed: expect.arrayContaining(['crash-2']) })
   expect(await claim('crash-2', ['crash-2'])).toHaveProperty('refused')
@@ -607,6 +611,88 @@ test("bongaroo: the site's own list has the same milestones", () => {
   expect(site).toContain(`{id:\`${ROO_LAST.card}\``)
 })
 
+/** A spin with these parts of a bonus. */
+const shackSpin = (won: number, acts: unknown[] = []) => ({ reels: [], thrown: [], wins: [], acts, won }) as Spin
+const houses = (kind: string, frames: number[]) => ({ kind, start: [], won: 0, spins: [{ frames: [] }, { frames }], houses: frames.filter(Boolean).map((_, spot) => ({ spot })) })
+test('blow the shack: milestones count spins, houses and climbs, for good', () => {
+  const all: blow.Records = {}
+  const mine = () => blow.progressOf(all, 'ann')
+  blow.count(all, 'ann', 10, shackSpin(120))
+  expect(mine()).toMatchObject({ spins: 1, best: 12, houses: 0, climbs: 0, kinds: 0 })
+  // Against the price of the bonus, not the bet
+  blow.count(all, 'ann', 200, shackSpin(400, [houses('free', [3, 0, 1, 3]), { kind: 'climb', floor: 4, won: 0 }, houses('home', [2, 0]), houses('free', [1])]))
+  expect(mine()).toMatchObject({ spins: 2, best: 12, houses: 5, bricks: 2, climbs: 1, kinds: 2, secret: false })
+  blow.count(all, 'ann', 10, shackSpin(50, [{ kind: 'climb', floor: 0, won: 50 }]))
+  expect(mine()).toMatchObject({ climbs: 2, secret: true })
+  expect(blow.progressOf(all, 'bob', 30)).toMatchObject({ spins: 0, best: 30, seen: [] })
+})
+
+test('blow the shack: a spin sent twice counts once, a refused one never, and it is still there after a restart', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'games-')), 'saved.json')
+  const first = setup(Math.random, file)
+  first.ann('blow-the-shack', 'spin', 'a', 10)
+  first.ann('blow-the-shack', 'spin', 'a', 10)
+  expect(() => first.ann('blow-the-shack', 'spin', 'b', 7)).toThrow('Pick one')
+  expect(() => first.bob('blow-the-shack', 'spin', 'b', 100, 'climb')).toThrow('more coins')
+  expect(first.games.blowProgress('ann').spins).toBe(1)
+  expect(first.games.blowProgress('bob')).toMatchObject({ spins: 0, reached: [] })
+  first.games.save()
+  expect(setup(Math.random, file).ann('blow-the-shack', 'progress')).toMatchObject({ spins: 1 })
+})
+
+test('blow the shack: a bought bonus is announced against its price', () => {
+  const { ann, club } = setup(Math.random)
+  for (let i = 0; i < 400; i++) {
+    const { coins } = club('ann')
+    if (coins < 200) break
+    const { won } = ann<Spin>('blow-the-shack', 'spin', `${i}`, 10, 'free')
+    const [win] = club('ann').wins
+    if (won >= 400) expect(win).toMatchObject({ won, text: `${Number((won / 200).toFixed(1))}x` })
+  }
+})
+
+test('split the g: milestones count pints, days in a row, glasses and shares, for good', () => {
+  const all: pints.Records = {}
+  const mine = () => pints.progressOf(all, 'ann')
+  const drink = (day: string, score: number, shape = 0, shirt = 0) => pints.count(all, 'ann', day, shape, { score, offBy: 0, shirt })
+  drink('2026-12-30', 99.2)
+  drink('2026-12-31', 80, 1)
+  drink('2027-01-01', 12, 1)
+  expect(mine()).toMatchObject({ pints: 3, best: 99.2, splits: 1, row: 3, shapes: 2, secret: false })
+  // A day off starts the row over, and the best row stays
+  drink('2027-01-03', 99, 2)
+  expect(mine()).toMatchObject({ pints: 4, splits: 2, row: 3, shapes: 3 })
+  drink('2027-01-04', 0, 2, 400)
+  expect(mine().secret).toBe(true)
+  expect(pints.progressOf(all, 'bob', 81)).toMatchObject({ pints: 0, best: 81, glasses: [] })
+})
+
+test('split the g: a pint counts once, and a share of the jackpot counts at midnight', () => {
+  const { time, ann, games } = setup()
+  const { id } = ann<{ id: string }>('split-the-g', 'start')
+  const gulp = Array.from({ length: 150 }, (_, i) => Math.min(1000, 250 + i * 2))
+  time.now += 60_000
+  expect(ann<PintProgress>('split-the-g', 'progress').pints).toBe(0)
+  ann('split-the-g', 'finish', id, gulp)
+  ann('split-the-g', 'finish', id, gulp)
+  const { board } = ann<DayView>('split-the-g', 'state')
+  expect(ann('split-the-g', 'progress')).toMatchObject({ pints: 1, best: board[0]!.score, row: 1, shares: 0, glasses: [board.length && ann<DayView>('split-the-g', 'state').shape] })
+  time.now += 24 * HOUR
+  expect(games.splitProgress('ann')).toMatchObject({ pints: 1, shares: board[0]!.score > 0 ? 1 : 0 })
+  expect(games.splitProgress('ann').reached).toContain('split-pints-1')
+  expect(games.splitProgress('bob').reached).toEqual([])
+})
+
+test("blow the shack and split the g: the site's own list has the same milestones", () => {
+  const site = readFileSync('public/assets/index-BoLM1i0I.js', 'utf8')
+  for (const [group, goals, secret] of [['blow', [...BLOW_GOALS, BLOW_LAST], BLOW_SECRET], ['split', PINT_GOALS, PINT_SECRET]] as const) {
+    for (const { id, tier, title, detail } of goals) expect(site).toContain(`{id:\`${id}\`,tier:\`${tier}\`,group:\`${group}\`,title:\`${title}\`,detail:\`${detail}\``)
+    expect(site).toContain(`{id:\`${secret.id}\`,game:\`${group}\`,title:\`${secret.title}\`,detail:\`${secret.detail}\``)
+  }
+  expect(site).toContain(`{id:\`${BLOW_LAST.card}\``)
+  expect(PINT_GOALS.find((goal) => goal.of === 'shapes')!.need).toBe(SHAPES.length)
+})
+
 test('crash: tapping a friend a moment early never tells whether the rocket gets there', () => {
   /** What the server says to an early tap on Peep, and how often you met Peep in the end. */
   const tap = (crashAt: number) => {
@@ -630,4 +716,18 @@ test('crash: tapping a friend a moment early never tells whether the rocket gets
   expect(bang.early).toEqual(flies.early)
   expect(bang.met).toBeUndefined()
   expect(flies.met).toBe(1)
+})
+
+test('pick.html has every change of HANDOFF.md, with links and pictures that exist', () => {
+  const guide = readFileSync('HANDOFF.md', 'utf8')
+  const page = readFileSync('pick.html', 'utf8')
+  const top = guide.slice(guide.indexOf('## Pick what you like'), guide.indexOf('### Every change'))
+  const inGuide = [...top.matchAll(/^\| (\d+[a-d]?) \|/gm)].map((match) => match[1])
+  const rows = [...page.matchAll(/^ {6}\['(\d+[a-d]?)', .*?, '([\w-]*)', '([\w-]+)'(?:, \[|\])/gm)]
+  expect(inGuide.length).toBeGreaterThan(18)
+  expect(rows.map((row) => row[1])).toEqual(inGuide)
+  for (const [, , picture, link] of rows) {
+    if (picture) expect(existsSync(`screenshots/${picture}.webp`), picture).toBe(true)
+    expect(guide).toContain(`](#${link})`)
+  }
 })

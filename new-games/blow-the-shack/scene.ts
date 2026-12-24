@@ -184,7 +184,7 @@ function label(c: C, text: string, x: number, y: number, size: number, color = '
 }
 
 function drawHud(c: C, { w, top }: Room, { total, text }: Hud) {
-  label(c, String(total), w / 2, top + 32, 44, '#ffe927')
+  label(c, total.toLocaleString('en-CA'), w / 2, top + 32, 44, '#ffe927')
   label(c, text, w / 2, top + 67, 18)
 }
 
