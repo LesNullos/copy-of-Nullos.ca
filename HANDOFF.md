@@ -353,7 +353,7 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 - **GOON is now a cryptocurrency,** "Goon Coin". Each stock also has its own headlines (`market.ts`). The order of the days doesn't change. For a new stock, add it to `STOCKS` in `rules.ts`, and to both files.
 
   <img src="screenshots/shack-street-4-places.webp" width="760" alt="The six places: an airport, a brewery, a racetrack, a demolition site, the Shack and a neon grid">
-- **The picture on the Games page** is its own drawing: Peep rides the bull and yells "BK, buy this!" into his megaphone, and the prices jump with every word. Just copy `shack-street.webp` and
+- **The picture on the Games page** is its own drawing: Peep rides a bull with round glasses in front of a low sun and yells "BK, buy this!" into a megaphone, and the prices jump with every word. Just copy `shack-street.webp` and
   `shack-street-moving.webp`. `showcase.ts` is what drew them: the game doesn't use it, so you only need it to change the picture.
 - **Like the other games:** the chart fills the screen on phones, with the same three boxes, panel and buttons as Nullo Crash.
 - **A bull rides the price while it climbs, and a bear while it falls** (`animals.ts`). They turn around only after a move of 2% in about 2 seconds, so they don't flicker, and they only show what already happened.
@@ -363,7 +363,7 @@ See `'nullo-crash'` in `new-games/server.ts` for all of it, and its tests in `ne
 - **Your run:** you can trade several times in one day of the market, one trade at a time. "Your run +12 · 2 trades" is what they made or lost together, the open one included, until the closing bell.
   On the chart, each closed trade shows its own result.
 - **Peep yells "BK, buy this!" when you buy and "BK, sell this shit!" when you short,** about once in three times (`YELL_ODDS` in `peep.ts`). It's luck, and says nothing about the price: keep it that way, or players will read it as a tip.
-- **His mouth is a drawing** on top of his photo, with a shape for each sound (B, EE, TH, AH, SH…), and it glides from one to the next. `mouth.ts` draws it, for the game and for the tile, and `CALLS` in `peep.ts` has the timing, the words and the voice. The photo isn't changed. Keep it a cartoon, never a mouth that looks real.
+- **Peep's mouth is a drawing** on top of the photo, with a shape for each sound (B, EE, TH, AH, SH…), and it glides from one to the next. `mouth.ts` draws it, for the game and for the tile, and `CALLS` in `peep.ts` has the timing, the words and the voice. The photo isn't changed. Keep it a cartoon, never a mouth that looks real: it's a photo of a real person, who never said this.
 - With `prefers-reduced-motion`, nothing shakes or flies, the places stand still, and Peep appears without moving.
 
 **To bring it over**

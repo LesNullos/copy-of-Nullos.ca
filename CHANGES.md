@@ -18,7 +18,7 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
   `assets/BinderPage-1oXi_aVy.js`, and new `images/cards/alt/jesse-roo.webp` and `images/cards/alt/jesse-roo-bg.webp`.
 - **Peep's mouth** glides from sound to sound, with teeth, a tongue and a bigger shout. New `mouth.ts` in `new-games/shack-street/` draws it for the game and for the tile, and edited `peep.ts`, `PeepCall.vue` and `showcase.ts` there.
 - **The tile of Shack Street is polished:** a low sun behind Peep, and a bull with round glasses that throws its head up at every shout. New `new-games/shack-street.webp` and `new-games/shack-street-moving.webp`.
-- To undo one of these, put its files back from Git, delete the new ones, and build. The Bongaroo folder isn't in 40b5e9b yet: without the milestones, only leave `progress` out of `new-games/server.ts`, and take the `roo` rows out of `index-BoLM1i0I.js`.
+- To undo one of these, put its files back from Git (40b5e9b), delete the new ones, and build. Bongaroo came in the same commit (38afb6a) as its milestones, so 40b5e9b still has Plinko. To keep Bongaroo without milestones, leave `progress` out of `new-games/server.ts`, and take the `roo` group, rows, card and secret mission out of `index-BoLM1i0I.js`.
 
 ### December 23, 2026: Plinko becomes Bongaroo, with Jesse, and a calmer Moon
 
