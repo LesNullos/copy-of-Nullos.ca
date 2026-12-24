@@ -15,7 +15,7 @@ Every row can be taken or left. Nothing here is all or nothing.
 |---|---|---|---|
 | 1 | [The menu](#1-the-menu-awards-and-vote-out-games-in): Awards and Vote out, Games in | Tiny: one list of links | Nothing |
 | 2a | [Bongaroo](#bongaroo-with-jesse): Plinko, renamed and built around Jesse | Small: 1 server call | The shared part |
-| 2b | [Blow the Shack](#the-games-one-by-one): a slot machine with bonuses | Small: 1 server call | The shared part |
+| 2b | [Blow the Shack](#blow-the-shack-with-max-and-manef): a slot machine with bonuses, with Max and Manef | Small: 1 server call | The shared part |
 | 2c | [Nullo Crash](#nullo-crash-with-brand): bail out before Brand's rocket blows up | Large: 4 server calls, one live round for everyone. The [minigames](#the-minigames-around-the-flight) are 4 small calls more, and optional | The shared part |
 | 2d | [Shack Street](#shack-street-with-peep): one stock everyone trades, with Peep | Large: 3 server calls, one live market for everyone | The shared part |
 | 3 | [Split the G](#3-split-the-g-where-you-drink-the-pint): drink a pint in a living Irish pub, once a day | Medium: 3 server calls (the code is there), and a payout after midnight | Only the files of the shared part: it also works without coins or a jackpot |
@@ -142,9 +142,9 @@ Take the ones you like. What's in this part also goes for Split the G, which has
 
 | 2a. Bongaroo | 2b. Blow the Shack | 2c. Nullo Crash | 2d. Shack Street |
 |---|---|---|---|
-| <img src="screenshots/bongaroo.webp" width="200" alt="Little kangaroos hopping down a board of bottle caps, with Jesse next to it"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="The slot machine in a shack"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="A bull on a rising stock price, and a big button to sell"> |
-| Plinko with Jesse: kangaroos hop down into the cups, up to 12 at once. The edges pay 30x. | 5 reels, free spins, and a bonus you can buy. Up to 500x. | Everyone is on the same flight. Bail out before Brand's rocket blows up. | Everyone trades the same stock. A new day every minute. |
-| [This site's own look](#bongaroo-with-jesse) | [README](games/blow-the-shack/README.md) | [This site's own version](#nullo-crash-with-brand) | [This site's own look](#shack-street-with-peep) |
+| <img src="screenshots/bongaroo.webp" width="200" alt="Little kangaroos hopping down a board of bottle caps, with Jesse next to it"> | <img src="screenshots/blow-the-shack.webp" width="200" alt="A slot machine in a taped-up shack, with Manef in a wolf costume and Max in a hard hat behind the roof"> | <img src="screenshots/nullo-crash.webp" width="200" alt="Brand in his rocket, in front of the northern lights"> | <img src="screenshots/shack-street.webp" width="200" alt="A bull on a rising stock price, and a big button to sell"> |
+| Plinko with Jesse: kangaroos hop down into the cups, up to 12 at once. The edges pay 30x. | Max builds the houses, and Manef blows them down. 5 reels, free spins, and a bonus you can buy. | Everyone is on the same flight. Bail out before Brand's rocket blows up. | Everyone trades the same stock. A new day every minute. |
+| [This site's own look](#bongaroo-with-jesse) | [This site's own look](#blow-the-shack-with-max-and-manef) | [This site's own version](#nullo-crash-with-brand) | [This site's own look](#shack-street-with-peep) |
 
 ### How to add them
 
@@ -187,7 +187,7 @@ What the copy adds around the games, and is worth doing too:
   or `0`. See `mount` in `new-games/main.ts`.
 - **Haptics:** each game's `feel` event goes to the site's own haptics.
 - **iPhone Safari comes first.** Most of it is in the code already; keep to it when you change something:
-  - Safari shows the page's own background behind its bars. `backdrop.ts`, in Split the G, Nullo Crash, Shack Street and Bongaroo, gives the page the colour of the game while it's open, or you get white bars around a dark picture.
+  - Safari shows the page's own background behind its bars. `backdrop.ts`, in every new game, gives the page the colour of the game while it's open, or you get white bars around a dark picture.
   - Safari cuts off letters that stick out of a box that moves. The site's Tusker font does that, so numbers that pop have extra room on top (`-mt-[0.2em] pt-[0.32em]`).
   - In CSS, animate only `transform` and `opacity`. Canvases are drawn at 2x at most, and coarser if a phone can't keep up.
 - **Nullo Crash** needs Brand's `brand` photo, the `spa` photos of the friends in the spa, and the `crew` photos of the friends in the sky. See `BRAND`, `SPA` and
@@ -439,6 +439,47 @@ This was tried in an empty project: no type errors, and its tests pass.
 | `showcase.ts` | Draws the picture for the Games page, and Jesse's card | Leave out |
 
 **Done when:** a drop costs the bet once, even if it's sent twice; the coins match after 25 automatic drops; and the numbers stay inside the cups on a phone 320 px wide.
+
+### Blow the Shack, with Max and Manef
+
+**For the real site.** The rules, the odds (about 96% back) and the server call are still those of `games/blow-the-shack/`. Only the look and the texts are new.
+
+| Playing | The end of the free spins | The climb |
+|---|---|---|
+| <img src="screenshots/blow-the-shack.webp" width="200" alt="A slot machine in a taped-up shack, with Manef in a wolf costume and Max in a hard hat behind the roof"> | <img src="screenshots/blow-the-shack-2-houses.webp" width="200" alt="All the houses are gone, the three pigs jump for joy, and Manef says Non merci"> | <img src="screenshots/blow-the-shack-3-climb.webp" width="200" alt="Manef next to a tall mansion, turning down a ham"> |
+
+**Why:** every game is about someone of the group. Max works in construction, so he builds the houses. Manef doesn't eat pork, so he's the only big bad wolf the three little pigs have nothing to fear from.
+
+**What it should do:**
+
+- **Max** is the wild, throws in the extra hats, and praises his own work on the sign during the free spins ("Trust me.", "More tape!"). Everything he builds is held together with tape. A big win is stamped "Approved by Max".
+- **Manef** is the symbol that starts the climb. He takes a deep breath when one more would start it, and he blows down the houses after the free spins.
+- Every spin starts with a puff from Manef. Coins jump out of the symbols that won, and at 10 times the bet the roof pops up under the stamp. Brick houses shake for half a second before they go.
+- With `prefers-reduced-motion`: no flying coins, and the roof stays on.
+- **The joke:** once every house is gone, the pigs stand there in the open, and he says "Non merci." On the floor where the climb stops, he's offered a ham, and turns it down too. Keep it to that: nothing else about religion.
+- The photos themselves stay as they are. The wolf costume and the hard hat are cartoons drawn around them.
+- On phones the picture fills the screen, with the same three boxes at the top as the other games. Without the photos, a wolf and a pig take their places.
+
+**How to build it:**
+
+1. Add `games/blow-the-shack/` and its server call, `spin`, as in [its README](games/blow-the-shack/README.md), with `games/shared/` next to it. Mind the [free money](#how-to-add-them) line.
+2. In that folder, rename `art.ts` to `symbols.ts`, and delete `BlowTheShackPage.vue`, `PrizeSheet.vue`, `SymbolPicture.vue` and `scene.ts`.
+3. Copy `new-games/blow-the-shack/` into it, without `showcase.ts`. In the copied files, change `../../games/shared/` to `../shared/`, `../../games/blow-the-shack/art` to `./symbols`, and then `../../games/blow-the-shack/` to `./`.
+4. Show `<BlowTheShackPage :api="{ spin }" :manef="photo" :max="photo" @feel="yourHaptics" />`, with your top bar in the `header` slot. The photos are the site's own `nullos/site/images/cards/2022/manef.webp` and `2022/max.webp` on Cloudinary.
+   `drawManef` and `drawMax` in `art.ts` only fit those two: another photo needs other numbers.
+5. Add the route, and a tile with `blow-the-shack-moving.webp` and `blow-the-shack.webp` from `public/new-games/`.
+6. Run the type check and the tests. This was tried in an empty project: no type errors, and all its tests pass.
+
+| File | What it is | On the real site |
+|---|---|---|
+| `BlowTheShackPage.vue` | The page: spins, bonuses, sounds and messages | Copy |
+| `scene.ts` | The building site, the reels, the climb and the houses | Copy |
+| `art.ts` | Max, Manef, the blueprint and the ham. The other symbols come from the original | Copy |
+| `PrizeSheet.vue`, `SymbolPicture.vue` | The prizes and the chances | Copy |
+| `StatBoxes.vue`, `StatIcon.vue`, `backdrop.ts` | The three boxes, and the colour behind Safari's bars. Almost the same as in Bongaroo | Share them if you take both games |
+| `showcase.ts` | Draws the picture for the Games page | Leave out |
+
+**Done when** a bought free spins bonus ends with the pigs jumping and "Non merci.", the climb ends with the ham, and "Spin 10" fits on one line on a phone 320 pixels wide.
 
 ## 3. Split the G, where you drink the pint
 
@@ -909,7 +950,7 @@ On this copy, collecting only works with `npm run dev`, and is forgotten when th
 **A phone on its side.** The games already had a layout with the picture next to the buttons, for computers. Now `lg` also means a screen on its side that is at most 30rem high.
 That changes `lg` and `max-lg` **everywhere Tailwind makes them**. In the real site, either accept that for every page, or give the games their own names, such as `side` and `max-side`, and replace `lg:` and `max-lg:` in their files.
 Below 22.5rem high, which is what Safari leaves on most phones, the letters and buttons are also 12.5% smaller, by the font size of `html`. Only do that while a game is open.
-`flat` is only for a phone on its side. `ClubSide.vue` keeps its own rule, so the club's column stays on computers. On a phone on its side, Blow the Shack has no button for the club.
+`flat` is only for a phone on its side. `ClubSide.vue` keeps its own rule, so the club's column stays on computers.
 
 **Measured, and fine:** what each game gives back for a coin is 0.96 to 0.97 in Nullo Crash and Shack Street, 0.956 in Bongaroo, and 0.95 to 0.98 in Blow the Shack, bought bonuses included.
 After half a minute of fast tapping in each of the four, the coins on the screen were the same as on the server.
@@ -931,6 +972,7 @@ Questions for the owner of the site:
    who sit in the spa with their card photos? BK, Manef, Thomas, Karl, Charles and Sim also show up in the sky, with theirs.
    Shack Street (change 2d) has Peep's photo, with a drawn mouth, yelling "BK, sell this shit!". Are Peep and BK fine with it, and with the swear word on the site?
    Bongaroo (change 2a) has Jesse's photo next to the board and in a kangaroo's pouch on the Games page, and is named after Jesse's card. Is Jesse fine with it?
+   Blow the Shack (change 2b) has Max's photo in a cartoon hard hat, and Manef's in a cartoon wolf costume, with a joke about not eating pork. Are both fine with it on the site?
 6. **The Awards banner on the home page** (change 1) is still there. Should it hide with the menu link?
 7. **The Games page without prices and limits** (change 6)**.** You only see what a game costs, and how many runs are left, once you open it. Is that fine? If not, keep the runs left on BK Bird.
 8. **Free packs for Nullo Crash** (change 9)**.** Its milestones give up to 9 free Shack Packs to each player, as the other games do, and 500 coins for the secret mission. Is that right, and is Brand fine with his own card? The same goes for Shack Street (change 11): up to 10 more packs, 500 coins, and a card with Peep's photo. And for Bongaroo (change 13): up to 10 more packs, 500 coins, and a card with Jesse's photo.

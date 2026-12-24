@@ -13,7 +13,7 @@ export const gameKinds = { skill: 'Skill games', gambling: 'Gambling' }
 export const newGames = [
   { id: 'split-the-g', kind: 'skill', title: 'Split the\u00a0G', moving: true },
   { id: 'nullo-crash', kind: 'gambling', title: 'Nullo Crash', moving: true },
-  { id: 'blow-the-shack', kind: 'gambling', title: 'Blow the Shack' },
+  { id: 'blow-the-shack', kind: 'gambling', title: 'Blow the Shack', moving: true },
   { id: 'shack-street', kind: 'gambling', title: 'Shack Street', moving: true },
   { id: 'bongaroo', kind: 'gambling', title: 'Bongaroo', moving: true },
 ]

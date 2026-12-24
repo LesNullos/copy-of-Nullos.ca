@@ -39,10 +39,6 @@
     grid-template-columns: minmax(0, 1fr) 21rem;
     padding-right: env(safe-area-inset-right);
   }
-  /* Blow the Shack: a scene may go under the notch, but not the first reel */
-  .bg-white[class*='_26rem]'] {
-    border-left: env(safe-area-inset-left) solid #0d1b46;
-  }
   [role='dialog'][aria-label='How to play'] {
     max-width: 34rem;
   }

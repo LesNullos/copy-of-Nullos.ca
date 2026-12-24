@@ -11,6 +11,14 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: Blow the Shack, with Max and Manef
+
+- New folder `new-games/blow-the-shack/`: the page, the scenes, the prizes, the drawings, and `showcase.ts`, which draws the tile. Max builds the houses, and Manef is the wolf who blows them down, but doesn't eat pork. It replaces the page in
+  `games/blow-the-shack/`, which stays untouched and still has the rules, the odds, the server part and most symbols.
+- Edited `new-games/main.ts` (the page and the two photos) and `public/site-options.js` (its tile moves now). `new-games/style.css` lost its rule for the notch next to the old page.
+- In `public/`: another `new-games/blow-the-shack.webp`, and new `new-games/blow-the-shack-moving.webp`.
+- To undo it, put these files back from Git (10d8fa3), delete the new ones, and build.
+
 ### December 23, 2026: an audit of the five new games
 
 - **Nullo Crash: a way to peek at the crash is closed.** Edited `air.ts` in `new-games/nullo-crash/`, and `new-games/server.ts` (`open` now also gets the time). Tested in `server.test.ts`.

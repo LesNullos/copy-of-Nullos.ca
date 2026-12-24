@@ -1,6 +1,6 @@
 // Shows one of the games inside the site. The site only exists as compiled code, so the games run as their own small Vue app.
 import { createApp, h, type Component } from 'vue'
-import BlowTheShackPage from '../games/blow-the-shack/BlowTheShackPage.vue'
+import BlowTheShackPage from './blow-the-shack/BlowTheShackPage.vue'
 import { CLUB, type ClubApi } from '../games/shared/club'
 import { createQuietClub } from './club'
 import NulloCrashPage from './nullo-crash/NulloCrashPage.vue'
@@ -38,6 +38,10 @@ const SHACK = '/new-games/shack-street-shack.webp'
 
 /** Jesse, next to the board of Bongaroo. */
 const JESSE = `${CARDS}/2022/jesse.webp`
+
+/** The wolf and the builder of Blow the Shack. */
+const MANEF = `${CARDS}/2022/manef.webp`
+const MAX = `${CARDS}/2022/max.webp`
 
 /** A phone that changes networks can leave a call hanging for a minute, and the game with it: rather give up, and ask again.
  * Soonest for bailing out: the rocket doesn't wait. */
@@ -87,7 +91,7 @@ export function mount(el: Element, id: string, { title, feel, quit, sound }: Opt
   localStorage.setItem(MUTED, sound.on ? '0' : '1')
 
   const club = connect<ClubApi>('club')
-  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }), ...(id === 'bongaroo' && { jesse: JESSE, shack: SHACK, card: '/images/cards/alt/jesse-roo.webp' }) }
+  const pageProps = { api: connect(id), onFeel: feel, ...(id === 'nullo-crash' && { brand: BRAND, spa: SPA, crew: CREW, milestones: true }), ...(id === 'shack-street' && { peep: PEEP, shack: SHACK, card: '/images/cards/alt/peep-street.webp' }), ...(id === 'blow-the-shack' && { manef: MANEF, max: MAX }), ...(id === 'bongaroo' && { jesse: JESSE, shack: SHACK, card: '/images/cards/alt/jesse-roo.webp' }) }
   const app = createApp(() => h(GameRoot, { page: pages[id]!, pageProps, title, check: () => club.state(), onQuit: quit }))
   app.provide(CLUB, createQuietClub(club))
   app.mount(el)
