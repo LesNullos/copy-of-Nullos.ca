@@ -11,11 +11,18 @@ The original is nullos.ca as it was on December 23, 2026. `original/checksums.js
 
 ## Newest first
 
+### December 23, 2026: a place of its own for three tiles
+
+- Blow the Shack, Shack Street and Bongaroo no longer share the purple sunset on the Games page: a windy blue building site, a street of green bank towers with ticker tape, and the Australian outback. Only the tiles changed, not the games or the cards.
+- Edited `showcase.ts` in `new-games/blow-the-shack/`, `new-games/shack-street/` and `new-games/bongaroo/`, and new pictures in `public/new-games/`: `<id>.webp` and `<id>-moving.webp` for each.
+- To undo only this, take `drawPlace` in those three files (and `tape` in Shack Street's) and the pictures back from Git (b2de321). For Blow the Shack, that also brings back the old hats on the tile.
+
 ### December 23, 2026: Blow the Shack, with Max and Manef
 
 - New folder `new-games/blow-the-shack/`: the page, the scenes, the prizes, the drawings, and `showcase.ts`, which draws the tile. Max builds the houses, and Manef is the wolf who blows them down, but doesn't eat pork. It replaces the page in
   `games/blow-the-shack/`, which stays untouched and still has the rules, the odds, the server part and most symbols.
 - Edited `new-games/main.ts` (the page and the two photos) and `public/site-options.js` (its tile moves now). `new-games/style.css` lost its rule for the notch next to the old page.
+- **Then, better hats and a smoother game:** a wolf hat and a hard hat drawn for each photo (`art.ts`), taps on the picture, the coins of a big win, near misses, and bonuses greyed out when you're short (`BlowTheShackPage.vue`). Tapping Stop fast no longer keeps the reels turning. To undo only this, put `new-games/blow-the-shack/` and the two pictures of the tile back from Git (b2de321), and build.
 - In `public/`: another `new-games/blow-the-shack.webp`, and new `new-games/blow-the-shack-moving.webp`.
 - To undo it, put these files back from Git (10d8fa3), delete the new ones, and build.
 

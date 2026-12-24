@@ -161,7 +161,8 @@ Take the ones you like. What's in this part also goes for Split the G, which has
   site's own games.
 - **Tiles on the games page,** in the same style as the original four, in [two groups](#6-a-calmer-games-page). On this copy they already look like [change 6](#6-a-calmer-games-page). The names are in `newGames` in
   `public/site-options.js`, and the pictures are `public/new-games/<id>.webp`.
-  Split the G, Nullo Crash, Shack Street and Bongaroo also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
+  Split the G, Nullo Crash, Blow the Shack, Shack Street and Bongaroo also have a moving one, `<id>-moving.webp`: show the still one with `prefers-reduced-motion`, as in `public/new-games/tiles.js`. [See all the tiles](screenshots/games-page.webp).
+  **For the real site:** every tile has its own place and colour, so they're easy to tell apart: Blow the Shack is a blue building site, Shack Street a green street of bank towers, and Bongaroo the golden outback. Copying the pictures is enough.
 
 The edits to the site's own code are only these, rewritten from the compiled code:
 
@@ -456,8 +457,11 @@ This was tried in an empty project: no type errors, and its tests pass.
 - **Manef** is the symbol that starts the climb. He takes a deep breath when one more would start it, and he blows down the houses after the free spins.
 - Every spin starts with a puff from Manef. Coins jump out of the symbols that won, and at 10 times the bet the roof pops up under the stamp. Brick houses shake for half a second before they go.
 - With `prefers-reduced-motion`: no flying coins, and the roof stays on.
+- Tapping the picture stops the reels, and blows down the next house right away. It never places a bet.
+- Stopping counts once per spin. In the original page (`games/blow-the-shack/BlowTheShackPage.vue`, `press()`), every tap on Stop puts the landing off again, so tapping fast keeps the reels turning for as long as you tap. Fixed here with `if (hurry) return`.
+- A big win shows its coins, the sign says when you were close to a bonus ("5 of 6 hats!"), and a bonus you can't pay for is greyed out, with your coins next to it.
 - **The joke:** once every house is gone, the pigs stand there in the open, and he says "Non merci." On the floor where the climb stops, he's offered a ham, and turns it down too. Keep it to that: nothing else about religion.
-- The photos themselves stay as they are. The wolf costume and the hard hat are cartoons drawn around them.
+- The photos themselves stay as they are. The wolf hat and the hard hat are cartoons on top, each drawn for that photo: Manef's follows his hairline and hides where the photo stops, and Max's covers his cap at the same angle.
 - On phones the picture fills the screen, with the same three boxes at the top as the other games. Without the photos, a wolf and a pig take their places.
 
 **How to build it:**

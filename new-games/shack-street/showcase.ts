@@ -195,23 +195,52 @@ function bullHead(c: C, fur: CanvasGradient, sunny: number, nostril: number) {
   c.strokeStyle = '#000'
 }
 
-/** What stands still in the picture of the Games page: draw it once. */
+/** What stands still on the tile: a street of bank towers in money green, with the light at its end. Draw it once. */
 export function drawPlace(c: C) {
-  const sky = c.createLinearGradient(0, 0, 0, TALL)
-  for (const [stop, color] of [[0, '#1a0b4a'], [0.38, '#5b1f8f'], [0.72, '#c93a8c'], [1, '#ff9a5a']] as const) sky.addColorStop(stop, color)
+  const end = { x: 240, y: 430 }
+  const sky = c.createLinearGradient(0, 0, 0, end.y)
+  for (const [stop, color] of [[0, '#35c79a'], [0.45, '#a5ecc0'], [1, '#fff6c9']] as const) sky.addColorStop(stop, color)
   c.fillStyle = sky
   c.fillRect(0, 0, WIDE, TALL)
-  stars(c, WIDE, 260, 3)
-  // A low sun behind them
-  shine(c, 240, 400, 320, '255,190,100', 0.6)
-  const sun = c.createLinearGradient(0, 230, 0, 590)
-  sun.addColorStop(0, '#fff0a8')
-  sun.addColorStop(0.5, '#ffc95c')
-  sun.addColorStop(1, '#ff7f5f')
-  c.fillStyle = sun
-  c.beginPath()
-  c.arc(236, 408, 176, 0, Math.PI * 2)
-  c.fill()
+  shine(c, end.x, 330, 260, '255,250,205', 0.95)
+  // Every tower is a wall that runs to the end of the street: `near` and `far` are how far its two edges are from the middle
+  const towers = [
+    [96, 66, 150, '#8fd9b6', '#d9f7dd'],
+    [134, 96, 236, '#4fb892', '#c4f2cf'],
+    [186, 134, 268, '#218a70', '#ffe58a'],
+    [262, 186, 330, '#0d5a50', '#ffd45c'],
+  ] as const
+  for (const [near, far, tall, wall, glass] of towers) for (const side of [-1, 1]) {
+    // Not the same on both sides
+    const high = (tall * (side < 0 ? 1 : 0.9)) / far
+    const spot = (u: number, v: number) => {
+      // Even steps along the wall get shorter toward the end
+      const out = 1 / ((1 - u) / near + u / far)
+      return [end.x + side * out, end.y + out * 0.42 - v * out * (high + 0.42)] as const
+    }
+    const slab = (color: string, u1: number, v1: number, u2: number, v2: number) => poly(c, color, ...spot(u1, v1), ...spot(u2, v1), ...spot(u2, v2), ...spot(u1, v2))
+    slab(wall, 0, 0, 1, 1)
+    slab('rgba(255,255,255,.28)', 0, 0.975, 1, 1)
+    const floors = Math.round(tall / 21)
+    for (let row = 1; row < floors - 1; row++) for (let k = 0; k < 4; k++) {
+      const lit = chance(row * 7 + k * 3 + near + side) > 0.42
+      slab(lit ? glass : 'rgba(0,40,40,.28)', 0.08 + k * 0.23, (row + 0.2) / floors, 0.23 + k * 0.23, (row + 0.78) / floors)
+    }
+  }
+  // Light from the end of the street, over the far towers
+  shine(c, end.x, 380, 210, '255,250,205', 0.65)
+}
+
+/** Ticker tape: it falls once around in every loop. */
+function tape(c: C, run: number) {
+  for (let i = 0; i < 16; i++) {
+    const fall = (run + chance(i)) % 1
+    c.save()
+    c.translate(18 + ((i * 131) % 444) + Math.sin((fall + chance(i + 5)) * Math.PI * 2) * 14, -20 + fall * 560)
+    c.rotate(chance(i + 9) * 6 + Math.sin(fall * Math.PI * 2) * 0.9)
+    box(c, ['#ffffff', '#fff3b0', '#ffd23f'][i % 3]!, -9, -3.5, 18, 7, 1)
+    c.restore()
+  }
 }
 
 /** One moment of the loop: Peep rides the bull and yells "BK, buy this!". `place` is what `drawPlace` drew. */
@@ -227,19 +256,20 @@ export function drawShowcase(c: C, place: CanvasImageSource, peep: CanvasImageSo
   const step = Math.abs(Math.sin(turn))
   const snort = ((ms / LOOP_MS) * 2) % 1
   c.drawImage(place, 0, 0, WIDE, TALL)
+  tape(c, ms / LOOP_MS)
   c.lineJoin = c.lineCap = 'round'
 
   // The price goes up when he yells
   for (const [i, [x, low, high]] of BARS.entries()) {
     const jump = shout * (10 + i * 5)
     shine(c, x, TALL - (low + high) / 2, 90, '70,255,170', 0.2 + shout * 0.3)
-    line(c, '#0b3b2c', 8, x, TALL - low + 34, x, TALL - high - jump - 24)
+    for (const [color, width] of [['#000', 12], ['#5dffa6', 4]] as const) line(c, color, width, x, TALL - low + 34, x, TALL - high - jump - 24)
     c.beginPath()
     c.roundRect(x - 23, TALL - high - jump, 46, high - low + jump * 0.4, 9)
     const green = c.createLinearGradient(x - 25, 0, x + 25, 0)
-    green.addColorStop(0, '#7dffc0')
-    green.addColorStop(0.45, '#2fdc92')
-    green.addColorStop(1, '#14a56b')
+    green.addColorStop(0, '#dcffe6')
+    green.addColorStop(0.4, '#5dffa6')
+    green.addColorStop(1, '#1fd67f')
     c.fillStyle = green
     c.fill()
     c.strokeStyle = '#000'

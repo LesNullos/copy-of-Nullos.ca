@@ -1,4 +1,4 @@
-// The picture of Bongaroo on the Games page: Jesse in the pouch of a big kangaroo with the same glasses, hopping at sunset. And Jesse's card, with the same drawing.
+// The picture of Bongaroo on the Games page: Jesse in the pouch of a big kangaroo with the same glasses, hopping through the outback. And Jesse's card, with the same kangaroo at sunset.
 // The site only shows the saved pictures (bongaroo.webp and bongaroo-moving.webp, and the card). This is what draws them.
 // Everything comes back to where it started after LOOP_MS, so the moving one never jumps.
 import { blob, path } from './roo'
@@ -22,8 +22,51 @@ const HEAD = 'M-66 -440 Q-62 -482 0 -482 Q62 -482 66 -440 Q72 -404 46 -380 Q25 -
 const POUCH = 'M-124 -146 Q0 -98 124 -146 Q134 -26 0 -24 Q-134 -26 -124 -146 Z'
 const VISOR = 'M-61 -446 Q0 -458 61 -446 Q66 -420 48 -411 Q26 -403 11 -415 Q0 -428 -11 -415 Q-26 -403 -48 -411 Q-66 -420 -61 -446 Z'
 
-/** What stands still: draw it once. */
+/** What stands still on the tile: the Australian outback. Draw it once. */
 export function drawPlace(c: C) {
+  const sky = c.createLinearGradient(0, 0, 0, LAND)
+  for (const [stop, color] of [[0, '#ff9130'], [0.5, '#ffb84f'], [1, '#ffe0a0']] as const) sky.addColorStop(stop, color)
+  c.fillStyle = sky
+  c.fillRect(0, 0, WIDE, TALL)
+  // Rings of heat around a pale sun
+  for (const [r, power] of [[268, 0.16], [226, 0.24]] as const) blob(c, `rgba(255,244,214,${power})`, SUN.x, SUN.y, r)
+  blob(c, '#fff6dc', SUN.x, SUN.y, SUN.r)
+  // Thin clouds
+  for (const [x, y, w] of [[62, 214, 120], [428, 262, 130], [30, 300, 70], [452, 176, 90]] as const) {
+    c.fillStyle = 'rgba(255,255,255,.55)'
+    c.beginPath()
+    c.roundRect(x - w / 2, y, w, 9, 5)
+    c.roundRect(x - w / 3, y - 8, w * 0.5, 10, 5)
+    c.fill()
+  }
+  // The big red rock, lit from the left
+  path(c, 'M-20 500 L-20 446 Q4 408 44 404 Q92 392 150 398 Q250 384 330 396 Q398 392 440 418 Q470 440 500 500 Z', '#d9532c')
+  path(c, 'M250 500 Q262 430 330 396 Q398 392 440 418 Q470 440 500 500 Z', '#b23c22')
+  c.lineCap = 'round'
+  c.strokeStyle = 'rgba(110,25,15,.35)'
+  c.lineWidth = 5
+  c.stroke(new Path2D('M22 430 Q14 460 18 484 M58 416 Q46 450 52 486 M94 408 Q86 440 90 486 M400 408 Q414 440 408 486 M432 424 Q448 452 446 486 M368 404 Q378 440 372 486'))
+  // Sand, in three dunes
+  for (const [color, d] of [
+    ['#f7a24a', 'M0 640 V486 Q120 468 250 482 T480 474 V640 Z'],
+    ['#ef8434', 'M0 640 V522 Q90 498 220 520 T480 506 V640 Z'],
+    ['#dd6a26', 'M0 640 V566 Q150 536 290 556 T480 548 V640 Z'],
+  ] as const) path(c, d, color)
+  // Dry grass
+  for (const [x, y, k] of [[34, 520, 0.8], [440, 512, 0.75], [76, 592, 1.1], [30, 628, 1.4], [452, 604, 1.3]] as const) {
+    for (let i = -4; i <= 4; i++) {
+      c.strokeStyle = i % 2 ? '#7f9a3a' : '#b7b54a'
+      c.lineWidth = 3.4 * k
+      c.beginPath()
+      c.moveTo(x + i * 2 * k, y)
+      c.quadraticCurveTo(x + i * 4 * k, y - 16 * k, x + i * 7.5 * k, y - (30 - Math.abs(i) * 3.5) * k)
+      c.stroke()
+    }
+  }
+}
+
+/** The sunset on his card. */
+function drawSunset(c: C) {
   evening(c, WIDE, TALL, LAND, LAND)
   glow(c, SUN.x, SUN.y, 340, '255,190,100', 0.55)
   c.save()
@@ -89,11 +132,11 @@ export function drawCard(c: C, jesse: HTMLImageElement) {
   c.scale(1.2, 1.2)
   drawRoo(c, jesse, { air: 0, squash: 0, speed: 0, shine: 0.42 })
 }
-/** The sunset behind it. */
+/** What's behind it. */
 export function drawCardBack(c: C) {
   c.scale(700 / TALL, 700 / TALL)
   c.translate((500 * TALL) / 700 / 2 - WIDE / 2, 0)
-  drawPlace(c)
+  drawSunset(c)
 }
 
 interface Pose {

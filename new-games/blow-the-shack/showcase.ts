@@ -2,7 +2,6 @@
 // The site only shows the saved pictures (blow-the-shack.webp and blow-the-shack-moving.webp). This is what draws them.
 // Everything comes back to where it started after LOOP_MS, so the moving one never jumps.
 import { drawManef, drawMax } from './art'
-import { drawPlace as site } from './scene'
 
 type C = CanvasRenderingContext2D
 export const LOOP_MS = 2160
@@ -19,8 +18,76 @@ function shape(c: C, fill: string | CanvasGradient, d: string, line = 5) {
 }
 const ease = (t: number) => t * t * (3 - 2 * t)
 
-/** What stands still: draw it once. */
-export const drawPlace = (c: C) => site(c, WIDE, TALL, LAND)
+function cloud(c: C, x: number, y: number, k: number) {
+  c.save()
+  c.translate(x, y)
+  c.scale(k, k)
+  // Its shade first, then the light on top
+  for (const [color, up] of [['#b9e0f7', 0], ['#ffffff', 9]] as const) {
+    c.fillStyle = color
+    c.beginPath()
+    for (const [cx, cy, r] of [[-62, 0, 26], [-26, -20, 38], [22, -28, 44], [64, -4, 30]] as const) (c.moveTo(cx + r, cy - up), c.arc(cx, cy - up, r, 0, Math.PI * 2))
+    c.roundRect(-88, -14 - up, 182, 40 - up, 18)
+    c.fill()
+  }
+  c.restore()
+}
+
+/** What stands still: a windy blue day on Max's building site. Draw it once. */
+export function drawPlace(c: C) {
+  c.lineJoin = c.lineCap = 'round'
+  const sky = c.createLinearGradient(0, 0, 0, LAND)
+  for (const [stop, color] of [[0, '#1f8fe6'], [0.5, '#62bff7'], [1, '#d8f3ff']] as const) sky.addColorStop(stop, color)
+  c.fillStyle = sky
+  c.fillRect(0, 0, WIDE, TALL)
+  cloud(c, 92, 70, 0.9)
+  cloud(c, 400, 118, 1.05)
+  cloud(c, 210, 232, 0.6)
+
+  // A crane, far away, with a beam on its hook
+  c.strokeStyle = '#e8a51c'
+  c.lineWidth = 4
+  c.stroke(new Path2D('M20 440 V196 M36 440 V196 M-10 206 H176 M-10 192 H150 L176 206 M28 168 L-10 192 M28 168 L150 192 M28 168 V192'))
+  c.lineWidth = 2.5
+  let web = ''
+  for (let y = 206; y < 430; y += 16) web += `M20 ${y} L36 ${y + 16} M36 ${y} L20 ${y + 16}`
+  for (let x = 40; x < 150; x += 14) web += `M${x} 206 L${x + 7} 192 L${x + 14} 206`
+  c.stroke(new Path2D(web))
+  c.strokeStyle = '#5b6b7c'
+  c.stroke(new Path2D('M154 206 V226 M154 226 L136 238 M154 226 L172 238'))
+  c.fillStyle = '#c2452f'
+  c.fillRect(130, 238, 48, 8)
+
+  // Hills and pines
+  for (const [color, d] of [['#8fd18a', 'M0 446 V392 Q110 340 250 388 T480 366 V446 Z'], ['#5fb56a', 'M0 446 V416 Q140 384 270 412 T480 400 V446 Z']] as const) {
+    c.fillStyle = color
+    c.fill(new Path2D(d))
+  }
+  for (let i = 0; i < 26; i++) {
+    const x = i * 20 - 6 + ((i * 7) % 5) * 2
+    const tall = 34 + ((i * 13) % 7) * 6
+    c.fillStyle = i % 2 ? '#2f8a55' : '#3b9c5f'
+    for (let k = 0; k < 3; k++) {
+      const top = LAND - tall + k * tall * 0.24
+      const half = 7 + k * 3
+      c.fill(new Path2D(`M${x} ${top} L${x - half} ${top + tall * 0.46} H${x + half} Z`))
+    }
+  }
+
+  // Sandy ground, with tyre tracks
+  const dirt = c.createLinearGradient(0, LAND, 0, TALL)
+  dirt.addColorStop(0, '#f0c987')
+  dirt.addColorStop(1, '#c98a4b')
+  c.fillStyle = dirt
+  c.fillRect(0, LAND, WIDE, TALL)
+  c.fillStyle = '#7cc46a'
+  c.fillRect(0, LAND - 2, WIDE, 7)
+  c.strokeStyle = 'rgba(140,85,35,.35)'
+  c.lineWidth = 9
+  c.setLineDash([3, 15])
+  c.stroke(new Path2D('M250 640 Q230 540 330 462 M290 640 Q264 545 352 462'))
+  c.setLineDash([])
+}
 
 /** One moment of the loop. `place` is what `drawPlace` drew. Both photos have to be in: see `meet` in `art.ts`. */
 export function drawShowcase(c: C, place: CanvasImageSource, ms: number) {

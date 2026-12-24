@@ -38,7 +38,7 @@ const state = ref<'idle' | 'spinning' | 'bonus'>('idle')
 const bet = ref(BETS[0]!)
 /** Up or down since the page opened: bets come off at the spin, winnings go on when they show. */
 const tally = ref(0)
-const banner = ref<{ key: number; text: string; /** Under a big win. */ approved?: boolean; /** Above Manef, who's busy turning down a ham. */ high?: boolean }>()
+const banner = ref<{ key: number; text: string; /** Under a big win. */ approved?: boolean; won?: number; /** Above Manef, who's busy turning down a ham. */ high?: boolean }>()
 const error = ref('')
 const showPays = ref(false)
 /** Automatic spins left. */
@@ -103,6 +103,8 @@ let landing: { symbols: SymbolId[][]; done: () => void } | undefined
 const club = useClub()
 const best = computed(() => club?.records[game.title]?.text ?? '')
 const place = computed(() => (club?.data?.week.findIndex((x) => x.mine) ?? -1) + 1)
+/** Not enough coins for this bonus. */
+const poor = (buy: Bought) => !!club?.data && club.coins < costOf(bet.value, buy)
 let undress: (() => void) | undefined
 let said = 0
 let ticket: Ticket | undefined
@@ -142,6 +144,17 @@ let waits: { until: number; done: () => void }[] = []
 
 /** Runs on the same clock as the drawing, so it pauses with it when the app is in the background. */
 let clock = 0
+/** Set while a tap on the picture goes on right away. */
+let onTap: (() => void) | undefined
+const waitOrTap = (ms: number) =>
+  new Promise<void>((done) => {
+    const go = () => {
+      onTap = undefined
+      done()
+    }
+    onTap = go
+    waits.push({ until: clock + ms, done: () => onTap === go && go() })
+  })
 const wait = (ms: number) => new Promise<void>((done) => waits.push({ until: clock + ms, done }))
 
 const buttonText = computed(() =>
@@ -154,18 +167,26 @@ function howTo() {
   localStorage.removeItem(`nullos.games.seen.${game.id}`)
   headers.value++
 }
-function shout(text: string, length = 1500, approved = false) {
-  banner.value = { key: ++banners, text, approved, high: stage === 'climb' }
+function shout(text: string, length = 1500, won?: number) {
+  banner.value = { key: ++banners, text, approved: won !== undefined, won, high: stage === 'climb' }
   clearTimeout(bannerTimer)
   bannerTimer = window.setTimeout(() => (banner.value = undefined), length)
 }
 
 function press() {
   if (state.value === 'spinning') {
+    // Once per spin: planning again puts the stop off, so tapping fast would keep the reels turning
+    if (hurry) return
     hurry = true
     plan()
   } else if (state.value === 'bonus') fast.value = true
   else void play()
+}
+
+/** The picture works too: a tap stops the reels, and blows at the next house. It never bets. */
+function tapPicture() {
+  if (state.value === 'spinning') press()
+  else onTap?.()
 }
 
 function startReels() {
@@ -276,7 +297,7 @@ async function playOnce(buy?: Bought) {
   showWins(result.wins, won)
   if (!acts.length) {
     if (won) celebrate(won)
-    else sign = 'Spin again!'
+    else sign = missed(result.reels.flat())
     ticket?.done()
     state.value = 'idle'
     return
@@ -310,6 +331,13 @@ async function throwHats(result: Spin) {
   sound.tone(150, 60, 0.14, 0.3, 'square')
 }
 
+/** How close it was, if it was. */
+function missed(symbols: SymbolId[]) {
+  const [manefs, hats] = [count(symbols, 'wolf'), count(symbols, 'hat')]
+  if (manefs === WOLVES - 1) return `${manefs} of ${WOLVES} Manefs!`
+  return hats >= HATS - 2 ? `${hats} of ${HATS} hats!` : 'Spin again!'
+}
+
 function showWins(list: Win[], won: number) {
   wins = list
   tense = -1
@@ -329,7 +357,7 @@ function finishCount() {
 function celebrate(won: number) {
   const times = won / paid
   if (times >= 10) {
-    shout(times >= 50 ? 'Monster win!' : 'Big win!', 2200, true)
+    shout(times >= 50 ? 'Monster win!' : 'Big win!', 2600, won)
     confetti.value?.burst(0.5, 0.5, times >= 50 ? 320 : 200)
     shake(box.value, 14)
     sound.win(true)
@@ -449,6 +477,7 @@ async function playFeature({ kind, start, spins, houses }: Extract<Act, { houses
   hud!.text = 'Huff… and puff!'
   sound.tone(120, 420, 0.8, 0.12, 'sine')
   await wait(1000)
+  hud!.text = 'Tap to blow!'
   const order = [...houses].sort((a, b) => frames![a.spot]! - frames![b.spot]!)
   for (const [i, { spot, prize, won }] of order.entries()) {
     const brick = frames[spot] === BRICK
@@ -456,7 +485,7 @@ async function playFeature({ kind, start, spins, houses }: Extract<Act, { houses
       holding = spot
       sound.heartbeat()
       sound.tone(90, 200, 0.4, 0.1, 'sawtooth')
-      await wait(480)
+      await waitOrTap(480)
       holding = -1
     }
     opened.set(spot, { text: prize === 'climb' ? 'Climb!' : typeof prize === 'number' ? `+${won}` : prize.toUpperCase(), at: clock })
@@ -474,7 +503,7 @@ async function playFeature({ kind, start, spins, houses }: Extract<Act, { houses
       emit('feel', 'success')
       await wait(1100)
     }
-    await wait(brick ? 480 : 190)
+    await waitOrTap(brick ? 480 : 240)
   }
   sound.crowd(0)
   // The three little pigs, with no house left, and a wolf who doesn't eat pork
@@ -659,7 +688,7 @@ onBeforeUnmount(() => {
     <ClubSide keys="Space to spin" />
 
     <div ref="box" class="overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative lg:col-start-1 lg:row-span-full lg:row-start-1 lg:min-h-0 lg:border-r-[3px] lg:border-black">
-      <canvas ref="canvas" class="absolute inset-0 block h-full w-full" role="img" aria-label="A slot machine in a shack held together with tape. Manef, in a wolf costume, and Max, in a hard hat, look over the roof"></canvas>
+      <canvas ref="canvas" class="absolute inset-0 block h-full w-full" @pointerdown="tapPicture" role="img" aria-label="A slot machine in a shack held together with tape. Manef, in a wolf costume, and Max, in a hard hat, look over the roof"></canvas>
       <p
         class="absolute left-2 rounded-full border-[3px] border-black px-2.5 font-black tabular-nums"
         :class="[tally > 0 ? 'bg-greeny' : tally < 0 ? 'bg-reddy' : 'invisible', state === 'bonus' && 'invisible']"
@@ -674,7 +703,7 @@ onBeforeUnmount(() => {
           class="inline-block pt-[0.2em] flat:text-5xl! font-tusker-7600 leading-[1.05] text-yellowy uppercase [-webkit-text-stroke:10px_#000] [paint-order:stroke_fill]"
           :class="banner.text.length > 9 ? 'text-[min(3.5rem,14vw)] sm:text-7xl' : 'text-7xl sm:text-8xl'"
         >
-          {{ banner.text }}
+          {{ banner.text }}<span v-if="banner.won" class="block tabular-nums">+{{ banner.won.toLocaleString('en-CA') }}</span>
         </p>
         <p v-if="banner.approved" class="mx-auto mt-2 w-fit -rotate-6 rounded-lg border-4 border-red-600 bg-white px-3 pt-[0.15em] font-tusker-7600 text-2xl leading-[1.3] text-red-600 uppercase">Approved by Max</p>
       </div>
@@ -695,9 +724,9 @@ onBeforeUnmount(() => {
     <div v-if="buying" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-label="Buy a bonus" @click.self="buying = false">
       <div class="w-full max-w-xs rounded-2xl border-[3px] border-black bg-white p-3 text-center font-bold text-black shadow-cartoon">
         <p class="font-tusker-7600 text-3xl uppercase">Buy a bonus?</p>
-        <p class="text-sm">It can pay less than it costs.</p>
-        <button type="button" class="mt-2 min-h-13 w-full rounded-xl border-[3px] border-black bg-yellowy text-lg font-black" @click="play('free')">Free spins for {{ costOf(bet, 'free') }}</button>
-        <button type="button" class="mt-2 min-h-13 w-full rounded-xl border-[3px] border-black bg-pinky text-lg font-black" @click="play('climb')">Mansion climb for {{ costOf(bet, 'climb') }}</button>
+        <p class="text-sm">{{ poor('free') ? `You have ${club!.coins.toLocaleString('en-CA')} coins.` : 'It can pay less than it costs.' }}</p>
+        <button type="button" class="mt-2 min-h-13 w-full rounded-xl border-[3px] border-black bg-yellowy text-lg font-black disabled:opacity-40" :disabled="poor('free')" @click="play('free')">Free spins for {{ costOf(bet, 'free') }}</button>
+        <button type="button" class="mt-2 min-h-13 w-full rounded-xl border-[3px] border-black bg-pinky text-lg font-black disabled:opacity-40" :disabled="poor('climb')" @click="play('climb')">Mansion climb for {{ costOf(bet, 'climb') }}</button>
         <button type="button" class="mt-1 min-h-11 w-full font-black" @click="buying = false">No thanks</button>
       </div>
     </div>
